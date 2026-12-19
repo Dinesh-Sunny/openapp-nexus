@@ -73,7 +73,7 @@ import {
   createGoalSteerAdapter,
   GoalSidePanel,
 } from "@/features/goal-plan/client";
-import { readLinkAdapter } from "@/features/profile/client";
+import { createOnboardingAdapter } from "@/features/onboarding/client";
 import { SpaceSwitcher } from "@/features/spaces/client";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { Schema } from "@/lib/api/index.ts";
@@ -275,13 +275,17 @@ function SidebarBody({
 
 function ShellRuntime({
   goalId,
+  currentSpaceId,
   children,
 }: {
   goalId: string | null;
+  currentSpaceId: string | null;
   children: ReactNode;
 }) {
   const runtime = useLocalRuntime(
-    goalId ? createGoalSteerAdapter(goalId) : readLinkAdapter,
+    goalId
+      ? createGoalSteerAdapter(goalId)
+      : createOnboardingAdapter(currentSpaceId),
     {
       adapters: {
         attachments: composerAttachmentAdapter,
@@ -327,6 +331,7 @@ export function AppShell({
     <ShellRuntime
       key={`${goalId ? (currentSpaceId ?? "none") : "home"}:${goalId ?? "home"}`}
       goalId={goalId}
+      currentSpaceId={currentSpaceId}
     >
       <TooltipProvider>
         <WorkspaceProvider

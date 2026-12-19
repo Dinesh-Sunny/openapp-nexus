@@ -4,6 +4,9 @@
 const DEFAULT_MODELS = {
   profile: "accounts/fireworks/models/glm-5p3-flash",
   profileFallback: "accounts/fireworks/routers/kimi-k3-fast",
+  // Space routing and idea profiles use the same fast Fireworks chat model as profile.
+  resolve: "accounts/fireworks/models/glm-5p3-flash",
+  idea: "accounts/fireworks/models/glm-5p3-flash",
   plan: "accounts/fireworks/models/deepseek-v4p1-flash",
   check: "accounts/fireworks/models/deepseek-v4p1-flash",
   match: "accounts/fireworks/models/deepseek-v4p1-flash",
@@ -17,6 +20,8 @@ export type ModelStep = keyof typeof DEFAULT_MODELS;
 export const CHAT_STEPS = [
   "profile",
   "profileFallback",
+  "resolve",
+  "idea",
   "plan",
   "check",
   "match",

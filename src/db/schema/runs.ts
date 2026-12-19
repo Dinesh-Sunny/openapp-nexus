@@ -76,6 +76,8 @@ export const agentRuns = pgTable(
     promptVersion: text("prompt_version").notNull(),
     templateVersion: integer("template_version"),
     summary: text("summary"),
+    // Internal spam-cap key (client IP hash/key) for resolver runs; not in the contract.
+    callerKey: text("caller_key"),
     steps: jsonb("steps").$type<Schema<"AgentRun">["steps"]>(),
     citations: jsonb("citations").$type<Schema<"AgentRun">["citations"]>(),
     usedCredits: integer("used_credits"),

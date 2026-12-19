@@ -1412,6 +1412,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/spaces/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Route a first message to a Space
+         * @description Reads the caller's first message and the caller's Spaces (never the demo Space) and decides `use_existing`, `create_new` or `ask`. `create_new` creates the Space before returning; `ask` returns one question with up to 3 options, recommended first.
+         */
+        post: operations["resolveSpace"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/spaces/read-idea": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read a plain idea into an idea profile
+         * @description Streams NDJSON, one event per line: `step`, `field`, `question`, then `done` (or `error`). Saves the sourced idea profile fields and follow-up questions as KnowledgeItems on the Space plus one AgentRun; `done` is sent only after they are saved.
+         */
+        post: operations["readIdea"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/spaces/read-link": {
         parameters: {
             query?: never;
@@ -1474,6 +1514,26 @@ export interface paths {
          * @description Sets the caller's current Space in an httpOnly cookie; 204. 404 when the Space does not exist.
          */
         post: operations["selectSpace"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/spaces/{spaceId}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Archive space
+         * @description Soft-deletes the Space (`status` `deleted`) without export so a mistaken creation can be undone. `If-Match`
+         */
+        post: operations["archiveSpace"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2983,6 +3043,20 @@ export interface components {
             type: "job";
             id: string;
         };
+        KnowledgeItemCreate: {
+            spaceId: string;
+            /** @enum {string} */
+            kind: "fact" | "rule" | "tone" | "preference" | "learned" | "note" | "person_note" | "brief" | "lesson" | "provider_note";
+            /** @enum {string} */
+            scope: "user" | "space" | "goal" | "playbook" | "task" | "agent" | "provider" | "playbook_template" | "brand_kit" | "offer" | "audience";
+            scopeId?: string;
+            text: string;
+            /** @enum {string} */
+            source?: "owner" | "agent" | "website" | "google" | "till" | "provider";
+            evidence?: string;
+            isPrivate: boolean;
+            isEstimated?: boolean;
+        };
         KnowledgeItem: {
             /** @example kno_2Vx9 */
             id: string;
@@ -3361,6 +3435,8 @@ export interface components {
              * @example https://example.com
              */
             url: string;
+            /** @description Existing Space to attach the read to; creates a new Space when omitted */
+            spaceId?: string;
         };
         ReadLinkCitation: {
             /** Format: uri */
@@ -3593,6 +3669,107 @@ export interface components {
             /** @description Owner opt-in to let Openapp offer this Space's generated items to others, after scrubbing */
             allowPromotion?: boolean;
         };
+        ResolveSpaceRequest: {
+            /** @example want to launch a new faceless youtube channel */
+            message: string;
+        };
+        ResolveOption: {
+            label: string;
+            /** @description `new` for a new Space, or an existing Space id */
+            value: string;
+        };
+        ProposedSpace: {
+            name: string;
+            /** @enum {string} */
+            type: "business" | "app" | "creator" | "other";
+            oneLine: string;
+        };
+        ResolveRun: {
+            id: string;
+            modelVersion: string;
+            promptVersion: string;
+            /** Format: int32 */
+            durationMs?: number;
+            summary?: string;
+            steps?: components["schemas"]["RunStep"][];
+        };
+        SpaceResolution: {
+            /** @enum {string} */
+            decision: "use_existing" | "create_new" | "ask";
+            spaceId?: string;
+            space?: components["schemas"]["Space"];
+            proposedSpace?: components["schemas"]["ProposedSpace"];
+            question?: string;
+            options?: components["schemas"]["ResolveOption"][];
+            reason: string;
+            run?: components["schemas"]["ResolveRun"];
+        };
+        ReadIdeaRequest: {
+            text: string;
+            spaceId: string;
+        };
+        IdeaCitation: {
+            quote: string;
+        };
+        IdeaFieldEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "field";
+            /** @enum {string} */
+            field: "what" | "who_for" | "stage";
+            /** @enum {string} */
+            status: "found" | "not_found";
+            /** @description Null when status is not_found */
+            value: string | null;
+            source: components["schemas"]["IdeaCitation"] | null;
+        };
+        IdeaQuestionEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "question";
+            /** @enum {string} */
+            id: "what" | "who_for" | "stage";
+            prompt: string;
+            options: string[];
+        };
+        IdeaStepEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "step";
+            /** @enum {string} */
+            step: "read_text" | "model" | "save";
+            /** @enum {string} */
+            status: "start" | "done" | "failed";
+            label: string;
+        };
+        IdeaDoneEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "done";
+            spaceId: string;
+            agentRunId: string;
+            model?: string;
+            knowledgeItemIds?: string[];
+        };
+        IdeaErrorEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "error";
+            /** @enum {string} */
+            code: "model_error" | "internal_error";
+            message: string;
+        };
+        ReadIdeaEvent: components["schemas"]["IdeaStepEvent"] | components["schemas"]["IdeaFieldEvent"] | components["schemas"]["IdeaQuestionEvent"] | components["schemas"]["IdeaDoneEvent"] | components["schemas"]["IdeaErrorEvent"];
         SpaceCreate: {
             /** @example Brew & Bloom */
             name: string;
@@ -5148,7 +5325,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["KnowledgeItem"];
+                "application/json": components["schemas"]["KnowledgeItemCreate"];
             };
         };
         responses: {
@@ -6772,6 +6949,74 @@ export interface operations {
             500: components["responses"]["E500"];
         };
     };
+    resolveSpace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveSpaceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceResolution"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            415: components["responses"]["E415"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    readIdea: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadIdeaRequest"];
+            };
+        };
+        responses: {
+            /** @description NDJSON stream of ReadIdeaEvent, one JSON object per line */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/x-ndjson": components["schemas"]["ReadIdeaEvent"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            415: components["responses"]["E415"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
     readLink: {
         parameters: {
             query?: never;
@@ -6941,6 +7186,42 @@ export interface operations {
             401: components["responses"]["E401"];
             403: components["responses"]["E403"];
             404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    archiveSpace: {
+        parameters: {
+            query?: never;
+            header: {
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Space"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            412: components["responses"]["E412"];
+            422: components["responses"]["E422"];
+            428: components["responses"]["E428"];
             429: components["responses"]["E429"];
             500: components["responses"]["E500"];
         };

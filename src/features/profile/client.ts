@@ -7,9 +7,7 @@ export {
 } from "./stream.ts";
 export {
   findLink,
-  NON_LINK_GUIDANCE,
   READ_LINK_TOOL,
   type ReadLinkToolArgs,
   type ReadLinkToolResult,
-  readLinkAdapter,
 } from "./thread-adapter.ts";

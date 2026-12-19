@@ -1,15 +1,15 @@
 // HTTP handlers for the Space contract ops: listSpaces, createSpace, getSpace
 // and selectSpace (sets the httpOnly current-Space cookie).
 import { randomUUID } from "node:crypto";
-import { desc, eq, ne } from "drizzle-orm";
+import { and, desc, eq, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import { createDb, type Db } from "../../../db/index.ts";
 import { idempotencyKeys, spaces } from "../../../db/schema/index.ts";
 import { hasSessionCookie, requiresSession } from "../../../lib/api/access.ts";
 import type { Schema } from "../../../lib/api/index.ts";
 import { problemResponse } from "../../../lib/api/problem.ts";
-import { SPACE_TYPES } from "../constants.ts";
-import { spaceCookieHeader } from "./current-space.ts";
+import { isDemoSpace, SPACE_TYPES } from "../constants.ts";
+import { getCurrentSpace, spaceCookieHeader } from "./current-space.ts";
 
 const SESSION_FLAG = "SPACES_REQUIRE_SESSION";
 const MAX_BODY_CHARS = 4_096;
@@ -292,6 +292,271 @@ export async function handleSelectSpace(
       "internal_error",
       "Something went wrong",
       "We could not switch Spaces right now.",
+      { requestId },
+    );
+  }
+}
+
+export const updateSpaceInputSchema = z
+  .object({
+    name: z.string().trim().min(1).max(120).optional(),
+    type: z.enum(SPACE_TYPES).optional(),
+    location: z.string().trim().min(1).max(200).nullable().optional(),
+    website: z.url().nullable().optional(),
+    agentMode: z.enum(["ask_first", "run_free_tasks"]).optional(),
+    allowPromotion: z.boolean().optional(),
+  })
+  .strict()
+  .refine((patch) => Object.keys(patch).length > 0, {
+    message: "Send at least one field to change.",
+  });
+export type UpdateSpaceInput = z.infer<typeof updateSpaceInputSchema>;
+
+function normalizeEtag(value: string | null): string | null {
+  if (!value) return null;
+  return value.trim().replace(/^W\//, "").replace(/^"|"$/g, "");
+}
+
+function etagGate(
+  request: Request,
+  currentEtag: string,
+  requestId: string,
+): Response | null {
+  const ifMatch = normalizeEtag(request.headers.get("if-match"));
+  if (!ifMatch) {
+    return problemResponse(
+      428,
+      "precondition_required",
+      "If-Match required",
+      "Send the current ETag in the If-Match header.",
+      { requestId },
+    );
+  }
+  if (ifMatch !== currentEtag) {
+    return problemResponse(
+      412,
+      "etag_mismatch",
+      "Precondition failed",
+      "The Space changed since you loaded it. Reload and try again.",
+      { requestId },
+    );
+  }
+  return null;
+}
+
+export async function updateSpace(
+  db: Db,
+  spaceId: string,
+  patch: UpdateSpaceInput,
+): Promise<Schema<"Space"> | null> {
+  const values: Partial<typeof spaces.$inferInsert> = {
+    updatedAt: new Date(),
+    etag: sql`${spaces.etag}::int + 1` as unknown as string,
+  };
+  if (patch.name !== undefined) values.name = patch.name;
+  if (patch.type !== undefined) values.type = patch.type;
+  if (patch.location !== undefined) values.location = patch.location;
+  if (patch.website !== undefined) values.website = patch.website;
+  if (patch.agentMode !== undefined) values.agentMode = patch.agentMode;
+  if (patch.allowPromotion !== undefined) {
+    values.allowPromotion = patch.allowPromotion;
+  }
+  const [row] = await db
+    .update(spaces)
+    .set(values)
+    .where(and(eq(spaces.id, spaceId), ne(spaces.status, "deleted")))
+    .returning();
+  return row ? toSpace(row) : null;
+}
+
+export async function archiveSpace(
+  db: Db,
+  spaceId: string,
+): Promise<Schema<"Space"> | null> {
+  const [row] = await db
+    .update(spaces)
+    .set({
+      status: "deleted",
+      updatedAt: new Date(),
+      etag: sql`${spaces.etag}::int + 1` as unknown as string,
+    })
+    .where(and(eq(spaces.id, spaceId), ne(spaces.status, "deleted")))
+    .returning();
+  return row ? toSpace(row) : null;
+}
+
+export async function handleUpdateSpace(
+  request: Request,
+  spaceId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  const contentType = request.headers.get("content-type") ?? "";
+  if (
+    !contentType.includes("application/merge-patch+json") &&
+    !contentType.includes("application/json")
+  ) {
+    return problemResponse(
+      415,
+      "unsupported_media_type",
+      "Unsupported media type",
+      "Send a JSON merge patch.",
+      { requestId },
+    );
+  }
+  const bodyText = await request.text();
+  if (bodyText.length > MAX_BODY_CHARS) {
+    return problemResponse(
+      400,
+      "bad_request",
+      "Request too large",
+      "The request body is too large.",
+      { requestId },
+    );
+  }
+  let json: unknown;
+  try {
+    json = JSON.parse(bodyText);
+  } catch {
+    return problemResponse(
+      400,
+      "bad_request",
+      "Invalid JSON",
+      "The request body must be valid JSON.",
+      { requestId },
+    );
+  }
+  const parsed = updateSpaceInputSchema.safeParse(json);
+  if (!parsed.success) {
+    return problemResponse(
+      400,
+      "bad_request",
+      "Invalid request",
+      parsed.error.issues[0]?.message ?? "Check the request body.",
+      { requestId },
+    );
+  }
+  try {
+    const db = createDb();
+    if (isDemoSpace(spaceId)) {
+      return problemResponse(
+        403,
+        "forbidden",
+        "Demo Space is read-only",
+        "The Demo Space cannot be changed.",
+        { requestId },
+      );
+    }
+    // TODO(S7): verify the caller is a Member of this Space once auth lands.
+    const currentSpace = await getCurrentSpace(request, db);
+    if (!currentSpace || currentSpace.id !== spaceId) {
+      return problemResponse(
+        404,
+        "not_found",
+        "Space not found",
+        "No Space with that id.",
+        { requestId },
+      );
+    }
+    const current = await getSpace(db, spaceId);
+    if (!current || current.status === "deleted") {
+      return problemResponse(
+        404,
+        "not_found",
+        "Space not found",
+        "No Space with that id.",
+        { requestId },
+      );
+    }
+    const stale = etagGate(request, current.etag, requestId);
+    if (stale) return stale;
+    const space = await updateSpace(db, spaceId, parsed.data);
+    if (!space) {
+      return problemResponse(
+        404,
+        "not_found",
+        "Space not found",
+        "No Space with that id.",
+        { requestId },
+      );
+    }
+    return Response.json(space, {
+      headers: { "Request-Id": requestId, ETag: space.etag },
+    });
+  } catch (error) {
+    console.error("[spaces] update failed:", error);
+    return problemResponse(
+      500,
+      "internal_error",
+      "Something went wrong",
+      "We could not update that Space right now.",
+      { requestId },
+    );
+  }
+}
+
+export async function handleArchiveSpace(
+  request: Request,
+  spaceId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  try {
+    const db = createDb();
+    if (isDemoSpace(spaceId)) {
+      return problemResponse(
+        403,
+        "forbidden",
+        "Demo Space is read-only",
+        "The Demo Space cannot be changed.",
+        { requestId },
+      );
+    }
+    // TODO(S7): verify the caller is a Member of this Space once auth lands.
+    const currentSpace = await getCurrentSpace(request, db);
+    if (!currentSpace || currentSpace.id !== spaceId) {
+      return problemResponse(
+        404,
+        "not_found",
+        "Space not found",
+        "No Space with that id.",
+        { requestId },
+      );
+    }
+    const current = await getSpace(db, spaceId);
+    if (!current || current.status === "deleted") {
+      return problemResponse(
+        404,
+        "not_found",
+        "Space not found",
+        "No Space with that id.",
+        { requestId },
+      );
+    }
+    const stale = etagGate(request, current.etag, requestId);
+    if (stale) return stale;
+    const space = await archiveSpace(db, spaceId);
+    if (!space) {
+      return problemResponse(
+        404,
+        "not_found",
+        "Space not found",
+        "No Space with that id.",
+        { requestId },
+      );
+    }
+    return Response.json(space, {
+      headers: { "Request-Id": requestId, ETag: space.etag },
+    });
+  } catch (error) {
+    console.error("[spaces] archive failed:", error);
+    return problemResponse(
+      500,
+      "internal_error",
+      "Something went wrong",
+      "We could not archive that Space right now.",
       { requestId },
     );
   }
