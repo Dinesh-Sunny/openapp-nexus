@@ -32,3 +32,5 @@ First seen reviewing feat/ai-backend (2026-10-03).
 - Partial cleanup before insert + unique index = 500 on retry after decline; exclude terminal rows from candidates or upsert.
 - State machines: decline must only apply to the offered state; otherwise two offers can be open and decide picks randomly.
 - Audit decidedBy must be the actual decider, not a simulated party id.
+
+- Tool outputs bypass untrusted wrapping (S5 checker, 2026-12-19): the prompt wraps brief/caption in markers, but a read-only `get_brief` tool returns the same party-controlled text raw, and the system prompt tells the model to call it. Wrap tool results too, or drop the redundant tools.

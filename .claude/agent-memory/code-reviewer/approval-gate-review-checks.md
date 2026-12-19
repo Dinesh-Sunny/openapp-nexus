@@ -16,3 +16,8 @@ First seen reviewing boot-1 (2026-12-19).
 
 **Why:** tests that use an in-memory store pass every time. The breakage only shows up on a real agent loop or in CI.
 **How to apply:** for src/lib/agents or gated tools, script a replay and a GoalLoop+executor run in the scratchpad. For any .github/instructions or AGENTS.md diff, run ctx.py check on a clean export. See [[ai-agent-review-checks]], [[hook-and-linter-pitfalls]].
+
+Seen again in S5 checks (2026-12-19):
+- Dead-end state: if an Approval can only be minted on a state transition (e.g. flagged -> resubmitted), a decline or an expiry leaves the subject stuck with no route to a new Approval. Trace the decline and expiry paths for every gated kind.
+- A "mismatch" branch that voids `locked` by id, with no filter on kind, lets a caller void any non-consumed Approval in the Space (pay, accept) through an unrelated endpoint. Void only on a same-kind digest mismatch.
+- An integration test for "second consume refused" that also accepts `wrong_state` never reaches the consume SQL. Ask for a concurrent double-consume test against the real DB.
