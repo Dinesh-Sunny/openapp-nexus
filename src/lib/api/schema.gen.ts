@@ -3291,6 +3291,11 @@ export interface components {
             bio: string;
             /** @description Clearly marked demo creator for the showcase */
             isDemo: boolean;
+            /**
+             * @description Provider lifecycle state (Active, Paused or Left)
+             * @enum {string}
+             */
+            status: "active" | "paused" | "left";
             /** Format: date-time */
             readonly createdAt: string;
             /** Format: date-time */
@@ -3308,7 +3313,7 @@ export interface components {
             fitReasons: string[];
             suggestedAngle: string;
             /** @enum {string} */
-            readonly status: "proposed" | "offered" | "accepted" | "declined" | "withdrawn";
+            readonly status: "proposed" | "offered" | "accepted" | "declined" | "taken";
             /** Format: date-time */
             readonly createdAt: string;
             /** Format: date-time */
@@ -3328,7 +3333,7 @@ export interface components {
             taskId: string;
             providerId: string;
             /** @enum {string} */
-            status: "proposed" | "offered" | "accepted" | "declined" | "withdrawn";
+            status: "proposed" | "offered" | "accepted" | "declined" | "taken";
             fitReasons: string[];
             suggestedAngle: string;
             task: components["schemas"]["Task"];

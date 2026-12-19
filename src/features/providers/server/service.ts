@@ -85,6 +85,7 @@ export function toProvider(row: ProviderRow): Schema<"Provider"> {
     verified: row.verified,
     bio: row.bio,
     isDemo: row.isDemo,
+    status: row.status,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
     etag: row.etag,
@@ -170,7 +171,7 @@ export async function listProviderJobs(
       and(
         eq(matches.spaceId, spaceId),
         eq(matches.providerId, providerId),
-        ne(matches.status, "withdrawn"),
+        ne(matches.status, "taken"),
       ),
     )
     .orderBy(desc(matches.createdAt), asc(matches.rank));
@@ -487,7 +488,7 @@ export async function matchTask(
       if (stored) return stored.response as Schema<"MatchTaskResult">;
     }
     // A fresh match replaces every earlier non-accepted row for this task
-    // (declined and withdrawn included) so the unique (task, provider) index
+    // (declined and taken included) so the unique (task, provider) index
     // never collides on a re-match.
     await tx
       .delete(matches)
@@ -668,10 +669,10 @@ export async function offerMatch(
       );
     }
     if (match.status === "offered") return toMatch(match);
-    const withdrawn = await tx
+    const taken = await tx
       .update(matches)
       .set({
-        status: "withdrawn",
+        status: "taken",
         updatedAt: now,
         etag: sql`${matches.etag}::int + 1`,
       })
@@ -683,8 +684,8 @@ export async function offerMatch(
         ),
       )
       .returning({ id: matches.id });
-    if (withdrawn.length > 0) {
-      // A withdrawn offer's waiting accept approval is voided so it can never be consumed.
+    if (taken.length > 0) {
+      // A taken offer's waiting accept approval is voided so it can never be consumed.
       await tx
         .update(approvals)
         .set({
@@ -699,7 +700,7 @@ export async function offerMatch(
             eq(approvals.status, "waiting_for_you"),
             inArray(
               approvals.matchId,
-              withdrawn.map((row) => row.id),
+              taken.map((row) => row.id),
             ),
           ),
         );

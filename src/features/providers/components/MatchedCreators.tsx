@@ -31,7 +31,7 @@ const MATCH_STATUS_LABEL: Record<TaskMatch["status"], string> = {
   offered: "Offered",
   accepted: "Accepted",
   declined: "Declined",
-  withdrawn: "Withdrawn",
+  taken: "Taken",
 };
 
 function matchBadgeVariant(
@@ -370,8 +370,8 @@ export function MatchedCreators({
                               onClick={() => void offerMatch(match.id)}
                             >
                               {busy === match.id
-                                ? "Offering..."
-                                : "Offer this job"}
+                                ? "Re-offering..."
+                                : "Re-offer"}
                             </Button>
                           ) : null}
                         </li>

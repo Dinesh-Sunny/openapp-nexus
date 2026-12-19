@@ -8328,6 +8328,7 @@ components:
         - verified
         - bio
         - isDemo
+        - status
         - createdAt
         - updatedAt
         - etag
@@ -8377,6 +8378,13 @@ components:
         isDemo:
           type: boolean
           description: Clearly marked demo creator for the showcase
+        status:
+          type: string
+          enum:
+            - active
+            - paused
+            - left
+          description: Provider lifecycle state (Active, Paused or Left)
         createdAt:
           type: string
           format: date-time
@@ -8434,7 +8442,7 @@ components:
             - offered
             - accepted
             - declined
-            - withdrawn
+            - taken
         createdAt:
           type: string
           format: date-time
@@ -8487,7 +8495,7 @@ components:
             - offered
             - accepted
             - declined
-            - withdrawn
+            - taken
         fitReasons:
           type: array
           items:

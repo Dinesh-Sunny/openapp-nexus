@@ -32,7 +32,7 @@ const JOB_STATUS_LABEL: Record<ProviderJob["status"], string> = {
   offered: "Offered",
   accepted: "Accepted",
   declined: "Declined",
-  withdrawn: "Withdrawn",
+  taken: "Taken",
 };
 
 function initials(name: string): string {
@@ -327,6 +327,11 @@ export function JobsBoard() {
                   <Badge variant="outline">Not yet verified</Badge>
                 )}
                 <Badge variant="outline">Demo creator</Badge>
+                {provider.status !== "active" ? (
+                  <Badge variant="outline">
+                    {provider.status === "paused" ? "Paused" : "Left"}
+                  </Badge>
+                ) : null}
               </div>
               <p className="flex items-center gap-1 text-xs text-muted-foreground">
                 <MapPinIcon className="size-3" aria-hidden />
@@ -550,13 +555,12 @@ export function JobsBoard() {
                         disabled={busy === job.id}
                         onClick={() => void decline(job)}
                       >
-                        Can&apos;t make it
+                        Decline
                       </Button>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Can&apos;t make it? Declining doesn&apos;t affect your
-                      rating. We tell the café kindly and offer the job to
-                      someone else.
+                      Not for you? Declining doesn&apos;t affect your rating. We
+                      tell the café kindly and offer the job to someone else.
                     </p>
                   </CardContent>
                 </Card>
@@ -606,7 +610,7 @@ export function JobsBoard() {
       {declined.length > 0 ? (
         <section aria-label="Declined jobs" className="mt-6">
           <h2 className="text-lg font-medium">
-            Can&apos;t make it{" "}
+            Declined{" "}
             <span className="text-sm font-normal text-muted-foreground">
               {declined.length}
             </span>

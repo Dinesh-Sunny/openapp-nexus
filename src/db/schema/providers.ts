@@ -35,6 +35,10 @@ export const providers = pgTable(
     avatarUrl: text("avatar_url"),
     bio: text("bio").notNull().default(""),
     isDemo: boolean("is_demo").notNull().default(false),
+    status: text("status")
+      .$type<Schema<"Provider">["status"]>()
+      .notNull()
+      .default("active"),
     embedding: vector("embedding", { dimensions: EMBEDDING_DIMENSIONS }),
     embeddingModel: text("embedding_model"),
     createdAt: createdAt(),

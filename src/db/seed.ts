@@ -129,6 +129,7 @@ export const DEMO_PROVIDERS = [
     completedJobs: 38,
     bio: "Café and brunch photographer who shoots window-seat morning light and menu close-ups for independent coffee shops across north-west London.",
     isDemo: true,
+    status: "active",
   },
   {
     id: "prv_tom",
@@ -142,6 +143,7 @@ export const DEMO_PROVIDERS = [
     completedJobs: 24,
     bio: "Local lifestyle creator telling neighbourhood stories: regulars, staff and the everyday rituals that make a high street café worth a visit.",
     isDemo: true,
+    status: "active",
   },
   {
     id: "prv_priya",
@@ -155,6 +157,7 @@ export const DEMO_PROVIDERS = [
     completedJobs: 31,
     bio: "Short-form video producer editing vertical clips, pours and behind-the-counter moments for food and drink brands, with hooks tuned for TikTok and Reels.",
     isDemo: true,
+    status: "active",
   },
   {
     id: "prv_jess",
@@ -168,6 +171,7 @@ export const DEMO_PROVIDERS = [
     completedJobs: 12,
     bio: "Food writer and Instagram photographer covering pastries, seasonal menus and table settings for bakeries and cafés in west London.",
     isDemo: true,
+    status: "active",
   },
 ] as const satisfies readonly (typeof providers.$inferInsert)[];
 
@@ -207,6 +211,7 @@ export async function seedProviders(db: Db) {
           avatarUrl: sql`excluded.avatar_url`,
           bio: sql`excluded.bio`,
           isDemo: sql`excluded.is_demo`,
+          status: sql`excluded.status`,
           embedding: sql`excluded.embedding`,
           embeddingModel: sql`excluded.embedding_model`,
           updatedAt: sql`excluded.updated_at`,

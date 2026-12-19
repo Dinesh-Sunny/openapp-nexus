@@ -50,6 +50,13 @@
       "when": 1797680078560,
       "tag": "0006_whole_phantom_reporter",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797680313622,
+      "tag": "0007_kind_the_order",
+      "breakpoints": true
     }
   ]
 }

@@ -1267,7 +1267,7 @@ async function decideAcceptApproval(
       await tx
         .update(matches)
         .set({
-          status: "withdrawn",
+          status: "taken",
           updatedAt: now,
           etag: sql`${matches.etag}::int + 1`,
         })
@@ -1276,7 +1276,7 @@ async function decideAcceptApproval(
             eq(matches.taskId, fresh.task.id),
             eq(matches.spaceId, spaceId),
             ne(matches.id, fresh.match.id),
-            ne(matches.status, "withdrawn"),
+            ne(matches.status, "taken"),
           ),
         );
       await tx.insert(events).values([
