@@ -16,7 +16,7 @@ msgs=()
 # Weekly gate on the launch stamp, so a failing run is not retried every turn. Close fd 3 in
 # the child: Claude Code waits for EOF on the hook's stdout.
 mkdir -p "$state"
-if [ -z "$(find "$state/last" -mtime -7 2>/dev/null)" ]; then
+if [ "${STACKS_AUTO_REFRESH:-0}" = "1" ] && [ -z "$(find "$state/last" -mtime -7 2>/dev/null)" ]; then
   touch "$state/last"
   nohup .claude/skills/feature/scripts/stacks_refresh.sh </dev/null >>"$state/log" 2>&1 3>&- &
   msgs+=("Weekly stack refresh started in the background (log: $state/log).")

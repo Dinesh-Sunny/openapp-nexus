@@ -39,7 +39,11 @@ allowed+=",Edit(./.claude/stacks/**),Write(./.claude/stacks/**)"
 allowed+=",Edit(./.claude/agent-memory/stack-expert/**),Write(./.claude/agent-memory/stack-expert/**)"
 allowed+=",Bash(.claude/skills/feature/scripts/stacks.sh *)"
 allowed+=",Bash(.claude/skills/feature/scripts/stacks_coverage.sh *)"
-allowed+=$(jq -r '.mcpServers | keys[] | ",mcp__" + .' .mcp.json | tr -d '\n')
+# Only wire MCPs the project actually declared; the refresh agent gets none by default.
+[ -f .mcp.json ] && allowed+=$(jq -r '.mcpServers | keys[] | ",mcp__" + .' .mcp.json | tr -d '\n')
+
+MCP_CONFIG_FLAG=""
+[ -f .mcp.json ] && MCP_CONFIG_FLAG="--mcp-config .mcp.json"
 
 done_stacks=""
 for s in $stacks; do
@@ -53,7 +57,7 @@ for s in $stacks; do
     "\`.claude/skills/feature/scripts/stacks_coverage.sh $s\` at 0 missing." \
     "Reply with one line: what changed." \
     | STACKS_REFRESH=1 claude -p --agent stack-expert --permission-mode dontAsk \
-      --allowedTools "$allowed" --mcp-config .mcp.json \
+      --allowedTools "$allowed" ${MCP_CONFIG_FLAG:+"$MCP_CONFIG_FLAG"} \
     && done_stacks+="$s " || echo "refresh $s: claude exited non-zero"
 done
 

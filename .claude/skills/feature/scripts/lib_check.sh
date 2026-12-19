@@ -77,7 +77,8 @@ if [ "$eco" = pypi ]; then
   rsync -a --prune-empty-dirs --exclude node_modules --exclude .venv --include '*/' \
     --include pyproject.toml --include uv.lock --include README.md --exclude '*' "$root/" "$tmp/"
   old=$root/uv.lock new=$tmp/uv.lock
-  (cd "$tmp" && uv add --no-sync --quiet "$@" 2>"$tmp/err")
+  # No creds in env; sdist-only resolution fails here instead of building untrusted code (uv has no --no-build on add).
+  (cd "$tmp" && env -u GH_TOKEN -u GITHUB_TOKEN -u FIREWORKS_API_KEY -u DATABASE_URL uv add --no-sync --quiet "$@" 2>"$tmp/err")
 else
   pins() { # `name version` per lockfile package key, both lock documents
     awk -v q="'" '/^packages:/{p=1; next} /^[^ ]/{p=0}
