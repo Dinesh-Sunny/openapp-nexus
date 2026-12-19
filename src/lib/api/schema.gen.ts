@@ -2768,6 +2768,8 @@ export interface components {
             readonly consumedAt?: string;
             readonly consumedByRunId?: string;
             readonly requestedByRunId?: string;
+            /** @description Job match this approval is for (kind accept) */
+            readonly matchId?: string;
             /** Format: date-time */
             readonly createdAt: string;
             /** Format: date-time */

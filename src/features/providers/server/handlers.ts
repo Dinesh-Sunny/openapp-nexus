@@ -122,7 +122,12 @@ export async function handleListProviderJobs(
   const denied = sessionGate(request, requestId);
   if (denied) return denied;
   try {
-    const items = await listProviderJobs(createDb(), providerId);
+    const db = createDb();
+    const items = await listProviderJobs(
+      db,
+      await currentSpaceId(db),
+      providerId,
+    );
     return Response.json({ items }, { headers: { "Request-Id": requestId } });
   } catch (error) {
     return failure(error, requestId, "providers");
@@ -184,6 +189,13 @@ export async function handleOfferMatch(
   if (denied) return denied;
   const idempotency = idempotencyKey(request, requestId);
   if ("response" in idempotency) return idempotency.response;
+  const limited = rateLimit(
+    request,
+    `providers-offer:${clientKey(request)}`,
+    "Wait a moment before offering another creator.",
+    requestId,
+  );
+  if (limited) return limited;
   try {
     const db = createDb();
     const match = await offerMatch(db, await currentSpaceId(db), matchId, {
@@ -240,6 +252,13 @@ export async function handleDeclineJob(
   if (denied) return denied;
   const idempotency = idempotencyKey(request, requestId);
   if ("response" in idempotency) return idempotency.response;
+  const limited = rateLimit(
+    request,
+    `providers-decline:${clientKey(request)}`,
+    "Wait a moment before declining again.",
+    requestId,
+  );
+  if (limited) return limited;
   try {
     const db = createDb();
     const match = await declineJob(db, await currentSpaceId(db), matchId, {

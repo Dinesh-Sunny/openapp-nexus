@@ -23,6 +23,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/native-select";
 import { client } from "@/lib/api/client";
 import type { Problem, Schema } from "@/lib/api/index.ts";
 import { GOAL_UNITS } from "../schema.ts";
@@ -217,19 +221,19 @@ export function NewGoalForm({
                   >
                     Target unit
                   </label>
-                  <select
+                  <NativeSelect
                     id="goal-unit"
                     value={unit}
                     onChange={(event) => setUnit(event.target.value)}
                     disabled={busy}
-                    className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50 md:text-sm dark:bg-input/30"
+                    className="w-full"
                   >
                     {GOAL_UNITS.map((entry) => (
-                      <option key={entry.value} value={entry.value}>
+                      <NativeSelectOption key={entry.value} value={entry.value}>
                         {entry.label}
-                      </option>
+                      </NativeSelectOption>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </div>
                 <div className="space-y-1.5">
                   <label

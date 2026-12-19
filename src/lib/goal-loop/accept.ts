@@ -11,6 +11,8 @@ function clip(text: string, max: number): string {
 }
 
 export interface AcceptActionInput {
+  matchId: string;
+  providerId: string;
   taskId: string;
   taskTitle: string;
   providerName: string;
@@ -33,5 +35,7 @@ export function buildAcceptAction(input: AcceptActionInput): ProposedAction {
     ),
     costCredits: input.costCredits,
     amount: input.providerRate,
+    matchId: input.matchId,
+    providerId: input.providerId,
   };
 }

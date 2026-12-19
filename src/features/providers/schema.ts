@@ -4,9 +4,6 @@ import { z } from "zod";
 export const MATCHER_AGENT_ID = "matcher";
 export const MATCHER_PROMPT_VERSION = "matcher-v1";
 
-/** Gated Approval kind for a creator accepting a job offer (contract Approval kind enum). */
-export const ACCEPT_KIND = "accept" as const;
-
 /** How many ranked matches the matcher returns per task. */
 export const MAX_MATCHES = 3;
 /** How many vector-filtered providers the matcher sees. */
@@ -14,7 +11,6 @@ export const TOP_K = 6;
 export const MAX_FIT_REASONS = 4;
 export const MAX_REASON_CHARS = 200;
 export const MAX_ANGLE_CHARS = 300;
-export const MAX_BODY_CHARS = 8_192;
 
 export const MATCH_TOOL_NAME = "submit_matches";
 

@@ -7266,6 +7266,10 @@ components:
         requestedByRunId:
           type: string
           readOnly: true
+        matchId:
+          type: string
+          readOnly: true
+          description: Job match this approval is for (kind accept)
         createdAt:
           type: string
           format: date-time

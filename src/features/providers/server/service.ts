@@ -139,6 +139,7 @@ export async function listProviders(db: Db): Promise<Schema<"Provider">[]> {
 
 export async function listProviderJobs(
   db: Db,
+  spaceId: string,
   providerId: string,
 ): Promise<Schema<"ProviderJob">[]> {
   const [provider] = await db
@@ -165,26 +166,30 @@ export async function listProviderJobs(
     .innerJoin(tasks, eq(matches.taskId, tasks.id))
     .innerJoin(spaces, eq(matches.spaceId, spaces.id))
     .leftJoin(playbooks, eq(tasks.playbookId, playbooks.id))
-    .where(eq(matches.providerId, providerId))
+    .where(
+      and(
+        eq(matches.spaceId, spaceId),
+        eq(matches.providerId, providerId),
+        ne(matches.status, "withdrawn"),
+      ),
+    )
     .orderBy(desc(matches.createdAt), asc(matches.rank));
-  return rows
-    .filter((row) => row.match.status !== "withdrawn")
-    .map((row) => ({
-      id: row.match.id,
-      spaceId: row.match.spaceId,
-      spaceName: row.space.name,
-      ...(row.space.location ? { spaceLocation: row.space.location } : {}),
-      ...(row.playbookTitle ? { playbookTitle: row.playbookTitle } : {}),
-      taskId: row.match.taskId,
-      providerId: row.match.providerId,
-      status: row.match.status,
-      fitReasons: row.match.fitReasons,
-      suggestedAngle: row.match.suggestedAngle,
-      task: toTask(row.task),
-      createdAt: row.match.createdAt.toISOString(),
-      updatedAt: row.match.updatedAt.toISOString(),
-      etag: row.match.etag,
-    }));
+  return rows.map((row) => ({
+    id: row.match.id,
+    spaceId: row.match.spaceId,
+    spaceName: row.space.name,
+    ...(row.space.location ? { spaceLocation: row.space.location } : {}),
+    ...(row.playbookTitle ? { playbookTitle: row.playbookTitle } : {}),
+    taskId: row.match.taskId,
+    providerId: row.match.providerId,
+    status: row.match.status,
+    fitReasons: row.match.fitReasons,
+    suggestedAngle: row.match.suggestedAngle,
+    task: toTask(row.task),
+    createdAt: row.match.createdAt.toISOString(),
+    updatedAt: row.match.updatedAt.toISOString(),
+    etag: row.match.etag,
+  }));
 }
 
 async function loadTaskInSpace(
@@ -270,8 +275,10 @@ export async function matchTask(
   const runMatcher = deps.runMatcher ?? runMatcherAgent;
   const embed = deps.embed ?? embedTexts;
   const idempotencyKey = deps.idempotencyKey
-    ? `match:${taskId}:${deps.idempotencyKey}`
+    ? `match:${spaceId}:${taskId}:${deps.idempotencyKey}`
     : null;
+  // Space check comes before any idempotency replay.
+  const task = await loadTaskInSpace(db, spaceId, taskId);
   if (idempotencyKey) {
     const [stored] = await db
       .select({ response: idempotencyKeys.response })
@@ -280,8 +287,6 @@ export async function matchTask(
       .limit(1);
     if (stored) return stored.response as Schema<"MatchTaskResult">;
   }
-
-  const task = await loadTaskInSpace(db, spaceId, taskId);
   if (task.status === "booked" || task.assignee.type === "provider") {
     throw new MatchError(
       409,
@@ -481,14 +486,16 @@ export async function matchTask(
         .limit(1);
       if (stored) return stored.response as Schema<"MatchTaskResult">;
     }
-    // A fresh match replaces earlier proposals and offers for this task.
+    // A fresh match replaces every earlier non-accepted row for this task
+    // (declined and withdrawn included) so the unique (task, provider) index
+    // never collides on a re-match.
     await tx
       .delete(matches)
       .where(
         and(
           eq(matches.taskId, taskId),
           eq(matches.spaceId, spaceId),
-          inArray(matches.status, ["proposed", "offered"]),
+          ne(matches.status, "accepted"),
         ),
       );
     const matchRows = await tx
@@ -586,13 +593,43 @@ export async function offerMatch(
 ): Promise<Schema<"TaskMatch">> {
   const now = deps.now ?? new Date();
   const key = deps.idempotencyKey
-    ? `match-offer:${matchId}:${deps.idempotencyKey}`
+    ? `match-offer:${spaceId}:${matchId}:${deps.idempotencyKey}`
     : null;
+  // Space check before any idempotency replay.
+  const [existingMatch] = await db
+    .select()
+    .from(matches)
+    .where(and(eq(matches.id, matchId), eq(matches.spaceId, spaceId)))
+    .limit(1);
+  if (!existingMatch) {
+    throw new MatchError(
+      404,
+      "not_found",
+      "Match not found",
+      "No match with that id.",
+    );
+  }
   if (key) {
     const stored = await storedResponse(db, key);
     if (stored) return stored as Schema<"TaskMatch">;
   }
   return db.transaction(async (tx) => {
+    // Lock order everywhere: task -> match -> approval.
+    const [task] = await tx
+      .select()
+      .from(tasks)
+      .where(
+        and(eq(tasks.id, existingMatch.taskId), eq(tasks.spaceId, spaceId)),
+      )
+      .for("update");
+    if (!task) {
+      throw new MatchError(
+        404,
+        "not_found",
+        "Task not found",
+        "The task for this match is missing.",
+      );
+    }
     const [match] = await tx
       .select()
       .from(matches)
@@ -614,19 +651,6 @@ export async function offerMatch(
         .limit(1);
       if (stored) return stored.response as Schema<"TaskMatch">;
     }
-    const [task] = await tx
-      .select()
-      .from(tasks)
-      .where(and(eq(tasks.id, match.taskId), eq(tasks.spaceId, spaceId)))
-      .for("update");
-    if (!task) {
-      throw new MatchError(
-        404,
-        "not_found",
-        "Task not found",
-        "The task for this match is missing.",
-      );
-    }
     if (task.status === "booked" || task.assignee.type === "provider") {
       throw new MatchError(
         409,
@@ -644,7 +668,7 @@ export async function offerMatch(
       );
     }
     if (match.status === "offered") return toMatch(match);
-    await tx
+    const withdrawn = await tx
       .update(matches)
       .set({
         status: "withdrawn",
@@ -657,7 +681,29 @@ export async function offerMatch(
           eq(matches.spaceId, spaceId),
           eq(matches.status, "offered"),
         ),
-      );
+      )
+      .returning({ id: matches.id });
+    if (withdrawn.length > 0) {
+      // A withdrawn offer's waiting accept approval is voided so it can never be consumed.
+      await tx
+        .update(approvals)
+        .set({
+          status: "voided",
+          updatedAt: now,
+          etag: sql`${approvals.etag}::int + 1`,
+        })
+        .where(
+          and(
+            eq(approvals.spaceId, spaceId),
+            eq(approvals.kind, ACCEPT_KIND),
+            eq(approvals.status, "waiting_for_you"),
+            inArray(
+              approvals.matchId,
+              withdrawn.map((row) => row.id),
+            ),
+          ),
+        );
+    }
     const [offered] = await tx
       .update(matches)
       .set({
@@ -708,13 +754,43 @@ export async function acceptJob(
 ): Promise<Schema<"Approval">> {
   const now = deps.now ?? new Date();
   const key = deps.idempotencyKey
-    ? `match-accept:${matchId}:${deps.idempotencyKey}`
+    ? `match-accept:${spaceId}:${matchId}:${deps.idempotencyKey}`
     : null;
+  // Space check before any idempotency replay.
+  const [existingMatch] = await db
+    .select()
+    .from(matches)
+    .where(and(eq(matches.id, matchId), eq(matches.spaceId, spaceId)))
+    .limit(1);
+  if (!existingMatch) {
+    throw new MatchError(
+      404,
+      "not_found",
+      "Match not found",
+      "No match with that id.",
+    );
+  }
   if (key) {
     const stored = await storedResponse(db, key);
     if (stored) return stored as Schema<"Approval">;
   }
   return db.transaction(async (tx) => {
+    // Lock order everywhere: task -> match -> approval.
+    const [task] = await tx
+      .select()
+      .from(tasks)
+      .where(
+        and(eq(tasks.id, existingMatch.taskId), eq(tasks.spaceId, spaceId)),
+      )
+      .for("update");
+    if (!task) {
+      throw new MatchError(
+        404,
+        "not_found",
+        "Task not found",
+        "The task for this match is missing.",
+      );
+    }
     const [match] = await tx
       .select()
       .from(matches)
@@ -735,19 +811,6 @@ export async function acceptJob(
         .where(eq(idempotencyKeys.key, key))
         .limit(1);
       if (stored) return stored.response as Schema<"Approval">;
-    }
-    const [task] = await tx
-      .select()
-      .from(tasks)
-      .where(and(eq(tasks.id, match.taskId), eq(tasks.spaceId, spaceId)))
-      .for("update");
-    if (!task) {
-      throw new MatchError(
-        404,
-        "not_found",
-        "Task not found",
-        "The task for this match is missing.",
-      );
     }
     if (task.status === "booked" || task.assignee.type === "provider") {
       throw new MatchError(
@@ -783,7 +846,19 @@ export async function acceptJob(
         "The provider or Space for this job is missing.",
       );
     }
+    // Creator sign-in lands in S7; until then only clearly marked demo
+    // creators may accept or decline jobs.
+    if (!provider.isDemo) {
+      throw new MatchError(
+        403,
+        "forbidden",
+        "Demo creators only",
+        "Accepting and declining jobs is limited to demo creators until sign-in lands.",
+      );
+    }
     const action = buildAcceptAction({
+      matchId: match.id,
+      providerId: provider.id,
       taskId: task.id,
       taskTitle: task.title,
       providerName: provider.name,
@@ -852,6 +927,7 @@ export async function acceptJob(
         spaceId,
         subject: { type: "task", id: task.id },
         kind: ACCEPT_KIND,
+        matchId: match.id,
         what: action.what,
         why: action.because,
         ...(action.amount ? { amount: action.amount } : {}),
@@ -903,13 +979,43 @@ export async function declineJob(
 ): Promise<Schema<"TaskMatch">> {
   const now = deps.now ?? new Date();
   const key = deps.idempotencyKey
-    ? `match-decline:${matchId}:${deps.idempotencyKey}`
+    ? `match-decline:${spaceId}:${matchId}:${deps.idempotencyKey}`
     : null;
+  // Space check before any idempotency replay.
+  const [existingMatch] = await db
+    .select()
+    .from(matches)
+    .where(and(eq(matches.id, matchId), eq(matches.spaceId, spaceId)))
+    .limit(1);
+  if (!existingMatch) {
+    throw new MatchError(
+      404,
+      "not_found",
+      "Match not found",
+      "No match with that id.",
+    );
+  }
   if (key) {
     const stored = await storedResponse(db, key);
     if (stored) return stored as Schema<"TaskMatch">;
   }
   return db.transaction(async (tx) => {
+    // Lock order everywhere: task -> match -> approval.
+    const [task] = await tx
+      .select()
+      .from(tasks)
+      .where(
+        and(eq(tasks.id, existingMatch.taskId), eq(tasks.spaceId, spaceId)),
+      )
+      .for("update");
+    if (!task) {
+      throw new MatchError(
+        404,
+        "not_found",
+        "Task not found",
+        "The task for this match is missing.",
+      );
+    }
     const [match] = await tx
       .select()
       .from(matches)
@@ -931,17 +1037,26 @@ export async function declineJob(
         .limit(1);
       if (stored) return stored.response as Schema<"TaskMatch">;
     }
-    const [task] = await tx
+    const [provider] = await tx
       .select()
-      .from(tasks)
-      .where(and(eq(tasks.id, match.taskId), eq(tasks.spaceId, spaceId)))
-      .for("update");
-    if (!task) {
+      .from(providers)
+      .where(eq(providers.id, match.providerId))
+      .limit(1);
+    if (!provider) {
       throw new MatchError(
         404,
         "not_found",
-        "Task not found",
-        "The task for this match is missing.",
+        "Provider not found",
+        "The creator for this job is missing.",
+      );
+    }
+    // Creator sign-in lands in S7; until then only demo creators may decline.
+    if (!provider.isDemo) {
+      throw new MatchError(
+        403,
+        "forbidden",
+        "Demo creators only",
+        "Accepting and declining jobs is limited to demo creators until sign-in lands.",
       );
     }
     if (
@@ -957,12 +1072,12 @@ export async function declineJob(
       );
     }
     if (match.status === "declined") return toMatch(match);
-    if (match.status === "withdrawn") {
+    if (match.status !== "offered") {
       throw new MatchError(
         409,
-        "match_closed",
+        "match_not_offered",
         "Job not offered",
-        "This job was offered to someone else.",
+        `This job is ${match.status}, not offered to you.`,
       );
     }
     const [declined] = await tx
@@ -982,6 +1097,22 @@ export async function declineJob(
         "Could not update the match.",
       );
     }
+    // The declined offer's waiting accept approval can never be consumed.
+    await tx
+      .update(approvals)
+      .set({
+        status: "voided",
+        updatedAt: now,
+        etag: sql`${approvals.etag}::int + 1`,
+      })
+      .where(
+        and(
+          eq(approvals.spaceId, spaceId),
+          eq(approvals.kind, ACCEPT_KIND),
+          eq(approvals.status, "waiting_for_you"),
+          eq(approvals.matchId, match.id),
+        ),
+      );
     // The task stays offered to others: offer the next proposed match, if any.
     const [next] = await tx
       .select()

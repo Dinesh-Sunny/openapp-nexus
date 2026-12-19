@@ -46,6 +46,7 @@ export const providers = pgTable(
       "hnsw",
       table.embedding.op("vector_cosine_ops"),
     ),
+    index("providers_embedding_model_idx").on(table.embeddingModel),
   ],
 );
 

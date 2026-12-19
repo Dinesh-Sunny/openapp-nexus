@@ -1,7 +1,8 @@
 // Integration against real Neon rows with a stub matcher: match -> offer ->
 // accept -> Approval kind accept consumed once -> task assigned to the
 // provider; a second accept is refused; decline offers the job to the next
-// proposed creator. Cleans its own rows.
+// proposed creator; cross-Space access is blocked; re-match after decline
+// works; accept pins the exact match and provider. Cleans its own rows.
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { after, describe, it } from "node:test";
@@ -81,16 +82,13 @@ describe("Provider match and job accept against Neon", {
   const matchIds: string[] = [];
 
   after(async () => {
-    const scopes = [...taskIds, ...matchIds];
+    const scopes = [...taskIds, ...matchIds, ...spaceIds];
     if (scopes.length > 0) {
       await db
         .delete(schema.idempotencyKeys)
         .where(inArray(schema.idempotencyKeys.scopeId, scopes));
     }
     for (const spaceId of spaceIds) {
-      await db
-        .delete(schema.idempotencyKeys)
-        .where(inArray(schema.idempotencyKeys.scopeId, [spaceId]));
       await db.delete(schema.events).where(eq(schema.events.spaceId, spaceId));
       await db
         .delete(schema.matches)
@@ -121,7 +119,11 @@ describe("Provider match and job accept against Neon", {
     const spaceId = `spc_match_${suffix}`;
     const goalId = `gol_match_${suffix}`;
     const playbookId = `pbk_match_${suffix}`;
-    const taskIdsForSpace = [`tsk_match_a_${suffix}`, `tsk_match_b_${suffix}`];
+    const taskIdsForSpace = [
+      `tsk_match_a_${suffix}`,
+      `tsk_match_b_${suffix}`,
+      `tsk_match_c_${suffix}`,
+    ];
     const providerA = `prv_test_a_${suffix}`;
     const providerB = `prv_test_b_${suffix}`;
     spaceIds.push(spaceId);
@@ -163,7 +165,9 @@ describe("Provider match and job accept against Neon", {
         title:
           index === 0
             ? "Film three Saturday brunch clips"
-            : "Shoot the brunch menu photos",
+            : index === 1
+              ? "Shoot the brunch menu photos"
+              : "Post the launch carousel",
         type: "content",
         brief:
           "Hook: fresh bakes. Format: 20s vertical. Deliverable: 3 clips for Instagram and TikTok.",
@@ -211,14 +215,14 @@ describe("Provider match and job accept against Neon", {
     return { spaceId, taskIds: taskIdsForSpace, providerA, providerB };
   }
 
-  it("should match, offer, accept and assign a task, refusing a second accept, and decline to the next creator", async () => {
+  it("should match, offer, accept and assign a task, refusing a second accept, and keep Spaces and matches pinned", async () => {
     await migrate(db, { migrationsFolder: "./drizzle" });
     const {
       spaceId,
-      taskIds: [taskA, taskB],
+      taskIds: [taskA, taskB, taskC],
       providerA,
     } = await makeFixtures();
-    assert.ok(taskA && taskB);
+    assert.ok(taskA && taskB && taskC);
 
     const matched = await matchTask(db, spaceId, taskA, {
       runMatcher: stubMatcher,
@@ -264,12 +268,14 @@ describe("Provider match and job accept against Neon", {
     assert.equal(approval.kind, "accept");
     assert.equal(approval.status, "waiting_for_you");
     assert.equal(approval.amount?.amount, 12_000);
+    assert.equal(approval.matchId, offered.id);
 
     const decided = await decideApproval(db, spaceId, {
       approvalId: approval.id,
       decision: "approve",
     });
     assert.equal(decided.status, "consumed");
+    assert.deepEqual(decided.decidedBy, { type: "user", id: "usr_owner" });
 
     const [taskRow] = await db
       .select()
@@ -302,6 +308,15 @@ describe("Provider match and job accept against Neon", {
       (match) => match.status === "proposed",
     );
     assert.ok(firstOffer && nextProposed);
+    // A proposed (not offered) match cannot be declined.
+    await assert.rejects(
+      () =>
+        declineJob(db, spaceId, nextProposed.id, {
+          idempotencyKey: "decline-proposed",
+        }),
+      (error: unknown) =>
+        error instanceof MatchError && error.code === "match_not_offered",
+    );
     const declined = await declineJob(db, spaceId, firstOffer.id, {
       idempotencyKey: "decline-1",
     });
@@ -315,10 +330,142 @@ describe("Provider match and job accept against Neon", {
       "offered",
     );
 
-    const jobs = await listProviderJobs(db, providerA);
-    assert.ok ?? undefined;
+    // Re-matching after a decline does not collide on (task, provider).
+    const rematched = await matchTask(db, spaceId, taskB, {
+      runMatcher: stubMatcher,
+      embed: offlineEmbed,
+      idempotencyKey: "match-b-again",
+    });
+    assert.equal(rematched.matches.length, 2);
+    matchIds.push(...rematched.matches.map((match) => match.id));
+
+    const jobs = await listProviderJobs(db, spaceId, providerA);
     assert.ok(
       jobs.some((job) => job.taskId === taskA && job.status === "accepted"),
     );
+
+    // Cross-Space: another Space never sees this Space's jobs or matches.
+    const otherSpace = `spc_other_${randomUUID().slice(0, 8)}`;
+    spaceIds.push(otherSpace);
+    await db.insert(schema.spaces).values({
+      id: otherSpace,
+      name: "Other Café",
+      type: "business",
+      agentMode: "ask_first",
+      allowPromotion: false,
+      status: "active",
+    });
+    const otherJobs = await listProviderJobs(db, otherSpace, providerA);
+    assert.equal(otherJobs.length, 0);
+    const rematchOffered = rematched.matches.find(
+      (match) => match.status === "offered",
+    );
+    assert.ok(rematchOffered);
+    await assert.rejects(
+      () =>
+        acceptJob(db, otherSpace, rematchOffered.id, {
+          idempotencyKey: "cross-space-accept",
+        }),
+      (error: unknown) =>
+        error instanceof MatchError && error.code === "not_found",
+    );
+    await assert.rejects(
+      () =>
+        offerMatch(db, otherSpace, rematchOffered.id, {
+          idempotencyKey: "cross-space-offer",
+        }),
+      (error: unknown) =>
+        error instanceof MatchError && error.code === "not_found",
+    );
+
+    // Accept pins the exact match: re-offering to another creator voids the
+    // waiting approval, and tampering with the task voids the digest.
+    const matchedC = await matchTask(db, spaceId, taskC, {
+      runMatcher: stubMatcher,
+      embed: offlineEmbed,
+      idempotencyKey: "match-c",
+    });
+    matchIds.push(...matchedC.matches.map((match) => match.id));
+    const cOffered = matchedC.matches.find(
+      (match) => match.status === "offered",
+    );
+    const cProposed = matchedC.matches.find(
+      (match) => match.status === "proposed",
+    );
+    assert.ok(cOffered && cProposed);
+    const pinnedApproval = await acceptJob(db, spaceId, cOffered.id, {
+      idempotencyKey: "accept-c-1",
+    });
+    assert.equal(pinnedApproval.matchId, cOffered.id);
+    const reoffered = await offerMatch(db, spaceId, cProposed.id, {
+      idempotencyKey: "offer-c-2",
+    });
+    assert.equal(reoffered.status, "offered");
+    const [voidedRow] = await db
+      .select()
+      .from(schema.approvals)
+      .where(eq(schema.approvals.id, pinnedApproval.id));
+    assert.equal(voidedRow?.status, "voided");
+    await assert.rejects(
+      () =>
+        decideApproval(db, spaceId, {
+          approvalId: pinnedApproval.id,
+          decision: "approve",
+        }),
+      (error: unknown) =>
+        error instanceof Error && "status" in error && error.status === 409,
+    );
+
+    // Offering back to the first creator: only demo creators may accept until
+    // sign-in lands in S7.
+    const back = await offerMatch(db, spaceId, cOffered.id, {
+      idempotencyKey: "offer-c-3",
+    });
+    assert.equal(back.status, "offered");
+    const cProviderIds = [
+      ...new Set(matchedC.matches.map((match) => match.providerId)),
+    ];
+    await db
+      .update(schema.providers)
+      .set({ isDemo: false })
+      .where(inArray(schema.providers.id, cProviderIds));
+    await assert.rejects(
+      () =>
+        acceptJob(db, spaceId, cOffered.id, {
+          idempotencyKey: "accept-c-demo",
+        }),
+      (error: unknown) =>
+        error instanceof MatchError && error.code === "forbidden",
+    );
+    await db
+      .update(schema.providers)
+      .set({ isDemo: true })
+      .where(inArray(schema.providers.id, cProviderIds));
+
+    // Tampering with the task cost makes the fresh approval fail its digest
+    // check and void.
+    const tamperedApproval = await acceptJob(db, spaceId, cOffered.id, {
+      idempotencyKey: "accept-c-2",
+    });
+    await db
+      .update(schema.tasks)
+      .set({ estimatedCredits: 99 })
+      .where(eq(schema.tasks.id, taskC));
+    await assert.rejects(
+      () =>
+        decideApproval(db, spaceId, {
+          approvalId: tamperedApproval.id,
+          decision: "approve",
+        }),
+      (error: unknown) =>
+        error instanceof Error &&
+        "code" in error &&
+        error.code === "approval_mismatch",
+    );
+    const [tamperedRow] = await db
+      .select()
+      .from(schema.approvals)
+      .where(eq(schema.approvals.id, tamperedApproval.id));
+    assert.equal(tamperedRow?.status, "voided");
   });
 });

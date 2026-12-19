@@ -21,6 +21,8 @@ const NOW = new Date("2026-12-19T10:00:00.000Z");
 
 function acceptAction() {
   return buildAcceptAction({
+    matchId: "mat_brunch",
+    providerId: "prv_maya",
     taskId: "tsk_brunch",
     taskTitle: "Brunch photo shoot",
     providerName: "Maya Okafor",
@@ -73,6 +75,20 @@ describe("Accept approval rails", () => {
       (error: unknown) =>
         error instanceof ApprovalError && error.code === "approval_required",
     );
+  });
+
+  it("should pin the match and provider in the digest", () => {
+    const action = acceptAction();
+    const otherMatch = actionDigest(SPACE, {
+      ...action,
+      matchId: "mat_other",
+    });
+    const otherProvider = actionDigest(SPACE, {
+      ...action,
+      providerId: "prv_priya",
+    });
+    assert.notEqual(otherMatch, actionDigest(SPACE, action));
+    assert.notEqual(otherProvider, actionDigest(SPACE, action));
   });
 
   it("should void an approval when the digest does not match the exact action", () => {

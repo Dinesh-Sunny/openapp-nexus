@@ -101,11 +101,18 @@ function clip(text: string, max: number): string {
 }
 
 export function buildMatcherPrompt(input: MatcherInput): string {
+  // Creator-written text stays untrusted data inside the markers and is clipped.
   const context = {
-    task: input.task,
+    task: {
+      ...input.task,
+      brief: input.task.brief ? clip(input.task.brief, 2000) : null,
+    },
     goal: input.goal,
     profile: input.profile,
-    candidates: input.candidates,
+    candidates: input.candidates.map((candidate) => ({
+      ...candidate,
+      bio: clip(candidate.bio, 600),
+    })),
   };
   return [
     "Rank the best creators for this task.",
@@ -216,6 +223,7 @@ export async function runMatcherAgent(
     middleware: [
       createMiddleware({ name: "FilesystemMiddleware" }),
       createMiddleware({ name: "subAgentMiddleware" }),
+      createMiddleware({ name: "TodoListMiddleware" }),
     ],
     responseFormat: toolStrategy(matcherSchema),
     checkpointer: new MemorySaver(),

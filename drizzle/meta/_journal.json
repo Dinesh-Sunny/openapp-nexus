@@ -43,6 +43,13 @@
       "when": 1797679519376,
       "tag": "0005_cynical_slyde",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797680078560,
+      "tag": "0006_whole_phantom_reporter",
+      "breakpoints": true
     }
   ]
 }

@@ -158,6 +158,7 @@ export function toApproval(row: ApprovalRow): Schema<"Approval"> {
     ...(row.consumedAt ? { consumedAt: row.consumedAt.toISOString() } : {}),
     ...(row.consumedByRunId ? { consumedByRunId: row.consumedByRunId } : {}),
     ...(row.requestedByRunId ? { requestedByRunId: row.requestedByRunId } : {}),
+    ...(row.matchId ? { matchId: row.matchId } : {}),
   };
 }
 
@@ -977,8 +978,9 @@ interface AcceptContext {
 }
 
 /**
- * Resolves the gated `accept` action from the task and the creator it is
- * offered to, so the stored digest can be re-derived and checked.
+ * Resolves the gated `accept` action from the task and the exact match stored
+ * on the approval, so the digest (which pins matchId and providerId) can be
+ * re-derived from fresh rows and checked.
  */
 async function acceptContext(
   db: Db | Tx,
@@ -991,13 +993,27 @@ async function acceptContext(
     .where(and(eq(tasks.id, approval.subject.id), eq(tasks.spaceId, spaceId)))
     .limit(1);
   if (!task) return null;
-  const matchRows = await db
-    .select()
-    .from(matches)
-    .where(and(eq(matches.taskId, task.id), eq(matches.spaceId, spaceId)));
-  const match =
-    matchRows.find((row) => row.status === "offered") ??
-    matchRows.find((row) => row.status === "accepted");
+  let match: typeof matches.$inferSelect | undefined;
+  if (approval.matchId) {
+    const [row] = await db
+      .select()
+      .from(matches)
+      .where(
+        and(
+          eq(matches.id, approval.matchId),
+          eq(matches.spaceId, spaceId),
+          eq(matches.taskId, task.id),
+        ),
+      )
+      .limit(1);
+    match = row;
+  } else {
+    const rows = await db
+      .select()
+      .from(matches)
+      .where(and(eq(matches.taskId, task.id), eq(matches.spaceId, spaceId)));
+    match = rows.find((row) => row.status === "offered");
+  }
   if (!match) return null;
   const [provider] = await db
     .select()
@@ -1011,6 +1027,8 @@ async function acceptContext(
     .limit(1);
   if (!provider || !space) return null;
   const action = buildAcceptAction({
+    matchId: match.id,
+    providerId: provider.id,
     taskId: task.id,
     taskTitle: task.title,
     providerName: provider.name,
@@ -1028,119 +1046,49 @@ async function decideAcceptApproval(
   decision: "approve" | "decline",
   now: Date,
 ): Promise<Schema<"Approval">> {
-  const context = await acceptContext(db, spaceId, row);
-  if (!context || actionDigest(spaceId, context.action) !== row.actionDigest) {
-    await db.transaction(async (tx) => {
-      await voidApprovalRow(tx, row, now);
-    });
-    throw decideError({ kind: "mismatch" }, row.id);
-  }
-  const { task, provider, action } = context;
-  const providerId = provider.id;
+  // Creator sign-in lands in S7; the creator side is simulated until then and
+  // the deciding actor is recorded as the owner user, matching the S3 path.
+  const decidingUser = { type: "user" as const, id: "usr_owner" };
 
-  if (decision === "decline") {
-    const outcome = await db.transaction(
-      async (tx): Promise<DecideAcceptOutcome> => {
-        const [locked] = await tx
-          .select()
-          .from(approvals)
-          .where(and(eq(approvals.id, row.id), eq(approvals.spaceId, spaceId)))
-          .for("update");
-        if (!locked) {
-          throw new PlanError(
-            404,
-            "not_found",
-            "Approval not found",
-            "No approval with that id.",
-          );
-        }
-        if (locked.status === "consumed") return { kind: "used" };
-        if (locked.status === "expired") return { kind: "expired" };
-        if (locked.status !== "waiting_for_you") {
-          return { kind: "already", status: locked.status };
-        }
-        const [next] = await tx
-          .update(approvals)
-          .set({
-            status: "declined",
-            decidedAt: now,
-            decidedBy: { type: "user", id: providerId },
-            updatedAt: now,
-            etag: String(Number(locked.etag) + 1),
-          })
-          .where(
-            and(
-              eq(approvals.id, locked.id),
-              eq(approvals.spaceId, spaceId),
-              eq(approvals.status, "waiting_for_you"),
-            ),
-          )
-          .returning();
-        if (!next) return { kind: "already", status: locked.status };
-        const [offered] = await tx
+  const outcome = await db.transaction(
+    async (tx): Promise<DecideAcceptOutcome> => {
+      // Lock order everywhere: task -> match -> approval.
+      const [lockedTask] = await tx
+        .select()
+        .from(tasks)
+        .where(and(eq(tasks.id, row.subject.id), eq(tasks.spaceId, spaceId)))
+        .for("update");
+      if (!lockedTask) {
+        await voidApprovalRow(tx, row, now);
+        return { kind: "mismatch" };
+      }
+      let lockedMatch: typeof matches.$inferSelect | undefined;
+      if (row.matchId) {
+        const [matchRow] = await tx
           .select()
           .from(matches)
           .where(
             and(
-              eq(matches.taskId, task.id),
+              eq(matches.id, row.matchId),
               eq(matches.spaceId, spaceId),
-              eq(matches.status, "offered"),
+              eq(matches.taskId, lockedTask.id),
             ),
           )
-          .limit(1);
-        if (offered) {
-          await tx
-            .update(matches)
-            .set({
-              status: "declined",
-              updatedAt: now,
-              etag: sql`${matches.etag}::int + 1`,
-            })
-            .where(
-              and(eq(matches.id, offered.id), eq(matches.spaceId, spaceId)),
-            );
-          const [nextOffer] = await tx
-            .select()
-            .from(matches)
-            .where(
-              and(
-                eq(matches.taskId, task.id),
-                eq(matches.spaceId, spaceId),
-                eq(matches.status, "proposed"),
-              ),
-            )
-            .orderBy(asc(matches.rank))
-            .limit(1);
-          if (nextOffer) {
-            await tx
-              .update(matches)
-              .set({
-                status: "offered",
-                updatedAt: now,
-                etag: sql`${matches.etag}::int + 1`,
-              })
-              .where(
-                and(eq(matches.id, nextOffer.id), eq(matches.spaceId, spaceId)),
-              );
-          }
-        }
-        await tx.insert(events).values({
-          id: newId("evt"),
-          type: "approval.declined",
-          occurredAt: now,
-          spaceId,
-          subject: { type: "approval", id: locked.id },
-          status: "declined",
-        });
-        return { kind: "done", approval: next };
-      },
-    );
-    if (outcome.kind !== "done") throw decideError(outcome, row.id);
-    return toApproval(outcome.approval);
-  }
-
-  const outcome = await db.transaction(
-    async (tx): Promise<DecideAcceptOutcome> => {
+          .for("update");
+        lockedMatch = matchRow;
+      } else {
+        const matchRows = await tx
+          .select()
+          .from(matches)
+          .where(
+            and(
+              eq(matches.taskId, lockedTask.id),
+              eq(matches.spaceId, spaceId),
+            ),
+          )
+          .for("update");
+        lockedMatch = matchRows.find((match) => match.status === "offered");
+      }
       const [locked] = await tx
         .select()
         .from(approvals)
@@ -1163,35 +1111,94 @@ async function decideAcceptApproval(
         await expireApprovalRow(tx, locked, now);
         return { kind: "expired" };
       }
-      const [freshTask] = await tx
-        .select()
-        .from(tasks)
-        .where(and(eq(tasks.id, task.id), eq(tasks.spaceId, spaceId)))
-        .for("update");
-      if (!freshTask) {
-        await voidApprovalRow(tx, locked, now);
-        return { kind: "mismatch" };
-      }
-      if (
-        freshTask.status === "booked" ||
-        freshTask.assignee.type === "provider"
-      ) {
-        await voidApprovalRow(tx, locked, now);
-        return { kind: "taken" };
-      }
       const fresh = await acceptContext(tx, spaceId, locked);
       if (
         !fresh ||
+        !lockedMatch ||
+        lockedMatch.status !== "offered" ||
         actionDigest(spaceId, fresh.action) !== locked.actionDigest
       ) {
         await voidApprovalRow(tx, locked, now);
         return { kind: "mismatch" };
       }
+      const providerId = fresh.provider.id;
+
+      if (decision === "decline") {
+        const [next] = await tx
+          .update(approvals)
+          .set({
+            status: "declined",
+            decidedAt: now,
+            decidedBy: decidingUser,
+            updatedAt: now,
+            etag: String(Number(locked.etag) + 1),
+          })
+          .where(
+            and(
+              eq(approvals.id, locked.id),
+              eq(approvals.spaceId, spaceId),
+              eq(approvals.status, "waiting_for_you"),
+            ),
+          )
+          .returning();
+        if (!next) return { kind: "already", status: locked.status };
+        await tx
+          .update(matches)
+          .set({
+            status: "declined",
+            updatedAt: now,
+            etag: sql`${matches.etag}::int + 1`,
+          })
+          .where(
+            and(eq(matches.id, fresh.match.id), eq(matches.spaceId, spaceId)),
+          );
+        const [nextOffer] = await tx
+          .select()
+          .from(matches)
+          .where(
+            and(
+              eq(matches.taskId, fresh.task.id),
+              eq(matches.spaceId, spaceId),
+              eq(matches.status, "proposed"),
+            ),
+          )
+          .orderBy(asc(matches.rank))
+          .limit(1);
+        if (nextOffer) {
+          await tx
+            .update(matches)
+            .set({
+              status: "offered",
+              updatedAt: now,
+              etag: sql`${matches.etag}::int + 1`,
+            })
+            .where(
+              and(eq(matches.id, nextOffer.id), eq(matches.spaceId, spaceId)),
+            );
+        }
+        await tx.insert(events).values({
+          id: newId("evt"),
+          type: "approval.declined",
+          occurredAt: now,
+          spaceId,
+          subject: { type: "approval", id: locked.id },
+          status: "declined",
+        });
+        return { kind: "done", approval: next };
+      }
+
+      if (
+        lockedTask.status === "booked" ||
+        lockedTask.assignee.type === "provider"
+      ) {
+        await voidApprovalRow(tx, locked, now);
+        return { kind: "taken" };
+      }
       const consumedByRunId = locked.requestedByRunId ?? newId(ID_PREFIX.run);
       const store = new ApprovalStore();
       store.restore(toApproval(locked));
       try {
-        store.decide(locked.id, "approved", providerId, now);
+        store.decide(locked.id, "approved", decidingUser.id, now);
         store.consume(locked.id, spaceId, fresh.action, consumedByRunId, now);
         assertConsumedApproval(
           { approvals: store, spaceId, runId: consumedByRunId },
@@ -1217,7 +1224,7 @@ async function decideAcceptApproval(
         .set({
           status: "consumed",
           decidedAt: now,
-          decidedBy: { type: "user", id: providerId },
+          decidedBy: decidingUser,
           consumedAt: now,
           consumedByRunId,
           updatedAt: now,
@@ -1242,7 +1249,7 @@ async function decideAcceptApproval(
           updatedAt: now,
           etag: sql`${tasks.etag}::int + 1`,
         })
-        .where(and(eq(tasks.id, task.id), eq(tasks.spaceId, spaceId)));
+        .where(and(eq(tasks.id, fresh.task.id), eq(tasks.spaceId, spaceId)));
       await tx
         .update(matches)
         .set({
@@ -1252,7 +1259,7 @@ async function decideAcceptApproval(
         })
         .where(
           and(
-            eq(matches.taskId, task.id),
+            eq(matches.id, fresh.match.id),
             eq(matches.providerId, providerId),
             eq(matches.spaceId, spaceId),
           ),
@@ -1266,9 +1273,9 @@ async function decideAcceptApproval(
         })
         .where(
           and(
-            eq(matches.taskId, task.id),
+            eq(matches.taskId, fresh.task.id),
             eq(matches.spaceId, spaceId),
-            ne(matches.providerId, providerId),
+            ne(matches.id, fresh.match.id),
             ne(matches.status, "withdrawn"),
           ),
         );
@@ -1286,7 +1293,7 @@ async function decideAcceptApproval(
           type: "task.booked",
           occurredAt: now,
           spaceId,
-          subject: { type: "task" as const, id: task.id },
+          subject: { type: "task" as const, id: fresh.task.id },
           status: "booked",
         },
       ]);
