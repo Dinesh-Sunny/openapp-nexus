@@ -4188,6 +4188,55 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/Space"
+  /spaces/read-link:
+    post:
+      operationId: readLink
+      summary: Read a link into a sourced business profile
+      description: >-
+        Streams NDJSON, one event per line: `step`, `field`, `source`, then `done` (or `error`).
+        Before the stream starts, failures return problem+json with code `url_unreachable`,
+        `not_a_business`, `timeout` or `blocked_url`. Creates the Space, its KnowledgeItems and one
+        AgentRun per read; `done` is sent only after they are saved.
+      tags:
+        - Space
+      responses:
+        "200":
+          description: NDJSON stream of ReadLinkEvent, one JSON object per line
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/x-ndjson:
+              schema:
+                $ref: "#/components/schemas/ReadLinkEvent"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "415":
+          $ref: "#/components/responses/E415"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - user
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReadLinkRequest"
   /spaces/{spaceId}:
     get:
       operationId: getSpace
@@ -6445,11 +6494,13 @@ components:
           oneOf:
             - $ref: "#/components/schemas/TaskRef"
             - $ref: "#/components/schemas/GoalRef"
+            - $ref: "#/components/schemas/SpaceRef"
           discriminator:
             propertyName: type
             mapping:
               task: "#/components/schemas/TaskRef"
               goal: "#/components/schemas/GoalRef"
+              space: "#/components/schemas/SpaceRef"
         parentRunId:
           type: string
         handoffSummary:
@@ -7812,6 +7863,174 @@ components:
           const: provider
         providerId:
           type: string
+    ReadLinkRequest:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          format: uri
+          example: https://example.com
+    ReadLinkCitation:
+      type: object
+      required:
+        - url
+        - quote
+      properties:
+        url:
+          type: string
+          format: uri
+        quote:
+          type: string
+          maxLength: 200
+          description: Verbatim excerpt from the page, under 15 words
+    ReadLinkFieldEvent:
+      type: object
+      required:
+        - type
+        - field
+        - status
+        - value
+        - source
+      properties:
+        type:
+          const: field
+        field:
+          type: string
+          enum:
+            - what_they_sell
+            - who_to
+            - where
+            - price_level
+            - voice
+            - proof
+        status:
+          type: string
+          enum:
+            - found
+            - not_found
+        value:
+          anyOf:
+            - type: string
+            - type: array
+              items:
+                type: string
+            - type: "null"
+          description: Null when status is not_found
+        source:
+          anyOf:
+            - $ref: "#/components/schemas/ReadLinkCitation"
+            - type: "null"
+    ReadLinkSourceEvent:
+      type: object
+      required:
+        - type
+        - field
+        - url
+        - quote
+      properties:
+        type:
+          const: source
+        field:
+          type: string
+          enum:
+            - what_they_sell
+            - who_to
+            - where
+            - price_level
+            - voice
+            - proof
+        url:
+          type: string
+          format: uri
+        quote:
+          type: string
+          maxLength: 200
+    ReadLinkStepEvent:
+      type: object
+      required:
+        - type
+        - step
+        - status
+        - label
+      properties:
+        type:
+          const: step
+        step:
+          type: string
+          enum:
+            - fetch_page
+            - extract
+            - model
+            - save
+        status:
+          type: string
+          enum:
+            - start
+            - done
+            - failed
+        label:
+          type: string
+          maxLength: 200
+    ReadLinkResetEvent:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          const: reset
+      description: Clear streamed fields; sent when a retry on the fallback model starts
+    ReadLinkDoneEvent:
+      type: object
+      required:
+        - type
+        - spaceId
+        - agentRunId
+      properties:
+        type:
+          const: done
+        spaceId:
+          type: string
+        agentRunId:
+          type: string
+    ReadLinkErrorEvent:
+      type: object
+      required:
+        - type
+        - code
+        - message
+      properties:
+        type:
+          const: error
+        code:
+          type: string
+          enum:
+            - url_unreachable
+            - not_a_business
+            - timeout
+            - blocked_url
+            - model_error
+            - internal_error
+        message:
+          type: string
+    ReadLinkEvent:
+      oneOf:
+        - $ref: "#/components/schemas/ReadLinkStepEvent"
+        - $ref: "#/components/schemas/ReadLinkFieldEvent"
+        - $ref: "#/components/schemas/ReadLinkSourceEvent"
+        - $ref: "#/components/schemas/ReadLinkResetEvent"
+        - $ref: "#/components/schemas/ReadLinkDoneEvent"
+        - $ref: "#/components/schemas/ReadLinkErrorEvent"
+      discriminator:
+        propertyName: type
+        mapping:
+          step: "#/components/schemas/ReadLinkStepEvent"
+          field: "#/components/schemas/ReadLinkFieldEvent"
+          source: "#/components/schemas/ReadLinkSourceEvent"
+          reset: "#/components/schemas/ReadLinkResetEvent"
+          done: "#/components/schemas/ReadLinkDoneEvent"
+          error: "#/components/schemas/ReadLinkErrorEvent"
     Request:
       type: object
       required:

@@ -1,7 +1,8 @@
 // The only place Fireworks model ids appear. Override any step with FIREWORKS_MODEL_<STEP>.
-// TODO: confirm these ids against the Fireworks model catalog at the first real run.
+// Profile ids confirmed against the Fireworks catalog on 2026-12-19.
 const DEFAULT_MODELS = {
-  profile: "accounts/fireworks/models/deepseek-v3",
+  profile: "accounts/fireworks/models/glm-5p3-flash",
+  profileFallback: "accounts/fireworks/routers/kimi-k3-fast",
   plan: "accounts/fireworks/models/deepseek-v3",
   check: "accounts/fireworks/models/deepseek-v3",
   embed: "accounts/fireworks/models/nomic-embed-text-v1.5",
@@ -11,7 +12,12 @@ const DEFAULT_MODELS = {
 export type ModelStep = keyof typeof DEFAULT_MODELS;
 
 /** Steps that use a chat model (the others are embedding and rerank models). */
-export const CHAT_STEPS = ["profile", "plan", "check"] as const;
+export const CHAT_STEPS = [
+  "profile",
+  "profileFallback",
+  "plan",
+  "check",
+] as const;
 export type ChatStep = (typeof CHAT_STEPS)[number];
 
 /** Embedding size of the embed model; must match vector(768) in src/db/schema/. */

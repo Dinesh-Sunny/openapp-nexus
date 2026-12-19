@@ -1,0 +1,56 @@
+{
+  "url": "https://www.gingerandwhite.com/",
+  "recordedAt": "2026-12-19T10:43:03.668Z",
+  "model": "accounts/fireworks/models/glm-5p3-flash",
+  "profile": {
+    "whatTheySell": {
+      "status": "found",
+      "value": "British cafe serving artisan coffee, dippy eggs, toasties, fresh sandwiches, cakes, juices and homemade peanut butter",
+      "source": {
+        "url": "https://www.gingerandwhite.com/",
+        "quote": "We serve dippy eggs, toasties, artisan coffee, banana chocolate chip cakes"
+      }
+    },
+    "whoTo": {
+      "status": "found",
+      "value": "Local Hampstead community, families, friends, dog owners and walk-in cafe visitors",
+      "source": {
+        "url": "https://www.gingerandwhite.com/",
+        "quote": "bring friends, family and the whole community together with ❤ in NW3"
+      }
+    },
+    "where": {
+      "status": "found",
+      "value": "Hampstead, London (NW3) - 4A-5A Perrins Court, NW3 1QS",
+      "source": {
+        "url": "https://www.gingerandwhite.com/",
+        "quote": "4A-5A PERRINS COURT, HAMPSTEAD, LONDON, NW3 1QS"
+      }
+    },
+    "priceLevel": {
+      "status": "not_found",
+      "value": null,
+      "source": null
+    },
+    "voice": {
+      "status": "found",
+      "value": "Warm, community-focused, artisanal",
+      "source": {
+        "url": "https://www.gingerandwhite.com/",
+        "quote": "We celebrate all the simple, yet best things in life"
+      }
+    },
+    "proof": {
+      "status": "found",
+      "value": [
+        "It is quite honestly the best I have ever had anywhere in the UK",
+        "My favourite cafe in Hampstead!",
+        "Everything on the menu is fresh and tasty, but the Shakshuka (with tahini and feta cheese) is my clear favorite."
+      ],
+      "source": {
+        "url": "https://www.gingerandwhite.com/",
+        "quote": "What People Are Saying about G&W"
+      }
+    }
+  }
+}

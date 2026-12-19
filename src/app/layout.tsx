@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={cn("font-sans", inter.variable, dmMono.variable)}
     >
-      <body>{children}</body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
