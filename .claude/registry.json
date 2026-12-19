@@ -451,8 +451,8 @@
       "path": ".claude/rules/frontend.md",
       "loads_when": "paths: src/**",
       "description": "Frontend (Next.js 16)",
-      "lines": 18,
-      "tokens": 312,
+      "lines": 19,
+      "tokens": 327,
       "last_verified": "2026-12-19"
     },
     {
