@@ -2,62 +2,75 @@
 name: openapp-nexus design system
 description: Visual system for Openapp, mirrored from src/app/globals.css
 tokens:
-  colors:
-    ink: "#280016"
-    ink-2: "#4d0f31"
-    surface: "#f9f7f5"
-    ash: "#f4f0ec"
-    line: "#e2ddd8"
-    muted: "#706666"
-    muted-dark: "#c9c2c2"
-  dark:
-    background: var(--ink)
-    foreground: var(--surface)
-    card: var(--ink)
-    card-foreground: var(--surface)
-    popover: var(--ink)
-    popover-foreground: var(--surface)
-    primary: var(--surface)
-    primary-foreground: var(--ink)
-    secondary: var(--ink-2)
-    secondary-foreground: var(--surface)
-    muted-surface: var(--ink-2)
-    muted-foreground: var(--muted-dark)
-    accent: var(--ink-2)
-    accent-foreground: var(--surface)
-    destructive: var(--muted-dark)
-    destructive-foreground: var(--ink)
-    border: var(--ink-2)
-    input: var(--ink-2)
-    ring: var(--muted-dark)
-  typography:
-    serif: "Georgia, \"Times New Roman\", serif"
-    sans: "var(--font-inter), \"Inter Variable\", Inter, Arial, sans-serif"
-    mono: "var(--font-dm-mono), \"DM Mono\", \"SF Mono\", Consolas, monospace"
-  layout:
-    side: clamp(20px, 6vw, 80px)
-    max: 1280px
   semantic:
-    background: var(--surface)
-    foreground: var(--ink)
-    card: var(--surface)
-    card-foreground: var(--ink)
-    popover: var(--surface)
-    popover-foreground: var(--ink)
-    primary: var(--ink)
-    primary-foreground: var(--surface)
-    secondary: var(--ash)
-    secondary-foreground: var(--ink)
-    muted-surface: var(--ash)
-    muted-foreground: var(--muted)
-    accent: var(--ash)
-    accent-foreground: var(--ink)
-    destructive: var(--ink-2)
-    destructive-foreground: var(--surface)
-    border: var(--line)
-    input: var(--line)
-    ring: var(--ink-2)
-  radius: 0rem
+    card: oklch(1 0 0)
+    card-foreground: oklch(0.141 0.005 285.823)
+    popover: oklch(1 0 0)
+    popover-foreground: oklch(0.141 0.005 285.823)
+    primary: oklch(0.21 0.006 285.885)
+    primary-foreground: oklch(0.985 0 0)
+    secondary: oklch(0.967 0.001 286.375)
+    secondary-foreground: oklch(0.21 0.006 285.885)
+    muted: oklch(0.967 0.001 286.375)
+    muted-foreground: oklch(0.552 0.016 285.938)
+    accent: oklch(0.967 0.001 286.375)
+    accent-foreground: oklch(0.21 0.006 285.885)
+    destructive: oklch(0.577 0.245 27.325)
+    border: oklch(0.92 0.004 286.32)
+    input: oklch(0.92 0.004 286.32)
+    ring: oklch(0.705 0.015 286.067)
+    background: oklch(1 0 0)
+    foreground: oklch(0.141 0.005 285.823)
+    chart-1: oklch(0.871 0.006 286.286)
+    chart-2: oklch(0.552 0.016 285.938)
+    chart-3: oklch(0.442 0.017 285.786)
+    chart-4: oklch(0.37 0.013 285.805)
+    chart-5: oklch(0.274 0.006 286.033)
+    sidebar: oklch(0.985 0 0)
+    sidebar-foreground: oklch(0.141 0.005 285.823)
+    sidebar-primary: oklch(0.21 0.006 285.885)
+    sidebar-primary-foreground: oklch(0.985 0 0)
+    sidebar-accent: oklch(0.967 0.001 286.375)
+    sidebar-accent-foreground: oklch(0.21 0.006 285.885)
+    sidebar-border: oklch(0.92 0.004 286.32)
+    sidebar-ring: oklch(0.705 0.015 286.067)
+  dark:
+    background: oklch(0.141 0.005 285.823)
+    foreground: oklch(0.985 0 0)
+    card: oklch(0.21 0.006 285.885)
+    card-foreground: oklch(0.985 0 0)
+    popover: oklch(0.21 0.006 285.885)
+    popover-foreground: oklch(0.985 0 0)
+    primary: oklch(0.92 0.004 286.32)
+    primary-foreground: oklch(0.21 0.006 285.885)
+    secondary: oklch(0.274 0.006 286.033)
+    secondary-foreground: oklch(0.985 0 0)
+    muted-foreground: oklch(0.705 0.015 286.067)
+    accent: oklch(0.274 0.006 286.033)
+    accent-foreground: oklch(0.985 0 0)
+    destructive: oklch(0.704 0.191 22.216)
+    border: "oklch(1 0 0 / 10%)"
+    input: "oklch(1 0 0 / 15%)"
+    ring: oklch(0.552 0.016 285.938)
+    muted: oklch(0.274 0.006 286.033)
+    chart-1: oklch(0.871 0.006 286.286)
+    chart-2: oklch(0.552 0.016 285.938)
+    chart-3: oklch(0.442 0.017 285.786)
+    chart-4: oklch(0.37 0.013 285.805)
+    chart-5: oklch(0.274 0.006 286.033)
+    sidebar: oklch(0.21 0.006 285.885)
+    sidebar-foreground: oklch(0.985 0 0)
+    sidebar-primary: oklch(0.488 0.243 264.376)
+    sidebar-primary-foreground: oklch(0.985 0 0)
+    sidebar-accent: oklch(0.274 0.006 286.033)
+    sidebar-accent-foreground: oklch(0.985 0 0)
+    sidebar-border: "oklch(1 0 0 / 10%)"
+    sidebar-ring: oklch(0.552 0.016 285.938)
+  typography:
+    font-heading: var(--font-sans)
+    font-sans: var(--font-sans)
+    font-mono: var(--font-mono)
+  radius: 0.625rem
 ---
 
 # Design System: Openapp
@@ -84,39 +97,51 @@ No shadows, no gradients. Values come only from `src/app/globals.css`; this file
 ## Semantic slots
 
 <!-- GENERATED:semantic:start -->
-| shadcn slot | Tailwind | Light | Dark |
+| Token | Tailwind | Light | Dark |
 | --- | --- | --- | --- |
-| `--background` | `bg-background` / `text-background` | `var(--surface)` | `var(--ink)` |
-| `--foreground` | `bg-foreground` / `text-foreground` | `var(--ink)` | `var(--surface)` |
-| `--card` | `bg-card` / `text-card` | `var(--surface)` | `var(--ink)` |
-| `--card-foreground` | `bg-card-foreground` / `text-card-foreground` | `var(--ink)` | `var(--surface)` |
-| `--popover` | `bg-popover` / `text-popover` | `var(--surface)` | `var(--ink)` |
-| `--popover-foreground` | `bg-popover-foreground` / `text-popover-foreground` | `var(--ink)` | `var(--surface)` |
-| `--primary` | `bg-primary` / `text-primary` | `var(--ink)` | `var(--surface)` |
-| `--primary-foreground` | `bg-primary-foreground` / `text-primary-foreground` | `var(--surface)` | `var(--ink)` |
-| `--secondary` | `bg-secondary` / `text-secondary` | `var(--ash)` | `var(--ink-2)` |
-| `--secondary-foreground` | `bg-secondary-foreground` / `text-secondary-foreground` | `var(--ink)` | `var(--surface)` |
-| `--muted-surface` | `bg-muted-surface` / `text-muted-surface` | `var(--ash)` | `var(--ink-2)` |
-| `--muted-foreground` | `bg-muted-foreground` / `text-muted-foreground` | `var(--muted)` | `var(--muted-dark)` |
-| `--accent` | `bg-accent` / `text-accent` | `var(--ash)` | `var(--ink-2)` |
-| `--accent-foreground` | `bg-accent-foreground` / `text-accent-foreground` | `var(--ink)` | `var(--surface)` |
-| `--destructive` | `bg-destructive` / `text-destructive` | `var(--ink-2)` | `var(--muted-dark)` |
-| `--destructive-foreground` | `bg-destructive-foreground` / `text-destructive-foreground` | `var(--surface)` | `var(--ink)` |
-| `--border` | `bg-border` / `text-border` | `var(--line)` | `var(--ink-2)` |
-| `--input` | `bg-input` / `text-input` | `var(--line)` | `var(--ink-2)` |
-| `--ring` | `bg-ring` / `text-ring` | `var(--ink-2)` | `var(--muted-dark)` |
+| `--card` | `bg-card` / `text-card` | `oklch(1 0 0)` | `oklch(0.21 0.006 285.885)` |
+| `--card-foreground` | `bg-card-foreground` / `text-card-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
+| `--popover` | `bg-popover` / `text-popover` | `oklch(1 0 0)` | `oklch(0.21 0.006 285.885)` |
+| `--popover-foreground` | `bg-popover-foreground` / `text-popover-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
+| `--primary` | `bg-primary` / `text-primary` | `oklch(0.21 0.006 285.885)` | `oklch(0.92 0.004 286.32)` |
+| `--primary-foreground` | `bg-primary-foreground` / `text-primary-foreground` | `oklch(0.985 0 0)` | `oklch(0.21 0.006 285.885)` |
+| `--secondary` | `bg-secondary` / `text-secondary` | `oklch(0.967 0.001 286.375)` | `oklch(0.274 0.006 286.033)` |
+| `--secondary-foreground` | `bg-secondary-foreground` / `text-secondary-foreground` | `oklch(0.21 0.006 285.885)` | `oklch(0.985 0 0)` |
+| `--muted` | `bg-muted` / `text-muted` | `oklch(0.967 0.001 286.375)` | `oklch(0.274 0.006 286.033)` |
+| `--muted-foreground` | `bg-muted-foreground` / `text-muted-foreground` | `oklch(0.552 0.016 285.938)` | `oklch(0.705 0.015 286.067)` |
+| `--accent` | `bg-accent` / `text-accent` | `oklch(0.967 0.001 286.375)` | `oklch(0.274 0.006 286.033)` |
+| `--accent-foreground` | `bg-accent-foreground` / `text-accent-foreground` | `oklch(0.21 0.006 285.885)` | `oklch(0.985 0 0)` |
+| `--destructive` | `bg-destructive` / `text-destructive` | `oklch(0.577 0.245 27.325)` | `oklch(0.704 0.191 22.216)` |
+| `--border` | `bg-border` / `text-border` | `oklch(0.92 0.004 286.32)` | `oklch(1 0 0 / 10%)` |
+| `--input` | `bg-input` / `text-input` | `oklch(0.92 0.004 286.32)` | `oklch(1 0 0 / 15%)` |
+| `--ring` | `bg-ring` / `text-ring` | `oklch(0.705 0.015 286.067)` | `oklch(0.552 0.016 285.938)` |
+| `--background` | `bg-background` / `text-background` | `oklch(1 0 0)` | `oklch(0.141 0.005 285.823)` |
+| `--foreground` | `bg-foreground` / `text-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
+| `--chart-1` | `bg-chart-1` / `text-chart-1` | `oklch(0.871 0.006 286.286)` | `oklch(0.871 0.006 286.286)` |
+| `--chart-2` | `bg-chart-2` / `text-chart-2` | `oklch(0.552 0.016 285.938)` | `oklch(0.552 0.016 285.938)` |
+| `--chart-3` | `bg-chart-3` / `text-chart-3` | `oklch(0.442 0.017 285.786)` | `oklch(0.442 0.017 285.786)` |
+| `--chart-4` | `bg-chart-4` / `text-chart-4` | `oklch(0.37 0.013 285.805)` | `oklch(0.37 0.013 285.805)` |
+| `--chart-5` | `bg-chart-5` / `text-chart-5` | `oklch(0.274 0.006 286.033)` | `oklch(0.274 0.006 286.033)` |
+| `--sidebar` | `bg-sidebar` / `text-sidebar` | `oklch(0.985 0 0)` | `oklch(0.21 0.006 285.885)` |
+| `--sidebar-foreground` | `bg-sidebar-foreground` / `text-sidebar-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
+| `--sidebar-primary` | `bg-sidebar-primary` / `text-sidebar-primary` | `oklch(0.21 0.006 285.885)` | `oklch(0.488 0.243 264.376)` |
+| `--sidebar-primary-foreground` | `bg-sidebar-primary-foreground` / `text-sidebar-primary-foreground` | `oklch(0.985 0 0)` | `oklch(0.985 0 0)` |
+| `--sidebar-accent` | `bg-sidebar-accent` / `text-sidebar-accent` | `oklch(0.967 0.001 286.375)` | `oklch(0.274 0.006 286.033)` |
+| `--sidebar-accent-foreground` | `bg-sidebar-accent-foreground` / `text-sidebar-accent-foreground` | `oklch(0.21 0.006 285.885)` | `oklch(0.985 0 0)` |
+| `--sidebar-border` | `bg-sidebar-border` / `text-sidebar-border` | `oklch(0.92 0.004 286.32)` | `oklch(1 0 0 / 10%)` |
+| `--sidebar-ring` | `bg-sidebar-ring` / `text-sidebar-ring` | `oklch(0.705 0.015 286.067)` | `oklch(0.552 0.016 285.938)` |
 <!-- GENERATED:semantic:end -->
 
 ## Typography
 
 <!-- GENERATED:typography:start -->
-| Role | Tailwind | Font stack |
+| Role | Tailwind | Value |
 | --- | --- | --- |
-| serif | `font-heading` | `Georgia, "Times New Roman", serif` |
-| sans | `font-sans` | `var(--font-inter), "Inter Variable", Inter, Arial, sans-serif` |
-| mono | `font-mono` | `var(--font-dm-mono), "DM Mono", "SF Mono", Consolas, monospace` |
+| heading | `font-heading` | `var(--font-sans)` |
+| sans | `font-sans` | `var(--font-sans)` |
+| mono | `font-mono` | `var(--font-mono)` |
 
-Serif headings are weight 400 with tight tracking; mono is uppercase for eyebrows and labels.
+Geist is loaded as `--font-sans` (body and headings); Geist Mono as `--font-mono` (labels, counters).
 <!-- GENERATED:typography:end -->
 
 ## Layout

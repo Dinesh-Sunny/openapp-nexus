@@ -18,6 +18,7 @@
       "!drizzle",
       "!docs/wireframes",
       "!src/components/assistant-ui",
+      "!src/components/ui",
       "!.claude",
       "!context-pack.md",
       "!GEMINI.md",

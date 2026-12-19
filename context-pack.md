@@ -16,6 +16,7 @@ Single-app Next.js 16 project in the openapp ecosystem. Workflow built this week
 - AI: deepagents + LangChain ChatOpenAI pointed at Fireworks; model ids only in `src/lib/ai/models.ts`
 - Agents: shared harness (gating, HITL, tools) in `src/lib/agents/`; per-agent code lives in its feature; gated tools need a consumed Approval
 - Contract first: `docs/api/openapi.yaml` is the source of truth; regenerate types with `pnpm api:generate`
+- Design system: Agentbase look (shadcn zinc defaults, dark default, radius 0.625rem, Geist); tokens in `src/app/globals.css` mirror `DESIGN.md`
 - Context budgets and style limits: `.claude/context.config.json`; lint with `python3 .claude/scripts/ctx.py check`
 
 ## Commands
