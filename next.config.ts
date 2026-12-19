@@ -13,3 +13,8 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Studio moved from /home (20 Dec 2026); old links keep working.
+nextConfig.redirects = async () => [
+  { source: "/home", destination: "/studio", permanent: true },
+];

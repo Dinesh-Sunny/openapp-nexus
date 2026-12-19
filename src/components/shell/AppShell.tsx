@@ -104,7 +104,7 @@ function SidebarBody({
 
   const newThread = () => {
     aui.threads.switchToNewThread();
-    if (pathname !== "/home") router.push("/home");
+    if (pathname !== "/studio") router.push("/studio");
   };
 
   return (
@@ -139,7 +139,10 @@ function SidebarBody({
           </Button>
         </div>
         <div className="flex items-center justify-between px-2">
-          <Link href="/home" className="text-base font-semibold tracking-tight">
+          <Link
+            href="/studio"
+            className="text-base font-semibold tracking-tight"
+          >
             Openapp
           </Link>
           <span title="Search is coming with goals">
@@ -329,7 +332,7 @@ export function AppShell({
                   >
                     <MenuIcon aria-hidden />
                   </Button>
-                  <Link href="/home" className="text-sm font-semibold">
+                  <Link href="/studio" className="text-sm font-semibold">
                     Openapp
                   </Link>
                 </div>

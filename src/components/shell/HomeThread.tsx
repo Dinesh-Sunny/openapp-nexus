@@ -18,7 +18,6 @@ import {
   WrenchIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 import { MarkdownText } from "@/components/assistant-ui/elements/markdown-text";
 import { Button } from "@/components/ui/button";
@@ -134,25 +133,22 @@ function Composer() {
   );
 }
 
-export function HomeThread({
-  initialQuery = null,
-}: {
-  initialQuery?: string | null;
-}) {
+export function HomeThread() {
   const isEmpty = useAuiState((s) => s.thread.messages.length === 0);
   const { spaceId } = useWorkspace();
   const aui = useAui();
-  const router = useRouter();
   const sent = useRef(false);
 
-  // Handoff from the public hero (`/home?q=...`): send once, then drop the
-  // query so a refresh does not resend the same message.
+  // Same-origin handoff from the public hero (sessionStorage, one-shot): a
+  // crafted link can never auto-submit a prompt.
   useEffect(() => {
-    if (sent.current || !initialQuery) return;
+    if (sent.current) return;
+    const handoff = sessionStorage.getItem("openapp:home-handoff");
+    if (!handoff) return;
     sent.current = true;
-    aui.thread.append(initialQuery);
-    router.replace("/home");
-  }, [aui, initialQuery, router]);
+    sessionStorage.removeItem("openapp:home-handoff");
+    aui.thread.append(handoff);
+  }, [aui]);
 
   return (
     <ThreadPrimitive.Root className="@container flex h-svh min-h-0 flex-col bg-background">

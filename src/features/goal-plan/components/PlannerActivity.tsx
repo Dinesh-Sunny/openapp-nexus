@@ -144,7 +144,7 @@ export function PlannerActivity({
 
   useEffect(() => {
     let cancelled = false;
-    const runId = attempt;
+    const token = attempt;
     const load = async () => {
       try {
         let currentSpaceId = resolvedSpaceId;

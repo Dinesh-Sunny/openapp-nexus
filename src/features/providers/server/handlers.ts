@@ -57,7 +57,7 @@ function failure(error: unknown, requestId: string, area: string): Response {
 }
 
 function rateLimit(
-  request: Request,
+  _request: Request,
   key: string,
   message: string,
   requestId: string,

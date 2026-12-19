@@ -22,7 +22,10 @@ export function HomeHero() {
       inputRef.current?.focus();
       return;
     }
-    router.push(`/home?q=${encodeURIComponent(query)}`);
+    // Same-origin handoff (not a URL param): the hero's prompt must not be
+    // auto-submittable from a link someone else crafted.
+    sessionStorage.setItem("openapp:home-handoff", query);
+    router.push("/studio");
   };
 
   return (
