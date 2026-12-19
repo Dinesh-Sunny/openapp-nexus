@@ -1,7 +1,12 @@
-// Demo seed: one London café brand Space, matching the demo story.
+// Demo seed: one London café brand Space and real, sourced playbook templates.
+// Every playbook is a documented play by a real business with a public source
+// URL and a verbatim receipt quote from that source.
 import { pathToFileURL } from "node:url";
+import { sql } from "drizzle-orm";
+import { playbookText } from "../features/playbooks/schema.ts";
+import { embedTexts } from "../lib/ai/client.ts";
 import { createDb, type Db } from "./index.ts";
-import { spaces } from "./schema/index.ts";
+import { playbookTemplates, spaces } from "./schema/index.ts";
 
 export const DEMO_SPACE = {
   id: "spc_cafe",
@@ -27,9 +32,130 @@ export async function seedDemoSpace(db: Db) {
   await db.insert(spaces).values(DEMO_SPACE).onConflictDoNothing();
 }
 
+export const PLAYBOOKS = [
+  {
+    id: "pbt_prepaid_subs",
+    version: 1,
+    title: "Prepaid coffee subscription with strike-through pricing",
+    method:
+      "Redesigned the subscription enrollment offer around prepaid plans: customers pay in advance for a set number of deliveries for a steeper discount, with strike-through pricing, a free mug on the first recurring order, and upgrade, pause and swap controls.",
+    sourceStory:
+      "Compass Coffee moved its subscription program to Ordergroove and made prepaid plans the main offer.",
+    businessName: "Compass Coffee",
+    owner: "Joel Shetterly, Head of Brand, Compass Coffee",
+    result:
+      "122% increase in total subscription revenue and 173% more active subscribers; prepaid subscribers have 30% higher lifetime revenue.",
+    sourceUrl:
+      "https://www.ordergroove.com/case-studies/compass-coffee-amps-up-total-revenue-by-122-with-prepaid-subscriptions/",
+    sourceQuote: "122% increase in total subscription revenue",
+    tags: ["subscriptions", "recurring revenue", "pricing", "cafe"],
+    industry: "cafe",
+    status: "live",
+  },
+  {
+    id: "pbt_loyalty_winback",
+    version: 1,
+    title: "Loyalty program plus win-back email and text",
+    method:
+      "Adopted Square Loyalty and Square Marketing to reward repeat visits and win back lapsed customers with targeted email and text campaigns, including a $5 coupon to loyalty customers.",
+    sourceStory:
+      "The Daily Beet added loyalty and marketing tools to bring regulars and lapsed customers back.",
+    businessName: "The Daily Beet",
+    owner: "Dylan Maisel, owner, The Daily Beet",
+    result:
+      "Earned $88,000 in attributed sales from Square Marketing and Loyalty programs in 2024; sales grew 27% within six months.",
+    sourceUrl:
+      "https://squareup.com/us/en/the-bottom-line/case-studies/the-daily-beet",
+    sourceQuote:
+      "Overall, The Daily Beet earned $88,000 in attributed sales from Square Marketing and Loyalty programs in 2024.",
+    tags: ["loyalty", "email marketing", "text marketing", "repeat visits"],
+    industry: "cafe",
+    status: "live",
+  },
+  {
+    id: "pbt_local_ads",
+    version: 1,
+    title: "Local paid ads on Yelp, Facebook and Google",
+    method:
+      "Runs all marketing online with paid campaigns on Yelp, Facebook and Google, gives check-in discounts through the Yelp app, and uses a loyalty program and direct mail, spending about two hours a week.",
+    sourceStory:
+      "Trailercakes put its whole marketing budget into local online ads and loyalty.",
+    businessName: "Trailercakes",
+    owner: "Heather Zidell, owner, Trailercakes",
+    result:
+      "9,677 Facebook likes and 7,024 followers on Twitter and Instagram; one regular Yelp-sourced customer spends about $300 a year off a $3 ad.",
+    sourceUrl:
+      "https://streetfightmag.com/2016/02/02/case-study-bakery-takes-digital-approach-to-local-marketing/",
+    sourceQuote:
+      "9,677 ‘likes’ on Facebook and a combined 7,024 followers on Twitter and Instagram.",
+    tags: ["local ads", "yelp", "loyalty", "social media", "bakery"],
+    industry: "cafe",
+    status: "live",
+  },
+  {
+    id: "pbt_tiktok_live",
+    version: 1,
+    title: "Daily TikTok Shop livestreams",
+    method:
+      "Set up a TikTok Shop and livestreams most days from 9am to 9:30pm, with the founder presenting at first and a team of nine presenters built to support the growth.",
+    sourceStory:
+      "Candy's Cupcakes turned a 2023 TikTok Shop launch into a daily livestream operation.",
+    businessName: "Candy's Cupcakes",
+    owner: "Candice Bannister, founder, Candy's Cupcakes",
+    result:
+      "Sales through TikTok Shop rose from £470k in 2024 to £782k in 2025.",
+    sourceUrl:
+      "https://bakeryinfo.co.uk/people/tiktok-on-the-clock-how-social-media-is-shaping-bakery-recruitment/725616.article",
+    sourceQuote:
+      "Sales generated through the social media marketplace rose from £470k in 2024 to £782k in 2025",
+    tags: ["tiktok", "social commerce", "livestream", "bakery"],
+    industry: "cafe",
+    status: "live",
+  },
+] as const satisfies readonly (typeof playbookTemplates.$inferInsert)[];
+
+export async function seedPlaybooks(db: Db) {
+  const vectors = await embedTexts(PLAYBOOKS.map((row) => playbookText(row)));
+  for (const [index, row] of PLAYBOOKS.entries()) {
+    const embedding = vectors[index];
+    if (!embedding) throw new Error(`missing embedding for ${row.id}`);
+    const values = {
+      ...row,
+      tags: [...row.tags],
+      embedding,
+      updatedAt: new Date(),
+    };
+    await db
+      .insert(playbookTemplates)
+      .values(values)
+      .onConflictDoUpdate({
+        target: playbookTemplates.id,
+        set: {
+          version: sql`excluded.version`,
+          title: sql`excluded.title`,
+          method: sql`excluded.method`,
+          sourceStory: sql`excluded.source_story`,
+          businessName: sql`excluded.business_name`,
+          owner: sql`excluded.owner`,
+          result: sql`excluded.result`,
+          sourceUrl: sql`excluded.source_url`,
+          sourceQuote: sql`excluded.source_quote`,
+          tags: sql`excluded.tags`,
+          industry: sql`excluded.industry`,
+          status: sql`excluded.status`,
+          embedding: sql`excluded.embedding`,
+          updatedAt: sql`excluded.updated_at`,
+        },
+      });
+  }
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const db = createDb();
   await seedDemoSpace(db);
-  console.log(`Seeded demo Space ${DEMO_SPACE.id}`);
+  await seedPlaybooks(db);
+  console.log(
+    `Seeded demo Space ${DEMO_SPACE.id} and ${PLAYBOOKS.length} playbook templates`,
+  );
   process.exit(0);
 }

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Openapp API
-  version: 0.6.0
+  version: 0.6.1
   summary: Openapp app API, first build slice
   description:
     Generated from the Openapp - API contract doc (https://claude.ai/artifact/Q93fHH7zJh5L5qkqTUNvCp). Edit the
@@ -2776,10 +2776,17 @@ paths:
     get:
       operationId: listTemplates
       summary: List templates
-      description: Live templates; with `goalId`, best match first
+      description: Live templates; with `q`, best match first with `matchScore`; with `goalId`, best match first
       tags:
         - PlaybookTemplate
       parameters:
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 200
+          description: Free-text search over title, method and source story
         - name: industry
           in: query
           required: false
@@ -7746,6 +7753,33 @@ components:
           type: string
         sourceStory:
           type: string
+        businessName:
+          type: string
+          description: Real business whose playbook this is
+        owner:
+          type: string
+          description: Who ran the play
+        result:
+          type: string
+          description: Reported result, numbers where the source gives them
+        sourceUrl:
+          type: string
+          format: uri
+          description: Public source for the playbook
+        sourceQuote:
+          type: string
+          description: Verbatim receipt quote from the source
+        tags:
+          type: array
+          items:
+            type: string
+        matchScore:
+          type: number
+          format: decimal
+          minimum: 0
+          maximum: 1
+          readOnly: true
+          description: Rerank relevance score; present when the list is searched with `q`
         industry:
           type: string
           enum:

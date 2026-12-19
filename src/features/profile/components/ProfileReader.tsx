@@ -90,7 +90,7 @@ export function ProfileReader() {
         </h1>
         <p className="mt-4 text-muted-foreground">
           We read your public page and pull out what you sell, who it&apos;s for
-          and how you sound — every field backed by a quote from the page.
+          and how you sound. Every field is backed by a quote from the page.
         </p>
       </div>
 
@@ -188,7 +188,7 @@ export function ProfileReader() {
                             Reading…
                           </span>
                         ) : (
-                          <span className="text-muted-foreground">—</span>
+                          <span className="text-muted-foreground">-</span>
                         )}
                       </dd>
                     </div>

@@ -913,7 +913,7 @@ export interface paths {
         };
         /**
          * List templates
-         * @description Live templates; with `goalId`, best match first
+         * @description Live templates; with `q`, best match first with `matchScore`; with `goalId`, best match first
          */
         get: operations["listTemplates"];
         put?: never;
@@ -2995,6 +2995,25 @@ export interface components {
             title: string;
             method: string;
             sourceStory?: string;
+            /** @description Real business whose playbook this is */
+            businessName?: string;
+            /** @description Who ran the play */
+            owner?: string;
+            /** @description Reported result, numbers where the source gives them */
+            result?: string;
+            /**
+             * Format: uri
+             * @description Public source for the playbook
+             */
+            sourceUrl?: string;
+            /** @description Verbatim receipt quote from the source */
+            sourceQuote?: string;
+            tags?: string[];
+            /**
+             * Format: decimal
+             * @description Rerank relevance score; present when the list is searched with `q`
+             */
+            readonly matchScore?: number;
             /** @enum {string} */
             industry?: "cafe" | "restaurant" | "retail" | "salon" | "fitness" | "app" | "creator" | "other";
             costRange?: {
@@ -5443,6 +5462,8 @@ export interface operations {
     listTemplates: {
         parameters: {
             query?: {
+                /** @description Free-text search over title, method and source story */
+                q?: string;
                 industry?: string;
                 goalId?: string;
                 pageSize?: components["parameters"]["PageSize"];

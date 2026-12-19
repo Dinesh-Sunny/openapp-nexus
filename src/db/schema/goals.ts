@@ -51,25 +51,40 @@ export const goals = pgTable(
   (table) => [index("goals_space_id_idx").on(table.spaceId)],
 );
 
-export const playbookTemplates = pgTable("playbook_templates", {
-  id: text("id").primaryKey(),
-  version: integer("version").notNull(),
-  title: text("title").notNull(),
-  method: text("method").notNull(),
-  sourceStory: text("source_story"),
-  industry: text("industry").$type<Schema<"PlaybookTemplate">["industry"]>(),
-  costRange:
-    jsonb("cost_range").$type<Schema<"PlaybookTemplate">["costRange"]>(),
-  daysToResult: integer("days_to_result"),
-  status: text("status")
-    .$type<Schema<"PlaybookTemplate">["status"]>()
-    .notNull()
-    .default("draft"),
-  embedding: vector("embedding", { dimensions: EMBEDDING_DIMENSIONS }),
-  createdAt: createdAt(),
-  updatedAt: updatedAt(),
-  etag: etag(),
-});
+export const playbookTemplates = pgTable(
+  "playbook_templates",
+  {
+    id: text("id").primaryKey(),
+    version: integer("version").notNull(),
+    title: text("title").notNull(),
+    method: text("method").notNull(),
+    sourceStory: text("source_story"),
+    businessName: text("business_name"),
+    owner: text("owner"),
+    result: text("result"),
+    sourceUrl: text("source_url"),
+    sourceQuote: text("source_quote"),
+    tags: jsonb("tags").$type<string[]>(),
+    industry: text("industry").$type<Schema<"PlaybookTemplate">["industry"]>(),
+    costRange:
+      jsonb("cost_range").$type<Schema<"PlaybookTemplate">["costRange"]>(),
+    daysToResult: integer("days_to_result"),
+    status: text("status")
+      .$type<Schema<"PlaybookTemplate">["status"]>()
+      .notNull()
+      .default("draft"),
+    embedding: vector("embedding", { dimensions: EMBEDDING_DIMENSIONS }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+    etag: etag(),
+  },
+  (table) => [
+    index("playbook_templates_embedding_idx").using(
+      "hnsw",
+      table.embedding.op("vector_cosine_ops"),
+    ),
+  ],
+);
 
 export const playbooks = pgTable(
   "playbooks",
