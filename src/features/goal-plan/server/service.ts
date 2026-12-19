@@ -891,6 +891,19 @@ export async function decideApproval(
       }
     }
 
+    if (row.requestedByRunId) {
+      await tx
+        .update(agentRuns)
+        .set({
+          status: "done",
+          endedAt: now,
+          waitingFor: null,
+          updatedAt: now,
+          etag: sql`${agentRuns.etag}::int + 1`,
+        })
+        .where(eq(agentRuns.id, row.requestedByRunId));
+    }
+
     const eventRows = [
       {
         id: newId("evt"),

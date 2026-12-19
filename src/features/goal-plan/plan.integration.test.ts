@@ -178,6 +178,12 @@ describe("Goal plan to budget approval against Neon", { skip }, () => {
       .from(schema.playbooks)
       .where(eq(schema.playbooks.spaceId, spaceId));
     assert.equal(playbook?.status, "running");
+    const [finishedRun] = await db
+      .select()
+      .from(schema.agentRuns)
+      .where(eq(schema.agentRuns.id, run.id));
+    assert.equal(finishedRun?.status, "done");
+    assert.equal(finishedRun?.waitingFor, null);
 
     await assert.rejects(
       () => decideApproval(db, { approvalId, decision: "approve" }),
