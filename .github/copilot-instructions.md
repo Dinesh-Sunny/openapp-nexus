@@ -14,15 +14,15 @@ Single-app Next.js 16 project in the openapp ecosystem. Workflow built this week
 
 ## Commands
 
-| Task | Command |
-| --- | --- |
-| Dev server | `pnpm dev` |
-| Lint / format | `pnpm lint` · `pnpm format` |
-| Type-check | `pnpm typecheck` |
-| Test | `pnpm test` (one file: `node --test <file>`) |
-| Everything | `pnpm check` (lint → typecheck → test) |
-| Build | `pnpm build` |
-| Add a dependency | `pnpm add <dep>` (ask first) |
+| Task             | Command                                      |
+| ---------------- | -------------------------------------------- |
+| Dev server       | `pnpm dev`                                   |
+| Lint / format    | `pnpm lint` · `pnpm format`                  |
+| Type-check       | `pnpm typecheck`                             |
+| Test             | `pnpm test` (one file: `node --test <file>`) |
+| Everything       | `pnpm check` (lint → typecheck → test)       |
+| Build            | `pnpm build`                                 |
+| Add a dependency | `pnpm add <dep>` (ask first)                 |
 
 Before calling a task done: `pnpm check` must pass.
 
@@ -41,7 +41,7 @@ Before calling a task done: `pnpm check` must pass.
 - Verify library APIs against current docs, not memory.
 - Single source of truth for constants, types, and config. No magic strings.
 - Small, focused modules placed where project conventions say.
-- Comment *why*, not *what*; match the surrounding comment density.
+- Comment _why_, not _what_; match the surrounding comment density.
 
 ## Workflow
 
@@ -77,7 +77,7 @@ Before calling a task done: `pnpm check` must pass.
 - Types: TS strict with no `any`. Explicit types at module boundaries.
 - Errors: never swallow them; handle at boundaries with typed errors.
 - Constants and config live in one module per package. No magic numbers or strings inline.
-- Comments explain *why*. Delete commented-out code.
+- Comments explain _why_. Delete commented-out code.
 - Formatting is owned by Biome; the PostToolUse hook runs it.
 
 # Context hygiene
@@ -90,7 +90,7 @@ Before calling a task done: `pnpm check` must pass.
 # Git
 
 - Branch names: `feat|fix|chore|docs|refactor/<short-slug>`. Never commit straight to `main`.
-- Commits: Conventional Commits, imperative subject ≤ 72 chars, body explains *why*.
+- Commits: Conventional Commits, imperative subject ≤ 72 chars, body explains _why_.
 - One logical change per commit. Don't mix refactors with behavior changes.
 - Before committing: lint, type-check, and the relevant tests pass.
 - Never: force-push shared branches, rewrite published history, commit `.env*` or build output.
