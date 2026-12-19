@@ -24,7 +24,7 @@ In production `DATABASE_URL` points at hosted Neon Postgres 17 (London); migrati
 | Lint / format                     | `pnpm lint` · `pnpm format`                                            |
 | Type-check                        | `pnpm typecheck`                                                       |
 | Test                              | `pnpm test`                                                            |
-| Everything                        | `pnpm check`                                                           |
+| Everything                        | `pnpm check` (lint → typecheck → test → design:tokens)                 |
 | Contract types                    | `pnpm api:generate`                                                    |
 | DB up / generate / migrate / seed | `pnpm db:up` · `pnpm db:generate` · `pnpm db:migrate` · `pnpm db:seed` |
 

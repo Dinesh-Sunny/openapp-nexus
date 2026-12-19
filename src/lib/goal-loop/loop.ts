@@ -165,7 +165,23 @@ export class GoalLoop {
       }
     }
 
-    const result = await this.deps.executor.execute(action);
+    let result: Awaited<ReturnType<Executor["execute"]>>;
+    try {
+      result = await this.deps.executor.execute(action, {
+        spaceId,
+        runId,
+        now,
+      });
+    } catch (error) {
+      // A refused gated call is a failed step, not a waiting one and not a lost run.
+      if (error instanceof ApprovalError)
+        return {
+          step: { ...base, because: error.message },
+          gain: 0,
+          waiting: false,
+        };
+      throw error;
+    }
     const step: RunStep = result.outputId
       ? { ...base, receipt: { type: "output", id: result.outputId } }
       : base;

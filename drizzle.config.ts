@@ -7,8 +7,11 @@ try {
 }
 
 // Migrations need a direct connection; the app uses the pooled DATABASE_URL.
-const url = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
-if (!url) throw new Error("DATABASE_URL or DATABASE_URL_UNPOOLED is required");
+// `db:generate` works offline, so fall back to the local placeholder when unset.
+const url =
+  process.env.DATABASE_URL_UNPOOLED ??
+  process.env.DATABASE_URL ??
+  "postgres://openapp:openapp@127.0.0.1:5432/openapp";
 
 export default defineConfig({
   dialect: "postgresql",

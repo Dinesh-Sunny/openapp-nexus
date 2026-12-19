@@ -30,7 +30,7 @@ Single-app Next.js 16 project in the openapp ecosystem. Workflow built this week
 | Lint / format                     | `pnpm lint` · `pnpm format`                                            |
 | Type-check                        | `pnpm typecheck`                                                       |
 | Test                              | `pnpm test` (one file: `node --test <file>`)                           |
-| Everything                        | `pnpm check` (lint → typecheck → test)                                 |
+| Everything                        | `pnpm check` (lint → typecheck → test → design:tokens)                 |
 | Build                             | `pnpm build`                                                           |
 | Contract types                    | `pnpm api:generate`                                                    |
 | DB up / generate / migrate / seed | `pnpm db:up` · `pnpm db:generate` · `pnpm db:migrate` · `pnpm db:seed` |

@@ -1,12 +1,21 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { ApprovalError, ApprovalStore } from "../goal-loop/approvals.ts";
-import type { ProposedAction } from "../goal-loop/types.ts";
+import { GoalLoop } from "../goal-loop/loop.ts";
+import type {
+  Executor,
+  Goal,
+  PlanInput,
+  Planner,
+  PlanResult,
+  ProposedAction,
+} from "../goal-loop/types.ts";
 import {
   assertConsumedApproval,
   GATED_INTERRUPTS,
   GATED_KINDS,
 } from "./gated.ts";
+import { MatcherAgent } from "./matcher.ts";
 import { createActionTools } from "./tools.ts";
 
 const START = new Date("2027-01-04T09:00:00Z");
@@ -28,6 +37,16 @@ function approvedStore(action: ProposedAction, runId: string) {
   return approvals;
 }
 
+function toolInput(action: ProposedAction) {
+  return {
+    taskId: action.taskId,
+    what: action.what,
+    because: action.because,
+    costCredits: action.costCredits,
+    ...(action.amount ? { amount: action.amount } : {}),
+  };
+}
+
 describe("Gated tool guard", () => {
   it("should refuse every gated kind when no Approval has been consumed", () => {
     const gate = {
@@ -42,6 +61,26 @@ describe("Gated tool guard", () => {
           error instanceof ApprovalError && error.code === "approval_required",
       );
     }
+  });
+
+  it("should refuse an unknown action kind without an Approval", () => {
+    const unknown = {
+      ...gated("pay"),
+      kind: "wire_money" as ProposedAction["kind"],
+    };
+    assert.throws(
+      () =>
+        assertConsumedApproval(
+          {
+            approvals: new ApprovalStore(),
+            spaceId: "spc_cafe",
+            runId: "run_1",
+          },
+          unknown,
+        ),
+      (error: unknown) =>
+        error instanceof ApprovalError && error.code === "approval_required",
+    );
   });
 
   it("should refuse a gated kind when the Approval was only requested, not consumed", () => {
@@ -158,14 +197,136 @@ describe("Gated tool guard", () => {
     });
     const pay = tools.find((candidate) => candidate.name === "pay");
     assert.ok(pay);
-    const result = await pay.invoke({
-      taskId: action.taskId,
-      what: action.what,
-      because: action.because,
-      costCredits: action.costCredits,
-      amount: action.amount,
-    });
+    const result = await pay.invoke(toolInput(action));
     assert.equal(result, "done:out_1");
     assert.equal(performed.length, 1);
+  });
+
+  it("should refuse a second pay with the same Approval", async () => {
+    const action = gated("pay");
+    const approvals = new ApprovalStore();
+    const approval = approvals.request("spc_cafe", "run_1", action, START);
+    approvals.decide(approval.id, "approved", "usr_owner", START);
+    approvals.consume(approval.id, "spc_cafe", action, "run_1", START);
+    const performed: ProposedAction[] = [];
+    const tools = createActionTools({
+      approvals,
+      spaceId: "spc_cafe",
+      runId: "run_1",
+      approvalId: approval.id,
+      perform: async (ran) => {
+        performed.push(ran);
+        return { outputId: "out_1" };
+      },
+    });
+    const pay = tools.find((candidate) => candidate.name === "pay");
+    assert.ok(pay);
+    assert.equal(await pay.invoke(toolInput(action)), "done:out_1");
+    await assert.rejects(
+      () => pay.invoke(toolInput(action)),
+      (error: unknown) =>
+        error instanceof ApprovalError && error.code === "approval_used",
+    );
+    assert.equal(performed.length, 1);
+  });
+});
+
+const START_GOAL = new Date("2027-01-04T09:00:00Z");
+
+const goal = (): Goal => ({
+  id: "gol_test",
+  spaceId: "spc_cafe",
+  title: "40 extra brunch covers a week",
+  target: { unit: "covers_per_week", value: 40 },
+  dueOn: "2027-03-31",
+  status: "planned",
+  isInFocus: true,
+  createdAt: START_GOAL.toISOString(),
+  updatedAt: START_GOAL.toISOString(),
+  etag: "1",
+  checkInEvery: "weekly",
+  maxCheckIns: 12,
+  noProgressCheckIns: 3,
+  maxCreditsPerCheckIn: 60,
+});
+
+const boost: ProposedAction = {
+  kind: "pay",
+  taskId: "tsk_boost",
+  what: "Boost the Saturday brunch post",
+  because: "Organic reach dropped",
+  costCredits: 5,
+  amount: { amount: 2500, currency: "GBP" },
+};
+
+class BoostPlanner implements Planner {
+  async plan(input: PlanInput): Promise<PlanResult> {
+    return { nextPlan: `Check-in ${input.checkInNumber}`, actions: [boost] };
+  }
+}
+
+describe("MatcherAgent with GoalLoop", () => {
+  it("should run across two check-ins and pay once per consumed Approval", async () => {
+    const approvals = new ApprovalStore();
+    const performed: ProposedAction[] = [];
+    const runIds: string[] = [];
+    let now = START_GOAL;
+    const matcher = new MatcherAgent({
+      approvals,
+      perform: async (action) => {
+        performed.push(action);
+        return { outputId: `out_${performed.length}` };
+      },
+      run: async (action, tools) => {
+        const tool = tools.find((candidate) => candidate.name === action.kind);
+        assert.ok(tool);
+        await tool.invoke(toolInput(action));
+      },
+    });
+    const executor: Executor = {
+      execute: async (action, context) => {
+        runIds.push(context.runId);
+        return matcher.execute(action, context);
+      },
+    };
+    const loop = new GoalLoop(goal(), {
+      planner: new BoostPlanner(),
+      executor,
+      approvals,
+      clock: { now: () => now },
+      agentId: "agt_growth",
+      modelVersion: "test-model",
+      promptVersion: "1",
+    });
+
+    const first = await loop.checkIn();
+    assert.ok(first.kind === "ran" && first.run.status === "waiting");
+    const firstApprovalId =
+      first.kind === "ran" ? (first.run.steps?.[0]?.receipt?.id ?? "") : "";
+    assert.equal(performed.length, 0);
+
+    approvals.decide(firstApprovalId, "approved", "usr_owner", now);
+    now = new Date(now.getTime() + 86_400_000);
+    const second = await loop.checkIn();
+    assert.ok(second.kind === "ran" && second.run.status === "done");
+    assert.deepEqual(performed, [boost]);
+    assert.equal(second.kind === "ran" && second.run.outputIds?.[0], "out_1");
+
+    now = new Date(now.getTime() + 86_400_000);
+    const third = await loop.checkIn();
+    assert.ok(third.kind === "ran" && third.run.status === "waiting");
+    const thirdApprovalId =
+      third.kind === "ran" ? (third.run.steps?.[0]?.receipt?.id ?? "") : "";
+    assert.notEqual(thirdApprovalId, firstApprovalId);
+    assert.equal(performed.length, 1);
+
+    approvals.decide(thirdApprovalId, "approved", "usr_owner", now);
+    now = new Date(now.getTime() + 86_400_000);
+    const fourth = await loop.checkIn();
+    assert.ok(fourth.kind === "ran" && fourth.run.status === "done");
+    assert.equal(performed.length, 2);
+    assert.equal(fourth.kind === "ran" && fourth.run.outputIds?.[0], "out_2");
+    assert.equal(runIds.length, 2);
+    assert.notEqual(runIds[0], runIds[1]);
   });
 });

@@ -26,6 +26,8 @@ export interface ActionToolDeps {
   approvals: ApprovalStore;
   spaceId: string;
   runId: string;
+  /** Approval resolved by code for this call; the model never picks it. */
+  approvalId?: string;
   /** Carries out an allowed action (writes the Output, records the Result). */
   perform: (action: ProposedAction) => Promise<{ outputId?: string }>;
 }
@@ -39,7 +41,7 @@ const DESCRIPTIONS: Record<ProposedAction["kind"], string> = {
   activate: "Activate a skill or agent; gated by the owner's Approval.",
 };
 
-/** One LangChain tool per action kind; gated tools refuse without a consumed Approval. */
+/** One LangChain tool per action kind; gated tools claim a consumed Approval once. */
 export function createActionTools(deps: ActionToolDeps) {
   const gate = {
     approvals: deps.approvals,
@@ -58,7 +60,7 @@ export function createActionTools(deps: ActionToolDeps) {
           costCredits: input.costCredits,
           ...(input.amount ? { amount: input.amount } : {}),
         };
-        assertConsumedApproval(gate, action);
+        assertConsumedApproval(gate, action, deps.approvalId);
         const { outputId } = await deps.perform(action);
         return outputId ? `done:${outputId}` : "done";
       },

@@ -13,9 +13,8 @@ import {
   timestamp,
   vector,
 } from "drizzle-orm/pg-core";
+import { EMBEDDING_DIMENSIONS } from "../lib/ai/models.ts";
 import type { Schema } from "../lib/api/index.ts";
-
-const EMBEDDING_DIMENSIONS = 768;
 
 const createdAt = () =>
   timestamp("created_at", { withTimezone: true }).notNull().defaultNow();

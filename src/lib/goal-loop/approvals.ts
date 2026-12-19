@@ -38,6 +38,8 @@ export function actionDigest(spaceId: string, action: ProposedAction): string {
 /** In-memory stand-in for the approvals table; the rules mirror decideApproval and gated calls. */
 export class ApprovalStore {
   readonly #items = new Map<string, Approval>();
+  /** Approvals already used for one execution; the atomic performedAt flip. */
+  readonly #performed = new Set<string>();
 
   request(
     spaceId: string,
@@ -155,6 +157,34 @@ export class ApprovalStore {
         return item;
     }
     return undefined;
+  }
+
+  /** Claims a consumed Approval for its single execution; a second call is refused. */
+  claimExecution(
+    id: string,
+    spaceId: string,
+    action: ProposedAction,
+    runId: string,
+  ): Approval {
+    const approval = this.#get(id);
+    if (approval.status !== "consumed")
+      throw new ApprovalError(
+        "approval_required",
+        `${id} is ${approval.status}`,
+      );
+    if (
+      approval.spaceId !== spaceId ||
+      approval.actionDigest !== actionDigest(spaceId, action) ||
+      approval.consumedByRunId !== runId
+    )
+      throw new ApprovalError(
+        "approval_mismatch",
+        `${id} was for a different action`,
+      );
+    if (this.#performed.has(id))
+      throw new ApprovalError("approval_used", `${id} was already used`);
+    this.#performed.add(id);
+    return approval;
   }
 
   #find(

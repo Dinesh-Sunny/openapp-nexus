@@ -35,9 +35,19 @@ export interface PlanResult {
   actions: ProposedAction[];
 }
 
+/** Per-attempt context: GoalLoop's run id changes every Check-in. */
+export interface ExecuteContext {
+  spaceId: string;
+  runId: string;
+  now: Date;
+}
+
 /** Carries out an allowed action and reports how much it moved the Goal's measure. */
 export interface Executor {
-  execute(action: ProposedAction): Promise<{ gain: number; outputId?: string }>;
+  execute(
+    action: ProposedAction,
+    context: ExecuteContext,
+  ): Promise<{ gain: number; outputId?: string }>;
 }
 
 export interface Clock {
