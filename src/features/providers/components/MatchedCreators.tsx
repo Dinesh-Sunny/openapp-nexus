@@ -12,12 +12,14 @@ import {
   UserRoundIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ModelBadge } from "@/components/ModelBadge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GOAL_PLAN_EVENT } from "@/features/goal-plan/client";
+import { OFFLINE_MODEL } from "@/lib/ai/models";
 import { client } from "@/lib/api/client";
 import type { Problem, Schema } from "@/lib/api/index.ts";
 import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
@@ -59,10 +61,6 @@ function money(amount: number, currency: string): string {
     currency,
     maximumFractionDigits: 0,
   }).format(amount / 100);
-}
-
-function shortModel(model: string): string {
-  return model.split("/").pop() ?? model;
 }
 
 function runIsOffline(run: AgentRun): boolean {
@@ -389,14 +387,11 @@ export function MatchedCreators({
                   <div className="mt-4 rounded-xl border border-border p-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="secondary">Matcher run</Badge>
-                      <span
-                        className="font-mono text-xs text-muted-foreground"
-                        title={run.modelVersion}
-                      >
-                        {runIsOffline(run)
-                          ? "offline-ranking"
-                          : shortModel(run.modelVersion)}
-                      </span>
+                      <ModelBadge
+                        model={
+                          runIsOffline(run) ? OFFLINE_MODEL : run.modelVersion
+                        }
+                      />
                       {run.usedCredits !== undefined ? (
                         <span className="font-mono text-xs text-muted-foreground">
                           {run.usedCredits} credits
@@ -428,6 +423,14 @@ export function MatchedCreators({
                                   </span>
                                 ) : null}
                                 {step.action}
+                                <ModelBadge
+                                  model={
+                                    runIsOffline(run)
+                                      ? OFFLINE_MODEL
+                                      : run.modelVersion
+                                  }
+                                  className="ml-1.5"
+                                />
                               </p>
                               <p className="text-xs text-muted-foreground">
                                 {step.because}

@@ -10,6 +10,7 @@ import {
   SparklesIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ModelBadge } from "@/components/ModelBadge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -48,19 +49,13 @@ function formatTime(iso: string): string {
 }
 
 function RunCard({ run }: { run: AgentRun }) {
-  const shortModel = run.modelVersion.split("/").pop() ?? run.modelVersion;
   return (
     <li className="rounded-xl border border-border p-3">
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant={runStatusVariant(run.status)}>
           {RUN_STATUS_LABEL[run.status]}
         </Badge>
-        <span
-          className="font-mono text-xs text-muted-foreground"
-          title={run.modelVersion}
-        >
-          {shortModel}
-        </span>
+        <ModelBadge model={run.modelVersion} />
         <span className="ml-auto font-mono text-xs text-muted-foreground">
           {formatTime(run.startedAt)}
         </span>
@@ -105,6 +100,7 @@ function RunCard({ run }: { run: AgentRun }) {
                     </span>
                   ) : null}
                   {step.action}
+                  <ModelBadge model={run.modelVersion} className="ml-1.5" />
                 </p>
                 <p className="text-xs text-muted-foreground">{step.because}</p>
               </div>

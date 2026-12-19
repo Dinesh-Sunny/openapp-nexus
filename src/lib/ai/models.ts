@@ -33,3 +33,8 @@ export function modelFor(step: ModelStep): string {
   const override = process.env[`FIREWORKS_MODEL_${step.toUpperCase()}`];
   return override || DEFAULT_MODELS[step];
 }
+
+/** Display name for a model id: strips the Fireworks account prefix. */
+export function displayModel(model: string): string {
+  return model.replace(/^accounts\/fireworks\/(?:models|routers)\//, "");
+}
