@@ -1,0 +1,22 @@
+{
+  "crossSessionInbound": "accept",
+  "dialogExpiry": "never",
+  "permissions": {
+    "allow": [
+      "Bash(make node-up)",
+      "Bash(make node-test)",
+      "Bash(make node-lint)",
+      "Bash(make node-down)",
+      "Bash(docker compose *)",
+      "Bash(docker ps *)",
+      "Bash(docker ps)",
+      "Bash(git status)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(git branch *)",
+      "Bash(curl -s http://localhost:*)",
+      "Bash(curl -s http://127.0.0.1:*)",
+      "RemoteTrigger"
+    ]
+  }
+}
