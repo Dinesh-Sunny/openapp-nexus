@@ -1,5 +1,5 @@
-import { ProfileReader } from "@/features/profile/client";
+import { HomeThread } from "@/components/shell/HomeThread";
 
 export default function Page() {
-  return <ProfileReader />;
+  return <HomeThread />;
 }

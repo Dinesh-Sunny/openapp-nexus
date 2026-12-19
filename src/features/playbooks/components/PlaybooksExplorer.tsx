@@ -2,6 +2,7 @@
 
 import {
   AlertCircleIcon,
+  BookOpenIcon,
   CheckIcon,
   LoaderIcon,
   RotateCcwIcon,
@@ -11,12 +12,12 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Source } from "@/components/assistant-ui/elements/sources.aui";
 import { hostOf, safeHref } from "@/components/assistant-ui/utils/href";
-import { StepRail } from "@/components/shell/StepRail";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import { client } from "@/lib/api/client";
 import type { Problem, Schema } from "@/lib/api/index.ts";
 import {
@@ -92,7 +93,7 @@ function PlaybookCard({
           </div>
         ) : null}
         {playbook.sourceQuote ? (
-          <div className="border-l border-line pl-3">
+          <div className="border-l border-border pl-3">
             <p className="label text-muted-foreground">Receipt</p>
             <blockquote className="mt-1 text-sm text-muted-foreground">
               “{playbook.sourceQuote}”
@@ -114,7 +115,7 @@ function PlaybookCard({
             type="button"
             variant={selected ? "default" : "outline"}
             aria-pressed={selected}
-            className="w-full"
+            className="w-full rounded-full"
             onClick={onSelect}
           >
             {selected ? (
@@ -129,6 +130,22 @@ function PlaybookCard({
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+function LoadingCards() {
+  return (
+    <div role="status" aria-live="polite">
+      <p className="flex items-center gap-2 text-sm text-muted-foreground">
+        <LoaderIcon className="size-4 animate-spin" aria-hidden />
+        <span className="shimmer">Finding playbooks that fit…</span>
+      </p>
+      <div className="mt-4 grid gap-4 @workspace:grid-cols-3">
+        {[0, 1, 2].map((key) => (
+          <Skeleton key={key} className="h-64 rounded-xl" />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -204,62 +221,60 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
   };
 
   return (
-    <main className="mx-auto w-full max-w-(--max) px-(--side) py-12 sm:py-20">
-      <StepRail current={3} />
-      <div className="mt-6 max-w-2xl">
-        <p className="eyebrow text-muted-foreground">
-          Playbooks for {spaceName}
-        </p>
-        <h1 className="mt-4 font-heading text-4xl leading-tight sm:text-5xl">
-          What worked for cafés like yours.
-        </h1>
-        <p className="mt-4 text-muted-foreground">
-          Real plays from real businesses, each with its source and a receipt
-          quote. Pick one to carry into your goal.
-        </p>
-      </div>
-
-      <form
-        className="mt-10 max-w-2xl space-y-3"
-        onSubmit={(event) => {
-          event.preventDefault();
-          setActiveQuery(input.trim() || DEFAULT_QUERY);
-          setAttempt((count) => count + 1);
-        }}
-      >
-        <label htmlFor="playbook-search" className="label block">
-          What are you trying to grow?
-        </label>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Input
-            id="playbook-search"
-            name="q"
-            type="search"
-            placeholder="e.g. cafe brunch growth"
-            value={input}
-            maxLength={200}
-            onChange={(event) => setInput(event.target.value)}
-            disabled={phase === "loading"}
-            className="h-11 text-base"
-          />
+    <main className="mx-auto w-full max-w-5xl px-6 py-6">
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="flex items-baseline gap-2 text-2xl font-semibold tracking-tight">
+            Playbooks
+            {phase === "done" ? (
+              <span className="text-lg font-normal text-muted-foreground">
+                {items.length}
+              </span>
+            ) : null}
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            What worked for businesses like {spaceName}. Pick one to carry into
+            your goal.
+          </p>
+        </div>
+        <form
+          className="flex flex-wrap items-center gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setActiveQuery(input.trim() || DEFAULT_QUERY);
+            setAttempt((count) => count + 1);
+          }}
+        >
+          <div className="relative">
+            <SearchIcon
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden
+            />
+            <Input
+              id="playbook-search"
+              name="q"
+              type="search"
+              placeholder="Search playbooks"
+              aria-label="Search playbooks"
+              value={input}
+              maxLength={200}
+              onChange={(event) => setInput(event.target.value)}
+              disabled={phase === "loading"}
+              className="h-9 w-56 rounded-full bg-muted/40 pl-9 text-sm"
+            />
+          </div>
           <Button
             type="submit"
             disabled={phase === "loading"}
-            className="h-11 px-5"
+            className="h-9 rounded-full px-4"
           >
-            <SearchIcon aria-hidden />
             {phase === "loading" ? "Searching…" : "Find playbooks"}
           </Button>
-        </div>
-      </form>
+        </form>
+      </header>
 
-      <div aria-live="polite" className="mt-10">
-        {phase === "loading" ? (
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <LoaderIcon className="size-4 animate-spin" aria-hidden />
-            <span className="shimmer">Finding playbooks that fit…</span>
-          </p>
-        ) : null}
+      <div aria-live="polite" className="mt-6">
+        {phase === "loading" ? <LoadingCards /> : null}
 
         {phase === "error" && error ? (
           <Alert variant="destructive" className="max-w-2xl">
@@ -271,7 +286,7 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="mt-3"
+                className="mt-3 rounded-full"
                 onClick={() => setAttempt((count) => count + 1)}
               >
                 <RotateCcwIcon aria-hidden />
@@ -282,21 +297,37 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
         ) : null}
 
         {phase === "done" && items.length === 0 ? (
-          <Card className="max-w-2xl">
-            <CardHeader>
-              <CardTitle>No playbooks match that yet</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">
-                Try a broader search, like “loyalty” or “subscriptions”.
-              </p>
-            </CardContent>
-          </Card>
+          <div className="flex flex-col items-center gap-3 py-16 text-center">
+            <div className="flex size-12 items-center justify-center rounded-xl bg-muted">
+              <BookOpenIcon
+                className="size-5 text-muted-foreground"
+                aria-hidden
+              />
+            </div>
+            <h2 className="text-base font-medium">
+              No playbooks match that yet
+            </h2>
+            <p className="max-w-sm text-sm text-muted-foreground">
+              Try a broader search, like “loyalty” or “subscriptions”.
+            </p>
+            <Button
+              type="button"
+              variant="secondary"
+              className="mt-1 rounded-full"
+              onClick={() => {
+                setInput(DEFAULT_QUERY);
+                setActiveQuery(DEFAULT_QUERY);
+                setAttempt((count) => count + 1);
+              }}
+            >
+              Reset search
+            </Button>
+          </div>
         ) : null}
 
         {phase === "done" && items.length > 0 ? (
           <>
-            <ul className="grid gap-5 md:grid-cols-3">
+            <ul className="grid gap-4 @workspace:grid-cols-3">
               {items.map((playbook, index) => (
                 <li key={playbook.id}>
                   <PlaybookCard
@@ -312,7 +343,7 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
             {steps.length > 0 ? (
               <section
                 aria-label="How these playbooks were found"
-                className="mt-8 max-w-2xl rounded-xl border border-line p-4"
+                className="mt-6 max-w-2xl rounded-xl border border-border p-4"
               >
                 <p className="label text-muted-foreground">
                   How these were found
@@ -323,7 +354,7 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
                       key={step.step}
                       className="flex flex-wrap items-center gap-2"
                     >
-                      <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+                      <span className="font-mono text-xs uppercase text-muted-foreground">
                         {step.step}
                       </span>
                       <span>{step.model}</span>
@@ -339,7 +370,7 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
         ) : null}
 
         {selected ? (
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-ash/60 px-4 py-3">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/40 px-4 py-3">
             <p className="text-sm">
               <span className="font-medium">Selected:</span> {selected.title}
             </p>
