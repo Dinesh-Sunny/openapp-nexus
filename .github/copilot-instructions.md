@@ -61,6 +61,8 @@ Before calling a task done: `pnpm check` must pass.
 
 - Structure: `docs/architecture/structure.md` is the target tree; rule `.claude/rules/structure.md` enforces placement; reviewer flags misplaced files High.
 
+- Design source of truth: `docs/design/` (domain model, UX laws, agentic cards, API checklist); rule `.claude/rules/design-artifacts.md`; reviewer flags misses High.
+
 ## Workflow
 
 - Non-trivial work: plan first, then implement in small verifiable steps.

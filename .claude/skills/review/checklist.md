@@ -30,3 +30,4 @@
 ## Docs
 - [ ] Public APIs/config changes documented; CLAUDE.md updated if commands/structure changed
 - [ ] Files match `docs/architecture/structure.md` (routes mirror contract paths, thin pages/handlers, feature-owned logic, lib split) — misplaced file = blocker
+- [ ] Matches `docs/design/`: domain-model object/CTA/state names exact, no invented objects; UX laws core + packs A-E; agentic cards for agent work; API design checklist for routes — misses = blocker

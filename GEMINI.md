@@ -61,6 +61,8 @@ Before calling a task done: `pnpm check` must pass.
 
 - Structure: `docs/architecture/structure.md` is the target tree; rule `.claude/rules/structure.md` enforces placement; reviewer flags misplaced files High.
 
+- Design source of truth: `docs/design/` (domain model, UX laws, agentic cards, API checklist); rule `.claude/rules/design-artifacts.md`; reviewer flags misses High.
+
 ## Workflow
 
 - Non-trivial work: plan first, then implement in small verifiable steps.
@@ -141,6 +143,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - `src/app/api/**, **/route.ts, src/server/**, **/actions/**` → follow `.claude/rules/api.md`
 - `**/migrations/**, **/schema.*, **/*.sql, src/db/**` → follow `.claude/rules/database.md`
+- `src/**` → follow `.claude/rules/design-artifacts.md`
 - `docs/**, **/*.md, **/*.mdx` → follow `.claude/rules/docs.md`
 - `src/**` → follow `.claude/rules/frontend.md`
 - `.claude/stacks/**, **/pyproject.toml, **/package.json, skills-lock.json` → follow `.claude/rules/stacks.md`

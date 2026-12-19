@@ -63,6 +63,8 @@ Before calling a task done: `pnpm check` must pass.
 
 - Structure: `docs/architecture/structure.md` is the target tree; rule `.claude/rules/structure.md` enforces placement; reviewer flags misplaced files High.
 
+- Design source of truth: `docs/design/` (domain model, UX laws, agentic cards, API checklist); rule `.claude/rules/design-artifacts.md`; reviewer flags misses High.
+
 ## Workflow
 
 - Non-trivial work: plan first, then implement in small verifiable steps.
@@ -165,6 +167,16 @@ _Applies to `**/migrations/**, **/schema.*, **/*.sql, src/db/**`_
 - Never point local tooling at production; local Postgres runs in Docker.
 - App queries use the pooled `DATABASE_URL`: no LISTEN/NOTIFY, session locks, `SET`, or temp tables there.
 - Timeouts are role defaults; never put timeouts or `options` in pooled config or URLs. Raise one per transaction with `set_config(..., true)`.
+
+_Applies to `src/**`_
+
+# Design artifacts (source of truth)
+
+- `docs/design/` is the design source of truth; read its README before planning a slice. Wireframes (`docs/wireframes/`) give content/flow; Agentbase gives the look.
+- Every slice plan NOTE lists: objects + CTAs + states + attributes (exact domain-model names), boards, UX laws/packs that apply, agentic cards for agent work, API checklist for routes.
+- Domain model names are exact: no invented objects, CTAs, or states; unknown names must be flagged, not renamed.
+- Reviewer checks every slice against: domain model (object/CTA/state names), UX laws core + packs A Nielsen, B WCAG 2.2 AA, C agent UX, D trust and money, E states/devices/copy; agentic cards for agent work; API design checklist for routes.
+- A miss against these artifacts is High in review.
 
 _Applies to `docs/**, **/*.md, **/*.mdx`_
 
