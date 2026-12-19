@@ -14,7 +14,7 @@ export type ModelStep = keyof typeof DEFAULT_MODELS;
 export const CHAT_STEPS = ["profile", "plan", "check"] as const;
 export type ChatStep = (typeof CHAT_STEPS)[number];
 
-/** Embedding size of the embed model; must match vector(768) in src/db/schema.ts. */
+/** Embedding size of the embed model; must match vector(768) in src/db/schema/. */
 export const EMBEDDING_DIMENSIONS = 768;
 
 export function modelFor(step: ModelStep): string {

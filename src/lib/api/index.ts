@@ -2,6 +2,7 @@
 // never edit schema.gen.ts by hand, change the contract doc and re-export instead.
 import type { components, operations, paths, webhooks } from "./schema.gen.ts";
 
+export { client } from "./client.ts";
 export type { components, operations, paths, webhooks };
 
 /** One schema from the contract, e.g. `Schema<"Goal">`. */

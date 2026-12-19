@@ -12,7 +12,7 @@ Single-app Next.js 16 project in the openapp ecosystem. Workflow built this week
 - Database: local Docker Postgres 17 + pgvector; hosted Neon Postgres 17 (London); SQL portable to Neon
 - DB access: drizzle-orm over postgres.js; versioned migrations in `drizzle/`
 - AI: deepagents + LangChain ChatOpenAI pointed at Fireworks; model ids only in `src/lib/ai/models.ts`
-- Agents: profile, planner, checker, matcher in `src/lib/agents/`; gated tools need a consumed Approval
+- Agents: shared harness (gating, HITL, tools) in `src/lib/agents/`; per-agent code lives in its feature; gated tools need a consumed Approval
 - Contract first: `docs/api/openapi.yaml` is the source of truth; regenerate types with `pnpm api:generate`
 - Context budgets and style limits: `.claude/context.config.json`; lint with `python3 .claude/scripts/ctx.py check`
 
