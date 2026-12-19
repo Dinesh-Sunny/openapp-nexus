@@ -49,6 +49,15 @@ Before calling a task done: `pnpm check` must pass.
 - Small, focused modules placed where project conventions say.
 - Comment _why_, not _what_; match the surrounding comment density.
 
+### Libraries and services (strict)
+
+- Install with each tool's official CLI at the latest version and its recommended defaults; keep generated settings. Never hand-write what a CLI or template generates.
+- Never build from scratch when a template, example, or registry block exists. Start from it, then adapt.
+- Before using a library, read its KB in the vault `Knowledge/Tech Stack/<Library>/`; load official agent skills/MCP where they exist. Never rely on training memory for an API.
+- No KB for a library? Say so in the outbox (ASK kb-<lib>) and use current official docs meanwhile; never guess.
+- Use the library's own APIs for everything they cover (streaming, structured output, retries/fallbacks, HITL interrupts, validation, DB, UI primitives); custom code only for Openapp rules.
+- The Engineering Principles KB applies to every line; the fresh reviewer flags hand-rolled code a library covers as High.
+
 ## Workflow
 
 - Non-trivial work: plan first, then implement in small verifiable steps.
