@@ -1,0 +1,74 @@
+<!--
+  AGENTS.md: CANONICAL, tool-neutral project instructions. Single source of truth.
+  Generated from this file (never edit those): GEMINI.md, .github/copilot-instructions.md, context-pack.md.
+  Rules: ≤120 lines · one fact per bullet · ≤30 words per bullet · no derivable facts. Run `python3 .claude/scripts/ctx.py check`.
+  last-verified: 2026-12-19
+-->
+
+# openapp-nexus
+
+Single-app Next.js 16 project in the openapp ecosystem. Workflow built this week from the openapp kit; app code starts here.
+
+## Stack
+
+- Single app (no monorepo): Next.js 16 App Router, TypeScript strict, React Compiler; pnpm, Node ≥24
+- Lint + format: Biome. No ESLint or Prettier
+- Tests: Node's built-in runner (`node --test`, TS types stripped) — E2E, integration, golden only (testing.md)
+- Database: Postgres in Docker; versioned migration files
+- Context budgets and style limits: `.claude/context.config.json`; lint with `python3 .claude/scripts/ctx.py check`
+
+## Commands
+
+<!-- Root package.json scripts are the source of truth; wire them as app code lands. -->
+| Task | Command |
+| --- | --- |
+| Dev server | `pnpm dev` |
+| Lint / format | `pnpm lint` · `pnpm format` |
+| Type-check | `pnpm typecheck` |
+| Test | `pnpm test` (one file: `node --test <file>`) |
+| Everything | `pnpm check` (lint → typecheck → test) |
+| Build | `pnpm build` |
+| Add a dependency | `pnpm add <dep>` (ask first) |
+
+Before calling a task done: `pnpm check` must pass.
+
+## Layout
+
+- `src/app/`: routes (App Router). `src/lib/`: shared logic. `src/components/`: UI components (PascalCase)
+- `src/features/<feature>/`: feature logic. Tests beside code: `src/**/*.test.ts`
+- `docs/knowledge/`: deep dives (indexed in its README). `docs/adr/`: decisions. `.claude/plans/`: plans
+- `.claude/bridge/`: Desktop–Code bridge. Written by the Desktop chat and its hooks only; never edit by hand
+
+## Conventions
+
+- Read existing code before writing; follow nearby patterns, naming, and structure.
+- Reuse first: search for existing utilities, components, and types before writing new ones.
+- Prefer libraries already in the project; ask before adding a dependency.
+- Verify library APIs against current docs, not memory.
+- Single source of truth for constants, types, and config. No magic strings.
+- Small, focused modules placed where project conventions say.
+- Comment *why*, not *what*; match the surrounding comment density.
+
+## Workflow
+
+- Non-trivial work: plan first, then implement in small verifiable steps.
+- One branch per change: `feat/<slug>`, `fix/<slug>`. Conventional Commits.
+- Never commit secrets, `.env*`, or build output. Never force-push shared branches.
+- Get an independent review before merging.
+
+## Do not
+
+- Edit generated files: lockfiles, `next-env.d.ts`, `.next/`, `GEMINI.md`, `context-pack*.md`, `.github/copilot-instructions.md`, `.cursor/rules/`.
+- Touch applied migrations or `.github/workflows/` without asking.
+- Disable lint rules, type checks, or tests to make something pass.
+- Run destructive commands (DB drops, `rm -rf`, `git reset --hard`, force push) without explicit confirmation.
+
+## Environment
+
+- Required env var names go in `.env.example`. Never read or print secret values.
+- Local services: Postgres in Docker. Env in `.env.local`, never committed.
+
+## Knowledge upkeep
+
+- Record new lessons in `.claude/inbox.md` (one line each); never append to this file directly.
+- This file has a hard budget. When it's full, demote detail to `docs/knowledge/` and leave a one-line pointer.
