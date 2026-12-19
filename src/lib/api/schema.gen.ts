@@ -516,6 +516,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/goals/{goalId}/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Plan goal
+         * @description Runs the planner agent with the chosen playbook template and Space profile; creates the Playbook, Tasks with briefs and dependencies, and one budget Approval. Nothing runs or spends until the Approval is consumed. `Idempotency-Key`
+         */
+        post: operations["planGoal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/goals/{goalId}/resume": {
         parameters: {
             query?: never;
@@ -3343,6 +3363,10 @@ export interface components {
              * @example photo_shoot
              */
             type: string;
+            /** @description What the creator must do: hook, format, deliverable, timing */
+            brief?: string;
+            /** @example instagram */
+            channel?: string;
             checklist?: {
                 text: string;
                 isDone: boolean;
@@ -3359,7 +3383,7 @@ export interface components {
             /** @description True if it books, pays or posts */
             readonly requiresApproval?: boolean;
             /** @enum {string} */
-            readonly status: "planned" | "waiting_for_you" | "booked" | "running" | "paused" | "blocked" | "released" | "done" | "skipped" | "cancelled" | "failed";
+            readonly status: "planned" | "waiting_for_you" | "queued" | "booked" | "running" | "paused" | "blocked" | "released" | "done" | "skipped" | "cancelled" | "failed";
             readonly blockedReason?: {
                 /** @enum {string} */
                 type?: "owner_action" | "system_access" | "policy_limit" | "tool_failure" | "waits_for_task";
@@ -4657,6 +4681,47 @@ export interface operations {
             412: components["responses"]["E412"];
             422: components["responses"]["E422"];
             428: components["responses"]["E428"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    planGoal: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                goalId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    templateId: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentRun"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            415: components["responses"]["E415"];
+            422: components["responses"]["E422"];
             429: components["responses"]["E429"];
             500: components["responses"]["E500"];
         };

@@ -63,13 +63,17 @@ import {
   SidebarProvider,
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import {
+  createGoalSteerAdapter,
+  GoalSidePanel,
+} from "@/features/goal-plan/client";
 import { readLinkAdapter } from "@/features/profile/client";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { WorkspaceProvider } from "./workspace-context";
 
 const NAV_ITEMS = [
   { label: "Today", icon: CalendarDaysIcon },
-  { label: "Goals", icon: TargetIcon },
+  { label: "Goals", icon: TargetIcon, href: "/goals/new" },
   { label: "Playbooks", icon: BookOpenIcon, href: "/playbooks" },
   { label: "Tasks", icon: ListChecksIcon },
   { label: "Results", icon: BarChart3Icon },
@@ -158,7 +162,10 @@ function SidebarBody({
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               if ("href" in item) {
-                const active = pathname === item.href;
+                const active =
+                  item.href === "/goals/new"
+                    ? pathname.startsWith("/goals")
+                    : pathname === item.href;
                 return (
                   <SidebarMenuItem key={item.label}>
                     <SidebarMenuButton
@@ -246,6 +253,23 @@ function SidebarBody({
   );
 }
 
+function ShellRuntime({
+  goalId,
+  children,
+}: {
+  goalId: string | null;
+  children: ReactNode;
+}) {
+  const runtime = useLocalRuntime(
+    goalId ? createGoalSteerAdapter(goalId) : readLinkAdapter,
+  );
+  return (
+    <AssistantRuntimeProvider runtime={runtime}>
+      {children}
+    </AssistantRuntimeProvider>
+  );
+}
+
 export function AppShell({
   children,
   spaceName,
@@ -256,13 +280,14 @@ export function AppShell({
   profileModel: string;
 }) {
   const pathname = usePathname();
-  const runtime = useLocalRuntime(readLinkAdapter);
+  const goalMatch = /^\/goals\/(?!new$)([^/]+)$/.exec(pathname);
+  const goalId = goalMatch?.[1] ?? null;
   const isMobile = useIsMobile();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <AssistantRuntimeProvider runtime={runtime}>
+    <ShellRuntime key={goalId ?? "home"} goalId={goalId}>
       <TooltipProvider>
         <WorkspaceProvider value={{ spaceName, profileModel }}>
           <SidebarProvider className="[--sidebar-width:18rem]">
@@ -292,7 +317,12 @@ export function AppShell({
                     />
                   </SheetContent>
                 </Sheet>
-                <div className="min-h-0 flex-1">{children}</div>
+                <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+                {goalId ? (
+                  <div className="h-80 shrink-0 border-t border-border">
+                    <GoalSidePanel goalId={goalId} />
+                  </div>
+                ) : null}
               </div>
             ) : (
               <div className="flex h-svh w-full">
@@ -333,12 +363,24 @@ export function AppShell({
                       </div>
                     </div>
                   </ResizablePanel>
+                  {goalId ? (
+                    <>
+                      <ResizableHandle withHandle />
+                      <ResizablePanel
+                        defaultSize={360}
+                        minSize={300}
+                        maxSize={520}
+                      >
+                        <GoalSidePanel goalId={goalId} />
+                      </ResizablePanel>
+                    </>
+                  ) : null}
                 </ResizablePanelGroup>
               </div>
             )}
           </SidebarProvider>
         </WorkspaceProvider>
       </TooltipProvider>
-    </AssistantRuntimeProvider>
+    </ShellRuntime>
   );
 }

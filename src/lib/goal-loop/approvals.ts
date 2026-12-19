@@ -23,6 +23,11 @@ export class ApprovalError extends Error {
  * cost or amount) voids the Approval. Key order in the input never matters.
  */
 export function actionDigest(spaceId: string, action: ProposedAction): string {
+  const items = action.items
+    ? [...action.items]
+        .map((item) => [item.taskId, item.costCredits] as const)
+        .sort(([left], [right]) => left.localeCompare(right))
+    : null;
   const fields = [
     spaceId,
     action.kind,
@@ -31,6 +36,7 @@ export function actionDigest(spaceId: string, action: ProposedAction): string {
     action.costCredits,
     action.amount?.amount ?? null,
     action.amount?.currency ?? null,
+    items,
   ];
   return createHash("sha256").update(JSON.stringify(fields)).digest("hex");
 }
@@ -40,6 +46,11 @@ export class ApprovalStore {
   readonly #items = new Map<string, Approval>();
   /** Approvals already used for one execution; the atomic performedAt flip. */
   readonly #performed = new Set<string>();
+
+  /** Restores a persisted Approval (DB row) into the in-memory store for gated checks. */
+  restore(approval: Approval): void {
+    this.#items.set(approval.id, approval);
+  }
 
   request(
     spaceId: string,

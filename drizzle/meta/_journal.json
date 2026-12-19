@@ -22,6 +22,20 @@
       "when": 1797678121840,
       "tag": "0002_soft_plazm",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797678239058,
+      "tag": "0003_blushing_hydra",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797679329822,
+      "tag": "0004_moaning_annihilus",
+      "breakpoints": true
     }
   ]
 }

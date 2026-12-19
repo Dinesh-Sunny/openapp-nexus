@@ -8,13 +8,14 @@ import {
   RotateCcwIcon,
   SearchIcon,
 } from "lucide-react";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Source } from "@/components/assistant-ui/elements/sources.aui";
 import { hostOf, safeHref } from "@/components/assistant-ui/utils/href";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -374,9 +375,12 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
             <p className="text-sm">
               <span className="font-medium">Selected:</span> {selected.title}
             </p>
-            <p className="text-sm text-muted-foreground">
-              Saved to your plan · next, set your goal
-            </p>
+            <Link
+              href={`/goals/new?playbook=${encodeURIComponent(selected.id)}`}
+              className={buttonVariants({ className: "rounded-full px-4" })}
+            >
+              Set the goal
+            </Link>
           </div>
         ) : null}
       </div>

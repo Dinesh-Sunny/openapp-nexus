@@ -100,6 +100,17 @@ export const agentRuns = pgTable(
   ],
 );
 
+export const idempotencyKeys = pgTable(
+  "idempotency_keys",
+  {
+    key: text("key").primaryKey(),
+    scopeId: text("scope_id").notNull(),
+    response: jsonb("response").notNull(),
+    createdAt: createdAt(),
+  },
+  (table) => [index("idempotency_keys_scope_id_idx").on(table.scopeId)],
+);
+
 export const requests = pgTable(
   "requests",
   {

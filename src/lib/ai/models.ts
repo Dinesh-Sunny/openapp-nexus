@@ -1,11 +1,11 @@
 // The only place Fireworks model ids appear. Override any step with FIREWORKS_MODEL_<STEP>.
-// Profile, embed and rerank ids confirmed against the Fireworks catalog on 2026-12-19
+// Profile, plan, check, embed and rerank ids confirmed against the Fireworks catalog on 2026-12-19
 // (qwen3-embedding-8b is resizable to EMBEDDING_DIMENSIONS; qwen3-reranker-8b is the reranker).
 const DEFAULT_MODELS = {
   profile: "accounts/fireworks/models/glm-5p3-flash",
   profileFallback: "accounts/fireworks/routers/kimi-k3-fast",
-  plan: "accounts/fireworks/models/deepseek-v3",
-  check: "accounts/fireworks/models/deepseek-v3",
+  plan: "accounts/fireworks/models/deepseek-v4p1-flash",
+  check: "accounts/fireworks/models/deepseek-v4p1-flash",
   embed: "accounts/fireworks/models/qwen3-embedding-8b",
   rerank: "accounts/fireworks/models/qwen3-reranker-8b",
 } as const;
