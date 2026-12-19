@@ -1460,6 +1460,26 @@ export interface paths {
         patch: operations["updateSpace"];
         trace?: never;
     };
+    "/spaces/{spaceId}/select": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Select current space
+         * @description Sets the caller's current Space in an httpOnly cookie; 204. 404 when the Space does not exist.
+         */
+        post: operations["selectSpace"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/spaces/{spaceId}/export": {
         parameters: {
             query?: never;
@@ -3342,6 +3362,12 @@ export interface components {
             agentMode?: "ask_first" | "run_free_tasks";
             /** @description Owner opt-in to let Openapp offer this Space's generated items to others, after scrubbing */
             allowPromotion?: boolean;
+        };
+        SpaceCreate: {
+            /** @example Brew & Bloom */
+            name: string;
+            /** @enum {string} */
+            type: "business" | "app" | "creator" | "other";
         };
         SpaceRef: {
             /**
@@ -6490,7 +6516,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Space"];
+                "application/json": components["schemas"]["SpaceCreate"];
             };
         };
         responses: {
@@ -6658,6 +6684,33 @@ export interface operations {
             415: components["responses"]["E415"];
             422: components["responses"]["E422"];
             428: components["responses"]["E428"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    selectSpace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
             429: components["responses"]["E429"];
             500: components["responses"]["E500"];
         };

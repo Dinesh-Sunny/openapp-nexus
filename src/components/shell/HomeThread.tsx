@@ -16,6 +16,7 @@ import {
   SquareIcon,
   WrenchIcon,
 } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { MarkdownText } from "@/components/assistant-ui/elements/markdown-text";
 import { Button } from "@/components/ui/button";
@@ -133,6 +134,7 @@ function Composer() {
 
 export function HomeThread() {
   const isEmpty = useAuiState((s) => s.thread.messages.length === 0);
+  const { spaceId } = useWorkspace();
 
   return (
     <ThreadPrimitive.Root className="@container flex h-svh min-h-0 flex-col bg-background">
@@ -157,6 +159,18 @@ export function HomeThread() {
               <h1 className="text-3xl font-semibold tracking-tight">
                 What should we grow today?
               </h1>
+              {!spaceId ? (
+                <p className="text-sm text-muted-foreground">
+                  No Space yet.{" "}
+                  <Link
+                    href="/spaces/new"
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
+                    Add a Space
+                  </Link>{" "}
+                  to give your agents a workspace.
+                </p>
+              ) : null}
             </div>
           </AuiIf>
 

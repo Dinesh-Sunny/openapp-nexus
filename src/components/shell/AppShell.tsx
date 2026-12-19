@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import {
   ThreadListItems,
   ThreadListRoot,
@@ -68,7 +68,10 @@ import {
   GoalSidePanel,
 } from "@/features/goal-plan/client";
 import { readLinkAdapter } from "@/features/profile/client";
+import { SpaceSwitcher } from "@/features/spaces/client";
 import { useIsMobile } from "@/hooks/use-mobile";
+import type { Schema } from "@/lib/api/index.ts";
+import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
 import { WorkspaceProvider } from "./workspace-context";
 
 const NAV_ITEMS = [
@@ -78,15 +81,19 @@ const NAV_ITEMS = [
   { label: "Tasks", icon: ListChecksIcon },
   { label: "Results", icon: BarChart3Icon },
   { label: "What we know", icon: BrainIcon },
-  { label: "Spaces", icon: FolderIcon },
+  { label: "Spaces", icon: FolderIcon, href: "/spaces" },
 ] as const;
 
 function SidebarBody({
   pathname,
   onCollapse,
+  spaces,
+  currentSpaceId,
 }: {
   pathname: string;
   onCollapse: () => void;
+  spaces: Schema<"Space">[];
+  currentSpaceId: string | null;
 }) {
   const router = useRouter();
   const aui = useAui();
@@ -146,6 +153,7 @@ function SidebarBody({
             </Button>
           </span>
         </div>
+        <SpaceSwitcher spaces={spaces} currentSpaceId={currentSpaceId} />
         <Button
           variant="secondary"
           className="w-full justify-start gap-2 rounded-lg"
@@ -165,7 +173,9 @@ function SidebarBody({
                 const active =
                   item.href === "/goals/new"
                     ? pathname.startsWith("/goals")
-                    : pathname === item.href;
+                    : item.href === "/spaces"
+                      ? pathname.startsWith("/spaces")
+                      : pathname === item.href;
                 return (
                   <SidebarMenuItem key={item.label}>
                     <SidebarMenuButton
@@ -273,13 +283,23 @@ function ShellRuntime({
 export function AppShell({
   children,
   spaceName,
+  currentSpaceId,
+  spaces,
   profileModel,
 }: {
   children: ReactNode;
   spaceName: string;
+  currentSpaceId: string | null;
+  spaces: Schema<"Space">[];
   profileModel: string;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  useEffect(() => {
+    const refresh = () => router.refresh();
+    window.addEventListener(SPACE_CHANGED_EVENT, refresh);
+    return () => window.removeEventListener(SPACE_CHANGED_EVENT, refresh);
+  }, [router]);
   const goalMatch = /^\/goals\/(?!new$)([^/]+)$/.exec(pathname);
   const goalId = goalMatch?.[1] ?? null;
   const isMobile = useIsMobile();
@@ -287,9 +307,14 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <ShellRuntime key={goalId ?? "home"} goalId={goalId}>
+    <ShellRuntime
+      key={`${goalId ? (currentSpaceId ?? "none") : "home"}:${goalId ?? "home"}`}
+      goalId={goalId}
+    >
       <TooltipProvider>
-        <WorkspaceProvider value={{ spaceName, profileModel }}>
+        <WorkspaceProvider
+          value={{ spaceId: currentSpaceId, spaceName, profileModel }}
+        >
           <SidebarProvider className="[--sidebar-width:18rem]">
             {isMobile ? (
               <div className="flex h-svh w-full flex-col">
@@ -314,6 +339,8 @@ export function AppShell({
                     <SidebarBody
                       pathname={pathname}
                       onCollapse={() => setMobileOpen(false)}
+                      spaces={spaces}
+                      currentSpaceId={currentSpaceId}
                     />
                   </SheetContent>
                 </Sheet>
@@ -350,6 +377,8 @@ export function AppShell({
                           <SidebarBody
                             pathname={pathname}
                             onCollapse={() => setSidebarOpen(false)}
+                            spaces={spaces}
+                            currentSpaceId={currentSpaceId}
                           />
                         </Sidebar>
                       </ResizablePanel>

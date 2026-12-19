@@ -165,8 +165,8 @@
       "path": ".claude/agent-memory/code-reviewer/MEMORY.md",
       "loads_when": "with agent code-reviewer",
       "description": "",
-      "lines": 20,
-      "tokens": 407,
+      "lines": 23,
+      "tokens": 461,
       "last_verified": null
     },
     {

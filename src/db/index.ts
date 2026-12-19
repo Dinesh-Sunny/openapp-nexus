@@ -21,4 +21,13 @@ export function createDb(url = process.env.DATABASE_URL): Db {
   return db;
 }
 
+/** Ends the pooled connection for a URL (tests and graceful shutdown). */
+export async function closeDb(url = process.env.DATABASE_URL): Promise<void> {
+  if (!url) return;
+  const db = pools.get(url);
+  if (!db) return;
+  pools.delete(url);
+  await db.$client.end();
+}
+
 export { schema };
