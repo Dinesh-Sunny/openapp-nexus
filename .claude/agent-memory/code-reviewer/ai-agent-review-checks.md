@@ -25,3 +25,10 @@ First seen reviewing feat/ai-backend (2026-10-03).
 - Expiry shown in UI must be enforced in the conditional UPDATE (`WHERE expires_at > now`), not only by an in-memory store.
 - `Idempotency-Key` checked for presence but never stored = not idempotent; retries can double a budget cap. Check existing waiting approvals + lock the parent row.
 - By-id reads/updates must be scoped by the current Space, not looked up by id alone.
+
+## Cross-entity flows (S4 findings)
+- List endpoints for a sub-entity (e.g. provider jobs via matches) must still filter by the current Space; filtering only on the child id leaks other Spaces.
+- Approval digest must pin every entity the consume acts on (matchId, providerId, taskId) and the consume must re-load that exact row under lock; "current offered match" lookup is ambiguous after re-offers.
+- Partial cleanup before insert + unique index = 500 on retry after decline; exclude terminal rows from candidates or upsert.
+- State machines: decline must only apply to the offered state; otherwise two offers can be open and decide picks randomly.
+- Audit decidedBy must be the actual decider, not a simulated party id.
