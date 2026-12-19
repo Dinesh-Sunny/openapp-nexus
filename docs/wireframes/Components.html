@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Components</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#404040}a:hover{color:#111}
+.app{width:1440px;display:flex;font-family:Inter,system-ui,sans-serif;color:#262626;background:#f7f7f7}
+.nav{width:232px;flex:none;background:#fff;border-right:1px solid #e0e0e0;padding:18px 14px;display:flex;flex-direction:column;gap:14px}
+.logo{width:96px;height:26px;background:#d4d4d4;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.space{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 10px;border:1px solid #d4d4d4;border-radius:10px;background:#fff;font:inherit;text-align:left;width:100%}
+.space i{width:30px;height:30px;border-radius:7px;background:#e5e5e5;flex:none}
+.grp{display:flex;flex-direction:column;gap:2px}
+.gh{font-size:12px;font-weight:700;letter-spacing:.06em;color:#737373;padding:6px 10px 4px}
+.nl{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:14px;color:#404040}
+.nl.on{background:#ececec;font-weight:600;color:#111}
+.badge{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;background:#e5e5e5;color:#262626}
+.box{border:1px solid #e0e0e0;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.bar{height:8px;border-radius:999px;background:#e5e5e5;overflow:hidden}.bar>div{height:100%;background:#404040;border-radius:999px}
+.mainwrap{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:68px;display:flex;align-items:center;gap:14px;padding:0 24px;background:#fff;border-bottom:1px solid #e0e0e0}
+.crumb{font-size:13px;color:#595959;white-space:nowrap}.crumb b{color:#262626}
+.ask{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid #a3a3a3;border-radius:10px;color:#737373;font-size:14px;margin-left:auto}
+.ib{width:42px;height:42px;border:1px solid #d4d4d4;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center}
+.av{width:38px;height:38px;border-radius:50%;background:#d4d4d4}
+.body{flex:1;display:flex;min-height:0}
+.main{flex:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:22px}
+.ctx{width:300px;flex:none;background:#fff;border-left:1px solid #e0e0e0;padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:26px;line-height:1.2}h2{margin:0;font-size:17px}h3{margin:0;font-size:15px}
+.sub{font-size:14px;color:#525252}
+.small{font-size:12px;color:#595959}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sh a{font-size:13px}
+.card{background:#fff;border:1px solid #d4d4d4;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card.strong{border:2px solid #333}
+.card.dim{background:#fafafa;border-style:dashed}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border:1px solid #c4c4c4;border-radius:999px;background:#fff;white-space:nowrap;color:#404040}
+.chip.s{background:#ececec;border-color:#ececec;font-weight:600;color:#262626}
+.chip.p{background:#333;border-color:#333;color:#fff;font-weight:700}
+.chip.k{border-style:dashed}
+.chip.w{background:#262626;border-color:#262626;color:#fff;font-weight:600}
+.btn{min-height:40px;padding:0 16px;border:0;border-radius:9px;background:#333;color:#fff;font:inherit;font-size:13px;font-weight:600;white-space:nowrap}
+.btn.o{background:#fff;color:#262626;border:1px solid #a3a3a3;font-weight:500}
+.btn.t{background:transparent;color:#404040;border:0;font-weight:500;padding:0 8px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ln{border-top:1px solid #eee;padding-top:10px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #e0e0e0}
+.tab{padding:10px 14px;font-size:14px;border-bottom:2px solid transparent;color:#525252;display:flex;gap:6px;align-items:center}
+.tab.on{border-bottom-color:#262626;color:#111;font-weight:600}
+.seg{display:inline-flex;border:1px solid #c4c4c4;border-radius:9px;overflow:hidden}
+.seg span{padding:7px 12px;font-size:13px;border-right:1px solid #c4c4c4;background:#fff}.seg span:last-child{border-right:0}
+.seg span.on{background:#333;color:#fff;font-weight:600}
+.seg a{border-right:1px solid #c4c4c4}.seg a:last-child{border-right:0}.seg a span{border-right:0}
+.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#fff;border:1px solid #e0e0e0;border-radius:10px}
+.fbar .chip{padding:5px 10px}
+.srch{flex:1;min-width:180px;min-height:34px;border:1px solid #d4d4d4;border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:13px;color:#737373}
+.cr{display:flex;flex-direction:column;gap:3px;padding:9px 0;border-top:1px solid #eee}
+.cr .l{font-size:12px;color:#595959}.cr .v{font-size:14px;font-weight:600}
+.src{font-size:12px;color:#595959}
+.gap{border:1px dashed #a3a3a3;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.step{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #eee}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid #333;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#fff}
+.dot.d{background:#333;color:#fff}
+.dot.b{border-style:dashed;border-color:#a3a3a3;color:#737373}
+.img{background:#e5e5e5;border-radius:8px}
+.tile{padding:12px;border:1px solid #e0e0e0;border-radius:10px;display:flex;flex-direction:column;gap:2px;background:#fff}
+.tile b{font-size:24px}
+.col{display:flex;flex-direction:column;gap:12px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+a.card,a.chip,a.ask,a.ib{text-decoration:none;color:inherit}
+.modal{font-family:Inter,system-ui,sans-serif;color:#262626;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:28px;display:flex;flex-direction:column;gap:16px}
+.fld{display:flex;flex-direction:column;gap:6px}.fld>span{font-size:13px;font-weight:600}
+.inp{min-height:44px;border:1px solid #a3a3a3;border-radius:9px;padding:0 12px;font:inherit;font-size:14px;display:flex;align-items:center;color:#404040;background:#fff}
+.tog{width:40px;height:22px;border-radius:999px;background:#333;position:relative;flex:none}.tog::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tog.off{background:#c4c4c4}.tog.off::after{right:auto;left:3px}
+a.card:hover{border-color:#737373}
+.crumb a{color:#595959;text-decoration:none}
+
+.t-title{font-size:17px;font-weight:600;margin:0;line-height:1.3}
+.t-val{font-size:15px;font-weight:700}
+.t-body{font-size:14px;color:#404040}
+.t-meta{font-size:12px;color:#595959}
+.badge-start{display:inline-flex;align-self:flex-start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#262626;color:#fff}
+.badge-rec{display:inline-flex;align-self:flex-start;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1.5px solid #262626;color:#262626}
+.tchip{display:inline-flex;align-items:center;align-self:flex-start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;background:#ececec;color:#262626}
+.okicon{display:inline-flex;width:22px;height:22px;border:1.5px solid #262626;border-radius:6px;align-items:center;justify-content:center;font-size:12px;flex:none}
+.srow{display:flex;align-items:center;gap:12px;min-height:44px;font-size:14px}
+.srow .d{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.srow .d.done{background:#333;color:#fff}
+.srow .d.spin{border:2px solid #d4d4d4;border-top-color:#333}
+.srow.now{font-weight:600}
+.qcard{border:1.5px solid #262626;border-radius:12px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:10px}
+.kcard{border:1px solid #e0e0e0;border-radius:12px;background:#fff;padding:18px;display:flex;flex-direction:column;gap:10px}
+.kcard.sel{border:2px solid #333}
+.frow{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #eee}
+.frow:first-of-type{border-top:0}
+:focus-visible{outline:3px solid #262626;outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.info{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:13px;color:#404040;text-decoration:none}
+details.fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:14px;font-weight:600;cursor:pointer;border-top:1px solid #eee}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"▸";font-size:12px}
+details.fold[open]>summary::after{content:"▾"}
+.prow{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;border-top:1px solid #f0f0f0}
+.prow .n{width:22px;height:22px;border:1.5px solid #a3a3a3;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+
+.gh{font-size:12px}.badge{font-size:12px}.src{font-size:12px}
+.btn{min-height:44px}.ib{width:44px;height:44px}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+.nl{min-height:44px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ycard{border:1px solid #e0e0e0;border-radius:12px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ycard.first{border:2px solid #333}
+.agrow{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #eee}
+.tile2{padding:14px;border:1px solid #e0e0e0;border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:2px}
+.tile2 b{font-size:17px;font-weight:600}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.lvl{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:2px 8px;border:1px solid #a3a3a3;border-radius:6px;color:#404040;background:#fff}
+.st{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#ececec;color:#262626}
+.st.wait{background:#262626;color:#fff}
+.st.idea{background:#fff;border:1px dashed #a3a3a3;color:#404040}
+.wf{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:#404040}
+.wf::before{content:"↳";margin-right:6px;font-size:12px}
+.vtabs{display:inline-flex;border:1px solid #c4c4c4;border-radius:9px;overflow:hidden}
+.vtabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:14px;text-decoration:none;color:#262626;border-right:1px solid #c4c4c4;background:#fff}
+.vtabs a:last-child{border-right:0}.vtabs a[aria-current="page"]{background:#333;color:#fff;font-weight:600}
+.prow2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #eee}
+.sub{list-style:none;margin:6px 0 0 34px;padding:0}
+.sub li{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px}
+.sub input{width:18px;height:18px;accent-color:#333}
+
+.tile3{position:relative;display:block;aspect-ratio:4/3;border:1px solid #c4c4c4;border-radius:8px;background:#e5e5e5;cursor:pointer}
+.tile3 input{position:absolute;top:8px;left:8px;width:22px;height:22px;accent-color:#333}
+.tile3 span{position:absolute;bottom:6px;left:8px;font-size:12px;color:#404040}
+</style></helmet>
+<div style="width:1440px;min-height:3300px;font-family:Inter,system-ui,sans-serif;color:#262626;background:#f7f7f7;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;align-content:start;box-sizing:border-box"><header style="grid-column:1/-1"><h1 style="font-size:34px;margin:0">Components</h1><span class="t-body">The shared parts every final screen uses. Onboarding has its own set on the Onboarding components board.</span></header><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Text styles</h2><span class="t-meta">4 styles · nothing under 12px</span></div><div style="max-width:620px"><div class="kcard"><span class="t-title">Title 17 · semibold</span><span class="t-val">Value 15 · bold</span><span class="t-body">Body 14 · regular</span><span class="t-meta">Meta 12 · source, date, help</span></div></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Buttons</h2><span class="t-meta">1 filled per screen · 44px</span></div><div style="max-width:620px"><div class="row"><button class="btn " type="button">Review and book · £132</button><button class="btn o" type="button">Review</button><button type="button" class="btn t">Not now</button></div></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Status chips</h2><span class="t-meta">one set everywhere</span></div><div style="max-width:620px"><div class="row"><span class="st idea">Idea</span><span class="st ">Planned</span><span class="st wait">Waiting for you</span><span class="st ">Running</span><span class="st ">Paused</span><span class="st ">Done</span></div></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Level tags</h2><span class="t-meta">Goal > Playbook > Task > Sub-task</span></div><div style="max-width:620px"><div class="row"><span class="lvl">Goal</span><span class="lvl">Playbook</span><span class="lvl">Task</span></div></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Goal card</h2><span class="t-meta">title · value · bar · 1 why line</span></div><div style="max-width:620px"><a href="Goal.dc.html" class="kcard sel" style="text-decoration:none;color:inherit;gap:8px"><div class="row" style="justify-content:space-between"><span class="lvl">Goal</span><span class="st ">Running</span></div><span class="t-title">Busier weekday mornings</span><span class="t-val">+18 of +40 extra covers a week</span><div class="bar"><div style="width:45%"></div></div><span class="t-meta">8-11am is your quietest time.</span></a></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Playbook row</h2><span class="t-meta">title · tasks done · status · waits for</span></div><div style="max-width:620px"><div class="kcard" style="gap:0"><div class="prow2"><div class="col" style="gap:4px"><div class="row"><span class="lvl">Playbook</span><a href="Playbook.dc.html" class="t-title" style="text-decoration:none;color:#262626">Fix your Google listing</a><span class="st ">Running</span></div><span class="t-meta">2 of 5 tasks</span></div><div></div></div><div class="prow2"><div class="col" style="gap:4px"><div class="row"><span class="lvl">Playbook</span><a href="Playbook.dc.html" class="t-title" style="text-decoration:none;color:#262626">Brunch launch week</a><span class="st ">Planned</span></div><span class="t-meta">0 of 3 tasks</span><a href="Playbook.dc.html" class="wf">Waits for: Brunch photo shoot</a></div><div></div></div></div></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Task row with sub-tasks</h2><span class="t-meta">action · who · price · your yes</span></div><div style="max-width:620px"><ol class="kcard" style="list-style:none;margin:0"><li class="prow2" style="align-items:start"><div class="col" style="gap:2px"><div class="row" style="flex-wrap:nowrap;gap:10px"><span class="n" style="width:24px;height:24px;border:1.5px solid #a3a3a3;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none">3</span><span class="lvl">Task</span><span style="font-size:15px;font-weight:600">Monday Google post: window seats</span></div><span class="t-meta" style="padding-left:34px">Tool · uses a current photo · posts Mon 7am after your yes</span></div><div><span class="st wait">Waiting for you</span></div></li></ol></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Waits-for link</h2><span class="t-meta">shown once, on the waiting item</span></div><div style="max-width:620px"><a href="Playbook.dc.html" class="wf">Waits for: Brunch photo shoot</a></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Yes card</h2><span class="t-meta">title · all-in price · how it's paid · 1 button</span></div><div style="max-width:620px"><article class="ycard first"><h3 class="t-title">Brunch photo shoot</h3><span class="t-val">£132 all in, incl. VAT</span><span class="t-meta">Books now · card ••42 after you OK the photos · 0 credits · cancel free until Mon 21 Dec</span><div class="row" style="margin-top:auto"><button class="btn " type="button">Review and book · £132</button><button class="btn t" type="button">Change</button></div></article></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Status rows</h2><span class="t-meta">dot · action</span></div><div style="max-width:620px"><ol class="kcard" style="list-style:none;margin:0"><li class="srow "><span class="d done" aria-hidden="true">✓</span><span><span class="sr" style="position:absolute;left:-9999px">Done: </span>Google listing updated after your yes</span></li><li class="srow now"><span class="d spin" aria-hidden="true"></span><span><span class="sr" style="position:absolute;left:-9999px">Running: </span>Review cards: 84 scans since 7 Dec</span></li><li class="srow "><span class="d" style="border:2px solid #262626" aria-hidden="true">!</span><span><span class="sr" style="position:absolute;left:-9999px">Waiting for you: </span>Photo shoot waits for you</span></li></ol></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Fact row</h2><span class="t-meta">value · source and date · edit or forget</span></div><div style="max-width:620px"><div class="kcard" style="gap:0"><div class="prow2"><div class="col" style="gap:2px"><span class="t-meta">Quietest time</span><span style="font-size:15px;font-weight:600">Weekdays 8-11am · about 60 covers a week in Nov<span class="st idea" style="margin-left:6px">Estimated</span></span><span class="t-meta">Agents, from Google busy times · 1 Dec</span></div><div class="row" style="gap:0"><button type="button" class="btn t" aria-label="Confirm Quietest time">Confirm</button><button type="button" class="btn t" aria-label="Edit Quietest time">Edit</button><button type="button" class="btn t" aria-label="Forget Quietest time">Forget</button></div></div><div class="prow2"><div class="col" style="gap:2px"><span class="t-meta">Monthly budget for paid tasks</span><span style="font-size:15px;font-weight:600">£300</span><span class="t-meta">You · 1 Dec</span></div><div class="row" style="gap:0"><button type="button" class="btn t" aria-label="Edit Monthly budget for paid tasks">Edit</button></div></div></div></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Agent row</h2><span class="t-meta">who · what · because</span></div><div style="max-width:620px"><aside class="ctx" aria-label="Your agents"><div class="sec-h"><h2 class="t-title">Your agents</h2><button class="btn o" type="button" style="padding:0 12px">Pause all</button></div>
+<span class="t-meta">Mode: Plan for me. They ask before anything posts, books or spends. <a href="Settings.dc.html">Change</a></span>
+<div><div class="agrow"><span style="font-size:14px;font-weight:600">Reviews agent</span><span class="t-body">Drafted a reply to Sam</span><span class="t-meta">Sam left 4 stars this morning</span></div><div class="agrow"><span style="font-size:14px;font-weight:600">Poster</span><span class="t-body">Drafted Monday&#x27;s Google post</span><span class="t-meta">Because Monday posts get the most views</span></div></div><a href="Activity.dc.html" class="lnk">See everything they did</a><details class="fold"><summary>What your agents need · 1</summary><div class="gap"><span>Add brunch prices</span><button class="btn o" type="button" style="min-height:44px;padding:0 10px">Add</button></div><a href="Context.dc.html" class="lnk">Open what we know</a></details></aside></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Tiles</h2><span class="t-meta">number · label · measured or estimated</span></div><div style="max-width:620px"><div class="g3"><div class="tile2"><b>+18 a week</b><span class="t-body">Extra weekday morning covers</span><span class="t-meta">Estimated</span></div><div class="tile2"><b>4.4</b><span class="t-body">Google rating</span><span class="t-meta">Measured</span></div></div></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Question card</h2><span class="t-meta">1 question · 1 line · 1 main button</span></div><div style="max-width:620px"><section class="qcard" aria-label="Question"><b style="font-size:15px">Is @thecafe_wembley your Instagram?</b><span class="t-meta">We only read it if you say yes.</span><div class="row"><button class="btn" type="button">Yes, read it</button><button class="btn t" type="button">Skip</button></div></section></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Provider status chips</h2><span class="t-meta">provider app only</span></div><div style="max-width:620px"><div class="row"><span class="st">Offered</span><span class="st">Accepted</span><span class="st">Delivered</span><span class="st">Paid</span></div></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Switch</h2><span class="t-meta">role=switch · label · 48px row</span></div><div style="max-width:620px"><label style="display:flex;justify-content:space-between;align-items:center;min-height:48px" class="kcard"><span class="t-body">Daily digest at 8am</span><input type="checkbox" role="switch" checked aria-checked="true" style="width:40px;height:22px;accent-color:#333"></label></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Radio group</h2><span class="t-meta">fieldset · legend · recommended first</span></div><div style="max-width:620px"><fieldset class="kcard" style="margin:0"><legend class="t-title" style="font-size:15px">Pick one</legend><label class="radio" style="min-height:44px;align-items:center"><input type="radio" name="kx" checked><span class="t-body">Recommended option</span></label><label class="radio" style="min-height:44px;align-items:center"><input type="radio" name="kx"><span class="t-body">Other option</span></label></fieldset></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Dialog</h2><span class="t-meta">role=dialog · aria-modal · title · close · 1 main button</span></div><div style="max-width:620px"><div class="kcard" role="dialog" aria-modal="true" aria-labelledby="kdh"><div class="sec-h"><h3 id="kdh" class="t-title">Book the Brunch photo shoot?</h3><button type="button" class="btn t" aria-label="Close">✕</button></div><span class="t-meta">Card ••42 charged only after you OK the photos</span><div class="row" style="justify-content:flex-end"><button type="button" class="btn t">Go back</button><button type="button" class="btn">Book</button></div></div></div></section><section class="col" style="gap:10px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="t-title">Empty and error states</h2><span class="t-meta">what happened · what to do</span></div><div style="max-width:620px"><div class="kcard"><span class="t-title">Nothing needs you</span><span class="t-body">We'll tell you when a task needs a yes.</span><span role="alert" class="err">Card ••42 was declined. Nothing was charged.</span></div></div></section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic { renderVals(){ return {}; } }
+</script>
+</body>
+</html>

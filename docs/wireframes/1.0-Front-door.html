@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>1.0 Front door</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#262626;background:#fff}
+a{color:#404040}a:hover{color:#111}
+</style>
+</helmet>
+<div style="width:100%;min-height:5100px;box-sizing:border-box;background:#fff;display:flex;flex-direction:column">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 40px;border-bottom:1px solid #e0e0e0">
+    <div style="width:110px;height:32px;background:#d4d4d4;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">LOGO</div>
+    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:15px">
+      <button type="button" aria-expanded="false" style="border:0;background:none;font:inherit;color:#404040;min-height:44px">For businesses ▾</button>
+      <button type="button" aria-expanded="false" style="border:0;background:none;font:inherit;color:#404040;min-height:44px">Earn with Openapp ▾</button>
+      <button type="button" aria-expanded="false" style="border:0;background:none;font:inherit;color:#404040;min-height:44px">Playbooks ▾</button>
+      <a href="Pricing.dc.html">Pricing</a>
+      <a href="Signin.dc.html">Sign in</a>
+      <a href="#in" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #333;color:#262626;border-radius:8px;text-decoration:none;font-weight:600">Start free</a>
+    </nav>
+  </header>
+
+  <main style="width:100%;max-width:1000px;margin:0 auto;padding:64px 24px 72px;box-sizing:border-box;display:flex;flex-direction:column;gap:88px">
+
+    <section aria-label="Start" style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">
+        <h1 style="margin:0;font-size:48px;line-height:1.1;font-weight:700;color:#1a1a1a">More people finding you.<br>Your plan in a minute.</h1>
+        <p style="margin:0;font-size:19px;line-height:1.5;color:#525252;max-width:660px">Drop in whatever you're promoting. We find what worked for others like you, and connect every task to the people, tools and businesses that get it done. You just approve.</p>
+      </div>
+      <form style="display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;align-self:center">
+        <label for="in" style="font-size:14px;font-weight:600;color:#404040">What are you promoting?</label>
+        <div style="border:2px solid #737373;border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fafafa">
+          <input id="in" placeholder="Paste a link or @handle, type a line, or drop a file" style="flex:1 1 300px;min-height:44px;border:0;background:transparent;font:inherit;font-size:17px;outline:none">
+          <button type="button" aria-label="Attach an image, PDF or video" style="width:44px;height:44px;border:1px solid #a3a3a3;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#404040" stroke-width="2" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7L14 5.5a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 8.5"/></svg></button>
+          <button type="button" aria-label="Record a voice note" style="width:44px;height:44px;border:1px solid #a3a3a3;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#404040" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+          <a href="Reading.dc.html" style="display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:0 24px;border:0;border-radius:10px;background:#333;color:#fff;font:inherit;font-size:16px;font-weight:600">Start free</a>
+        </div>
+        <p style="margin:0;font-size:13px;color:#595959;text-align:center">No account needed · your plan in about a minute</p>
+      </form>
+    </section>
+
+    <section aria-label="Beta" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:-48px">
+      <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px">
+        <span style="align-self:flex-start;padding:4px 10px;border:1px solid #333;border-radius:999px;font-size:12px;font-weight:700">Open beta · London</span>
+        <span style="font-size:26px;font-weight:700">[N]</span>
+        <span style="font-size:13px;color:#525252">businesses tried Openapp this week</span>
+      </div>
+      <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;gap:14px;align-items:flex-start">
+        <div style="width:56px;height:56px;border-radius:50%;background:#e5e5e5;flex:none"></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:14px;line-height:1.5">"I'm building Openapp in the open with our first users. Tell me what works and what doesn't. I read every message."</span>
+          <span style="font-size:13px;color:#595959">Dinesh Potluru, founder · <a href="#">Message me</a></span>
+        </div>
+      </div>
+      <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:13px;font-weight:600">Shipped this week</span>
+        <span style="font-size:13px;color:#525252">· [Real update from the changelog]</span>
+        <span style="font-size:13px;color:#525252">· [Real update from the changelog]</span>
+        <a href="#" style="font-size:13px">See what's new</a>
+      </div>
+    </section>
+
+    
+
+    <section aria-label="How it works" style="display:flex;flex-direction:column;gap:22px">
+      <h2 style="margin:0;font-size:30px">See how others like you grew</h2>
+      <div role="tablist" aria-label="Examples" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+          <button type="button" role="tab" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+        <li style="border:1px solid #d4d4d4;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#595959">1</span><span style="font-size:15px;font-weight:600">Read</span><span style="font-size:13px;color:#525252">Drop in a link, a photo or one line. We read it.</span></li>
+        <li style="border:1px solid #d4d4d4;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#595959">2</span><span style="font-size:15px;font-weight:600">Goal</span><span style="font-size:13px;color:#525252">We suggest 3, the best one first.</span></li>
+        <li style="border:1px solid #d4d4d4;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#595959">3</span><span style="font-size:15px;font-weight:600">Playbooks</span><span style="font-size:13px;color:#525252">What worked for others like you. Free tasks first.</span></li>
+        <li style="border:1px solid #d4d4d4;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#595959">4</span><span style="font-size:15px;font-weight:600">Save</span><span style="font-size:13px;color:#525252">Nothing posts or spends without your yes.</span></li>
+      </ol>
+      <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start">
+        <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:12px;font-weight:700;color:#595959">YOU SAY</div>
+          <div style="padding:12px;border:1px dashed #a3a3a3;border-radius:10px;font-size:14px;line-height:1.4">{{ ex.input }}</div>
+        </div>
+        <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:12px;font-weight:700;color:#595959">WHAT WORKED FOR OTHERS LIKE YOU</div>
+          <sc-for list="{{ ex.plays }}" as="pl" hint-placeholder-count="3">
+            <div style="{{ pl.style }}"><span style="font-size:14px;font-weight:600;line-height:1.3">{{ pl.name }}</span><span style="font-size:12px;color:#595959">{{ pl.cost }}</span></div>
+          </sc-for>
+        </div>
+        <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:12px;font-weight:700;color:#595959">HOW YOU'D RUN IT</div>
+          <div style="font-size:16px;font-weight:600">{{ ex.open }}</div>
+          <sc-for list="{{ ex.steps }}" as="st" hint-placeholder-count="4">
+            <div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:0 0 84px;text-align:center;padding:3px 0;border:1px solid #a3a3a3;border-radius:999px;font-size:12px;font-weight:600">{{ st.who }}</span><span style="font-size:14px;line-height:1.4">{{ st.what }}</span></div>
+          </sc-for>
+          <span aria-hidden="true" style="align-self:flex-start;min-height:44px;padding:0 14px;border:1px dashed #a3a3a3;border-radius:10px;color:#737373;font-size:13px;display:flex;align-items:center">Example · you approve each task</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="People and businesses" style="display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:30px">Real people do the work</h2>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#525252;max-width:700px">Not bots. Not fake accounts. Verified people and local businesses, working under their own names and paid fairly.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="padding:8px 14px;border:1px solid #c4c4c4;border-radius:999px;font-size:13px">Creators</span>
+        <span style="padding:8px 14px;border:1px solid #c4c4c4;border-radius:999px;font-size:13px">Your own fans</span>
+        <span style="padding:8px 14px;border:1px solid #c4c4c4;border-radius:999px;font-size:13px">Content makers</span>
+        <span style="padding:8px 14px;border:1px solid #c4c4c4;border-radius:999px;font-size:13px">Testers</span>
+        <span style="padding:8px 14px;border:1px solid #c4c4c4;border-radius:999px;font-size:13px">Freelancers</span>
+        <span style="padding:8px 14px;border:1px solid #c4c4c4;border-radius:999px;font-size:13px">Local businesses</span>
+      </div>
+      <div style="border:1px solid #d4d4d4;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:16px;font-weight:600">{{ ex.peopleTitle }}</div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <sc-for list="{{ ex.people }}" as="pp" hint-placeholder-count="4">
+            <div style="display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #e0e0e0;border-radius:10px"><div style="width:40px;height:40px;border-radius:50%;background:#e5e5e5;flex:none"></div><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">{{ pp.a }}</span><span style="font-size:13px;color:#525252">{{ pp.b }}</span></div></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#525252">
+        <span>✓ Everyone ID-verified</span><span>✓ Paid posts always say Ad</span><span>✓ Your card is charged only after you OK the work</span>
+      </div>
+    </section>
+
+    <section aria-label="Agents" style="display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:30px">A new agent team for every goal.</h2>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#525252;max-width:700px">AI agents built around your goal. They check in every day, and nothing that spends money or goes public happens without your yes.</p>
+      <div style="border:1px solid #d4d4d4;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between"><span style="font-size:16px;font-weight:600">{{ ex.teamTitle }}</span></div>
+        <sc-for list="{{ ex.team }}" as="ag" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:200px minmax(0,1fr) 160px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #e5e5e5"><span style="font-size:14px;font-weight:600">{{ ag.a }}</span><span style="font-size:14px;color:#525252">{{ ag.b }}</span><span style="font-size:12px;color:#595959">You decide: {{ ag.c }}</span></div>
+        </sc-for>
+      </div>
+    <p style="margin:0;font-size:15px;color:#404040">Works with the tools you already use: Google, Instagram, Square and [N]+ more. Ask from Claude or ChatGPT.</p></section>
+
+    <section aria-label="Proof" style="display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:30px">It already worked for them.</h2>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#525252;max-width:700px">Every playbook starts from a real story you can check.</p>
+      <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:stretch">
+        <article style="border:1px solid #d4d4d4;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px">
+          <div style="aspect-ratio:16/9;background:#e5e5e5;border-radius:8px"></div>
+                    <span style="font-size:17px;font-weight:600">{{ ex.storyTitle }}</span>
+          <span style="font-size:14px;color:#525252">{{ ex.storyBody }}</span>
+          <span style="font-size:12px;color:#595959">{{ ex.storySource }} · <a href="#">Source</a></span>
+        </article>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="border:1px solid #d4d4d4;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:32px;font-weight:700">[N]</span><span style="font-size:14px;color:#525252">public stories read</span></div>
+          <div style="border:1px solid #d4d4d4;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:32px;font-weight:700">[N]</span><span style="font-size:14px;color:#525252">made the cut</span></div>
+          <span style="font-size:12px;color:#595959">Public stories, not Openapp results.</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Always watching" style="display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0;font-size:30px">It keeps working after you hit go.</h2>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#525252;max-width:700px">Your agents spot what's winning and bring you the next move.</p>
+      <div style="border:1px solid #d4d4d4;border-radius:12px;padding:4px 18px">
+        <div style="font-size:14px;font-weight:600;padding:14px 0 6px">{{ ex.weekTitle }}</div>
+        <sc-for list="{{ ex.week }}" as="w" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid #e5e5e5"><span style="font-size:13px;font-weight:600;color:#595959">{{ w.day }}</span><div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:15px;line-height:1.45">{{ w.msg }}</span><div style="display:flex;gap:8px;flex-wrap:wrap"><span aria-hidden="true" style="min-height:44px;padding:0 14px;border:0;border-radius:8px;background:#e5e5e5;color:#525252;font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center">{{ w.yes }}</span><span aria-hidden="true" style="min-height:44px;padding:0 14px;border:1px dashed #a3a3a3;border-radius:8px;background:#fff;font-size:13px;color:#737373;display:inline-flex;align-items:center">{{ w.no }}</span></div></div></div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="Pricing" style="display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:30px">Start free. Pay as you grow.</h2>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#525252;max-width:700px">Every plan comes with monthly credits for your agents. Paid tasks cost what the people charge, plus 10%. Set a monthly cap, cancel anytime.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+        <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600">Free</span><span style="font-size:24px;font-weight:700">£0</span><span style="font-size:13px;color:#525252">50 credits a month</span></div>
+        <div style="border:2px solid #333;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600">Grow</span><span style="font-size:24px;font-weight:700">£29<span style="font-size:14px;font-weight:400">/mo incl. VAT</span></span><span style="font-size:13px;color:#525252">600 credits a month</span></div>
+        <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600">Pro</span><span style="font-size:24px;font-weight:700">£79<span style="font-size:14px;font-weight:400">/mo incl. VAT</span></span><span style="font-size:13px;color:#525252">2,000 credits a month</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border:1px solid #d4d4d4;border-radius:12px">
+        <span style="font-size:15px">{{ ex.firstPaid }}</span>
+        <a href="Pricing.dc.html" style="font-size:14px;font-weight:600">See pricing</a>
+      </div>
+    <p style="margin:0;font-size:14px;color:#404040">Seeing your plan is free, with no account. After you save, the Free plan gives your agents 50 credits a month. Paid tasks show one all-in price before you say yes.</p></section>
+
+    <section aria-label="Start now" style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;padding:40px 32px;border:1px solid #d4d4d4;border-radius:14px;background:#fafafa">
+      <h2 style="margin:0;font-size:32px">{{ ex.ctaTitle }}</h2>
+      <p style="margin:0;font-size:16px;color:#525252">No account needed to see your plan.</p>
+      <div style="width:100%;max-width:640px;border:2px solid #737373;border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff">
+        <input aria-label="What are you promoting?" placeholder="What are you promoting?" style="flex:1 1 240px;min-height:44px;border:0;background:transparent;font:inherit;font-size:16px;outline:none">
+        <a href="Reading.dc.html" style="display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:#333;color:#fff;font:inherit;font-size:15px;font-weight:600">Start free</a>
+      </div>
+      <a href="ProJobs.dc.html" style="font-size:14px">Good at something? Join as a creator or business</a>
+    </section>
+  </main>
+
+  <footer style="margin-top:auto;padding:20px 40px;border-top:1px solid #e0e0e0;display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:#595959">
+    <span>Openapp</span><a href="#">For creators</a><a href="#">Trust</a><a href="#">Privacy</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":5100}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { tab: 0 }; }
+renderVals() {
+const P = (a,b)=>({a,b});
+const EX = [
+ { label: 'I run a café', input: '"My café is empty on weekday mornings" + thecafe.co.uk', sel: 1,
+   plays: [['Add your menu and hours to Google','Free fix'],['Google profile and review drive','£220 all in'],['Local food creator honest review','£800 all in']],
+   open: 'Google profile and review drive',
+   steps: [['You','Fill every Google profile field - the profile tool does it in seconds'],['Tool','A review card with a QR code for the till, tracking built in'],['Business','A local printer delivers 20 table cards'],['A person','10 real customers give private feedback; 3 take fresh photos']],
+   peopleTitle: 'Who would work on your café', people: [P('10 regulars','Give honest, private feedback'),P('3 local photographers','Fresh photos of your best dishes'),P('A printer near you','20 table cards with your QR code'),P('6 food creators','Followers within 2 miles, when you are ready')],
+   teamTitle: 'Your team for busier weekday mornings', team: [['Reviews agent','Drafts a warm reply to every new review','post or edit'],['Local scout','Watches openings and events on your street','which ones to use'],['Creator matcher','Finds food creators whose followers live nearby','who to invite'],['Checker','Checks every post for the Ad label and your facts','approve or change']],
+   ask: 'How did my café do this week?', answer: '[N] new reviews, [N] calls from Google, [N] codes used at the till. Next task ready: 3 creator visits, £240.',
+   toolsTitle: 'What your café connects', tools: [P('Google Business Profile','Reviews, calls, directions'),P('Square','Sales at the till'),P('Instagram','Posts and messages')],
+   storyTitle: 'A tea barge in Reading', storyBody: 'Filled every Google profile field and asked every customer for a review. 107 reviews at 4.6.', storySource: 'Google case study',
+   weekTitle: 'A week for your café', week: [{day:'Mon, 7:02am',msg:'A new Google review came in. A thank-you reply is drafted.',yes:'Post reply',no:'Edit'},{day:'Wed, 1:15pm',msg:'Your brunch photo is getting 3 times the views. Use it on Google too?',yes:'Use it',no:'Not now'},{day:'Thu, 6:40pm',msg:'A street market opens on your road this Saturday. There is a playbook for that.',yes:'See playbook',no:'Not this week'},{day:'Fri, 9:00am',msg:'Your week: 3 things worked, 1 to stop. Next move is ready.',yes:'Open report',no:'Later'}],
+   priceTitle: 'Google profile and review drive, for your café', price: [P('10 private feedback visits × £8','£80'),P('3 photo sets × £40','£120'),P('Openapp fee 10%','£20')],
+   ctaTitle: 'Fill your weekday mornings.', firstPaid: 'Your first paid playbook: Google profile and review drive, £220 all in' },
+ { label: "I'm launching an app", input: '"We launch on Product Hunt next month" + our App Store link', sel: 1,
+   plays: [['Invite your most active users to review the app','Free fix'],['Product Hunt launch','£700-1,500'],['Referral waitlist launch','£400-1,200']],
+   open: 'Product Hunt launch',
+   steps: [['A person','10 testers record themselves trying the app'],['You','Fix what they got stuck on before launch day'],['Tool','A waitlist page with referral links'],['A person','A freelancer makes the demo video; 5 creators post honest reviews']],
+   peopleTitle: 'Who would work on your launch', people: [P('10 testers','Try the app on camera and say where they get stuck'),P('A video freelancer','Makes your launch demo'),P('5 tech creators','Honest reviews on LinkedIn'),P('Your early users','Invite friends with a referral link')],
+   teamTitle: 'Your team for launch day', team: [['Launch planner','Counts down to launch and keeps every task on time','the launch date'],['Tester lead','Books testers and sums up where they got stuck','what to fix'],['Waitlist watcher','Tracks sign-ups and referrals every hour','rewards for referrers'],['Checker','Checks every review for the Ad label','approve or change']],
+   ask: 'How is the launch prep going?', answer: '[N] of 10 testers done, most stuck at sign-up. Demo video draft ready. [N] on the waitlist.',
+   toolsTitle: 'What your app connects', tools: [P('GA4','Sign-ups and where they came from'),P('Stripe','Paid plans started'),P('Slack','Updates where your team already talks')],
+   storyTitle: '[A real launch story]', storyBody: '[What they did and the result, quoted exactly.]', storySource: '[Source type]',
+   weekTitle: 'Launch week', week: [{day:'Mon, 9:10am',msg:'7 of 10 testers finished. Most got stuck at sign-up. Clips are ready.',yes:'Watch clips',no:'Later'},{day:'Tue, 4:30pm',msg:'Your demo video draft is ready.',yes:'Review',no:'Later'},{day:'Thu, 8:00am',msg:'Launch day. 5 reviews go live at 9am.',yes:'Go live',no:'Delay a day'},{day:'Fri, 9:00am',msg:'Your launch: what worked, what to try next.',yes:'Open report',no:'Later'}],
+   priceTitle: 'Product Hunt launch, for your app', price: [P('10 tester recordings × £20','£200'),P('Demo video, 1 freelancer','£450'),P('5 creator reviews × £100','£500'),P('Openapp 10%','£115')],
+   ctaTitle: 'Make launch day count.', firstPaid: 'Your first paid playbook: Product Hunt launch, £1,265 all in' },
+ { label: 'I wrote a book', input: '"My first novel is out in March" + a photo of the cover', sel: 1,
+   plays: [['Start a launch-team mailing list','Free fix'],['BookTok reader seeding','About £700'],['Gifted micro-creator seeding','About £1,200']],
+   open: 'BookTok reader seeding',
+   steps: [['You','Send copies to 20-30 readers in your genre'],['Tool','Links and codes so readers can earn commission'],['A person','8 readers film honest TikTok reviews'],['Tool','A launch-team page to gather early fans']],
+   peopleTitle: 'Who would work on your book', people: [P('25 readers in your genre','Read early and share honestly'),P('8 BookTok creators','Film honest reviews'),P('A cover designer','Social graphics for launch week'),P('Your first fans','Join the launch team')],
+   teamTitle: 'Your team for launch month', team: [['Reader finder','Finds readers who love your genre','who gets a copy'],['Link keeper','Makes buy links and codes for each reader','the offer'],['Trend watcher','Spots which reviews are taking off','what to boost'],['Checker','Checks every review for the Ad label','approve or change']],
+   ask: 'How is the book launch going?', answer: '[N] readers finished, [N] reviews live, [N] sales through reader links.',
+   toolsTitle: 'What your book connects', tools: [P('TikTok','Reviews and views'),P('Instagram','Posts and stories'),P('Google Calendar','Launch dates and events')],
+   storyTitle: '[A real book launch story]', storyBody: '[What they did and the result, quoted exactly.]', storySource: '[Source type]',
+   weekTitle: 'A week of your launch', week: [{day:'Mon, 8:30am',msg:'12 readers have finished your book.',yes:'See reactions',no:'Later'},{day:'Wed, 7:10pm',msg:"One reader's video is taking off. Send her a signed copy?",yes:'Send it',no:'Not now'},{day:'Thu, 1:00pm',msg:'Buy-link clicks are up. Add 3 more readers?',yes:'Add readers',no:'Keep as is'},{day:'Fri, 9:00am',msg:'Your week: what worked, what to try next.',yes:'Open report',no:'Later'}],
+   priceTitle: 'BookTok reader seeding, for your book', price: [P('8 TikTok reader videos × £35','£280'),P('5 Instagram posts × £30','£150'),P('3 YouTube reviews × £60','£180'),P('Openapp 10%','£61')],
+   ctaTitle: 'Get your book into the right hands.', firstPaid: 'Your first paid playbook: BookTok reader seeding, £671 all in' },
+ { label: "We're a charity", input: '"We need more donors for our winter appeal" + our donate page', sel: 1,
+   plays: [['Pitch a human story to local press','Free fix'],['Peer challenge for a charity appeal','About £700'],['Event ambassador and referral programme','About £900']],
+   open: 'Peer challenge for a charity appeal',
+   steps: [['You','Design one action anyone can do in a minute, plus nominate 3 friends'],['You','A short donate link and text-to-donate code in every post'],['A person','Staff and volunteers start the chain on day one'],['A person','8 creators seed it with labelled posts']],
+   peopleTitle: 'Who would work on your appeal', people: [P('Your volunteers','Start the chain on day one'),P('8 local creators','Seed the challenge'),P('A local running club','Join as a team'),P('A video editor','Cut your appeal film')],
+   teamTitle: 'Your team for the winter appeal', team: [['Chain tracker','Follows the challenge as it spreads','who to thank'],['Press finder','Finds reporters who cover your cause','which story to pitch'],['Total keeper','Posts the running total at the right moments','when to post'],['Checker','Checks every post for the Ad label','approve or change']],
+   ask: 'How is the winter appeal going?', answer: '[N] people took part, £[N] raised, [N] new donors this week.',
+   toolsTitle: 'What your charity connects', tools: [P('Stripe','Donations'),P('Instagram','Challenge posts'),P('Slack','Updates for your team')],
+   storyTitle: '[A real appeal story]', storyBody: '[What they did and the result, quoted exactly.]', storySource: '[Source type]',
+   weekTitle: 'A week of your appeal', week: [{day:'Mon, 9:00am',msg:'The chain reached 40 people over the weekend.',yes:'Thank them',no:'Later'},{day:'Wed, 11:20am',msg:'A local paper wants your story. A draft is ready.',yes:'Review draft',no:'Not now'},{day:'Thu, 5:00pm',msg:'Donations dip on Thursdays. Post the running total?',yes:'Post it',no:'Skip'},{day:'Fri, 9:00am',msg:'Your week: what worked, what to try next.',yes:'Open report',no:'Later'}],
+   priceTitle: 'Peer challenge, for your appeal', price: [P('14 creator posts × £30','£420'),P('15 supporter posts × £10','£150'),P('Openapp 10%','£57')],
+   ctaTitle: 'Reach more donors this winter.', firstPaid: 'Your first paid playbook: Peer challenge, £627 all in' },
+ { label: "I'm job hunting", input: '"I want a product role in London" + my LinkedIn', sel: 1,
+   plays: [['Refresh your headline and Open to Work','Free fix'],['Hire-me post amplification','About £300'],['Portfolio case-study page','Free fix']],
+   open: 'Hire-me post amplification',
+   steps: [['You','Write one honest post: what you do, proof, the role you want'],['A person','3 people give private feedback on the post'],['A person','5 former colleagues share it in their own words'],['A person','4 LinkedIn creators in your field share it']],
+   peopleTitle: 'Who would work on your job hunt', people: [P('3 reviewers','Private feedback on your post'),P('5 former colleagues','Share it in their own words'),P('4 product creators','Share it with their followers'),P('A CV designer','A clean one-page CV')],
+   teamTitle: 'Your team for the next role', team: [['Post coach','Helps you write one clear, honest post','the final words'],['Network finder','Finds people who can vouch for you','who to ask'],['Reach watcher','Tracks who sees it and who reaches out','who to reply to'],['Checker','Checks every paid share says Ad','approve or change']],
+   ask: 'Did my post reach any hiring managers?', answer: '[N] people saw it, [N] in product roles, [N] recruiters viewed your profile.',
+   toolsTitle: 'What your job hunt connects', tools: [P('LinkedIn','Posts, views, messages'),P('Google Calendar','Interviews'),P('Claude','Ask how it is going')],
+   storyTitle: '[A real job hunt story]', storyBody: '[What they did and the result, quoted exactly.]', storySource: '[Source type]',
+   weekTitle: 'A week of your job hunt', week: [{day:'Mon, 8:00am',msg:'Your post draft is ready. 3 people left feedback.',yes:'Review',no:'Later'},{day:'Tue, 9:00am',msg:'Your post is live. 5 former colleagues are sharing it.',yes:'See shares',no:'Later'},{day:'Thu, 3:40pm',msg:'A recruiter at a London startup viewed your profile.',yes:'See profile',no:'Later'},{day:'Fri, 9:00am',msg:'Your week: who saw it, who to follow up.',yes:'Open report',no:'Later'}],
+   priceTitle: 'Hire-me post amplification, for you', price: [P('5 colleague shares × £25','£125'),P('4 creator shares + 6 feedback tasks','£170'),P('Openapp 10%','£29.50')],
+   ctaTitle: 'Get seen by the right people.', firstPaid: 'Your first paid playbook: Hire-me post amplification, £324.50 all in' }
+];
+const i = this.state.tab, e = EX[i];
+const on = 'min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#333;color:#fff;font:inherit;font-size:14px;font-weight:600';
+const off = 'min-height:44px;padding:0 18px;border:1px solid #a3a3a3;border-radius:999px;background:#fff;color:#262626;font:inherit;font-size:14px';
+return {
+ tabs: EX.map((x,k)=>({ label: x.label, style: k===i?on:off, pick: ()=>this.setState({ tab: k }) })),
+ ex: Object.assign({}, e, {
+   plays: e.plays.map((p,k)=>({ name: p[0], cost: p[1], style: 'display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:8px;border:'+(k===e.sel?'2px solid #333':'1px solid #d4d4d4') })),
+   steps: e.steps.map(x=>({ who: x[0], what: x[1] })),
+   team: e.team.map(x=>({ a: x[0], b: x[1], c: x[2] }))
+ })
+};
+}
+}
+</script>
+</body>
+</html>

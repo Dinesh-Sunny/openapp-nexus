@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3.2 Your playbooks - mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#404040}a:hover{color:#111}
+.app{width:1440px;display:flex;font-family:Inter,system-ui,sans-serif;color:#262626;background:#f7f7f7}
+.nav{width:232px;flex:none;background:#fff;border-right:1px solid #e0e0e0;padding:18px 14px;display:flex;flex-direction:column;gap:14px}
+.logo{width:96px;height:26px;background:#d4d4d4;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.space{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 10px;border:1px solid #d4d4d4;border-radius:10px;background:#fff;font:inherit;text-align:left;width:100%}
+.space i{width:30px;height:30px;border-radius:7px;background:#e5e5e5;flex:none}
+.grp{display:flex;flex-direction:column;gap:2px}
+.gh{font-size:11px;font-weight:700;letter-spacing:.06em;color:#737373;padding:6px 10px 4px}
+.nl{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:14px;color:#404040}
+.nl.on{background:#ececec;font-weight:600;color:#111}
+.badge{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:#e5e5e5;color:#262626}
+.box{border:1px solid #e0e0e0;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.bar{height:8px;border-radius:999px;background:#e5e5e5;overflow:hidden}.bar>div{height:100%;background:#404040;border-radius:999px}
+.mainwrap{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:68px;display:flex;align-items:center;gap:14px;padding:0 24px;background:#fff;border-bottom:1px solid #e0e0e0}
+.crumb{font-size:13px;color:#595959;white-space:nowrap}.crumb b{color:#262626}
+.ask{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid #a3a3a3;border-radius:10px;color:#737373;font-size:14px;margin-left:auto}
+.ib{width:42px;height:42px;border:1px solid #d4d4d4;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center}
+.av{width:38px;height:38px;border-radius:50%;background:#d4d4d4}
+.body{flex:1;display:flex;min-height:0}
+.main{flex:1;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:22px}
+.ctx{width:300px;flex:none;background:#fff;border-left:1px solid #e0e0e0;padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:26px;line-height:1.2}h2{margin:0;font-size:17px}h3{margin:0;font-size:15px}
+.sub{font-size:14px;color:#525252}
+.small{font-size:12px;color:#595959}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sh a{font-size:13px}
+.card{background:#fff;border:1px solid #d4d4d4;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card.strong{border:2px solid #333}
+.card.dim{background:#fafafa;border-style:dashed}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border:1px solid #c4c4c4;border-radius:999px;background:#fff;white-space:nowrap;color:#404040}
+.chip.s{background:#ececec;border-color:#ececec;font-weight:600;color:#262626}
+.chip.p{background:#333;border-color:#333;color:#fff;font-weight:700}
+.chip.k{border-style:dashed}
+.chip.w{background:#262626;border-color:#262626;color:#fff;font-weight:600}
+.btn{min-height:40px;padding:0 16px;border:0;border-radius:9px;background:#333;color:#fff;font:inherit;font-size:13px;font-weight:600;white-space:nowrap}
+.btn.o{background:#fff;color:#262626;border:1px solid #a3a3a3;font-weight:500}
+.btn.t{background:transparent;color:#404040;border:0;font-weight:500;padding:0 8px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ln{border-top:1px solid #eee;padding-top:10px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #e0e0e0}
+.tab{padding:10px 14px;font-size:14px;border-bottom:2px solid transparent;color:#525252;display:flex;gap:6px;align-items:center}
+.tab.on{border-bottom-color:#262626;color:#111;font-weight:600}
+.seg{display:inline-flex;border:1px solid #c4c4c4;border-radius:9px;overflow:hidden}
+.seg span{padding:7px 12px;font-size:13px;border-right:1px solid #c4c4c4;background:#fff}.seg span:last-child{border-right:0}
+.seg span.on{background:#333;color:#fff;font-weight:600}
+.seg a{border-right:1px solid #c4c4c4}.seg a:last-child{border-right:0}.seg a span{border-right:0}
+.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#fff;border:1px solid #e0e0e0;border-radius:10px}
+.fbar .chip{padding:5px 10px}
+.srch{flex:1;min-width:180px;min-height:34px;border:1px solid #d4d4d4;border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:13px;color:#737373}
+.cr{display:flex;flex-direction:column;gap:3px;padding:9px 0;border-top:1px solid #eee}
+.cr .l{font-size:12px;color:#595959}.cr .v{font-size:14px;font-weight:600}
+.src{font-size:11px;color:#595959}
+.gap{border:1px dashed #a3a3a3;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.step{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #eee}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid #333;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#fff}
+.dot.d{background:#333;color:#fff}
+.dot.b{border-style:dashed;border-color:#a3a3a3;color:#737373}
+.img{background:#e5e5e5;border-radius:8px}
+.tile{padding:12px;border:1px solid #e0e0e0;border-radius:10px;display:flex;flex-direction:column;gap:2px;background:#fff}
+.tile b{font-size:24px}
+.col{display:flex;flex-direction:column;gap:12px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+a.card,a.chip,a.ask,a.ib{text-decoration:none;color:inherit}
+.modal{font-family:Inter,system-ui,sans-serif;color:#262626;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:28px;display:flex;flex-direction:column;gap:16px}
+.fld{display:flex;flex-direction:column;gap:6px}.fld>span{font-size:13px;font-weight:600}
+.inp{min-height:44px;border:1px solid #a3a3a3;border-radius:9px;padding:0 12px;font:inherit;font-size:14px;display:flex;align-items:center;color:#404040;background:#fff}
+.tog{width:40px;height:22px;border-radius:999px;background:#333;position:relative;flex:none}.tog::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tog.off{background:#c4c4c4}.tog.off::after{right:auto;left:3px}
+a.card:hover{border-color:#737373}
+.crumb a{color:#595959;text-decoration:none}
+.btn{min-height:44px}
+.btn.sm{min-height:44px;padding:0 14px}
+a.lnk{display:inline-flex;align-items:center;min-height:44px}
+.radio{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.radio input{width:22px;height:22px;margin:2px 0 0;accent-color:#333;flex:none}
+.youok{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border-radius:999px;background:#262626;color:#fff;font-weight:600}
+.src2{font-size:11px;color:#595959}
+.trust{font-size:13px;color:#404040}
+.total{font-size:15px;font-weight:700}
+.field{min-height:48px;border:1px solid #a3a3a3;border-radius:9px;padding:0 12px;font:inherit;font-size:15px;width:100%;box-sizing:border-box;background:#fff}
+.field.strong{border:2px solid #333}
+.err{font-size:14px;color:#262626;font-weight:600}
+details>summary{cursor:pointer}
+.cta .btn{width:100%;min-height:48px;font-size:15px}.btn.sm{flex:1}
+.t-title{font-size:17px;font-weight:600;margin:0;line-height:1.3}
+.t-val{font-size:15px;font-weight:700}
+.t-body{font-size:14px;color:#404040}
+.t-meta{font-size:12px;color:#595959}
+.badge-start{display:inline-flex;align-self:flex-start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#262626;color:#fff}
+.badge-rec{display:inline-flex;align-self:flex-start;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1.5px solid #262626;color:#262626}
+.tchip{display:inline-flex;align-items:center;align-self:flex-start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;background:#ececec;color:#262626}
+.okicon{display:inline-flex;width:22px;height:22px;border:1.5px solid #262626;border-radius:6px;align-items:center;justify-content:center;font-size:12px;flex:none}
+.srow{display:flex;align-items:center;gap:12px;min-height:44px;font-size:14px}
+.srow .d{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.srow .d.done{background:#333;color:#fff}
+.srow .d.spin{border:2px solid #d4d4d4;border-top-color:#333}
+.srow.now{font-weight:600}
+.qcard{border:1.5px solid #262626;border-radius:12px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:10px}
+.kcard{border:1px solid #e0e0e0;border-radius:12px;background:#fff;padding:18px;display:flex;flex-direction:column;gap:10px}
+.kcard.sel{border:2px solid #333}
+.frow{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #eee}
+.frow:first-of-type{border-top:0}
+:focus-visible{outline:3px solid #262626;outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.info{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:13px;color:#404040;text-decoration:none}
+details.fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:14px;font-weight:600;cursor:pointer;border-top:1px solid #eee}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"▸";font-size:12px}
+details.fold[open]>summary::after{content:"▾"}
+.prow{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;border-top:1px solid #f0f0f0}
+.prow .n{width:22px;height:22px;border:1.5px solid #a3a3a3;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+</style></helmet>
+<div style="width:390px;min-height:1300px;font-family:Inter,system-ui,sans-serif;color:#262626;background:#f7f7f7;display:flex;flex-direction:column;position:relative">
+<header style="height:56px;background:#fff;border-bottom:1px solid #e0e0e0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px"><span class="logo" style="width:72px;height:24px">LOGO</span><span class="small" style="flex:1;text-align:center" aria-hidden="true">Step 3 of 4 · Playbooks</span><ol aria-label="Step 3 of 4" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"><li>Read</li><li>Goal</li><li aria-current="step">Playbooks</li><li>Save</li></ol><a href="Signin.dc.html" class="lnk" style="font-size:13px">Sign in</a></header>
+<main style="flex:1;padding:20px 16px 150px;display:flex;flex-direction:column;gap:16px"><h1 style="font-size:26px">3 ways to fill weekday mornings</h1><span class="t-body">All 3 are in your plan.</span><article class="kcard" style="gap:8px"><span class="badge-start">Start here</span><h2 class="t-title">Fix your Google listing</h2><div class="row" style="justify-content:space-between"><span class="t-val">Free · photos +£132 optional</span><span class="tchip">~14 days</span></div><span class="t-body">No photos of your mornings yet <a href="#" class="info" aria-label="How we know: No photos of your mornings yet">ⓘ</a></span>
+<details class="fold" ><summary>4 tasks · 3 need your OK</summary><ol style="list-style:none;margin:0;padding:0"><li class="prow"><span class="n">1</span><span style="flex:1">You confirm your hours</span><span style="width:22px;flex:none"></span></li><li class="prow"><span class="n">2</span><span style="flex:1">We draft listing updates</span><span class="okicon" role="img" aria-label="Needs your OK" title="Needs your OK">✓</span></li><li class="prow"><span class="n">3</span><span style="flex:1">Brunch photo shoot (optional)</span><span class="t-val" style="font-size:14px">£132</span><span class="okicon" role="img" aria-label="Needs your OK" title="Needs your OK">✓</span></li><li class="prow"><span class="n">4</span><span style="flex:1">We draft a post every Monday</span><span class="okicon" role="img" aria-label="Needs your OK" title="Needs your OK">✓</span></li></ol></details>
+<details class="fold"><summary>Cost details</summary><div style="padding-bottom:6px"><div class="row" style="justify-content:space-between;min-height:32px;font-size:14px"><span>Listing updates and weekly posts</span><span>Free</span></div><div class="row" style="justify-content:space-between;min-height:32px;font-size:14px"><span>Photo shoot (optional)</span><span>£120</span></div><div class="row" style="justify-content:space-between;min-height:32px;font-size:14px"><span>Openapp fee</span><span>£12</span></div><div class="row" style="justify-content:space-between;min-height:32px;font-size:14px;font-weight:700"><span>With photos, all in</span><span>£132</span></div></div></details></article><article class="kcard" style="gap:8px"><h2 class="t-title">Review cards on every table</h2><div class="row" style="justify-content:space-between"><span class="t-val">£44 all in</span><span class="tchip">~14 days</span></div><span class="t-body">Most visitors never leave a review <a href="#" class="info" aria-label="How we know: Most visitors never leave a review">ⓘ</a></span>
+<details class="fold" ><summary>3 tasks · 2 need your OK</summary><ol style="list-style:none;margin:0;padding:0"><li class="prow"><span class="n">1</span><span style="flex:1">We design the card in your colours</span><span style="width:22px;flex:none"></span></li><li class="prow"><span class="n">2</span><span style="flex:1">A printer delivers 10 stands</span><span class="t-val" style="font-size:14px">£44</span><span class="okicon" role="img" aria-label="Needs your OK" title="Needs your OK">✓</span></li><li class="prow"><span class="n">3</span><span style="flex:1">We draft a reply to every review</span><span class="okicon" role="img" aria-label="Needs your OK" title="Needs your OK">✓</span></li></ol></details>
+<details class="fold"><summary>Cost details</summary><div style="padding-bottom:6px"><div class="row" style="justify-content:space-between;min-height:32px;font-size:14px"><span>10 table stands</span><span>£40</span></div><div class="row" style="justify-content:space-between;min-height:32px;font-size:14px"><span>Openapp fee</span><span>£4</span></div><div class="row" style="justify-content:space-between;min-height:32px;font-size:14px;font-weight:700"><span>All in</span><span>£44</span></div></div></details></article><article class="kcard" style="gap:8px"><h2 class="t-title">Commuter stamp card</h2><div class="row" style="justify-content:space-between"><span class="t-val">£27.50 all in</span><span class="tchip">~21 days</span></div><span class="t-body">3 new offices within 500 m <a href="#" class="info" aria-label="How we know: 3 new offices within 500 m">ⓘ</a></span>
+<details class="fold" ><summary>3 tasks · 1 needs your OK</summary><ol style="list-style:none;margin:0;padding:0"><li class="prow"><span class="n">1</span><span style="flex:1">We design the card</span><span style="width:22px;flex:none"></span></li><li class="prow"><span class="n">2</span><span style="flex:1">A printer delivers 500 cards</span><span class="t-val" style="font-size:14px">£27.50</span><span class="okicon" role="img" aria-label="Needs your OK" title="Needs your OK">✓</span></li><li class="prow"><span class="n">3</span><span style="flex:1">We track stamps each week</span><span style="width:22px;flex:none"></span></li></ol></details>
+<details class="fold"><summary>Cost details</summary><div style="padding-bottom:6px"><div class="row" style="justify-content:space-between;min-height:32px;font-size:14px"><span>500 paper cards</span><span>£25</span></div><div class="row" style="justify-content:space-between;min-height:32px;font-size:14px"><span>Openapp fee</span><span>£2.50</span></div><div class="row" style="justify-content:space-between;min-height:32px;font-size:14px;font-weight:700"><span>All in</span><span>£27.50</span></div></div></details></article></main>
+<div class="cta" style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 24px;background:#fff;border-top:1px solid #e0e0e0;display:flex;flex-direction:column;gap:6px"><a class="btn " href="MSignup.dc.html">Save plan</a><span class="t-meta" style="text-align:center">£71.50 all in, or £203.50 with photos · No card needed</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic { renderVals(){ return {}; } }
+</script>
+</body>
+</html>

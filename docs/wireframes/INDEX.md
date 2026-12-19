@@ -1,0 +1,70 @@
+# Openapp wireframes (V1 boards, exported 19 Dec 2026)
+Source: claude.ai/artifact/2G4yNmZiq9yh4u51PqRs8R. Reference for layout, content and flow only; visual style comes from DESIGN.md tokens.
+
+- 1.0 Front door
+- 1.0 Front door - mobile
+- 1.1 Input states
+- 3.0 Reading - mobile
+- 3.0 Reading your business
+- 3.1 Pick your goal
+- 3.1 Pick your goal - mobile
+- 3.2 Your playbooks
+- 3.2 Your playbooks - mobile
+- 3.3 Sign up
+- 3.3 Sign up - mobile
+- 3.4 Check your email
+- 3.4 Check your email - mobile
+- 3.5 Code expired
+- 3.6 Existing account
+- 3.7 Sign in
+- 3.8 Sign in code
+- 3.9 Edge states
+- 4.0 Today - first visit
+- 4.1 Today - active
+- 4.2 Today - quiet week
+- 4.3 Ask your agents
+- 4.4 Agent activity
+- 4.5 Alerts
+- 4.6 Today states
+- 4.S Shell
+- 5.0 Goals
+- 5.1 Goal
+- 5.2 Playbook
+- 5.3 New goal
+- 5.4 Board
+- 5.5 Timeline
+- 5.6 Growth map
+- 5.7 Goals states
+- 6.0 Task - approval
+- 6.1 Pay
+- 6.2 Output review
+- 6.3 Results
+- 6.4 Weekly report
+- 6.5 Tasks inbox
+- 6.6 Provider can't make it
+- 6.7 Something failed
+- 6.8 Empty and loading states
+- 7.0 Profile
+- 7.1 Assets
+- 7.2 Accounts
+- 7.3 Memory
+- 7.4 Findings
+- 7.5 What we know - states
+- 7.6 Knowledge panel
+- 8.0 Spaces
+- 8.1 Add a Space
+- 8.2 Settings
+- 8.3 Credits and top up
+- 8.4 Account states
+- 9.0 Jobs
+- 9.1 Job brief
+- 9.2 Deliver
+- 9.3 Earnings
+- 9.4 Can't make it
+- 9.5 Provider states
+- 9.6 Jobs - mobile
+- 9.7 Deliver - mobile
+- Components
+- Header - mega menu
+- Onboarding components
+- Pricing

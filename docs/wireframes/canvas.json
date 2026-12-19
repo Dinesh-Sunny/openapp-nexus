@@ -1,0 +1,706 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-18T12:00:00Z"
+ },
+ "title": "Openapp - Wireframes",
+ "launch": {
+  "view": "canvas"
+ },
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 5100,
+   "title": "1.0 Front door",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "States.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1440,
+   "h": 760,
+   "title": "1.1 Input states"
+  },
+  "Menu.dc.html": {
+   "x": 1360,
+   "y": 840,
+   "w": 1280,
+   "h": 640,
+   "title": "1.2 Mega menu",
+   "is_interactive": true
+  },
+  "Pricing.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 1280,
+   "h": 3500,
+   "title": "2.0 Pricing",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "NewSpace.dc.html": {
+   "x": 1520,
+   "y": 17330,
+   "w": 1440,
+   "h": 800,
+   "title": "8.1 Add a Space"
+  },
+  "Dash-shell.dc.html": {
+   "x": 0,
+   "y": 10010,
+   "w": 1440,
+   "h": 1200,
+   "title": "4.S Shell"
+  },
+  "Dash-first.dc.html": {
+   "x": 1520,
+   "y": 10010,
+   "w": 1440,
+   "h": 1000,
+   "title": "4.0 Today - first visit"
+  },
+  "Dashboard.dc.html": {
+   "x": 3040,
+   "y": 10010,
+   "w": 1440,
+   "h": 1250,
+   "title": "4.1 Today - active"
+  },
+  "Dash-quiet.dc.html": {
+   "x": 4560,
+   "y": 10010,
+   "w": 1440,
+   "h": 1000,
+   "title": "4.2 Today - quiet week"
+  },
+  "Ask.dc.html": {
+   "x": 6080,
+   "y": 10010,
+   "w": 1440,
+   "h": 1250,
+   "title": "4.3 Ask your agents"
+  },
+  "Activity.dc.html": {
+   "x": 7600,
+   "y": 10010,
+   "w": 1440,
+   "h": 1150,
+   "title": "4.4 Agent activity"
+  },
+  "Alerts.dc.html": {
+   "x": 9120,
+   "y": 10010,
+   "w": 1440,
+   "h": 1250,
+   "title": "4.5 Alerts"
+  },
+  "Goals.dc.html": {
+   "x": 0,
+   "y": 11860,
+   "w": 1440,
+   "h": 1100,
+   "title": "5.0 Goals"
+  },
+  "Goal.dc.html": {
+   "x": 1520,
+   "y": 11860,
+   "w": 1440,
+   "h": 1100,
+   "title": "5.1 Goal"
+  },
+  "GoalModal.dc.html": {
+   "x": 4560,
+   "y": 11860,
+   "w": 1440,
+   "h": 1000,
+   "title": "5.3 New goal"
+  },
+  "Playbook.dc.html": {
+   "x": 3040,
+   "y": 11860,
+   "w": 1440,
+   "h": 1100,
+   "title": "5.2 Playbook"
+  },
+  "Step.dc.html": {
+   "x": 0,
+   "y": 13560,
+   "w": 1440,
+   "h": 1150,
+   "title": "6.0 Task - approval"
+  },
+  "Pay.dc.html": {
+   "x": 1520,
+   "y": 13560,
+   "w": 1440,
+   "h": 1000,
+   "title": "6.1 Pay"
+  },
+  "Output.dc.html": {
+   "x": 3040,
+   "y": 13560,
+   "w": 1440,
+   "h": 1100,
+   "title": "6.2 Output review"
+  },
+  "Steps.dc.html": {
+   "x": 7600,
+   "y": 13560,
+   "w": 1440,
+   "h": 1250,
+   "title": "6.5 Tasks inbox"
+  },
+  "Problem.dc.html": {
+   "x": 9120,
+   "y": 13560,
+   "w": 1440,
+   "h": 1000,
+   "title": "6.6 Provider can't make it"
+  },
+  "Failed.dc.html": {
+   "x": 10640,
+   "y": 13560,
+   "w": 1440,
+   "h": 1000,
+   "title": "6.7 Something failed"
+  },
+  "Results.dc.html": {
+   "x": 4560,
+   "y": 13560,
+   "w": 1440,
+   "h": 1100,
+   "title": "6.3 Results"
+  },
+  "Report.dc.html": {
+   "x": 6080,
+   "y": 13560,
+   "w": 1440,
+   "h": 1100,
+   "title": "6.4 Weekly report"
+  },
+  "Board.dc.html": {
+   "x": 6080,
+   "y": 11860,
+   "w": 1440,
+   "h": 1000,
+   "title": "5.4 Board"
+  },
+  "Timeline.dc.html": {
+   "x": 7600,
+   "y": 11860,
+   "w": 1440,
+   "h": 1000,
+   "title": "5.5 Timeline"
+  },
+  "Map.dc.html": {
+   "x": 9120,
+   "y": 11860,
+   "w": 1440,
+   "h": 1000,
+   "title": "5.6 Growth map"
+  },
+  "Context.dc.html": {
+   "x": 0,
+   "y": 15620,
+   "w": 1440,
+   "h": 1000,
+   "title": "7.0 Profile"
+  },
+  "Assets.dc.html": {
+   "x": 1520,
+   "y": 15620,
+   "w": 1440,
+   "h": 1000,
+   "title": "7.1 Assets"
+  },
+  "Accounts.dc.html": {
+   "x": 3040,
+   "y": 15620,
+   "w": 1440,
+   "h": 1000,
+   "title": "7.2 Accounts"
+  },
+  "Memory.dc.html": {
+   "x": 4560,
+   "y": 15620,
+   "w": 1440,
+   "h": 1100,
+   "title": "7.3 Memory"
+  },
+  "Findings.dc.html": {
+   "x": 6080,
+   "y": 15620,
+   "w": 1440,
+   "h": 1000,
+   "title": "7.4 Findings"
+  },
+  "Spaces.dc.html": {
+   "x": 0,
+   "y": 17330,
+   "w": 1440,
+   "h": 800,
+   "title": "8.0 Spaces"
+  },
+  "Settings.dc.html": {
+   "x": 3040,
+   "y": 17330,
+   "w": 1440,
+   "h": 1150,
+   "title": "8.2 Settings"
+  },
+  "TopUp.dc.html": {
+   "x": 4560,
+   "y": 17330,
+   "w": 1440,
+   "h": 900,
+   "title": "8.3 Credits and top up"
+  },
+  "ProJobs.dc.html": {
+   "x": 0,
+   "y": 19090,
+   "w": 1440,
+   "h": 900,
+   "title": "9.0 Jobs"
+  },
+  "ProJob.dc.html": {
+   "x": 1520,
+   "y": 19090,
+   "w": 1440,
+   "h": 1150,
+   "title": "9.1 Job brief"
+  },
+  "ProDeliver.dc.html": {
+   "x": 3040,
+   "y": 19090,
+   "w": 1440,
+   "h": 1150,
+   "title": "9.2 Deliver"
+  },
+  "ProEarn.dc.html": {
+   "x": 4560,
+   "y": 19090,
+   "w": 1440,
+   "h": 900,
+   "title": "9.3 Earnings"
+  },
+  "Components.dc.html": {
+   "x": 0,
+   "y": 20650,
+   "w": 1440,
+   "h": 3300,
+   "title": "Components"
+  },
+  "Reading.dc.html": {
+   "x": 0,
+   "y": 5560,
+   "w": 1440,
+   "h": 820,
+   "title": "3.0 Reading your business"
+  },
+  "Pick.dc.html": {
+   "x": 1520,
+   "y": 5560,
+   "w": 1440,
+   "h": 860,
+   "title": "3.1 Pick your goal"
+  },
+  "Preview.dc.html": {
+   "x": 3040,
+   "y": 5560,
+   "w": 1440,
+   "h": 760,
+   "title": "3.2 Your playbooks"
+  },
+  "Signup.dc.html": {
+   "x": 4560,
+   "y": 5560,
+   "w": 1440,
+   "h": 900,
+   "title": "3.3 Sign up"
+  },
+  "Code.dc.html": {
+   "x": 6080,
+   "y": 5560,
+   "w": 1440,
+   "h": 900,
+   "title": "3.4 Check your email"
+  },
+  "Expired.dc.html": {
+   "x": 7600,
+   "y": 5560,
+   "w": 1440,
+   "h": 800,
+   "title": "3.5 Code expired"
+  },
+  "Existing.dc.html": {
+   "x": 9120,
+   "y": 5560,
+   "w": 1440,
+   "h": 800,
+   "title": "3.6 Existing account"
+  },
+  "Signin.dc.html": {
+   "x": 10640,
+   "y": 5560,
+   "w": 1440,
+   "h": 800,
+   "title": "3.7 Sign in"
+  },
+  "SigninCode.dc.html": {
+   "x": 12160,
+   "y": 5560,
+   "w": 1440,
+   "h": 800,
+   "title": "3.8 Sign in code"
+  },
+  "Edge.dc.html": {
+   "x": 13680,
+   "y": 5560,
+   "w": 1440,
+   "h": 1250,
+   "title": "3.9 Edge states"
+  },
+  "MMain.dc.html": {
+   "x": 0,
+   "y": 7410,
+   "w": 390,
+   "h": 844,
+   "title": "1.0 Front door - mobile"
+  },
+  "MReading.dc.html": {
+   "x": 470,
+   "y": 7410,
+   "w": 390,
+   "h": 844,
+   "title": "3.0 Reading - mobile"
+  },
+  "MPick.dc.html": {
+   "x": 940,
+   "y": 7410,
+   "w": 390,
+   "h": 844,
+   "title": "3.1 Pick your goal - mobile"
+  },
+  "MPreview.dc.html": {
+   "x": 1410,
+   "y": 7410,
+   "w": 390,
+   "h": 844,
+   "title": "3.2 Your playbooks - mobile"
+  },
+  "MSignup.dc.html": {
+   "x": 1880,
+   "y": 7410,
+   "w": 390,
+   "h": 844,
+   "title": "3.3 Sign up - mobile"
+  },
+  "MCode.dc.html": {
+   "x": 2350,
+   "y": 7410,
+   "w": 390,
+   "h": 844,
+   "title": "3.4 Check your email - mobile"
+  },
+  "OnboardingKit.dc.html": {
+   "x": 3200,
+   "y": 7410,
+   "w": 1440,
+   "h": 2000,
+   "title": "Onboarding components"
+  },
+  "StepStates.dc.html": {
+   "x": 12160,
+   "y": 13560,
+   "w": 1440,
+   "h": 900,
+   "title": "6.8 Empty and loading states"
+  },
+  "KnowStates.dc.html": {
+   "x": 7600,
+   "y": 15620,
+   "w": 1440,
+   "h": 1300,
+   "title": "7.5 Empty, loading and error states"
+  },
+  "AccountStates.dc.html": {
+   "x": 6080,
+   "y": 17330,
+   "w": 1440,
+   "h": 1300,
+   "title": "8.4 Account states"
+  },
+  "ProCant.dc.html": {
+   "x": 6080,
+   "y": 19090,
+   "w": 1440,
+   "h": 900,
+   "title": "9.4 Can't make it"
+  },
+  "ProStates.dc.html": {
+   "x": 7600,
+   "y": 19090,
+   "w": 1440,
+   "h": 1100,
+   "title": "9.5 Provider states"
+  },
+  "MProJobs.dc.html": {
+   "x": 9120,
+   "y": 19090,
+   "w": 390,
+   "h": 1100,
+   "title": "9.6 Jobs - mobile"
+  },
+  "MProDeliver.dc.html": {
+   "x": 9590,
+   "y": 19090,
+   "w": 390,
+   "h": 844,
+   "title": "9.7 Deliver - mobile"
+  },
+  "TodayStates.dc.html": {
+   "x": 10760,
+   "y": 10010,
+   "w": 1440,
+   "h": 1100,
+   "title": "4.6 Today states"
+  },
+  "GoalStates.dc.html": {
+   "x": 10760,
+   "y": 11860,
+   "w": 1440,
+   "h": 1100,
+   "title": "5.7 Goals states"
+  },
+  "KnowPanel.dc.html": {
+   "x": 9120,
+   "y": 15620,
+   "w": 1440,
+   "h": 1100,
+   "title": "7.6 Knowledge panel (scoped knowledge)"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "States.dc.html",
+  "Menu.dc.html",
+  "Pricing.dc.html",
+  "Reading.dc.html",
+  "Pick.dc.html",
+  "Preview.dc.html",
+  "Signup.dc.html",
+  "Dash-shell.dc.html",
+  "Dash-first.dc.html",
+  "Dashboard.dc.html",
+  "Dash-quiet.dc.html",
+  "Ask.dc.html",
+  "Activity.dc.html",
+  "Alerts.dc.html",
+  "TodayStates.dc.html",
+  "Goals.dc.html",
+  "Goal.dc.html",
+  "Playbook.dc.html",
+  "GoalModal.dc.html",
+  "Board.dc.html",
+  "Timeline.dc.html",
+  "Map.dc.html",
+  "GoalStates.dc.html",
+  "Step.dc.html",
+  "Pay.dc.html",
+  "Output.dc.html",
+  "Results.dc.html",
+  "Report.dc.html",
+  "Steps.dc.html",
+  "Problem.dc.html",
+  "Failed.dc.html",
+  "Context.dc.html",
+  "Assets.dc.html",
+  "Accounts.dc.html",
+  "Memory.dc.html",
+  "Findings.dc.html",
+  "Spaces.dc.html",
+  "NewSpace.dc.html",
+  "Settings.dc.html",
+  "TopUp.dc.html",
+  "ProJobs.dc.html",
+  "ProJob.dc.html",
+  "ProDeliver.dc.html",
+  "ProEarn.dc.html",
+  "Components.dc.html",
+  "Code.dc.html",
+  "Expired.dc.html",
+  "Existing.dc.html",
+  "Signin.dc.html",
+  "SigninCode.dc.html",
+  "Edge.dc.html",
+  "MMain.dc.html",
+  "MReading.dc.html",
+  "MPick.dc.html",
+  "MPreview.dc.html",
+  "MSignup.dc.html",
+  "MCode.dc.html",
+  "OnboardingKit.dc.html",
+  "StepStates.dc.html",
+  "KnowStates.dc.html",
+  "KnowPanel.dc.html",
+  "AccountStates.dc.html",
+  "ProCant.dc.html",
+  "ProStates.dc.html",
+  "MProJobs.dc.html",
+  "MProDeliver.dc.html"
+ ],
+ "notes": {
+  "n1": {
+   "x": 1360,
+   "y": 1600,
+   "w": 420,
+   "text": "Copy from copywriting swipes: headline = the moment the customer feels the value (Sell the feeling) \u00b7 subline names the hassle we take away (Holiday ladder ad) \u00b7 one clear contrast: real people, real accounts (Real users vs fake accounts) \u00b7 proof that shows itself (Pressure-wash stencil) \u00b7 numbers that show the filter (Ahrefs) \u00b7 price with the unit price (Respona) \u00b7 one short next task. New: agents (Sizzle-style chat request next to its result in Claude/ChatGPT; a week calendar like the 'Study winning campaigns' swipe; approve-first: every action one tap).",
+   "fill": "yellow"
+  },
+  "n2": {
+   "x": 1820,
+   "y": 1600,
+   "w": 420,
+   "text": "Template: every section = a general layer (fixed) + an example layer (filled from the picked story; later from the visitor's own input). [N] and [brackets] = real values to fill.",
+   "fill": "blue"
+  },
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "1-2 \u00b7 Marketing site",
+   "kind": "title1",
+   "maxW": 4160
+  },
+  "r0": {
+   "x": 0,
+   "y": 5260,
+   "text": "3 \u00b7 Onboarding",
+   "kind": "title1",
+   "maxW": 15040
+  },
+  "r1": {
+   "x": 0,
+   "y": 9710,
+   "text": "4 \u00b7 Today",
+   "kind": "title1",
+   "maxW": 10560
+  },
+  "r2": {
+   "x": 0,
+   "y": 11560,
+   "text": "5 \u00b7 Goals and playbooks",
+   "kind": "title1",
+   "maxW": 10560
+  },
+  "r3": {
+   "x": 0,
+   "y": 13260,
+   "text": "6 \u00b7 Tasks, approvals and results",
+   "kind": "title1",
+   "maxW": 12080
+  },
+  "r4": {
+   "x": 0,
+   "y": 15320,
+   "text": "7 \u00b7 What we know",
+   "kind": "title1",
+   "maxW": 7520
+  },
+  "r5": {
+   "x": 0,
+   "y": 17030,
+   "text": "8 \u00b7 Account",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "r6": {
+   "x": 0,
+   "y": 18790,
+   "text": "9 \u00b7 Provider app",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "r7": {
+   "x": 0,
+   "y": 20350,
+   "text": "Components",
+   "kind": "title1",
+   "maxW": 1440
+  },
+  "p1": {
+   "x": 15200,
+   "y": 5560,
+   "w": 420,
+   "fill": "gray",
+   "text": "Main flow (click through in Play): 1.0 Front door \u2192 3.0 Reading \u2192 3.1 Pick your goal \u2192 3.2 Your playbooks \u2192 3.3 Sign up \u2192 4.0 Today \u2192 5.1 Goal \u2192 5.2 Playbook \u2192 6.0 Task \u2192 6.1 Pay \u2192 6.2 Output review \u2192 6.3 Results. Approvals and results write to 7.3 Memory."
+  },
+  "p2": {
+   "x": 15680,
+   "y": 5560,
+   "w": 420,
+   "fill": "blue",
+   "text": "Every app screen = left nav (Work + What we know) \u00b7 breadcrumb \u00b7 page \u00b7 right panel with what that page uses. Shared pieces: see Components (last row)."
+  },
+  "r0m": {
+   "x": 0,
+   "y": 7110,
+   "text": "3 \u00b7 Onboarding - mobile and components",
+   "kind": "title1",
+   "maxW": 4640
+  },
+  "ofin": {
+   "x": 15200,
+   "y": 6200,
+   "w": 460,
+   "fill": "green",
+   "text": "Final onboarding, 18 Dec. Built from the 8 onboarding components and checked against the Laws of UX checklist (Rounds 2, 2b and V3 re-check, all passing). Click through in Play from 3.0 Reading your business."
+  },
+  "t4n": {
+   "x": 10640,
+   "y": 10010,
+   "w": 460,
+   "fill": "green",
+   "text": "Today, final 18 Dec. Fixes Round 3 (T-001 to T-021) and its re-check (Y-001 to Y-020). Rule: agents ask before anything posts, books or spends. Click through in Play from 4.1 Today - active."
+  },
+  "t5n": {
+   "x": 10640,
+   "y": 11860,
+   "w": 460,
+   "fill": "green",
+   "text": "Goals and playbooks, final 18 Dec. Fixes Round 4 (G-001 to G-019) and its re-check (H-001 to H-019). One pyramid: Goal > Playbook > Task > Sub-task, one status set, each chain link shown once as 'Waits for'. Click through in Play from 5.0 Goals."
+  },
+  "t6n": {
+   "x": 13680,
+   "y": 13560,
+   "w": 460,
+   "fill": "green",
+   "text": "Tasks, approvals and results, final 18 Dec. Fixes Round 5 (S-001 to S-019) and its re-check (K-001 to K-012). Payment model: books now, card \u2022\u202242 charged only after you OK the photos. Click through in Play from 6.0 Task - approval."
+  },
+  "t7n": {
+   "x": 9120,
+   "y": 15620,
+   "w": 460,
+   "fill": "green",
+   "text": "What we know, final 18 Dec. Fixes Round 6 (W6-001 to W6-025) and its re-check (Q-001 to Q-015). Every fact has a source and date and can be edited or forgotten; agents ask before saving notes about people; 4 accounts (Google, Instagram, payment card, till)."
+  },
+  "t8n": {
+   "x": 7600,
+   "y": 17330,
+   "w": 460,
+   "fill": "green",
+   "text": "Account, final 18 Dec. Fixes Round 7 (A-001 to A-024) and its re-check. In every agent mode, posting, booking and spending ask first. Credits (agent work) and card money (paid tasks) are kept apart."
+  },
+  "t9n": {
+   "x": 10060,
+   "y": 19090,
+   "w": 460,
+   "fill": "green",
+   "text": "Provider app, final 18 Dec. Fixes Round 8 (P-001 to P-017) and its re-check. The provider keeps 100% of their price (\u00a3120); the caf\u00e9 pays the fee (\u00a3132 all in). Paid within 24h of the caf\u00e9's OK."
+  }
+ },
+ "designSystems": []
+}

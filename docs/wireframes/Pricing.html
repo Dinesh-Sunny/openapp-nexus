@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pricing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#262626;background:#fff}
+a{color:#404040}a:hover{color:#111}
+</style>
+</helmet>
+<div style="width:100%;min-height:3500px;box-sizing:border-box;background:#fff;display:flex;flex-direction:column">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 40px;border-bottom:1px solid #e0e0e0">
+    <div style="width:110px;height:32px;background:#d4d4d4;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">LOGO</div>
+    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:15px">
+      <span>For businesses ▾</span><span>Earn with Openapp ▾</span><span>Playbooks ▾</span>
+      <a href="#" style="font-weight:700">Pricing</a><a href="#">Sign in</a>
+      <a href="#" style="min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid #333;color:#262626;border-radius:8px;text-decoration:none">Start free</a>
+    </nav>
+  </header>
+
+  <main style="width:100%;max-width:1100px;margin:0 auto;padding:56px 24px 72px;box-sizing:border-box;display:flex;flex-direction:column;gap:72px">
+
+    <section aria-label="Plans" style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">
+        <h1 style="margin:0;font-size:46px;line-height:1.1">Start free. Pay as you grow.</h1>
+        <p style="margin:0;font-size:18px;color:#525252;max-width:640px">Monthly credits run your agents. Paid tasks cost what the people charge, plus a 10% fee, incl. VAT. Cap your spend, cancel anytime.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center">
+        <div role="tablist" aria-label="Who is this for" style="display:flex;padding:4px;border:1px solid #c4c4c4;border-radius:999px">
+          <sc-for list="{{ aud }}" as="a" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ a.sel }}" onClick="{{ a.pick }}" style="{{ a.style }}">{{ a.label }}</button></sc-for>
+        </div>
+        <sc-if value="{{ isBiz }}" hint-placeholder-val="{{ true }}">
+          <div role="group" aria-label="Billing" style="display:flex;padding:4px;border:1px solid #c4c4c4;border-radius:999px">
+            <sc-for list="{{ bill }}" as="b" hint-placeholder-count="2"><button type="button" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}" style="{{ b.style }}">{{ b.label }}</button></sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ isBiz }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch">
+          <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+            <div style="{{ p.box }}">
+              <div style="display:flex;justify-content:space-between;align-items:center;min-height:26px"><span style="font-size:18px;font-weight:700">{{ p.name }}</span><span style="{{ p.badgeStyle }}">{{ p.badge }}</span></div>
+              <span style="font-size:14px;color:#525252">{{ p.for }}</span>
+              <div style="display:flex;align-items:baseline;gap:4px"><span style="font-size:40px;font-weight:700">{{ p.price }}</span><span style="font-size:14px;color:#525252">{{ p.per }}</span></div>
+              <span style="font-size:13px;color:#595959;min-height:18px">{{ p.note }}</span>
+              <a href="#" style="{{ p.cta }}">{{ p.ctaLabel }}</a>
+              <span style="font-size:14px;font-weight:600;margin-top:6px">{{ p.credits }}</span>
+              <sc-for list="{{ p.feats }}" as="f" hint-placeholder-count="4"><span style="font-size:14px;line-height:1.4">✓ {{ f }}</span></sc-for>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px 20px;border:1px solid #d4d4d4;border-radius:12px">
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:16px;font-weight:600">Agencies and bigger teams</span><span style="font-size:14px;color:#525252">Every client in one place, shared credits, your own branding on reports.</span></div>
+          <a href="#" style="min-height:44px;padding:0 18px;border:1px solid #333;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;display:flex;align-items:center">Talk to us</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isPro }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px">
+          <div style="border:2px solid #333;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:18px;font-weight:700">Free to join</span>
+            <div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:40px;font-weight:700">£0</span><span style="font-size:14px;color:#525252">to join, ever</span></div>
+            <a href="#" style="min-height:48px;border-radius:10px;border:1px solid #333;color:#262626;font-size:15px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center">Join as a creator or business</a>
+            <span style="font-size:14px">✓ Keep 100% of your price. The business pays our fee</span>
+            <span style="font-size:14px">✓ Paid within 24 hours of the business's OK</span>
+            <span style="font-size:14px">✓ Jobs matched to you, no pitching</span>
+            <span style="font-size:14px">✓ Your price, your rules, your account</span>
+          </div>
+          <div style="border:1px solid #d4d4d4;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:16px;font-weight:600">What a £100 job pays you</span>
+            <div style="display:flex;justify-content:space-between;font-size:15px;padding:8px 0;border-top:1px solid #eee"><span>The job</span><span>£100</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:15px;padding:8px 0;border-top:1px solid #eee"><span>Openapp fee</span><span>£0, the business pays it</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:700;padding:8px 0;border-top:1px solid #ccc"><span>You get</span><span>£100</span></div>
+            <span style="font-size:13px;color:#525252">Growing your own audience too? The business plans work for you as well.</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:14px 18px;border:1px dashed #a3a3a3;border-radius:12px">
+        <span style="padding:4px 10px;border:1px solid #333;border-radius:999px;font-size:12px;font-weight:700">Open beta</span>
+        <span style="font-size:15px">Join during the beta and keep your price for life.</span>
+      </div>
+    </section>
+
+    <section aria-label="Credit estimator" style="display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:30px">How many credits will you use?</h2>
+      <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch">
+        <div style="border:1px solid #d4d4d4;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:22px">
+          <label style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;justify-content:space-between;font-size:15px"><span>Playbooks running at once</span><b>{{ plays }}</b></span><input type="range" min="1" max="10" value="{{ plays }}" onChange="{{ setPlays }}" style="width:100%;accent-color:#333"></label>
+          <label style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;justify-content:space-between;font-size:15px"><span>Posts, photos and videos checked a month</span><b>{{ posts }}</b></span><input type="range" min="0" max="100" step="5" value="{{ posts }}" onChange="{{ setPosts }}" style="width:100%;accent-color:#333"></label>
+          <label style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;justify-content:space-between;font-size:15px"><span>Questions from Claude or ChatGPT a month</span><b>{{ asks }}</b></span><input type="range" min="0" max="200" step="10" value="{{ asks }}" onChange="{{ setAsks }}" style="width:100%;accent-color:#333"></label>
+        </div>
+        <div style="border:2px solid #333;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;justify-content:center">
+          <span style="font-size:14px;color:#525252">You'd use about</span>
+          <span style="font-size:44px;font-weight:700">{{ total }} credits</span>
+          <span style="font-size:14px;color:#525252">a month</span>
+          <span style="font-size:18px;font-weight:600;margin-top:8px">{{ fit }}</span>
+          <a href="#" style="align-self:flex-start;margin-top:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #333;color:#262626;font-size:14px;font-weight:600;text-decoration:none;display:flex;align-items:center">{{ fitCta }}</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="What credits pay for" style="display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:30px">Credits pay for the agents. People are paid for their work.</h2>
+      <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start">
+        <div role="table" style="border:1px solid #d4d4d4;border-radius:12px;overflow:hidden">
+          <div role="row" style="display:grid;grid-template-columns:minmax(0,1fr) 110px;background:#f2f2f2;font-size:13px;font-weight:600"><div style="padding:12px 16px">Agent work</div><div style="padding:12px 16px;text-align:right">Credits</div></div>
+          <sc-for list="{{ costs }}" as="c" hint-placeholder-count="6"><div role="row" style="display:grid;grid-template-columns:minmax(0,1fr) 110px;border-top:1px solid #e0e0e0;font-size:14px"><div style="padding:12px 16px">{{ c.a }}</div><div style="padding:12px 16px;text-align:right;font-weight:600">{{ c.b }}</div></div></sc-for>
+        </div>
+        <div style="border:1px solid #d4d4d4;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:16px;font-weight:600">Paid tasks, by example</span>
+          <span style="font-size:13px;color:#525252">Google profile and review drive, for a café</span>
+          <div style="display:flex;justify-content:space-between;font-size:15px;padding:8px 0;border-top:1px solid #eee"><span>10 feedback visits × £8</span><span>£80</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:15px;padding:8px 0;border-top:1px solid #eee"><span>3 photo sets × £40</span><span>£120</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:15px;padding:8px 0;border-top:1px solid #eee"><span>Openapp fee 10%</span><span>£20</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:700;padding:8px 0;border-top:1px solid #ccc"><span>You pay, incl. VAT</span><span>£220</span></div>
+          <span style="font-size:13px;color:#525252">You see the full price before you say yes. Your card is charged only after you OK the work.</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Compare plans" style="display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:30px">Compare plans</h2>
+      <div role="table" style="border:1px solid #d4d4d4;border-radius:12px;overflow:hidden">
+        <div role="row" style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));background:#f2f2f2;font-size:14px;font-weight:600"><div style="padding:12px 16px"></div><div style="padding:12px 16px">Free</div><div style="padding:12px 16px">Grow</div><div style="padding:12px 16px">Pro</div></div>
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="9"><div role="row" style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));border-top:1px solid #e0e0e0;font-size:14px"><div style="padding:12px 16px;font-weight:600">{{ r.a }}</div><div style="padding:12px 16px">{{ r.b }}</div><div style="padding:12px 16px">{{ r.c }}</div><div style="padding:12px 16px">{{ r.d }}</div></div></sc-for>
+      </div>
+    </section>
+
+    <section aria-label="No surprises" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+      <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:600">Set a monthly cap</span><span style="font-size:13px;color:#525252">Agents pause before you go over it.</span></div>
+      <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:600">A heads-up at 80%</span><span style="font-size:13px;color:#525252">By email and in the app.</span></div>
+      <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:600">Plan credits reset monthly</span><span style="font-size:13px;color:#525252">Bought top-up credits never expire.</span></div>
+      <div style="border:1px solid #d4d4d4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:600">Top up anytime</span><span style="font-size:13px;color:#525252">250 credits for £10 incl. VAT. They never expire.</span></div>
+    </section>
+
+    <section aria-label="Questions" style="display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0;font-size:30px">Questions</h2>
+      <sc-for list="{{ faq }}" as="q" hint-placeholder-count="7">
+        <details style="border-top:1px solid #e0e0e0;padding:16px 0"><summary style="font-size:16px;font-weight:600;cursor:pointer;min-height:24px">{{ q.a }}</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.5;color:#525252">{{ q.b }}</p></details>
+      </sc-for>
+    </section>
+
+    <section aria-label="Start now" style="display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;padding:40px 32px;border:1px solid #d4d4d4;border-radius:14px;background:#fafafa">
+      <h2 style="margin:0;font-size:32px">See what works for you, free.</h2>
+      <p style="margin:0;font-size:16px;color:#525252">No card needed for the free plan.</p>
+      <a href="#" style="min-height:48px;padding:0 24px;border-radius:10px;border:1px solid #333;color:#262626;font-size:16px;font-weight:600;text-decoration:none;display:flex;align-items:center">Start free</a>
+    </section>
+  </main>
+
+  <footer style="margin-top:auto;padding:20px 40px;border-top:1px solid #e0e0e0;display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:#595959">
+    <span>Openapp</span><a href="#">For creators</a><a href="#">Trust</a><a href="#">Privacy</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3500}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { aud: 0, yearly: false, plays: 2, posts: 20, asks: 30 }; }
+renderVals() {
+const st=this.state, y=st.yearly;
+const pill=(on)=>'min-height:44px;padding:0 16px;border:0;border-radius:999px;font:inherit;font-size:14px;'+(on?'background:#333;color:#fff;font-weight:600':'background:transparent;color:#262626');
+const P=(a,b)=>({a,b});
+const plans=[
+ { name:'Free', for:'Try it and run free playbooks', price:'£0', per:'', note:'No card needed', ctaLabel:'Start free', credits:'50 credits a month', feats:['Your business read and playbooks','1 agent team','Weekly check-in from your agents','Paid tasks when you need them'], hl:false, badge:'' },
+ { name:'Grow', for:'For one business growing every week', price:y?'£24.17':'£29', per:'/month', note:y?'£290 billed yearly · incl. VAT':'Billed monthly', ctaLabel:'Start Grow', credits:'600 credits a month', feats:['Everything in Free','Up to 3 agent teams','Agents watch every day','Ask from Claude or ChatGPT','Connect your tools'], hl:true, badge:'Recommended for one business' },
+ { name:'Pro', for:'For busy teams and several brands', price:y?'£65.83':'£79', per:'/month', note:y?'£790 billed yearly · incl. VAT':'Billed monthly', ctaLabel:'Start Pro', credits:'2,000 credits a month', feats:['Everything in Grow','Unlimited agent teams','Agents watch every hour','3 team seats','Your own playbooks, shared with your team'], hl:false, badge:'' }
+].map(p=>Object.assign(p,{
+ box:'display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:14px;'+(p.hl?'border:2px solid #333;background:#fafafa':'border:1px solid #d4d4d4'),
+ badgeStyle:p.badge?'padding:4px 10px;border-radius:999px;background:#333;color:#fff;font-size:12px;font-weight:600':'display:none',
+ cta:'min-height:48px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;'+(p.hl?'background:#333;color:#fff':'border:1px solid #333;color:#262626')
+}));
+const total = 10 + st.plays*30 + st.posts*2 + st.asks;
+const fit = total<=50?'Free fits you':total<=600?'Grow fits you':total<=2000?'Pro fits you':'Pro plus top-ups, or talk to us';
+const fitCta = total<=50?'Start free':total<=600?'Start Grow':total<=2000?'Start Pro':'Talk to us';
+return {
+ aud: ['For businesses','For creators and pros'].map((l,k)=>({label:l, sel:String(k===st.aud), style:pill(k===st.aud), pick:()=>this.setState({aud:k})})),
+ isBiz: st.aud===0, isPro: st.aud===1,
+ bill: [['Monthly',false],['Yearly · 2 months free',true]].map(b=>({label:b[0], on:String(b[1]===y), style:pill(b[1]===y), pick:()=>this.setState({yearly:b[1]})})),
+ plans,
+ plays: st.plays, posts: st.posts, asks: st.asks,
+ setPlays:(e)=>this.setState({plays:+e.target.value}), setPosts:(e)=>this.setState({posts:+e.target.value}), setAsks:(e)=>this.setState({asks:+e.target.value}),
+ total: total.toLocaleString('en-GB'), fit, fitCta,
+ costs:[P('Read your business and find your playbooks','10'),P('Fit a playbook to you, priced task by task','5'),P('Agent team watching a playbook, per day','2'),P('Check a post, photo or video','2'),P('Weekly report with your next move','5'),P('Answer a question in Claude or ChatGPT','1')],
+ rows:[{a:'Credits a month',b:'50',c:'600',d:'2,000'},{a:'Agent teams',b:'1',c:'3',d:'Unlimited'},{a:'Agents watch',b:'Weekly',c:'Daily',d:'Hourly'},{a:'Free playbooks',b:'✓',c:'✓',d:'✓'},{a:'Paid tasks (people\u2019s price + 10%)',b:'✓',c:'✓',d:'✓'},{a:'Claude and ChatGPT',b:'-',c:'✓',d:'✓'},{a:'Connect your tools',b:'2',c:'All',d:'All'},{a:'Team seats',b:'1',c:'1',d:'3'},{a:'Your own playbooks',b:'-',c:'✓',d:'✓ shared'}],
+ faq:[P('What is a credit?','A unit of agent work, like reading your business, checking a post or writing your weekly report. The table above shows what each costs.'),P('Do paid tasks use credits?','No. Paid tasks cost what the people charge, plus 10%. You see the full price before you say yes.'),P('What happens if I run out?','Your agents pause and tell you. Top up, wait for next month, or move up a plan. Nothing is charged without your yes.'),P('Can I cancel anytime?','Yes, in one tap. Your playbooks and results stay yours.'),P('Is my money safe?','Your card is charged only after you OK the work. A licensed payment partner handles every payment.'),P('Are paid posts labelled?','Always. Every paid post says Ad, and our checks make sure of it before it goes live.'),P('What does "keep your price for life" mean?','Join during the beta and your plan price never goes up while you stay on it.')]
+};
+}
+}
+</script>
+</body>
+</html>
