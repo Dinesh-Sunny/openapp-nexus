@@ -132,7 +132,7 @@ function PlaybookCard({
   );
 }
 
-export function PlaybooksExplorer() {
+export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -148,6 +148,7 @@ export function PlaybooksExplorer() {
 
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
     const runId = attempt;
     const run = async () => {
       setPhase("loading");
@@ -162,6 +163,7 @@ export function PlaybooksExplorer() {
                 pageSize: SEARCH_LIMIT_DEFAULT,
               },
             },
+            signal: controller.signal,
           },
         );
         if (cancelled || runId !== attempt) return;
@@ -177,7 +179,9 @@ export function PlaybooksExplorer() {
         setSteps(data.steps ?? []);
         setPhase("done");
       } catch {
-        if (cancelled || runId !== attempt) return;
+        if (cancelled || controller.signal.aborted || runId !== attempt) {
+          return;
+        }
         setPhase("error");
         setError(
           "We could not reach Openapp. Check your connection and try again.",
@@ -187,6 +191,7 @@ export function PlaybooksExplorer() {
     void run();
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [activeQuery, attempt]);
 
@@ -203,7 +208,7 @@ export function PlaybooksExplorer() {
       <StepRail current={3} />
       <div className="mt-6 max-w-2xl">
         <p className="eyebrow text-muted-foreground">
-          Playbooks for Brew &amp; Bloom
+          Playbooks for {spaceName}
         </p>
         <h1 className="mt-4 font-heading text-4xl leading-tight sm:text-5xl">
           What worked for cafés like yours.

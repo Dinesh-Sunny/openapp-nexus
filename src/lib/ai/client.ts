@@ -20,7 +20,7 @@ export function platformKey(
 export function requireFireworksKey(apiKey = platformKey()): string {
   if (!apiKey) {
     throw new Error(
-      "FIREWORKS_API_KEY is not set; add it to .env before calling Fireworks",
+      "FIREWORKS_API_KEY is not set (or FIREWORKS_PLATFORM_API_KEY); add it to .env before calling Fireworks",
     );
   }
   return apiKey;

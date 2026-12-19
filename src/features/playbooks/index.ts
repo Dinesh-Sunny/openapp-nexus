@@ -1,5 +1,4 @@
-// Narrow public interface of the playbooks feature: route handler + screen.
-export { PlaybooksExplorer } from "./components/PlaybooksExplorer.tsx";
+// Server-safe public interface of the playbooks feature (route handlers).
 export {
   handleListPlaybooks,
   type PlaybookSearchResult,

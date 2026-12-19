@@ -128,6 +128,7 @@ export async function seedPlaybooks(db: Db) {
       ...row,
       tags: [...row.tags],
       embedding,
+      embeddingModel: model,
       updatedAt: new Date(),
     };
     await db
@@ -149,6 +150,7 @@ export async function seedPlaybooks(db: Db) {
           industry: sql`excluded.industry`,
           status: sql`excluded.status`,
           embedding: sql`excluded.embedding`,
+          embeddingModel: sql`excluded.embedding_model`,
           updatedAt: sql`excluded.updated_at`,
         },
       });

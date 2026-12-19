@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Openapp API
-  version: 0.6.1
+  version: 0.6.2
   summary: Openapp app API, first build slice
   description:
     Generated from the Openapp - API contract doc (https://claude.ai/artifact/Q93fHH7zJh5L5qkqTUNvCp). Edit the
@@ -2776,7 +2776,7 @@ paths:
     get:
       operationId: listTemplates
       summary: List templates
-      description: Live templates; with `q`, best match first with `matchScore`; with `goalId`, best match first
+      description: Live templates; with `q`, best match first with `matchScore` and search `steps`, and `pageSize` is capped at 10
       tags:
         - PlaybookTemplate
       parameters:
@@ -2786,7 +2786,7 @@ paths:
           schema:
             type: string
             maxLength: 200
-          description: Free-text search over title, method and source story
+          description: Free-text search over title, method, result, business name, industry and tags
         - name: industry
           in: query
           required: false
@@ -2797,8 +2797,8 @@ paths:
           required: false
           schema:
             type: string
+          description: Reserved; returns 400 until goal matching is implemented
         - $ref: "#/components/parameters/PageSize"
-        - $ref: "#/components/parameters/Cursor"
         - $ref: "#/components/parameters/OrderBy"
         - $ref: "#/components/parameters/Expand"
       responses:

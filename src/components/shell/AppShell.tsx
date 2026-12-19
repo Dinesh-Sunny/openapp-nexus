@@ -1,8 +1,8 @@
 "use client";
 
 // Agentbase-style shell (board 4.S): nav sidebar + workspace + assistant thread.
-// Built from the assistant-ui registry ThreadList, AssistantSidebar and Thread;
-// restyled only through the tokens in globals.css.
+// Built from the assistant-ui registry ThreadList/Thread and the vendored
+// resizable primitives; restyled only through the tokens in globals.css.
 import {
   AssistantRuntimeProvider,
   type ChatModelAdapter,
@@ -10,30 +10,41 @@ import {
 } from "@assistant-ui/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
-import { AssistantSidebar } from "@/components/assistant-ui/elements/assistant-sidebar.aui";
+import { type ReactNode, useEffect, useState } from "react";
+import { Thread } from "@/components/assistant-ui/elements/thread.aui";
 import { ThreadList } from "@/components/assistant-ui/elements/thread-list.aui";
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable";
 import { cn } from "@/lib/utils";
 
-const SPACE_NAME = "Brew & Bloom";
-
-const NAV_GROUPS = [
+const NAV_GROUPS: readonly {
+  label: string;
+  items: readonly { label: string; href?: string }[];
+}[] = [
   {
     label: "Work",
     items: [
-      { href: "/", label: "Profile" },
-      { href: "/playbooks", label: "Playbooks" },
+      { label: "Today" },
+      { label: "Goals" },
+      { label: "Playbooks", href: "/playbooks" },
+      { label: "Tasks" },
+      { label: "Results" },
     ],
   },
-] as const;
-
-const SOON_GROUPS = [
-  { label: "Work", items: ["Today", "Goals", "Tasks", "Results"] },
   {
     label: "What we know",
-    items: ["Assets", "Accounts", "Memory", "Findings"],
+    items: [
+      { label: "Profile", href: "/" },
+      { label: "Assets" },
+      { label: "Accounts" },
+      { label: "Memory" },
+      { label: "Findings" },
+    ],
   },
-] as const;
+];
 
 const PAGE_TITLES: Record<string, string> = {
   "/": "Profile",
@@ -53,32 +64,41 @@ const shellAdapter: ChatModelAdapter = {
   },
 };
 
+function useIsMobile(): boolean {
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 767px)");
+    const update = () => setMobile(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return mobile;
+}
+
 function Sidebar({ pathname }: { pathname: string }) {
   return (
-    <aside className="flex w-60 shrink-0 flex-col gap-6 overflow-y-auto border-r border-line bg-ash/60 px-4 py-5">
+    <aside className="hidden w-56 shrink-0 flex-col gap-6 overflow-y-auto border-r border-line bg-ash/60 px-4 py-5 md:flex">
       <div>
         <Link href="/" className="font-heading text-lg">
           Openapp
         </Link>
-        <p className="mt-1 text-xs text-muted-foreground">
-          {SPACE_NAME} · Business
-        </p>
+        <p className="mt-1 text-xs text-muted-foreground">Business</p>
       </div>
 
       {NAV_GROUPS.map((group) => (
         <nav key={group.label} aria-label={group.label}>
           <p className="eyebrow text-muted-foreground">{group.label}</p>
           <ul className="mt-2 space-y-1">
-            {group.items.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <li key={item.href}>
+            {group.items.map((item) =>
+              item.href ? (
+                <li key={item.label}>
                   <Link
                     href={item.href}
-                    aria-current={active ? "page" : undefined}
+                    aria-current={pathname === item.href ? "page" : undefined}
                     className={cn(
                       "block px-2 py-1.5 text-sm transition-colors",
-                      active
+                      pathname === item.href
                         ? "bg-secondary font-medium text-foreground"
                         : "text-muted-foreground hover:text-foreground",
                     )}
@@ -86,8 +106,15 @@ function Sidebar({ pathname }: { pathname: string }) {
                     {item.label}
                   </Link>
                 </li>
-              );
-            })}
+              ) : (
+                <li
+                  key={item.label}
+                  className="px-2 py-1.5 text-sm text-muted-foreground/60"
+                >
+                  {item.label}
+                </li>
+              ),
+            )}
           </ul>
         </nav>
       ))}
@@ -98,43 +125,74 @@ function Sidebar({ pathname }: { pathname: string }) {
           <ThreadList />
         </div>
       </div>
-
-      {SOON_GROUPS.map((group) => (
-        <div key={group.label}>
-          <p className="eyebrow text-muted-foreground">{group.label}</p>
-          <ul className="mt-2 space-y-1 text-sm text-muted-foreground/60">
-            {group.items.map((item) => (
-              <li key={item} className="px-2 py-1">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
     </aside>
   );
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+function Workspace({
+  pathname,
+  title,
+  children,
+}: {
+  pathname: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex h-full min-h-svh w-full min-w-0">
+      <Sidebar pathname={pathname} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="border-b border-line px-4 py-3 md:px-6">
+          <p className="label text-muted-foreground">{title}</p>
+        </header>
+        <div className="min-w-0 flex-1">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+export function AppShell({
+  children,
+  spaceName,
+}: {
+  children: ReactNode;
+  spaceName: string;
+}) {
   const pathname = usePathname();
   const runtime = useLocalRuntime(shellAdapter);
-  const title = PAGE_TITLES[pathname] ?? "Workspace";
+  const mobile = useIsMobile();
+  const title = `${spaceName} › ${PAGE_TITLES[pathname] ?? "Workspace"}`;
 
   return (
     <AssistantRuntimeProvider runtime={runtime}>
-      <AssistantSidebar>
-        <div className="flex min-h-svh w-full">
-          <Sidebar pathname={pathname} />
-          <div className="flex min-w-0 flex-1 flex-col">
-            <header className="border-b border-line px-6 py-3">
-              <p className="label text-muted-foreground">
-                {SPACE_NAME} › {title}
-              </p>
-            </header>
-            <div className="min-w-0 flex-1">{children}</div>
-          </div>
+      {mobile ? (
+        <div className="flex min-h-svh flex-col">
+          <Workspace pathname={pathname} title={title}>
+            {children}
+          </Workspace>
+          <section aria-label="Assistant" className="h-96 border-t border-line">
+            <Thread />
+          </section>
         </div>
-      </AssistantSidebar>
+      ) : (
+        <ResizablePanelGroup orientation="horizontal" className="min-h-svh">
+          <ResizablePanel defaultSize={72} minSize={50}>
+            <Workspace pathname={pathname} title={title}>
+              {children}
+            </Workspace>
+          </ResizablePanel>
+          <ResizableHandle withHandle />
+          <ResizablePanel
+            defaultSize={28}
+            minSize={22}
+            className="flex flex-col"
+          >
+            <div className="h-svh">
+              <Thread />
+            </div>
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      )}
     </AssistantRuntimeProvider>
   );
 }

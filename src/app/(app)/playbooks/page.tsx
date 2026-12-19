@@ -1,10 +1,12 @@
 import { Suspense } from "react";
-import { PlaybooksExplorer } from "@/features/playbooks";
+import { PlaybooksExplorer } from "@/features/playbooks/client";
+import { getCurrentSpaceName } from "@/features/spaces";
 
-export default function Page() {
+export default async function Page() {
+  const spaceName = await getCurrentSpaceName();
   return (
     <Suspense fallback={null}>
-      <PlaybooksExplorer />
+      <PlaybooksExplorer spaceName={spaceName} />
     </Suspense>
   );
 }

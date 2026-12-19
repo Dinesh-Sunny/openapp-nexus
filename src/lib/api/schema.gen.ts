@@ -913,7 +913,7 @@ export interface paths {
         };
         /**
          * List templates
-         * @description Live templates; with `q`, best match first with `matchScore`; with `goalId`, best match first
+         * @description Live templates; with `q`, best match first with `matchScore` and search `steps`, and `pageSize` is capped at 10
          */
         get: operations["listTemplates"];
         put?: never;
@@ -5470,12 +5470,12 @@ export interface operations {
     listTemplates: {
         parameters: {
             query?: {
-                /** @description Free-text search over title, method and source story */
+                /** @description Free-text search over title, method, result, business name, industry and tags */
                 q?: string;
                 industry?: string;
+                /** @description Reserved; returns 400 until goal matching is implemented */
                 goalId?: string;
                 pageSize?: components["parameters"]["PageSize"];
-                cursor?: components["parameters"]["Cursor"];
                 /** @description Field name; prefix - for descending */
                 orderBy?: components["parameters"]["OrderBy"];
                 /** @description Comma-separated related objects to embed */

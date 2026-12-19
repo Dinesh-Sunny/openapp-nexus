@@ -5,6 +5,9 @@ import type { Schema } from "../../lib/api/index.ts";
 export const DEFAULT_QUERY = "cafe brunch growth";
 export const MAX_QUERY_CHARS = 200;
 export const SEARCH_LIMIT_DEFAULT = 3;
+/** Contract PageSize is 1-100 default 25; `q` search is capped at 10. */
+export const PAGE_SIZE_DEFAULT = 25;
+export const PAGE_SIZE_MAX = 100;
 export const SEARCH_LIMIT_MAX = 10;
 /** Vector candidates fetched before reranking down to the requested limit. */
 export const CANDIDATE_LIMIT = 12;
@@ -16,8 +19,8 @@ export const playbookSearchParams = z.object({
     .number()
     .int()
     .min(1)
-    .max(SEARCH_LIMIT_MAX)
-    .default(SEARCH_LIMIT_DEFAULT),
+    .max(PAGE_SIZE_MAX)
+    .default(PAGE_SIZE_DEFAULT),
 });
 
 export type PlaybookSearchParams = z.infer<typeof playbookSearchParams>;

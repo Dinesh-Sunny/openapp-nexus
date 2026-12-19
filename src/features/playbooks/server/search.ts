@@ -15,6 +15,7 @@ import {
   type PlaybookTemplate,
   playbookSearchParams,
   playbookText,
+  SEARCH_LIMIT_MAX,
 } from "../schema.ts";
 import { orderByRerank } from "./rank.ts";
 
@@ -92,10 +93,14 @@ export async function searchPlaybooks(
   ];
   const [queryVector] = embedded.vectors;
   if (!queryVector) return { items: [], steps };
+  const limit = Math.min(params.pageSize, SEARCH_LIMIT_MAX);
   const distance = cosineDistance(playbookTemplates.embedding, queryVector);
+  // Only compare vectors made by the same model; re-run `pnpm db:seed` after
+  // the embed model or key changes so stored and query vectors match.
   const filters = [
     eq(playbookTemplates.status, "live"),
     isNotNull(playbookTemplates.embedding),
+    eq(playbookTemplates.embeddingModel, embedded.model),
   ];
   if (params.industry) {
     filters.push(
@@ -111,13 +116,18 @@ export async function searchPlaybooks(
     .where(and(...filters))
     .orderBy(distance)
     .limit(CANDIDATE_LIMIT);
-  if (rows.length === 0) return { items: [], steps };
+  if (rows.length === 0) {
+    console.warn(
+      `[playbooks] no live templates embedded with ${embedded.model}; run pnpm db:seed`,
+    );
+    return { items: [], steps };
+  }
 
   const candidates = rows.map((entry) => entry.row);
   const reranked = await rerankDocuments(
     query,
     candidates.map((row) => playbookText(row)),
-    params.pageSize,
+    limit,
   );
   steps.push({
     step: "rerank",
@@ -149,6 +159,15 @@ export async function handleListPlaybooks(request: Request): Promise<Response> {
   }
 
   const url = new URL(request.url);
+  if (url.searchParams.has("goalId") || url.searchParams.has("cursor")) {
+    return problemResponse(
+      400,
+      "bad_request",
+      "Unsupported filter",
+      "goalId and cursor are not supported on this endpoint yet.",
+      { requestId },
+    );
+  }
   const parsed = playbookSearchParams.safeParse({
     q: url.searchParams.get("q") ?? undefined,
     industry: url.searchParams.get("industry") ?? undefined,

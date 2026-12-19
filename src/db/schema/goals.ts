@@ -74,6 +74,7 @@ export const playbookTemplates = pgTable(
       .notNull()
       .default("draft"),
     embedding: vector("embedding", { dimensions: EMBEDDING_DIMENSIONS }),
+    embeddingModel: text("embedding_model"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
     etag: etag(),

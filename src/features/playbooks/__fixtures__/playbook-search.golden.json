@@ -1,9 +1,9 @@
 {
   "recordedAt": "2026-12-19",
-  "note": "Fireworks /embeddings and /rerank return 403 FORBIDDEN on the provisioned Nexus-plan key; vectors and rerank scores below were produced by the deterministic local fallback (src/lib/ai/fallback.ts) with the Fireworks model ids in src/lib/ai/models.ts. Re-record with a key that includes those endpoints.",
+  "note": "Fireworks /embeddings and /rerank return 403 FORBIDDEN on the provisioned Nexus-plan key, so these vectors and rerank scores were recorded from the deterministic local fallback (src/lib/ai/fallback.ts). The fallback is recorded as model 'offline-ranking' in the seed's embedding_model column and in search steps. Re-record with a key that includes those endpoints.",
   "query": "cafe brunch growth",
-  "embedModel": "accounts/fireworks/models/qwen3-embedding-8b",
-  "rerankModel": "accounts/fireworks/models/qwen3-reranker-8b",
+  "embedModel": "offline-ranking",
+  "rerankModel": "offline-ranking",
   "dimensions": 768,
   "queryEmbedding": [
     0,
@@ -1555,7 +1555,7 @@
     {
       "id": "pbt_tiktok_live",
       "title": "Daily TikTok Shop livestreams",
-      "text": "Daily TikTok Shop livestreams. Set up a TikTok Shop and livestreams most days from 9am to 9:30pm, with the founder presenting at first and a team of nine presenters built to support the growth.. Sales through TikTok Shop rose from £470k in 2024 to £782k in 2025.. Candy's Cupcakes. cafe. tiktok, social commerce, livestream, bakery",
+      "text": "Daily TikTok Shop livestreams. Set up a TikTok Shop and livestreams most days from 9am to 9:30pm, with the founder presenting at first and a team of nine presenters built to support the growth.. Sales through TikTok Shop rose from \u00a3470k in 2024 to \u00a3782k in 2025.. Candy's Cupcakes. cafe. tiktok, social commerce, livestream, bakery",
       "cosineDistance": 0.858931,
       "embedding": [
         0,
@@ -3908,18 +3908,19 @@
     },
     "pbt_tiktok_live": {
       "sourceUrl": "https://bakeryinfo.co.uk/people/tiktok-on-the-clock-how-social-media-is-shaping-bakery-recruitment/725616.article",
-      "sourceQuote": "Sales generated through the social media marketplace rose from £470k in 2024 to £782k in 2025",
-      "sourceExcerpt": "Sales generated through the social media marketplace rose from £470k in 2024 to £782k in 2025"
+      "sourceQuote": "Sales generated through the social media marketplace rose from \u00a3470k in 2024 to \u00a3782k in 2025",
+      "sourceExcerpt": "Sales generated through the social media marketplace rose from \u00a3470k in 2024 to \u00a3782k in 2025"
     },
     "pbt_local_ads": {
       "sourceUrl": "https://streetfightmag.com/2016/02/02/case-study-bakery-takes-digital-approach-to-local-marketing/",
-      "sourceQuote": "9,677 ‘likes’ on Facebook and a combined 7,024 followers on Twitter and Instagram.",
-      "sourceExcerpt": "with 9,677 ‘likes’ on Facebook and a combined 7,024 followers on Twitter and Instagram."
+      "sourceQuote": "9,677 \u2018likes\u2019 on Facebook and a combined 7,024 followers on Twitter and Instagram.",
+      "sourceExcerpt": "with 9,677 \u2018likes\u2019 on Facebook and a combined 7,024 followers on Twitter and Instagram."
     },
     "pbt_loyalty_winback": {
       "sourceUrl": "https://squareup.com/us/en/the-bottom-line/case-studies/the-daily-beet",
       "sourceQuote": "Overall, The Daily Beet earned $88,000 in attributed sales from Square Marketing and Loyalty programs in 2024.",
       "sourceExcerpt": "Overall, The Daily Beet earned $88,000 in attributed sales from Square Marketing and Loyalty programs in 2024. Sales grew by 27% within six months of making the switch."
     }
-  }
+  },
+  "offline": true
 }

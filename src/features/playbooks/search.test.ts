@@ -6,6 +6,9 @@ import * as schema from "../../db/schema/index.ts";
 import { DEFAULT_QUERY } from "./schema.ts";
 import { searchPlaybooks } from "./server/search.ts";
 
+// Integration test: real Neon rows + real embed/rerank path. Skips in CI-less
+// local runs without DATABASE_URL or a Fireworks key (testing.md: DB
+// integration tests skip without env; CI always provides both).
 const url = process.env.DATABASE_URL;
 const skip = !url || !process.env.FIREWORKS_API_KEY;
 

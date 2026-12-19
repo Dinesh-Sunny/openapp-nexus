@@ -24,10 +24,6 @@ export function checkRateLimit(
   return null;
 }
 
-export function resetRateLimit(): void {
-  hits.clear();
-}
-
 /** Best-effort client key for rate limiting. */
 export function clientKey(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
