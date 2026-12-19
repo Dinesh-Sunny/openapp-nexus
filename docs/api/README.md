@@ -2,7 +2,7 @@
 
 For anyone building against or changing the Openapp app API (`https://openapp.ai/api`).
 
-- `openapi.yaml`: OpenAPI 3.1, version 0.6.0. 105 operations, 62 schemas, 20 webhooks (events).
+- `openapi.yaml`: OpenAPI 3.1, version 0.6.0. 105 operations, 63 schemas, 20 webhooks (events).
 - `.spectral.yaml`: lint rules for the house decisions (kebab-case paths, camelCase fields and query params, snake_case enums, problem+json errors, discriminator mappings, no `allOf` chains, `...At` date-times).
 
 ## Source of truth

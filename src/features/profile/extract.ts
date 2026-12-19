@@ -1,4 +1,5 @@
 // Turns a fetched HTML page into readable text for the profile prompt.
+import { convert } from "html-to-text";
 import { PageFetchError } from "./fetch.ts";
 
 export const MAX_PROMPT_CHARS = 40_000;
@@ -74,19 +75,17 @@ export function extractPage(html: string): ExtractedPage {
   const title = collapse(decodeEntities(titleMatch?.[1] ?? ""));
   const description = metaContent(html, "description");
 
-  const body = html
-    .replace(/<!--[\s\S]*?-->/g, " ")
-    .replace(
-      /<(script|style|noscript|svg|template|iframe)\b[^>]*>[\s\S]*?<\/\1>/gi,
-      " ",
-    )
-    .replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, " ")
-    .replace(
-      /<\/?(h[1-6]|p|div|section|article|header|footer|main|nav|li|ul|ol|tr|td|th|br|blockquote|figure|figcaption)\b[^>]*>/gi,
-      "\n",
-    )
-    .replace(/<[^>]+>/g, " ");
-  const visible = collapse(decodeEntities(body));
+  const visible = collapse(
+    convert(html, {
+      wordwrap: false,
+      selectors: [
+        { selector: "a", options: { ignoreHref: true } },
+        { selector: "img", format: "skip" },
+        { selector: "script", format: "skip" },
+        { selector: "style", format: "skip" },
+      ],
+    }),
+  );
 
   const parts = [title, description, visible].filter(Boolean);
   const text = parts.join("\n\n").slice(0, MAX_PROMPT_CHARS);

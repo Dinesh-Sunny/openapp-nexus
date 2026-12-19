@@ -4,7 +4,7 @@ import { eq, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
-import * as schema from "../../db/schema.ts";
+import * as schema from "../../db/schema/index.ts";
 import { persistRead } from "./persist.ts";
 import { PROFILE_PROMPT_VERSION, profileSchema } from "./schema.ts";
 

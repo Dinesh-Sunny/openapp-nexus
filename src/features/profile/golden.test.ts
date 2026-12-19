@@ -57,7 +57,7 @@ describe("Golden profile fixture", () => {
     const result = await runProfileAgent({
       url: expected.url,
       pageText: page.text,
-      onField: () => undefined,
+      onEvent: () => undefined,
     });
     const parsed = profileSchema.safeParse(result.profile);
     assert.ok(parsed.success, JSON.stringify(parsed.error?.issues));

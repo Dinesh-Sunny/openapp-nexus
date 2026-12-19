@@ -33,6 +33,8 @@
     "cn": "^0.5.2",
     "deepagents": "^1.17.3",
     "drizzle-orm": "^0.45.4",
+    "html-to-text": "^10.0.1",
+    "ipaddr.js": "^2.5.0",
     "langchain": "^1.6.12",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
@@ -49,6 +51,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@types/html-to-text": "^9.0.4",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

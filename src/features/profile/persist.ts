@@ -1,8 +1,8 @@
 // Saves one link read as Space + KnowledgeItems + AgentRun in a single transaction.
 import { randomUUID } from "node:crypto";
 import type { Db } from "../../db/index.ts";
-import { agentRuns, knowledgeItems, spaces } from "../../db/schema.ts";
-import type { Schema } from "../api/index.ts";
+import { agentRuns, knowledgeItems, spaces } from "../../db/schema/index.ts";
+import type { Schema } from "../../lib/api/index.ts";
 import {
   PROFILE_FIELDS,
   PROFILE_PROMPT_VERSION,
@@ -83,6 +83,7 @@ export async function persistRead(
   }));
 
   await db.transaction(async (tx) => {
+    // Owner-less Space: sign-up and Member rows arrive in S7 (TODO(S7)).
     await tx.insert(spaces).values({
       id: spaceId,
       name: spaceNameFrom(input.pageTitle, input.url),
@@ -119,53 +120,6 @@ export async function persistRead(
     agentRunId,
     knowledgeItemIds: items.map((item) => item.id),
   };
-}
-
-export interface PersistFailedReadInput {
-  url: string;
-  model: string;
-  steps: Schema<"AgentRun">["steps"];
-  usedCredits: number;
-  startedAt: string;
-  endedAt: string;
-  failureClass: Schema<"AgentRun">["failureClass"];
-}
-
-/** Records a failed read so the AgentRun history still shows what happened. */
-export async function persistFailedRead(
-  db: Db,
-  input: PersistFailedReadInput,
-): Promise<{ spaceId: string; agentRunId: string }> {
-  const spaceId = newId("spc");
-  const agentRunId = newId("run");
-  await db.transaction(async (tx) => {
-    await tx.insert(spaces).values({
-      id: spaceId,
-      name: spaceNameFrom("", input.url),
-      type: "business",
-      website: input.url,
-      agentMode: "ask_first",
-      allowPromotion: false,
-      status: "active",
-    });
-    await tx.insert(agentRuns).values({
-      id: agentRunId,
-      spaceId,
-      agentId: "profile",
-      kind: "task",
-      subject: { type: "space", id: spaceId },
-      modelVersion: input.model,
-      promptVersion: PROFILE_PROMPT_VERSION,
-      summary: `Failed to read ${input.url}`,
-      steps: input.steps,
-      usedCredits: input.usedCredits,
-      status: "failed",
-      failureClass: input.failureClass,
-      startedAt: new Date(input.startedAt),
-      endedAt: new Date(input.endedAt),
-    });
-  });
-  return { spaceId, agentRunId };
 }
 
 export { PROFILE_PROMPT_VERSION };

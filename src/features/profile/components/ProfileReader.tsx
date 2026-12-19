@@ -7,7 +7,7 @@ import {
   RotateCcwIcon,
   WrenchIcon,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import {
   ReasoningContent,
   ReasoningRoot,
@@ -15,16 +15,13 @@ import {
   ReasoningTrigger,
 } from "@/components/assistant-ui/elements/reasoning";
 import { Source } from "@/components/assistant-ui/elements/sources.aui";
+import { hostOf, safeHref } from "@/components/assistant-ui/utils/href";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import type { ReadLinkEvent } from "@/lib/profile/events";
-import {
-  PROFILE_FIELDS,
-  type Profile,
-  type ProfileField,
-} from "@/lib/profile/schema";
+import { PROFILE_FIELDS, type Profile, type ProfileField } from "../schema.ts";
+import { type FieldState, useReadLink } from "../use-read-link.ts";
 
 const FIELD_LABELS: Record<ProfileField, string> = {
   whatTheySell: "What they sell",
@@ -34,28 +31,6 @@ const FIELD_LABELS: Record<ProfileField, string> = {
   voice: "Voice",
   proof: "Proof",
 };
-
-type FieldState = {
-  status: "found" | "not_found";
-  value: Profile[ProfileField]["value"];
-  source: Profile[ProfileField]["source"];
-};
-
-type StepState = {
-  step: string;
-  status: "start" | "done" | "failed";
-  label: string;
-};
-
-type Phase = "idle" | "streaming" | "done" | "error";
-
-function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
-}
 
 function FieldValue({
   field,
@@ -81,114 +56,26 @@ function FieldValue({
   return <p>{String(state.value)}</p>;
 }
 
+function SourceLine({ source }: { source: Profile["voice"]["source"] }) {
+  if (!source) return null;
+  const href = safeHref(source.url);
+  return (
+    <div className="space-y-1 border-l border-line pl-3">
+      <blockquote className="text-sm text-muted-foreground">
+        “{source.quote}”
+      </blockquote>
+      {href ? (
+        <Source href={href} variant="ghost" size="sm" className="h-auto px-0">
+          {hostOf(href) ?? href}
+        </Source>
+      ) : null}
+    </div>
+  );
+}
+
 export function ProfileReader() {
   const [url, setUrl] = useState("");
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [fields, setFields] = useState<
-    Partial<Record<ProfileField, FieldState>>
-  >({});
-  const [steps, setSteps] = useState<StepState[]>([]);
-  const [error, setError] = useState<{ code: string; message: string } | null>(
-    null,
-  );
-  const [result, setResult] = useState<{
-    spaceId: string;
-    agentRunId: string;
-  } | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
-
-  const applyEvent = (event: ReadLinkEvent) => {
-    if (event.type === "step") {
-      setSteps((current) => {
-        const next = current.filter((item) => item.step !== event.step);
-        return [
-          ...next,
-          { step: event.step, status: event.status, label: event.label },
-        ];
-      });
-      return;
-    }
-    if (event.type === "field") {
-      setFields((current) => ({
-        ...current,
-        [event.field]: {
-          status: event.status,
-          value: event.value,
-          source: event.source,
-        },
-      }));
-      return;
-    }
-    if (event.type === "done") {
-      setResult({ spaceId: event.spaceId, agentRunId: event.agentRunId });
-      setPhase("done");
-      return;
-    }
-    if (event.type === "error") {
-      setError({ code: event.code, message: event.message });
-      setPhase("error");
-    }
-  };
-
-  const runRead = async (target: string) => {
-    const trimmed = target.trim();
-    if (!trimmed) return;
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setPhase("streaming");
-    setFields({});
-    setSteps([]);
-    setError(null);
-    setResult(null);
-
-    try {
-      const response = await fetch("/api/spaces/read-link", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ url: trimmed }),
-        signal: controller.signal,
-      });
-      if (!response.ok || !response.body) {
-        let message = "We could not read that link. Try again.";
-        try {
-          const problem = (await response.json()) as {
-            detail?: string;
-            message?: string;
-          };
-          message = problem.detail ?? problem.message ?? message;
-        } catch {
-          // Keep the generic message when the body is not JSON.
-        }
-        setError({ code: "request_failed", message });
-        setPhase("error");
-        return;
-      }
-
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split("\n");
-        buffer = lines.pop() ?? "";
-        for (const line of lines) {
-          if (line.trim()) applyEvent(JSON.parse(line) as ReadLinkEvent);
-        }
-      }
-      if (buffer.trim()) applyEvent(JSON.parse(buffer) as ReadLinkEvent);
-    } catch {
-      if (controller.signal.aborted) return;
-      setError({
-        code: "network_error",
-        message:
-          "We could not reach Openapp. Check your connection and try again.",
-      });
-      setPhase("error");
-    }
-  };
+  const { phase, fields, steps, error, result, read } = useReadLink();
 
   const streaming = phase === "streaming";
   const hasCard =
@@ -211,7 +98,7 @@ export function ProfileReader() {
         className="mt-10 max-w-2xl space-y-3"
         onSubmit={(event) => {
           event.preventDefault();
-          void runRead(url);
+          void read(url);
         }}
       >
         <label htmlFor="business-link" className="label block">
@@ -256,7 +143,7 @@ export function ProfileReader() {
                 variant="outline"
                 size="sm"
                 className="mt-3"
-                onClick={() => void runRead(url)}
+                onClick={() => void read(url)}
               >
                 <RotateCcwIcon aria-hidden />
                 Retry
@@ -294,21 +181,7 @@ export function ProfileReader() {
                         {state ? (
                           <>
                             <FieldValue field={field} state={state} />
-                            {state.source && (
-                              <div className="space-y-1 border-l border-line pl-3">
-                                <blockquote className="text-sm text-muted-foreground">
-                                  “{state.source.quote}”
-                                </blockquote>
-                                <Source
-                                  href={state.source.url}
-                                  variant="ghost"
-                                  size="sm"
-                                  className="h-auto px-0"
-                                >
-                                  {hostOf(state.source.url)}
-                                </Source>
-                              </div>
-                            )}
+                            <SourceLine source={state.source} />
                           </>
                         ) : streaming ? (
                           <span className="shimmer text-muted-foreground">

@@ -7973,6 +7973,14 @@ components:
         label:
           type: string
           maxLength: 200
+    ReadLinkResetEvent:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          const: reset
+      description: Clear streamed fields; sent when a retry on the fallback model starts
     ReadLinkDoneEvent:
       type: object
       required:
@@ -8011,6 +8019,7 @@ components:
         - $ref: "#/components/schemas/ReadLinkStepEvent"
         - $ref: "#/components/schemas/ReadLinkFieldEvent"
         - $ref: "#/components/schemas/ReadLinkSourceEvent"
+        - $ref: "#/components/schemas/ReadLinkResetEvent"
         - $ref: "#/components/schemas/ReadLinkDoneEvent"
         - $ref: "#/components/schemas/ReadLinkErrorEvent"
       discriminator:
@@ -8019,6 +8028,7 @@ components:
           step: "#/components/schemas/ReadLinkStepEvent"
           field: "#/components/schemas/ReadLinkFieldEvent"
           source: "#/components/schemas/ReadLinkSourceEvent"
+          reset: "#/components/schemas/ReadLinkResetEvent"
           done: "#/components/schemas/ReadLinkDoneEvent"
           error: "#/components/schemas/ReadLinkErrorEvent"
     Request:

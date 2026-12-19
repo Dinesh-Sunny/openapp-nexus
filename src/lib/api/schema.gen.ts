@@ -3109,6 +3109,14 @@ export interface components {
             status: "start" | "done" | "failed";
             label: string;
         };
+        /** @description Clear streamed fields; sent when a retry on the fallback model starts */
+        ReadLinkResetEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "reset";
+        };
         ReadLinkDoneEvent: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -3128,7 +3136,7 @@ export interface components {
             code: "url_unreachable" | "not_a_business" | "timeout" | "blocked_url" | "model_error" | "internal_error";
             message: string;
         };
-        ReadLinkEvent: components["schemas"]["ReadLinkStepEvent"] | components["schemas"]["ReadLinkFieldEvent"] | components["schemas"]["ReadLinkSourceEvent"] | components["schemas"]["ReadLinkDoneEvent"] | components["schemas"]["ReadLinkErrorEvent"];
+        ReadLinkEvent: components["schemas"]["ReadLinkStepEvent"] | components["schemas"]["ReadLinkFieldEvent"] | components["schemas"]["ReadLinkSourceEvent"] | components["schemas"]["ReadLinkResetEvent"] | components["schemas"]["ReadLinkDoneEvent"] | components["schemas"]["ReadLinkErrorEvent"];
         Request: {
             /** @example req_4Yh7 */
             id: string;
