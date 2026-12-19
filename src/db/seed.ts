@@ -1,7 +1,7 @@
 // Demo seed: one London café brand Space, matching the demo story.
 import { pathToFileURL } from "node:url";
 import { createDb, type Db } from "./index.ts";
-import { spaces } from "./schema.ts";
+import { spaces } from "./schema/index.ts";
 
 export const DEMO_SPACE = {
   id: "spc_cafe",

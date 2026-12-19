@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { ApprovalError, ApprovalStore } from "../goal-loop/approvals.ts";
 import { GoalLoop } from "../goal-loop/loop.ts";
 import type {
+  ExecuteContext,
   Executor,
   Goal,
   PlanInput,
@@ -15,7 +16,6 @@ import {
   GATED_INTERRUPTS,
   GATED_KINDS,
 } from "./gated.ts";
-import { MatcherAgent } from "./matcher.ts";
 import { createActionTools } from "./tools.ts";
 
 const START = new Date("2027-01-04T09:00:00Z");
@@ -265,28 +265,65 @@ class BoostPlanner implements Planner {
   }
 }
 
-describe("MatcherAgent with GoalLoop", () => {
+class GatedToolExecutor implements Executor {
+  readonly #approvals: ApprovalStore;
+  readonly #performed: ProposedAction[];
+
+  constructor(approvals: ApprovalStore, performed: ProposedAction[]) {
+    this.#approvals = approvals;
+    this.#performed = performed;
+  }
+
+  async execute(
+    action: ProposedAction,
+    context: ExecuteContext,
+  ): Promise<{ gain: number; outputId?: string }> {
+    if (action.kind === "draft") return { gain: 0 };
+    const approval = this.#approvals.findConsumed(
+      context.spaceId,
+      action,
+      context.runId,
+    );
+    if (!approval) {
+      throw new ApprovalError(
+        "approval_required",
+        `${action.kind} for ${action.taskId} needs a consumed Approval`,
+      );
+    }
+    const tools = createActionTools({
+      approvals: this.#approvals,
+      spaceId: context.spaceId,
+      runId: context.runId,
+      approvalId: approval.id,
+      perform: async (ran) => {
+        this.#performed.push(ran);
+        return { outputId: `out_${this.#performed.length}` };
+      },
+    });
+    const tool = tools.find((candidate) => candidate.name === action.kind);
+    assert.ok(tool);
+    const result = await tool.invoke(toolInput(action));
+    const outputId =
+      typeof result === "string" && result.startsWith("done:")
+        ? result.slice("done:".length)
+        : undefined;
+    return { gain: 0, ...(outputId ? { outputId } : {}) };
+  }
+}
+
+describe("Gated tool harness with GoalLoop", () => {
   it("should run across two check-ins and pay once per consumed Approval", async () => {
     const approvals = new ApprovalStore();
     const performed: ProposedAction[] = [];
     const runIds: string[] = [];
     let now = START_GOAL;
-    const matcher = new MatcherAgent({
-      approvals,
-      perform: async (action) => {
-        performed.push(action);
-        return { outputId: `out_${performed.length}` };
-      },
-      run: async (action, tools) => {
-        const tool = tools.find((candidate) => candidate.name === action.kind);
-        assert.ok(tool);
-        await tool.invoke(toolInput(action));
-      },
-    });
     const executor: Executor = {
       execute: async (action, context) => {
         runIds.push(context.runId);
-        return matcher.execute(action, context);
+        return new GatedToolExecutor(approvals, performed).execute(
+          action,
+          context,
+        );
       },
     };
     const loop = new GoalLoop(goal(), {
