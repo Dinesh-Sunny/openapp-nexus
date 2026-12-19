@@ -1,7 +1,7 @@
 // POST /knowledge-items (addKnowledge): owner-added KnowledgeItem on a Space,
 // saved immediately with status `saved` and Idempotency-Key replay.
 import { randomUUID } from "node:crypto";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { createDb } from "../../../db/index.ts";
 import { idempotencyKeys, knowledgeItems } from "../../../db/schema/index.ts";
@@ -9,10 +9,12 @@ import { hasSessionCookie, requiresSession } from "../../../lib/api/access.ts";
 import type { Schema } from "../../../lib/api/index.ts";
 import { problemResponse } from "../../../lib/api/problem.ts";
 import {
+  isDemoSpace,
   KNOWLEDGE_KINDS,
   KNOWLEDGE_SCOPES,
   KNOWLEDGE_SOURCES,
 } from "../constants.ts";
+import { getCurrentSpace } from "./current-space.ts";
 import { getSpace } from "./spaces.ts";
 
 const SESSION_FLAG = "SPACES_REQUIRE_SESSION";
@@ -122,10 +124,16 @@ export async function handleAddKnowledge(request: Request): Promise<Response> {
   }
   try {
     const db = createDb();
+    const input = parsed.data;
     const [stored] = await db
       .select({ response: idempotencyKeys.response })
       .from(idempotencyKeys)
-      .where(eq(idempotencyKeys.key, idempotencyKey))
+      .where(
+        and(
+          eq(idempotencyKeys.key, idempotencyKey),
+          eq(idempotencyKeys.scopeId, input.spaceId),
+        ),
+      )
       .limit(1);
     if (stored) {
       const replay = stored.response as Schema<"KnowledgeItem">;
@@ -138,7 +146,27 @@ export async function handleAddKnowledge(request: Request): Promise<Response> {
         },
       });
     }
-    const space = await getSpace(db, parsed.data.spaceId);
+    if (isDemoSpace(input.spaceId)) {
+      return problemResponse(
+        403,
+        "forbidden",
+        "Demo Space is read-only",
+        "The Demo Space cannot be changed.",
+        { requestId },
+      );
+    }
+    // TODO(S7): verify the caller is a Member of this Space once auth lands.
+    const currentSpace = await getCurrentSpace(request, db);
+    if (!currentSpace || currentSpace.id !== input.spaceId) {
+      return problemResponse(
+        404,
+        "not_found",
+        "Space not found",
+        "No Space with that id.",
+        { requestId },
+      );
+    }
+    const space = await getSpace(db, input.spaceId);
     if (!space || space.status === "deleted") {
       return problemResponse(
         404,
@@ -148,8 +176,7 @@ export async function handleAddKnowledge(request: Request): Promise<Response> {
         { requestId },
       );
     }
-    const input = parsed.data;
-    const item = await db.transaction(async (tx) => {
+    const created = await db.transaction(async (tx) => {
       const [row] = await tx
         .insert(knowledgeItems)
         .values({
@@ -168,14 +195,30 @@ export async function handleAddKnowledge(request: Request): Promise<Response> {
         })
         .returning();
       if (!row) throw new Error("Knowledge item insert returned no row");
-      const created = toKnowledgeItem(row);
-      await tx.insert(idempotencyKeys).values({
-        key: idempotencyKey,
-        scopeId: input.spaceId,
-        response: created,
-      });
-      return created;
+      const inserted = toKnowledgeItem(row);
+      // First writer wins on a concurrent retry with the same key.
+      await tx
+        .insert(idempotencyKeys)
+        .values({
+          key: idempotencyKey,
+          scopeId: input.spaceId,
+          response: inserted,
+        })
+        .onConflictDoNothing();
+      return inserted;
     });
+    const [winner] = await db
+      .select({ response: idempotencyKeys.response })
+      .from(idempotencyKeys)
+      .where(
+        and(
+          eq(idempotencyKeys.key, idempotencyKey),
+          eq(idempotencyKeys.scopeId, input.spaceId),
+        ),
+      )
+      .limit(1);
+    const item =
+      (winner?.response as Schema<"KnowledgeItem"> | undefined) ?? created;
     return Response.json(item, {
       status: 201,
       headers: {

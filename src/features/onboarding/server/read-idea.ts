@@ -9,7 +9,7 @@ import { hasSessionCookie, requiresSession } from "../../../lib/api/access.ts";
 import type { Schema } from "../../../lib/api/index.ts";
 import { problemResponse } from "../../../lib/api/problem.ts";
 import { checkRateLimit, clientKey } from "../../../lib/api/rate-limit.ts";
-import { getSpace, isDemoSpace } from "../../spaces/index.ts";
+import { getCurrentSpace, getSpace, isDemoSpace } from "../../spaces/index.ts";
 import { IDEA_WIRE_FIELD, type ReadIdeaEvent } from "../events.ts";
 import { IdeaModelError, runIdeaAgent } from "../idea-agent.ts";
 import {
@@ -18,7 +18,6 @@ import {
   IDEA_PROMPT_VERSION,
   type IdeaField,
   type IdeaProfile,
-  type IdeaQuestion,
 } from "../schema.ts";
 
 const SESSION_FLAG = "SPACES_REQUIRE_SESSION";
@@ -48,7 +47,6 @@ function newId(prefix: string): string {
 export interface PersistIdeaInput {
   spaceId: string;
   profile: IdeaProfile;
-  questions: readonly IdeaQuestion[];
   model: string;
   steps: Schema<"AgentRun">["steps"];
   usedCredits: number;
@@ -187,8 +185,20 @@ export async function handleReadIdea(request: Request): Promise<Response> {
   }
 
   const db = createDb();
+  if (isDemoSpace(parsed.data.spaceId)) {
+    return problemResponse(
+      403,
+      "forbidden",
+      "Demo Space is read-only",
+      "The Demo Space cannot be changed.",
+      { requestId },
+    );
+  }
   let space: Schema<"Space"> | null = null;
+  let currentSpace: Awaited<ReturnType<typeof getCurrentSpace>> = null;
   try {
+    // TODO(S7): verify the caller is a Member of this Space once auth lands.
+    currentSpace = await getCurrentSpace(request, db);
     space = await getSpace(db, parsed.data.spaceId);
   } catch (error) {
     console.error("[onboarding] read-idea space lookup failed:", error);
@@ -200,7 +210,12 @@ export async function handleReadIdea(request: Request): Promise<Response> {
       { requestId },
     );
   }
-  if (!space || space.status === "deleted" || isDemoSpace(space.id)) {
+  if (
+    !currentSpace ||
+    currentSpace.id !== parsed.data.spaceId ||
+    !space ||
+    space.status === "deleted"
+  ) {
     return problemResponse(
       404,
       "not_found",
@@ -265,7 +280,6 @@ export async function handleReadIdea(request: Request): Promise<Response> {
         const saved = await persistIdea(db, {
           spaceId,
           profile: result.profile,
-          questions: result.questions,
           model: result.model,
           steps: [
             ...result.steps,

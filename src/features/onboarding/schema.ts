@@ -15,6 +15,8 @@ export const MAX_OPTIONS = 3;
 export const NEW_SPACE_VALUE = "new";
 export const MAX_QUOTE_WORDS = 15;
 export const MAX_IDEA_QUESTIONS = 2;
+/** Max Spaces the resolver may create per caller (IP) per hour. */
+export const RESOLVER_CREATE_CAP_PER_HOUR = 5;
 
 export const proposedSpaceSchema = z.object({
   name: z

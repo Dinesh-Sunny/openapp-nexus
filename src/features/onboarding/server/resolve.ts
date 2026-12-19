@@ -3,7 +3,7 @@
 // the caller's real Spaces (the demo Space is excluded) and its pick is
 // validated against that list before anything is created or selected.
 import { randomUUID } from "node:crypto";
-import { desc, inArray, ne } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, like, ne } from "drizzle-orm";
 import { z } from "zod";
 import { createDb, type Db } from "../../../db/index.ts";
 import { agentRuns, knowledgeItems, spaces } from "../../../db/schema/index.ts";
@@ -25,6 +25,7 @@ import {
 } from "../agent.ts";
 import {
   RESOLVER_AGENT_ID,
+  RESOLVER_CREATE_CAP_PER_HOUR,
   RESOLVER_PROMPT_VERSION,
   validateDecision,
 } from "../schema.ts";
@@ -33,6 +34,9 @@ const SESSION_FLAG = "SPACES_REQUIRE_SESSION";
 const MAX_BODY_CHARS = 8_192;
 const PROFILE_SUMMARY_ITEMS = 3;
 const PROFILE_SUMMARY_CHARS = 300;
+const PROFILE_SUMMARY_ROWS = 60;
+const CREATE_CAP_WINDOW_MS = 60 * 60 * 1000;
+const CREATE_NEW_SUMMARY_PREFIX = "Routed the first message: create_new";
 
 const resolveBody = z.object({
   message: z.string().trim().min(1).max(2_000),
@@ -62,6 +66,8 @@ export async function loadSpaceCandidates(db: Db): Promise<SpaceCandidate[]> {
     .where(ne(spaces.status, "deleted"))
     .orderBy(desc(spaces.createdAt));
   // The seeded Demo Space is never matched as an existing Space.
+  // TODO(S7): candidates are every non-deleted Space until Users and Members
+  // exist; scope this query to the caller's Spaces when auth lands.
   const real = rows.filter((row) => row.id !== DEMO_SPACE_ID);
   const ids = real.map((row) => row.id);
   const items =
@@ -72,7 +78,15 @@ export async function loadSpaceCandidates(db: Db): Promise<SpaceCandidate[]> {
             text: knowledgeItems.text,
           })
           .from(knowledgeItems)
-          .where(inArray(knowledgeItems.spaceId, ids))
+          .where(
+            and(
+              inArray(knowledgeItems.spaceId, ids),
+              eq(knowledgeItems.isPrivate, false),
+              eq(knowledgeItems.status, "saved"),
+            ),
+          )
+          .orderBy(desc(knowledgeItems.updatedAt))
+          .limit(PROFILE_SUMMARY_ROWS)
       : [];
   const bySpace = new Map<string, string[]>();
   for (const item of items) {
@@ -162,6 +176,31 @@ export async function handleResolveSpace(
   try {
     const db = deps.db ?? createDb();
     const runResolver = deps.runResolver ?? runResolverAgent;
+    const callerKey = clientKey(request);
+    const since = new Date(Date.now() - CREATE_CAP_WINDOW_MS);
+    const [capRow] = await db
+      .select({ value: count() })
+      .from(agentRuns)
+      .where(
+        and(
+          eq(agentRuns.agentId, RESOLVER_AGENT_ID),
+          eq(agentRuns.callerKey, callerKey),
+          like(agentRuns.summary, `${CREATE_NEW_SUMMARY_PREFIX}%`),
+          gte(agentRuns.startedAt, since),
+        ),
+      );
+    if ((capRow?.value ?? 0) >= RESOLVER_CREATE_CAP_PER_HOUR) {
+      return problemResponse(
+        429,
+        "rate_limited",
+        "Too many new Spaces",
+        "Wait an hour before creating more Spaces from messages.",
+        {
+          requestId,
+          headers: { "Retry-After": String(CREATE_CAP_WINDOW_MS / 1000) },
+        },
+      );
+    }
     const candidates = await loadSpaceCandidates(db);
     const current = await getCurrentSpace(request, db);
     const result = await runResolver({
@@ -186,6 +225,7 @@ export async function handleResolveSpace(
       modelVersion: result.model,
       promptVersion: RESOLVER_PROMPT_VERSION,
       summary,
+      callerKey,
       steps: result.steps,
       usedCredits: result.usedCredits,
       status: "done" as const,
@@ -216,7 +256,8 @@ export async function handleResolveSpace(
         subject: { type: "space", id: decision.spaceId },
       });
     } else {
-      const runSpaceId = current?.id ?? candidates[0]?.id ?? null;
+      // Ask runs attach to the current Space; with none there is no subject.
+      const runSpaceId = current?.id ?? null;
       if (runSpaceId) {
         await db.insert(agentRuns).values({
           ...runBase,

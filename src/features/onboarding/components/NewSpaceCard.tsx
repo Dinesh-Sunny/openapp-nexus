@@ -20,8 +20,8 @@ import { Input } from "@/components/ui/input";
 import { client } from "@/lib/api/client";
 import type { Problem, Schema } from "@/lib/api/index.ts";
 import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
+import { selectSpace } from "../../spaces/client.ts";
 import { SPACE_TYPE_LABEL } from "../../spaces/constants.ts";
-import { selectSpace } from "../../spaces/lib/select-space.ts";
 import type { SpaceCardToolArgs, SpaceCardToolResult } from "../tool-types.ts";
 
 export const NewSpaceCard: ToolCallMessagePartComponent<
@@ -100,7 +100,14 @@ export const NewSpaceCard: ToolCallMessagePartComponent<
     }
     setArchived(true);
     if (result.previousSpaceId) {
-      await selectSpace(result.previousSpaceId);
+      const switched = await selectSpace(result.previousSpaceId);
+      if (!switched) {
+        setPending(null);
+        setError(
+          "Space archived, but we could not switch back. Pick a Space on the Spaces page.",
+        );
+        return;
+      }
     } else {
       announce();
     }

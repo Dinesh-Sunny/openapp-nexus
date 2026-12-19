@@ -8,8 +8,8 @@ import { idempotencyKeys, spaces } from "../../../db/schema/index.ts";
 import { hasSessionCookie, requiresSession } from "../../../lib/api/access.ts";
 import type { Schema } from "../../../lib/api/index.ts";
 import { problemResponse } from "../../../lib/api/problem.ts";
-import { SPACE_TYPES } from "../constants.ts";
-import { spaceCookieHeader } from "./current-space.ts";
+import { isDemoSpace, SPACE_TYPES } from "../constants.ts";
+import { getCurrentSpace, spaceCookieHeader } from "./current-space.ts";
 
 const SESSION_FLAG = "SPACES_REQUIRE_SESSION";
 const MAX_BODY_CHARS = 4_096;
@@ -439,6 +439,26 @@ export async function handleUpdateSpace(
   }
   try {
     const db = createDb();
+    if (isDemoSpace(spaceId)) {
+      return problemResponse(
+        403,
+        "forbidden",
+        "Demo Space is read-only",
+        "The Demo Space cannot be changed.",
+        { requestId },
+      );
+    }
+    // TODO(S7): verify the caller is a Member of this Space once auth lands.
+    const currentSpace = await getCurrentSpace(request, db);
+    if (!currentSpace || currentSpace.id !== spaceId) {
+      return problemResponse(
+        404,
+        "not_found",
+        "Space not found",
+        "No Space with that id.",
+        { requestId },
+      );
+    }
     const current = await getSpace(db, spaceId);
     if (!current || current.status === "deleted") {
       return problemResponse(
@@ -485,6 +505,26 @@ export async function handleArchiveSpace(
   if (denied) return denied;
   try {
     const db = createDb();
+    if (isDemoSpace(spaceId)) {
+      return problemResponse(
+        403,
+        "forbidden",
+        "Demo Space is read-only",
+        "The Demo Space cannot be changed.",
+        { requestId },
+      );
+    }
+    // TODO(S7): verify the caller is a Member of this Space once auth lands.
+    const currentSpace = await getCurrentSpace(request, db);
+    if (!currentSpace || currentSpace.id !== spaceId) {
+      return problemResponse(
+        404,
+        "not_found",
+        "Space not found",
+        "No Space with that id.",
+        { requestId },
+      );
+    }
     const current = await getSpace(db, spaceId);
     if (!current || current.status === "deleted") {
       return problemResponse(

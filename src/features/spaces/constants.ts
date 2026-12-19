@@ -29,38 +29,58 @@ export function isDemoSpace(spaceId: string): boolean {
   return spaceId === DEMO_SPACE_ID;
 }
 
-export const KNOWLEDGE_KINDS = [
-  "fact",
-  "rule",
-  "tone",
-  "preference",
-  "learned",
-  "note",
-  "person_note",
-  "brief",
-  "lesson",
-  "provider_note",
-] as const satisfies readonly Schema<"KnowledgeItem">["kind"][];
+type KnowledgeKind = Schema<"KnowledgeItem">["kind"];
+type KnowledgeScope = Schema<"KnowledgeItem">["scope"];
+type KnowledgeSource = NonNullable<Schema<"KnowledgeItem">["source"]>;
 
-export const KNOWLEDGE_SCOPES = [
-  "user",
-  "space",
-  "goal",
-  "playbook",
-  "task",
-  "agent",
-  "provider",
-  "playbook_template",
-  "brand_kit",
-  "offer",
-  "audience",
-] as const satisfies readonly Schema<"KnowledgeItem">["scope"][];
+// Exhaustive maps: adding a contract enum value without updating these fails typecheck.
+export const KNOWLEDGE_KIND_FLAGS = {
+  fact: true,
+  rule: true,
+  tone: true,
+  preference: true,
+  learned: true,
+  note: true,
+  person_note: true,
+  brief: true,
+  lesson: true,
+  provider_note: true,
+} as const satisfies Record<KnowledgeKind, true>;
 
-export const KNOWLEDGE_SOURCES = [
-  "owner",
-  "agent",
-  "website",
-  "google",
-  "till",
-  "provider",
-] as const satisfies readonly Schema<"KnowledgeItem">["source"][];
+export const KNOWLEDGE_SCOPE_FLAGS = {
+  user: true,
+  space: true,
+  goal: true,
+  playbook: true,
+  task: true,
+  agent: true,
+  provider: true,
+  playbook_template: true,
+  brand_kit: true,
+  offer: true,
+  audience: true,
+} as const satisfies Record<KnowledgeScope, true>;
+
+export const KNOWLEDGE_SOURCE_FLAGS = {
+  owner: true,
+  agent: true,
+  website: true,
+  google: true,
+  till: true,
+  provider: true,
+} as const satisfies Record<KnowledgeSource, true>;
+
+export const KNOWLEDGE_KINDS = Object.keys(KNOWLEDGE_KIND_FLAGS) as [
+  KnowledgeKind,
+  ...KnowledgeKind[],
+];
+
+export const KNOWLEDGE_SCOPES = Object.keys(KNOWLEDGE_SCOPE_FLAGS) as [
+  KnowledgeScope,
+  ...KnowledgeScope[],
+];
+
+export const KNOWLEDGE_SOURCES = Object.keys(KNOWLEDGE_SOURCE_FLAGS) as [
+  KnowledgeSource,
+  ...KnowledgeSource[],
+];

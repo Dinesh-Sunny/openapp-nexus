@@ -21,6 +21,7 @@ import {
   handleAddKnowledge,
   handleArchiveSpace,
   handleUpdateSpace,
+  spaceCookieHeader,
   updateSpace,
 } from "../spaces/index.ts";
 import type { ResolverRunResult } from "./agent.ts";
@@ -32,6 +33,7 @@ import {
 import {
   type IdeaProfile,
   NEW_SPACE_VALUE,
+  RESOLVER_CREATE_CAP_PER_HOUR,
   RESOLVER_PROMPT_VERSION,
   resolveAskAnswer,
   validateDecision,
@@ -214,7 +216,6 @@ describe("Onboarding routing against Neon", {
     const saved = await persistIdea(db, {
       spaceId: body.space.id,
       profile: ideaFixture.result.profile,
-      questions: ideaFixture.result.profile.questions,
       model: "glm-5p3-flash",
       steps: [
         {
@@ -246,6 +247,7 @@ describe("Onboarding routing against Neon", {
         headers: {
           "content-type": "application/json",
           "Idempotency-Key": `onb-answer-${tag}`,
+          cookie: spaceCookieHeader(body.space.id),
         },
         body: JSON.stringify({
           spaceId: body.space.id,
@@ -381,6 +383,7 @@ describe("Onboarding routing against Neon", {
         headers: {
           "content-type": "application/merge-patch+json",
           "If-Match": space.etag,
+          cookie: spaceCookieHeader(first),
         },
         body: JSON.stringify({ name: "Ginger & White Coffee" }),
       }),
@@ -400,6 +403,7 @@ describe("Onboarding routing against Neon", {
         headers: {
           "content-type": "application/merge-patch+json",
           "If-Match": space.etag,
+          cookie: spaceCookieHeader(first),
         },
         body: JSON.stringify({ name: "Stale" }),
       }),
@@ -409,7 +413,10 @@ describe("Onboarding routing against Neon", {
     const missing = await handleUpdateSpace(
       new Request(`http://localhost/api/spaces/${first}`, {
         method: "PATCH",
-        headers: { "content-type": "application/merge-patch+json" },
+        headers: {
+          "content-type": "application/merge-patch+json",
+          cookie: spaceCookieHeader(first),
+        },
         body: JSON.stringify({ name: "No Etag" }),
       }),
       first,
@@ -419,7 +426,10 @@ describe("Onboarding routing against Neon", {
     const archived = await handleArchiveSpace(
       new Request(`http://localhost/api/spaces/${first}/archive`, {
         method: "POST",
-        headers: { "If-Match": renamedBody.etag },
+        headers: {
+          "If-Match": renamedBody.etag,
+          cookie: spaceCookieHeader(first),
+        },
       }),
       first,
     );
@@ -499,5 +509,162 @@ describe("Onboarding routing against Neon", {
     assert.ok(
       !body.options?.some((option) => option.value === "spc_someone_else"),
     );
+  });
+
+  it("should reject by-id writes to a Space that is not the current Space and to Demo", async () => {
+    const tag = randomUUID().slice(0, 8);
+    const current = await makeSpace(
+      tag,
+      "Current",
+      null,
+      "2007-01-01T00:00:00Z",
+    );
+    const other = await makeSpace(tag, "Other", null, "2008-01-01T00:00:00Z");
+    const [otherRow] = await db
+      .select()
+      .from(schema.spaces)
+      .where(eq(schema.spaces.id, other));
+    assert.ok(otherRow);
+
+    const patchOther = await handleUpdateSpace(
+      new Request(`http://localhost/api/spaces/${other}`, {
+        method: "PATCH",
+        headers: {
+          "content-type": "application/merge-patch+json",
+          "If-Match": otherRow.etag,
+          cookie: spaceCookieHeader(current),
+        },
+        body: JSON.stringify({ name: "Hijacked" }),
+      }),
+      other,
+    );
+    assert.equal(patchOther.status, 404);
+
+    const archiveOther = await handleArchiveSpace(
+      new Request(`http://localhost/api/spaces/${other}/archive`, {
+        method: "POST",
+        headers: {
+          "If-Match": otherRow.etag,
+          cookie: spaceCookieHeader(current),
+        },
+      }),
+      other,
+    );
+    assert.equal(archiveOther.status, 404);
+
+    const knowledgeOther = await handleAddKnowledge(
+      new Request("http://localhost/api/knowledge-items", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "Idempotency-Key": `onb-cross-${tag}`,
+          cookie: spaceCookieHeader(current),
+        },
+        body: JSON.stringify({
+          spaceId: other,
+          kind: "fact",
+          scope: "space",
+          text: "Should not save",
+          isPrivate: false,
+        }),
+      }),
+    );
+    assert.equal(knowledgeOther.status, 404);
+
+    const [stillOther] = await db
+      .select()
+      .from(schema.spaces)
+      .where(eq(schema.spaces.id, other));
+    assert.equal(stillOther?.name, "Other");
+    assert.equal(stillOther?.status, "active");
+
+    const demoPatch = await handleUpdateSpace(
+      new Request(`http://localhost/api/spaces/${DEMO_SPACE_ID}`, {
+        method: "PATCH",
+        headers: {
+          "content-type": "application/merge-patch+json",
+          "If-Match": "1",
+          cookie: spaceCookieHeader(DEMO_SPACE_ID),
+        },
+        body: JSON.stringify({ name: "Changed demo" }),
+      }),
+      DEMO_SPACE_ID,
+    );
+    assert.equal(demoPatch.status, 403);
+    const demoArchive = await handleArchiveSpace(
+      new Request(`http://localhost/api/spaces/${DEMO_SPACE_ID}/archive`, {
+        method: "POST",
+        headers: {
+          "If-Match": "1",
+          cookie: spaceCookieHeader(DEMO_SPACE_ID),
+        },
+      }),
+      DEMO_SPACE_ID,
+    );
+    assert.equal(demoArchive.status, 403);
+    const demoKnowledge = await handleAddKnowledge(
+      new Request("http://localhost/api/knowledge-items", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "Idempotency-Key": `onb-demo-${tag}`,
+          cookie: spaceCookieHeader(DEMO_SPACE_ID),
+        },
+        body: JSON.stringify({
+          spaceId: DEMO_SPACE_ID,
+          kind: "fact",
+          scope: "space",
+          text: "Should not save on demo",
+          isPrivate: false,
+        }),
+      }),
+    );
+    assert.equal(demoKnowledge.status, 403);
+  });
+
+  it("should cap resolver Space creation per caller per hour with 429", async () => {
+    const tag = randomUUID().slice(0, 8);
+    const spaceId = await makeSpace(
+      tag,
+      "Cap anchor",
+      null,
+      "2009-01-01T00:00:00Z",
+    );
+    const callerKey = `test-${tag}-cap`;
+    const now = new Date();
+    for (let index = 0; index < RESOLVER_CREATE_CAP_PER_HOUR; index += 1) {
+      await db.insert(schema.agentRuns).values({
+        id: `run_cap_${tag}_${index}`,
+        spaceId,
+        agentId: "space-resolver",
+        kind: "task",
+        subject: { type: "space", id: spaceId },
+        modelVersion: resolverFixture.result.model,
+        promptVersion: RESOLVER_PROMPT_VERSION,
+        summary: "Routed the first message: create_new. Over cap",
+        callerKey,
+        status: "done",
+        startedAt: now,
+        endedAt: now,
+      });
+    }
+    const response = await handleResolveSpace(
+      new Request("http://localhost/api/spaces/resolve", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-forwarded-for": callerKey,
+        },
+        body: JSON.stringify({ message: resolverFixture.input.message }),
+      }),
+      {
+        db,
+        runResolver: async () => {
+          throw new Error("resolver must not run over the cap");
+        },
+      },
+    );
+    assert.equal(response.status, 429);
+    assert.ok(response.headers.get("retry-after"));
   });
 });
