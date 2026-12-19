@@ -17,3 +17,5 @@ First seen reviewing feat/ai-backend (2026-10-03).
 
 **Why:** all of these pass unit tests; they only show up on the wire, under concurrency, or in a deployed environment.
 **How to apply:** grep the installed `.venv/.../ag_ui_langgraph/agent.py` and the Vercel docs before signing off. See [[observability-review-checks]], [[ratelimit-review-checks]].
+- Embedding fallback (local hash/offline vectors) stored in pgvector without an embedding_model column: once the real key works, query vectors and stored vectors are in different spaces and nobody notices. Ask for per-row model plus filter or forced re-embed. (S2 playbooks, 2026-12-19)
+- "Golden" tests that replay a fixture's recorded output through a pure mapper and compare to the same fixture's expected order are tautological. Check that the test runs real code (fallback or ranker) on the fixture inputs and cross-checks seed data. (S2, 2026-12-19)
