@@ -1,11 +1,25 @@
 // Session gate shared by public endpoints until sign-up (Better Auth) lands in S7.
-// Each endpoint is explicitly open by default; setting its env flag closes it (401)
-// without faking a session. TODO(S7): require the Better Auth session cookie and roles.
+// Local/dev: open unless the endpoint's env flag is "1" (401 without a session cookie).
+// Production: fail closed unless the flag is explicitly "0"; cookie presence is only a
+// presence check, never proof of identity — TODO(S7): verify the Better Auth session
+// server-side and check roles before any real data is scoped to a user.
+const SESSION_COOKIE = "better-auth.session_token";
+
 export function hasSessionCookie(request: Request): boolean {
-  const cookie = request.headers.get("cookie") ?? "";
-  return cookie.includes("better-auth.session_token=");
+  const header = request.headers.get("cookie") ?? "";
+  for (const part of header.split(";")) {
+    const eq = part.indexOf("=");
+    if (eq === -1) continue;
+    if (part.slice(0, eq).trim() === SESSION_COOKIE) {
+      return part.slice(eq + 1).trim().length > 0;
+    }
+  }
+  return false;
 }
 
 export function requiresSession(envVar: string): boolean {
-  return process.env[envVar] === "1";
+  const flag = process.env[envVar];
+  if (flag === "1") return true;
+  if (flag === "0") return false;
+  return process.env.NODE_ENV === "production";
 }
