@@ -34,6 +34,11 @@ import {
   ThreadListItems,
   ThreadListRoot,
 } from "@/components/assistant-ui/elements/thread-list.aui";
+import {
+  composerAttachmentAdapter,
+  composerDictationAdapter,
+  studioSuggestionAdapter,
+} from "@/components/composer/adapters";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -277,6 +282,13 @@ function ShellRuntime({
 }) {
   const runtime = useLocalRuntime(
     goalId ? createGoalSteerAdapter(goalId) : readLinkAdapter,
+    {
+      adapters: {
+        attachments: composerAttachmentAdapter,
+        dictation: composerDictationAdapter,
+        suggestion: studioSuggestionAdapter,
+      },
+    },
   );
   return (
     <AssistantRuntimeProvider runtime={runtime}>

@@ -15,8 +15,10 @@ import {
 } from "@/components/assistant-ui/elements/reasoning";
 import { Source } from "@/components/assistant-ui/elements/sources.aui";
 import { hostOf, safeHref } from "@/components/assistant-ui/utils/href";
+import { ModelBadge } from "@/components/ModelBadge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { modelFor } from "@/lib/ai/models";
 import { PROFILE_FIELDS, type Profile, type ProfileField } from "../schema.ts";
 import type { FieldState } from "../stream.ts";
 import type {
@@ -91,7 +93,7 @@ export const ProfileCard: ToolCallMessagePartComponent<
   const fields = result?.fields ?? {};
   const steps = result?.steps ?? [];
   const error = result?.error ?? null;
-  const model = servedModel(result);
+  const model = servedModel(result) ?? modelFor("profile");
   const pageHref = safeHref(result?.url ?? args?.url ?? "");
   const hasFields = Object.keys(fields).length > 0;
 
@@ -121,11 +123,7 @@ export const ProfileCard: ToolCallMessagePartComponent<
                   {hostOf(pageHref) ?? pageHref}
                 </Source>
               ) : null}
-              {model ? (
-                <span className="font-mono text-xs" title={model}>
-                  served by {model.split("/").pop()}
-                </span>
-              ) : null}
+              <ModelBadge model={model} label="served by" />
             </div>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -209,6 +207,9 @@ export const ProfileCard: ToolCallMessagePartComponent<
                               {step.step.replaceAll("_", " ")}
                             </span>{" "}
                             {step.label}
+                            {step.step === "model" ? (
+                              <ModelBadge model={model} className="ml-2" />
+                            ) : null}
                           </span>
                         </li>
                       ))}
