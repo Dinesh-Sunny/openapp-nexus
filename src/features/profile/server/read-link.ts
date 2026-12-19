@@ -15,6 +15,7 @@ const MAX_BODY_CHARS = 4_096;
 
 const readLinkBody = z.object({
   url: z.string().trim().min(1).max(2_048),
+  spaceId: z.string().trim().min(1).max(80).optional(),
 });
 
 function fetchProblem(error: PageFetchError, requestId: string): Response {
@@ -181,6 +182,7 @@ export async function handleReadLink(request: Request): Promise<Response> {
             : [],
         );
         const saved = await persistRead(db, {
+          spaceId: body.data.spaceId,
           url: page.url,
           pageTitle: extracted.title,
           profile: result.profile,

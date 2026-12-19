@@ -28,3 +28,39 @@ export const SPACE_TYPE_CHOICE_LABEL: Record<SpaceType, string> = {
 export function isDemoSpace(spaceId: string): boolean {
   return spaceId === DEMO_SPACE_ID;
 }
+
+export const KNOWLEDGE_KINDS = [
+  "fact",
+  "rule",
+  "tone",
+  "preference",
+  "learned",
+  "note",
+  "person_note",
+  "brief",
+  "lesson",
+  "provider_note",
+] as const satisfies readonly Schema<"KnowledgeItem">["kind"][];
+
+export const KNOWLEDGE_SCOPES = [
+  "user",
+  "space",
+  "goal",
+  "playbook",
+  "task",
+  "agent",
+  "provider",
+  "playbook_template",
+  "brand_kit",
+  "offer",
+  "audience",
+] as const satisfies readonly Schema<"KnowledgeItem">["scope"][];
+
+export const KNOWLEDGE_SOURCES = [
+  "owner",
+  "agent",
+  "website",
+  "google",
+  "till",
+  "provider",
+] as const satisfies readonly Schema<"KnowledgeItem">["source"][];

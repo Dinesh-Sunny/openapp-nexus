@@ -1,5 +1,6 @@
 // Saves one link read as Space + KnowledgeItems + AgentRun in a single transaction.
 import { randomUUID } from "node:crypto";
+import { eq } from "drizzle-orm";
 import type { Db } from "../../db/index.ts";
 import { agentRuns, knowledgeItems, spaces } from "../../db/schema/index.ts";
 import type { Schema } from "../../lib/api/index.ts";
@@ -30,6 +31,8 @@ const KNOWLEDGE_KIND: Record<ProfileField, Schema<"KnowledgeItem">["kind"]> = {
 };
 
 export interface PersistReadInput {
+  /** Existing Space to attach the read to; a new Space is created when omitted. */
+  spaceId?: string;
   url: string;
   pageTitle: string;
   profile: Profile;
@@ -55,12 +58,16 @@ function sourcesFrom(profile: Profile) {
   });
 }
 
-/** Creates the Space, one KnowledgeItem per sourced field, and the AgentRun. */
+/**
+ * Creates the Space (or uses the chosen existing Space), one KnowledgeItem per
+ * sourced field, and the AgentRun in one transaction.
+ */
 export async function persistRead(
   db: Db,
   input: PersistReadInput,
 ): Promise<PersistReadResult> {
-  const spaceId = newId("spc");
+  const existingSpaceId = input.spaceId ?? null;
+  const spaceId = existingSpaceId ?? newId("spc");
   const agentRunId = newId("run");
   const now = new Date(input.endedAt);
   const sources = sourcesFrom(input.profile);
@@ -83,16 +90,24 @@ export async function persistRead(
   }));
 
   await db.transaction(async (tx) => {
-    // Owner-less Space: sign-up and Member rows arrive in S7 (TODO(S7)).
-    await tx.insert(spaces).values({
-      id: spaceId,
-      name: spaceNameFrom(input.pageTitle, input.url),
-      type: "business",
-      website: input.url,
-      agentMode: "ask_first",
-      allowPromotion: false,
-      status: "active",
-    });
+    if (existingSpaceId) {
+      // Keep the Space's own name; only fill a missing website from this link.
+      await tx
+        .update(spaces)
+        .set({ website: input.url, updatedAt: now })
+        .where(eq(spaces.id, existingSpaceId));
+    } else {
+      // Owner-less Space: sign-up and Member rows arrive in S7 (TODO(S7)).
+      await tx.insert(spaces).values({
+        id: spaceId,
+        name: spaceNameFrom(input.pageTitle, input.url),
+        type: "business",
+        website: input.url,
+        agentMode: "ask_first",
+        allowPromotion: false,
+        status: "active",
+      });
+    }
     if (items.length > 0) {
       await tx.insert(knowledgeItems).values(items);
     }

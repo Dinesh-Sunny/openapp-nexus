@@ -84,14 +84,16 @@ function applyEvent(
 export async function* readLinkStream(
   target: string,
   signal?: AbortSignal,
+  spaceId?: string,
 ): AsyncGenerator<ReadLinkState> {
   const trimmed = target.trim();
   let state: ReadLinkState = { ...INITIAL_READ_LINK_STATE };
   try {
+    const body = spaceId ? { url: trimmed, spaceId } : { url: trimmed };
     const response = await fetch("/api/spaces/read-link", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ url: trimmed }),
+      body: JSON.stringify(body),
       signal,
     });
     if (!response.ok || !response.body) {

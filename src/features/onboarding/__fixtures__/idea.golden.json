@@ -1,0 +1,69 @@
+{
+  "recordedAt": "2026-12-19T12:22:19.484Z",
+  "input": {
+    "text": "want to launch a new faceless youtube channel"
+  },
+  "result": {
+    "profile": {
+      "what": {
+        "status": "found",
+        "value": "A faceless YouTube channel",
+        "source": {
+          "quote": "launch a new faceless youtube channel"
+        }
+      },
+      "whoFor": {
+        "status": "not_found",
+        "value": null,
+        "source": null
+      },
+      "stage": {
+        "status": "found",
+        "value": "Just an idea, planning to launch",
+        "source": {
+          "quote": "want to launch a new faceless youtube channel"
+        }
+      },
+      "questions": [
+        {
+          "id": "whoFor",
+          "prompt": "Who is the channel mainly for?",
+          "options": [
+            "General entertainment viewers",
+            "A specific niche audience",
+            "Not sure yet"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "whoFor",
+        "prompt": "Who is the channel mainly for?",
+        "options": [
+          "General entertainment viewers",
+          "A specific niche audience",
+          "Not sure yet"
+        ]
+      }
+    ],
+    "model": "glm-5p3-flash",
+    "steps": [
+      {
+        "action": "Read your message",
+        "because": "Extract only what you actually said, in your own words",
+        "tool": "read_text",
+        "occurredAt": "2026-12-19T12:22:17.359Z"
+      },
+      {
+        "action": "Read the idea profile with glm-5p3-flash",
+        "because": "Only what you said; unstated fields stay not found",
+        "tool": "submit_idea_profile",
+        "occurredAt": "2026-12-19T12:22:19.484Z"
+      }
+    ],
+    "usedCredits": 2,
+    "startedAt": "2026-12-19T12:22:17.359Z",
+    "endedAt": "2026-12-19T12:22:19.484Z"
+  }
+}

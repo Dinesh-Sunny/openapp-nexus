@@ -25,6 +25,20 @@ import {
   SharedComposer,
 } from "@/components/composer/SharedComposer";
 import { Button } from "@/components/ui/button";
+import {
+  ASK_SPACE_TOOL,
+  CREATE_SPACE_TOOL,
+  IDEA_QUESTION_TOOL,
+  IDEA_TOOL,
+  IdeaProfileCard,
+  IdeaQuestionCard,
+  NewSpaceCard,
+  QuestionCard,
+  RESOLVE_TOOL,
+  ResolverCard,
+  SpaceUsedCard,
+  USE_SPACE_TOOL,
+} from "@/features/onboarding/client";
 import { ProfileCard, READ_LINK_TOOL } from "@/features/profile/client";
 import { client } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
@@ -33,7 +47,17 @@ import { useWorkspace } from "./workspace-context";
 
 const MESSAGE_COMPONENTS = {
   Text: MarkdownText,
-  tools: { by_name: { [READ_LINK_TOOL]: ProfileCard } },
+  tools: {
+    by_name: {
+      [READ_LINK_TOOL]: ProfileCard,
+      [RESOLVE_TOOL]: ResolverCard,
+      [CREATE_SPACE_TOOL]: NewSpaceCard,
+      [USE_SPACE_TOOL]: SpaceUsedCard,
+      [ASK_SPACE_TOOL]: QuestionCard,
+      [IDEA_TOOL]: IdeaProfileCard,
+      [IDEA_QUESTION_TOOL]: IdeaQuestionCard,
+    },
+  },
 };
 
 const WELCOME_SUGGESTIONS = [

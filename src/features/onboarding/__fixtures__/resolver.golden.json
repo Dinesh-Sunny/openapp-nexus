@@ -1,0 +1,52 @@
+{
+  "recordedAt": "2026-12-19T12:22:17.359Z",
+  "input": {
+    "message": "want to launch a new faceless youtube channel",
+    "candidates": [
+      {
+        "id": "spc_ginger",
+        "name": "Ginger & White",
+        "type": "business",
+        "website": "https://www.gingerandwhite.com/",
+        "profileSummary": "What they sell: Coffee and brunch · Who it's for: Local families"
+      },
+      {
+        "id": "spc_maya",
+        "name": "Maya Studio",
+        "type": "creator",
+        "website": null,
+        "profileSummary": "What they sell: Portrait photography"
+      }
+    ]
+  },
+  "result": {
+    "decision": {
+      "decision": "create_new",
+      "proposedSpace": {
+        "name": "Faceless YouTube channel",
+        "type": "creator",
+        "oneLine": "Plan and launch a new faceless YouTube channel"
+      },
+      "reason": "New channel idea, not an existing Space"
+    },
+    "model": "glm-5p3-flash",
+    "steps": [
+      {
+        "action": "Read the message and existing Spaces",
+        "because": "Decide which Space this first message belongs to",
+        "tool": "model",
+        "occurredAt": "2026-12-19T12:22:16.224Z"
+      },
+      {
+        "action": "Routed the message with glm-5p3-flash",
+        "because": "New channel idea, not an existing Space",
+        "tool": "submit_resolution",
+        "occurredAt": "2026-12-19T12:22:17.359Z"
+      }
+    ],
+    "usedCredits": 2,
+    "startedAt": "2026-12-19T12:22:16.224Z",
+    "endedAt": "2026-12-19T12:22:17.359Z",
+    "durationMs": 1135
+  }
+}
