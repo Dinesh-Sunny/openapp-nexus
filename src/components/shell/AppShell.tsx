@@ -1,152 +1,247 @@
 "use client";
 
-// Agentbase-style shell (board 4.S): nav sidebar + workspace + assistant thread.
-// Built from the assistant-ui registry ThreadList/Thread and the vendored
-// resizable primitives; restyled only through the tokens in globals.css.
+// Agentbase shell (board 4.S): 288px sidebar with resizable divider, workspace
+// with page content. Built from shadcn sidebar/resizable primitives and the
+// assistant-ui runtime; restyled only through the tokens in globals.css.
 import {
   AssistantRuntimeProvider,
-  type ChatModelAdapter,
+  useAui,
+  useAuiState,
   useLocalRuntime,
 } from "@assistant-ui/react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BarChart3Icon,
+  BookOpenIcon,
+  BrainIcon,
+  CalendarDaysIcon,
+  ChevronDownIcon,
+  ChevronsUpDownIcon,
+  FolderIcon,
+  ListChecksIcon,
+  MenuIcon,
+  PanelLeftIcon,
+  PlusIcon,
+  SearchIcon,
+  TargetIcon,
+} from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useState } from "react";
-import { Thread } from "@/components/assistant-ui/elements/thread.aui";
-import { ThreadList } from "@/components/assistant-ui/elements/thread-list.aui";
+import { usePathname, useRouter } from "next/navigation";
+import { type ReactNode, useState } from "react";
+import {
+  ThreadListItems,
+  ThreadListRoot,
+} from "@/components/assistant-ui/elements/thread-list.aui";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
-import { cn } from "@/lib/utils";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+} from "@/components/ui/sidebar";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { readLinkAdapter } from "@/features/profile/client";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { WorkspaceProvider } from "./workspace-context";
 
-const NAV_GROUPS: readonly {
-  label: string;
-  items: readonly { label: string; href?: string }[];
-}[] = [
-  {
-    label: "Work",
-    items: [
-      { label: "Today" },
-      { label: "Goals" },
-      { label: "Playbooks", href: "/playbooks" },
-      { label: "Tasks" },
-      { label: "Results" },
-    ],
-  },
-  {
-    label: "What we know",
-    items: [
-      { label: "Profile", href: "/" },
-      { label: "Assets" },
-      { label: "Accounts" },
-      { label: "Memory" },
-      { label: "Findings" },
-    ],
-  },
-];
+const NAV_ITEMS = [
+  { label: "Today", icon: CalendarDaysIcon },
+  { label: "Goals", icon: TargetIcon },
+  { label: "Playbooks", icon: BookOpenIcon, href: "/playbooks" },
+  { label: "Tasks", icon: ListChecksIcon },
+  { label: "Results", icon: BarChart3Icon },
+  { label: "What we know", icon: BrainIcon },
+  { label: "Spaces", icon: FolderIcon },
+] as const;
 
-const PAGE_TITLES: Record<string, string> = {
-  "/": "Profile",
-  "/playbooks": "Playbooks",
-};
-
-// Shell placeholder: the ask bar answers with guidance only until the agent
-// runtime lands, so it never pretends to do work.
-const shellAdapter: ChatModelAdapter = {
-  async *run({ messages }) {
-    const last = messages.at(-1);
-    const text =
-      last?.role === "user"
-        ? "The ask bar is a shell placeholder for now. Paste a link on Profile to read your business, or open Playbooks to pick a sourced play. Your messages stay in this thread list."
-        : "";
-    yield { content: [{ type: "text", text }] };
-  },
-};
-
-function useIsMobile(): boolean {
-  const [mobile, setMobile] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(max-width: 767px)");
-    const update = () => setMobile(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  return mobile;
-}
-
-function Sidebar({ pathname }: { pathname: string }) {
-  return (
-    <aside className="hidden w-56 shrink-0 flex-col gap-6 overflow-y-auto border-r border-line bg-ash/60 px-4 py-5 md:flex">
-      <div>
-        <Link href="/" className="font-heading text-lg">
-          Openapp
-        </Link>
-        <p className="mt-1 text-xs text-muted-foreground">Business</p>
-      </div>
-
-      {NAV_GROUPS.map((group) => (
-        <nav key={group.label} aria-label={group.label}>
-          <p className="eyebrow text-muted-foreground">{group.label}</p>
-          <ul className="mt-2 space-y-1">
-            {group.items.map((item) =>
-              item.href ? (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    aria-current={pathname === item.href ? "page" : undefined}
-                    className={cn(
-                      "block px-2 py-1.5 text-sm transition-colors",
-                      pathname === item.href
-                        ? "bg-secondary font-medium text-foreground"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ) : (
-                <li
-                  key={item.label}
-                  className="px-2 py-1.5 text-sm text-muted-foreground/60"
-                >
-                  {item.label}
-                </li>
-              ),
-            )}
-          </ul>
-        </nav>
-      ))}
-
-      <div>
-        <p className="eyebrow text-muted-foreground">Threads</p>
-        <div className="mt-2 text-sm">
-          <ThreadList />
-        </div>
-      </div>
-    </aside>
-  );
-}
-
-function Workspace({
+function SidebarBody({
   pathname,
-  title,
-  children,
+  onCollapse,
 }: {
   pathname: string;
-  title: string;
-  children: ReactNode;
+  onCollapse: () => void;
 }) {
+  const router = useRouter();
+  const aui = useAui();
+  const hasThreads = useAuiState((s) => s.threads.threadIds.length > 0);
+  const [recentsOpen, setRecentsOpen] = useState(true);
+
+  const newThread = () => {
+    aui.threads.switchToNewThread();
+    if (pathname !== "/") router.push("/");
+  };
+
   return (
-    <div className="flex h-full min-h-svh w-full min-w-0">
-      <Sidebar pathname={pathname} />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="border-b border-line px-4 py-3 md:px-6">
-          <p className="label text-muted-foreground">{title}</p>
-        </header>
-        <div className="min-w-0 flex-1">{children}</div>
-      </div>
+    <div className="flex h-full min-h-0 w-full flex-col">
+      <SidebarHeader className="gap-3 p-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Back"
+              onClick={() => router.back()}
+            >
+              <ArrowLeftIcon aria-hidden />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Forward"
+              onClick={() => router.forward()}
+            >
+              <ArrowRightIcon aria-hidden />
+            </Button>
+          </div>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Collapse sidebar"
+            onClick={onCollapse}
+          >
+            <PanelLeftIcon aria-hidden />
+          </Button>
+        </div>
+        <div className="flex items-center justify-between px-2">
+          <Link href="/" className="text-base font-semibold tracking-tight">
+            Openapp
+          </Link>
+          <span title="Search is coming with goals">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Search"
+              aria-disabled="true"
+              tabIndex={-1}
+              className="pointer-events-none opacity-60"
+            >
+              <SearchIcon aria-hidden />
+            </Button>
+          </span>
+        </div>
+        <Button
+          variant="secondary"
+          className="w-full justify-start gap-2 rounded-lg"
+          onClick={newThread}
+        >
+          <PlusIcon aria-hidden />
+          New Thread
+        </Button>
+      </SidebarHeader>
+
+      <SidebarContent>
+        <SidebarGroup className="py-1">
+          <SidebarMenu>
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              if ("href" in item) {
+                const active = pathname === item.href;
+                return (
+                  <SidebarMenuItem key={item.label}>
+                    <SidebarMenuButton
+                      render={
+                        <Link
+                          href={item.href}
+                          aria-current={active ? "page" : undefined}
+                        />
+                      }
+                      isActive={active}
+                    >
+                      <Icon aria-hidden />
+                      <span>{item.label}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              }
+              return (
+                <SidebarMenuItem key={item.label}>
+                  <span title={`${item.label} is coming soon`}>
+                    <SidebarMenuButton
+                      aria-disabled="true"
+                      tabIndex={-1}
+                      className="pointer-events-none opacity-50"
+                    >
+                      <Icon aria-hidden />
+                      <span>{item.label}</span>
+                    </SidebarMenuButton>
+                  </span>
+                </SidebarMenuItem>
+              );
+            })}
+          </SidebarMenu>
+        </SidebarGroup>
+
+        <div className="mt-2 px-3">
+          <Collapsible open={recentsOpen} onOpenChange={setRecentsOpen}>
+            <CollapsibleTrigger className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground">
+              Recents
+              <ChevronDownIcon
+                className="size-3.5 data-open:rotate-180"
+                aria-hidden
+              />
+            </CollapsibleTrigger>
+            <CollapsibleContent className="mt-2">
+              {hasThreads ? (
+                <ThreadListRoot className="gap-0.5">
+                  <ThreadListItems />
+                </ThreadListRoot>
+              ) : (
+                <p className="text-sm text-muted-foreground">No threads yet.</p>
+              )}
+            </CollapsibleContent>
+          </Collapsible>
+        </div>
+      </SidebarContent>
+
+      <SidebarFooter className="mt-auto gap-3 border-t border-sidebar-border p-3">
+        <div className="rounded-xl border border-sidebar-border bg-card p-3">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm font-medium">Free during beta</p>
+            <span className="font-mono text-xs text-muted-foreground">
+              no card needed
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Nothing posts or spends without your yes.
+          </p>
+        </div>
+        <div className="flex items-center gap-2 px-1">
+          <Avatar className="size-7">
+            <AvatarFallback>G</AvatarFallback>
+          </Avatar>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm">Guest</p>
+            <p className="truncate text-xs text-muted-foreground">Anonymous</p>
+          </div>
+          <ChevronsUpDownIcon
+            className="size-4 text-muted-foreground"
+            aria-hidden
+          />
+        </div>
+      </SidebarFooter>
     </div>
   );
 }
@@ -154,45 +249,96 @@ function Workspace({
 export function AppShell({
   children,
   spaceName,
+  profileModel,
 }: {
   children: ReactNode;
   spaceName: string;
+  profileModel: string;
 }) {
   const pathname = usePathname();
-  const runtime = useLocalRuntime(shellAdapter);
-  const mobile = useIsMobile();
-  const title = `${spaceName} › ${PAGE_TITLES[pathname] ?? "Workspace"}`;
+  const runtime = useLocalRuntime(readLinkAdapter);
+  const isMobile = useIsMobile();
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <AssistantRuntimeProvider runtime={runtime}>
-      {mobile ? (
-        <div className="flex min-h-svh flex-col">
-          <Workspace pathname={pathname} title={title}>
-            {children}
-          </Workspace>
-          <section aria-label="Assistant" className="h-96 border-t border-line">
-            <Thread />
-          </section>
-        </div>
-      ) : (
-        <ResizablePanelGroup orientation="horizontal" className="min-h-svh">
-          <ResizablePanel defaultSize={72} minSize={50}>
-            <Workspace pathname={pathname} title={title}>
-              {children}
-            </Workspace>
-          </ResizablePanel>
-          <ResizableHandle withHandle />
-          <ResizablePanel
-            defaultSize={28}
-            minSize={22}
-            className="flex flex-col"
-          >
-            <div className="h-svh">
-              <Thread />
-            </div>
-          </ResizablePanel>
-        </ResizablePanelGroup>
-      )}
+      <TooltipProvider>
+        <WorkspaceProvider value={{ spaceName, profileModel }}>
+          <SidebarProvider className="[--sidebar-width:18rem]">
+            {isMobile ? (
+              <div className="flex h-svh w-full flex-col">
+                <div className="flex items-center gap-2 border-b border-border px-3 py-2">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Open navigation"
+                    onClick={() => setMobileOpen(true)}
+                  >
+                    <MenuIcon aria-hidden />
+                  </Button>
+                  <Link href="/" className="text-sm font-semibold">
+                    Openapp
+                  </Link>
+                </div>
+                <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+                  <SheetContent side="left" className="w-72 p-0">
+                    <SheetHeader className="sr-only">
+                      <SheetTitle>Navigation</SheetTitle>
+                    </SheetHeader>
+                    <SidebarBody
+                      pathname={pathname}
+                      onCollapse={() => setMobileOpen(false)}
+                    />
+                  </SheetContent>
+                </Sheet>
+                <div className="min-h-0 flex-1">{children}</div>
+              </div>
+            ) : (
+              <div className="flex h-svh w-full">
+                {!sidebarOpen ? (
+                  <div className="flex w-12 shrink-0 flex-col items-center border-r border-border py-3">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Open sidebar"
+                      onClick={() => setSidebarOpen(true)}
+                    >
+                      <PanelLeftIcon aria-hidden />
+                    </Button>
+                  </div>
+                ) : null}
+                <ResizablePanelGroup orientation="horizontal" className="h-svh">
+                  {sidebarOpen ? (
+                    <>
+                      <ResizablePanel
+                        defaultSize={288}
+                        minSize={232}
+                        maxSize={380}
+                      >
+                        <Sidebar collapsible="none" className="h-full w-full">
+                          <SidebarBody
+                            pathname={pathname}
+                            onCollapse={() => setSidebarOpen(false)}
+                          />
+                        </Sidebar>
+                      </ResizablePanel>
+                      <ResizableHandle withHandle />
+                    </>
+                  ) : null}
+                  <ResizablePanel minSize={480}>
+                    <div className="flex h-full min-w-0 flex-col overflow-hidden">
+                      <div className="@container min-h-0 flex-1 overflow-y-auto">
+                        {children}
+                      </div>
+                    </div>
+                  </ResizablePanel>
+                </ResizablePanelGroup>
+              </div>
+            )}
+          </SidebarProvider>
+        </WorkspaceProvider>
+      </TooltipProvider>
     </AssistantRuntimeProvider>
   );
 }
