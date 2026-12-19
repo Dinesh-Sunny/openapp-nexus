@@ -4262,7 +4262,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Space"
+              $ref: "#/components/schemas/SpaceCreate"
   /spaces/read-link:
     post:
       operationId: readLink
@@ -4468,6 +4468,44 @@ paths:
           $ref: "#/components/responses/E500"
       x-roles:
         - owner
+      security:
+        - session: []
+  /spaces/{spaceId}/select:
+    post:
+      operationId: selectSpace
+      summary: Select current space
+      description: >-
+        Sets the caller's current Space in an httpOnly cookie; 204. 404 when the Space does not exist.
+      tags:
+        - Space
+      parameters:
+        - name: spaceId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: No Content
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
       security:
         - session: []
   /spaces/{spaceId}/export:
@@ -8521,6 +8559,24 @@ components:
         allowPromotion:
           type: boolean
           description: Owner opt-in to let Openapp offer this Space's generated items to others, after scrubbing
+    SpaceCreate:
+      type: object
+      required:
+        - name
+        - type
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+          example: Brew & Bloom
+        type:
+          type: string
+          enum:
+            - business
+            - app
+            - creator
+            - other
     SpaceRef:
       type: object
       required:

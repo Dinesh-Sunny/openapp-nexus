@@ -3,6 +3,7 @@
 import { createContext, useContext } from "react";
 
 export type WorkspaceInfo = {
+  spaceId: string | null;
   spaceName: string;
   profileModel: string;
 };

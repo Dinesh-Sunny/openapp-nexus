@@ -7,6 +7,8 @@ import type {
   ThreadAssistantMessagePart,
   ThreadMessage,
 } from "@assistant-ui/react";
+import { client } from "@/lib/api/client";
+import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
 import {
   INITIAL_READ_LINK_STATE,
   type ReadLinkState,
@@ -98,6 +100,21 @@ export const readLinkAdapter: ChatModelAdapter = {
       state = next;
       if (abortSignal.aborted) return;
       yield { content: [part(state, state.phase === "streaming")] };
+    }
+    const newSpaceId = state.phase === "done" ? state.result?.spaceId : null;
+    if (newSpaceId) {
+      // The stream cannot set cookies after it starts, so select the new Space
+      // with a follow-up call; the shell refreshes its Space name on the event.
+      await client.POST("/spaces/{spaceId}/select", {
+        params: { path: { spaceId: newSpaceId } },
+      });
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(
+          new CustomEvent(SPACE_CHANGED_EVENT, {
+            detail: { spaceId: newSpaceId },
+          }),
+        );
+      }
     }
     const summary =
       state.phase === "error"

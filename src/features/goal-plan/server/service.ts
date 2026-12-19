@@ -1426,14 +1426,9 @@ export interface NewGoalContext {
 /** Server-side context for /goals/new: current Space, chosen template, profile. */
 export async function getNewGoalContext(
   db: Db,
+  currentSpace: { id: string; name: string },
   templateId?: string,
 ): Promise<NewGoalContext> {
-  const [space] = await db
-    .select({ id: spaces.id, name: spaces.name })
-    .from(spaces)
-    .orderBy(asc(spaces.createdAt))
-    .limit(1);
-  const currentSpace = space ?? { id: "spc_cafe", name: "Your space" };
   let template: Schema<"PlaybookTemplate"> | null = null;
   if (templateId) {
     template = await getPlaybookTemplate(db, templateId);

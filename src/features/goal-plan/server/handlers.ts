@@ -198,8 +198,8 @@ function idempotencyKey(
   return { key };
 }
 
-async function currentSpaceId(db: Db): Promise<string> {
-  const space = await getCurrentSpace(db);
+async function currentSpaceId(request: Request, db: Db): Promise<string> {
+  const space = await getCurrentSpace(request, db);
   if (!space) {
     throw new PlanError(
       404,
@@ -225,7 +225,7 @@ export async function handleCreateGoal(request: Request): Promise<Response> {
   if ("response" in body) return body.response;
   try {
     const db = createDb();
-    const spaceId = await currentSpaceId(db);
+    const spaceId = await currentSpaceId(request, db);
     const goal = await createGoal(db, spaceId, body.data);
     return Response.json(goal, {
       status: 201,
@@ -249,7 +249,7 @@ export async function handleGetGoal(
   if (denied) return denied;
   try {
     const db = createDb();
-    const goal = await getGoal(db, await currentSpaceId(db), goalId);
+    const goal = await getGoal(db, await currentSpaceId(request, db), goalId);
     return Response.json(goal, {
       headers: { "Request-Id": requestId, ETag: goal.etag },
     });
@@ -280,7 +280,7 @@ export async function handlePlanGoal(
     const db = createDb();
     const run = await planGoal(
       db,
-      await currentSpaceId(db),
+      await currentSpaceId(request, db),
       goalId,
       body.data.templateId,
       { idempotencyKey: idempotency.key },
@@ -317,7 +317,7 @@ export async function handleSteerGoal(
   if (limited) return limited;
   try {
     const db = createDb();
-    const spaceId = await currentSpaceId(db);
+    const spaceId = await currentSpaceId(request, db);
     const current = await getGoal(db, spaceId, goalId);
     const stale = etagGate(request, current.etag, requestId);
     if (stale) return stale;
@@ -352,7 +352,7 @@ export async function handleListTasks(request: Request): Promise<Response> {
   }
   try {
     const db = createDb();
-    const spaceId = await currentSpaceId(db);
+    const spaceId = await currentSpaceId(request, db);
     return page(await listTasks(db, { ...parsed.data, spaceId }), requestId);
   } catch (error) {
     return failure(error, requestId, "goal-plan");
@@ -379,7 +379,7 @@ export async function handleListApprovals(request: Request): Promise<Response> {
   }
   try {
     const db = createDb();
-    const spaceId = await currentSpaceId(db);
+    const spaceId = await currentSpaceId(request, db);
     return page(
       await listApprovals(db, { ...parsed.data, spaceId }),
       requestId,
@@ -409,7 +409,7 @@ export async function handleDecideApproval(
   if (limited) return limited;
   try {
     const db = createDb();
-    const spaceId = await currentSpaceId(db);
+    const spaceId = await currentSpaceId(request, db);
     // Check If-Match against the stored etag before deciding.
     const existing = await getApprovalEtag(db, spaceId, approvalId);
     if (!existing) {
@@ -457,7 +457,7 @@ export async function handleListAgentRuns(request: Request): Promise<Response> {
   }
   try {
     const db = createDb();
-    const spaceId = await currentSpaceId(db);
+    const spaceId = await currentSpaceId(request, db);
     return page(
       await listAgentRuns(db, { ...parsed.data, spaceId }),
       requestId,
@@ -476,7 +476,11 @@ export async function handleGetAgentRun(
   if (denied) return denied;
   try {
     const db = createDb();
-    const run = await getAgentRun(db, await currentSpaceId(db), agentRunId);
+    const run = await getAgentRun(
+      db,
+      await currentSpaceId(request, db),
+      agentRunId,
+    );
     return Response.json(run, {
       headers: { "Request-Id": requestId, ETag: run.etag },
     });
