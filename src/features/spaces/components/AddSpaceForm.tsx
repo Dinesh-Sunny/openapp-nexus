@@ -82,7 +82,7 @@ export function AddSpaceForm() {
         }
         await selectSpace(data.id);
       }
-      router.push("/");
+      router.push("/home");
       router.refresh();
     } catch (caught) {
       console.error("[spaces] add failed:", caught);
