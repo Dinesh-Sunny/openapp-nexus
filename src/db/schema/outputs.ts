@@ -7,7 +7,6 @@ import {
   jsonb,
   pgTable,
   text,
-  timestamp,
 } from "drizzle-orm/pg-core";
 import type { Schema } from "../../lib/api/index.ts";
 import { createdAt, etag, measureValue, updatedAt } from "./columns.ts";

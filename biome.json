@@ -16,6 +16,8 @@
       "!src/lib/api/schema.gen.ts",
       "!**/__fixtures__",
       "!drizzle",
+      "!docs/wireframes",
+      "!src/components/assistant-ui",
       "!.claude",
       "!context-pack.md",
       "!GEMINI.md",

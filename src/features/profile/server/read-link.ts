@@ -2,25 +2,20 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { createDb } from "../../../db/index.ts";
+import { hasSessionCookie, requiresSession } from "../../../lib/api/access.ts";
 import { problemResponse } from "../../../lib/api/problem.ts";
-import { hasSessionCookie, readLinkRequiresSession } from "../access.ts";
+import { checkRateLimit, clientKey } from "../../../lib/api/rate-limit.ts";
 import { runProfileAgent } from "../agent.ts";
 import type { ReadLinkEvent } from "../events.ts";
 import { extractPage } from "../extract.ts";
 import { fetchPage, PageFetchError } from "../fetch.ts";
 import { persistRead } from "../persist.ts";
-import { checkRateLimit } from "../rate-limit.ts";
 
 const MAX_BODY_CHARS = 4_096;
 
 const readLinkBody = z.object({
   url: z.string().trim().min(1).max(2_048),
 });
-
-function clientKey(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  return forwarded?.split(",")[0]?.trim() || "local";
-}
 
 function fetchProblem(error: PageFetchError, requestId: string): Response {
   const status = error.code === "blocked_url" ? 400 : 422;
@@ -41,7 +36,10 @@ export async function handleReadLink(request: Request): Promise<Response> {
   const requestId = randomUUID();
 
   // Explicit S1 gate: open until sign-up exists (S7); env can close it.
-  if (readLinkRequiresSession() && !hasSessionCookie(request)) {
+  if (
+    requiresSession("READ_LINK_REQUIRE_SESSION") &&
+    !hasSessionCookie(request)
+  ) {
     return problemResponse(
       401,
       "not_signed_in",

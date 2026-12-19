@@ -144,12 +144,16 @@ function finaliseProfile(
       throw new ProfileModelError(`quote for ${field} is not on the page`);
     }
     if (field === "proof" && Array.isArray(entry.value)) {
-      const valid = entry.value.filter(
-        (quote) =>
-          typeof quote === "string" &&
-          wordCount(quote) <= MAX_QUOTE_WORDS &&
-          quoteInPage(quote, pageText),
-      );
+      const valid = [
+        ...new Set(
+          entry.value.filter(
+            (quote) =>
+              typeof quote === "string" &&
+              wordCount(quote) <= MAX_QUOTE_WORDS &&
+              quoteInPage(quote, pageText),
+          ),
+        ),
+      ];
       if (valid.length === 0) {
         profile.proof = { status: "not_found", value: null, source: null };
         continue;

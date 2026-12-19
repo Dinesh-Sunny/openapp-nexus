@@ -1,4 +1,4 @@
-// In-memory sliding-window limiter for the public read-link endpoint.
+// In-memory sliding-window limiter shared by public endpoints (read-link, playbook search).
 // Single-process only; swap for a shared store when the app scales out.
 export const RATE_LIMIT_MAX = 10;
 export const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -24,6 +24,8 @@ export function checkRateLimit(
   return null;
 }
 
-export function resetRateLimit(): void {
-  hits.clear();
+/** Best-effort client key for rate limiting. */
+export function clientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  return forwarded?.split(",")[0]?.trim() || "local";
 }

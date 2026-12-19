@@ -152,7 +152,6 @@
     letter-spacing: 0.06em;
   }
 }
-
 @custom-variant data-open (
   &:where([data-state="open"], [data-open]:not([data-open="false"]))
 );

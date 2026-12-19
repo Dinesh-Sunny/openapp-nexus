@@ -913,7 +913,7 @@ export interface paths {
         };
         /**
          * List templates
-         * @description Live templates; with `goalId`, best match first
+         * @description Live templates; with `q`, best match first with `matchScore` and search `steps`, and `pageSize` is capped at 10
          */
         get: operations["listTemplates"];
         put?: never;
@@ -2995,6 +2995,25 @@ export interface components {
             title: string;
             method: string;
             sourceStory?: string;
+            /** @description Real business whose playbook this is */
+            businessName?: string;
+            /** @description Who ran the play */
+            owner?: string;
+            /** @description Reported result, numbers where the source gives them */
+            result?: string;
+            /**
+             * Format: uri
+             * @description Public source for the playbook
+             */
+            sourceUrl?: string;
+            /** @description Verbatim receipt quote from the source */
+            sourceQuote?: string;
+            tags?: string[];
+            /**
+             * Format: decimal
+             * @description Rerank relevance score; present when the list is searched with `q`
+             */
+            readonly matchScore?: number;
             /** @enum {string} */
             industry?: "cafe" | "restaurant" | "retail" | "salon" | "fitness" | "app" | "creator" | "other";
             costRange?: {
@@ -3010,6 +3029,14 @@ export interface components {
             /** Format: date-time */
             readonly updatedAt: string;
             readonly etag: string;
+        };
+        PlaybookSearchStep: {
+            /** @enum {string} */
+            step: "embed" | "rerank";
+            /** @description Model id that served the step, or offline-ranking when the local fallback ran */
+            model: string;
+            /** @description True when the step ran on the local fallback, not Fireworks */
+            offline?: boolean;
         };
         PostRef: {
             /**
@@ -5443,10 +5470,12 @@ export interface operations {
     listTemplates: {
         parameters: {
             query?: {
+                /** @description Free-text search over title, method, result, business name, industry and tags */
+                q?: string;
                 industry?: string;
+                /** @description Reserved; returns 400 until goal matching is implemented */
                 goalId?: string;
                 pageSize?: components["parameters"]["PageSize"];
-                cursor?: components["parameters"]["Cursor"];
                 /** @description Field name; prefix - for descending */
                 orderBy?: components["parameters"]["OrderBy"];
                 /** @description Comma-separated related objects to embed */
@@ -5467,6 +5496,8 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Page"] & {
                         items?: components["schemas"]["PlaybookTemplate"][];
+                        /** @description Search steps with the model that served each; present when `q` is given */
+                        steps?: components["schemas"]["PlaybookSearchStep"][];
                     };
                 };
             };

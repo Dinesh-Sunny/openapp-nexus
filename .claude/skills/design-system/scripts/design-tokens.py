@@ -31,7 +31,7 @@ UI_GLOBS = (
     "src/features/**/*.tsx",
     "src/features/**/*.ts",
 )
-VENDORED = re.compile(r"/components/ui/")
+VENDORED = re.compile(r"/components/(ui|assistant-ui)/")
 
 # Our palette tokens and the shadcn semantic slots mapped to them.
 PALETTE = ("ink", "ink-2", "surface", "ash", "line", "muted", "muted-dark")
