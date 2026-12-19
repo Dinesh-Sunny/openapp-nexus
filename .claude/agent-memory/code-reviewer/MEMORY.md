@@ -20,3 +20,4 @@
 - [Observability review checks](observability-review-checks.md) — Sentry span-attribute and PostHog session-entry leak paths, server consent
 - [AI agent review checks](ai-agent-review-checks.md) — AG-UI raw events leak prompt, client state/forwarded_props into graph, OIDC header not env, sync flush
 - [Site rewrite hazards](review_site_rewrite_hazards.md) — [site] host-rewrite pitfalls: OG URLs, prefix shadowing, default fallback, indexability
+- [Approval-gate review checks](approval-gate-review-checks.md) — replayable consumed-gate, denylist fail-open, loop runId mismatch, formatter-mangled adapters
