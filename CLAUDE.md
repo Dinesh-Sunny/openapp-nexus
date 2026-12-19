@@ -19,7 +19,7 @@
 ## Map of Claude Code files
 
 - `.claude/rules/`: always-loaded rules (no `paths:`) and path-scoped rules (`paths:`)
-- `.claude/skills/`: feature, plan, test, review, learn, commit, data-model, data-review
+- `.claude/skills/`: feature, plan, test, review, learn, commit, data-model, data-review, design-system
 - `.claude/agents/`: feature-architect, feature-reviewer, stack-expert, advocate, judge (/feature only), code-reviewer, debugger, test-runner, architect, data-architect, security-auditor, docs-writer, context-curator
 - `.claude/hooks/`: guard rails, formatter, session context, context lint
 - `.claude/scripts/ctx.py`: context lint, budgets, refs, registry, adapter sync, promote

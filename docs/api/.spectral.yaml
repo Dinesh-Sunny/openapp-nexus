@@ -1,0 +1,53 @@
+extends: ["spectral:oas"]
+rules:
+  # N2: kebab-case path segments
+  openapp-paths-kebab:
+    severity: error
+    given: "$.paths[*]~"
+    then:
+      {
+        function: pattern,
+        functionOptions:
+          { match: "^(/([a-z0-9]+(-[a-z0-9]+)*|\\{[a-zA-Z]+\\}))+$" },
+      }
+  # N6: camelCase properties
+  openapp-props-camel:
+    severity: error
+    given: "$.components.schemas..properties[*]~"
+    then:
+      { function: pattern, functionOptions: { match: "^[a-z][a-zA-Z0-9]*$" } }
+  # N6: camelCase query params
+  openapp-query-camel:
+    severity: error
+    given: "$.paths..parameters[?(@.in == 'query')].name"
+    then:
+      { function: pattern, functionOptions: { match: "^[a-z][a-zA-Z0-9.]*$" } }
+  # D8: lower snake_case enums
+  openapp-enum-snake:
+    severity: error
+    given: "$.components.schemas..enum[*]"
+    then:
+      {
+        function: pattern,
+        functionOptions: { match: "^[a-z0-9]+(_[a-z0-9]+)*$" },
+      }
+  # E1: errors are problem+json
+  openapp-errors-problem:
+    severity: error
+    given: "$.components.responses[*].content"
+    then: { field: "application/problem+json", function: truthy }
+  # D17: no allOf between resource schemas
+  openapp-no-allof-in-schemas:
+    severity: warn
+    given: "$.components.schemas[*]"
+    then: { field: allOf, function: falsy }
+  # D4: date-time fields end in At, date fields end in On
+  openapp-datetime-at:
+    severity: warn
+    given: "$.components.schemas..properties[?(@.format == 'date-time')]~"
+    then: { function: pattern, functionOptions: { match: "(At|ranAt)$" } }
+  # D16: oneOf needs a discriminator mapping
+  openapp-oneof-mapping:
+    severity: error
+    given: "$.components.schemas..[?(@.oneOf)]"
+    then: { field: "discriminator.mapping", function: truthy }

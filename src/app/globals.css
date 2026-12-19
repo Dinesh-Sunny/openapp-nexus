@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Single source of truth for design values. DESIGN.md mirrors this file via design-tokens.py. */
+:root {
+  --ink: #280016;
+  --ink-2: #4d0f31;
+  --surface: #f9f7f5;
+  --ash: #f4f0ec;
+  --line: #e2ddd8;
+  --muted: #706666;
+  --muted-dark: #c9c2c2;
+
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: var(--font-inter), "Inter Variable", Inter, Arial, sans-serif;
+  --mono: var(--font-dm-mono), "DM Mono", "SF Mono", Consolas, monospace;
+
+  --side: clamp(20px, 6vw, 80px);
+  --max: 1280px;
+
+  --radius: 0rem;
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--surface);
+  --secondary: var(--ash);
+  --secondary-foreground: var(--ink);
+  --muted-surface: var(--ash);
+  --muted-foreground: var(--muted);
+  --accent: var(--ash);
+  --accent-foreground: var(--ink);
+  --destructive: var(--ink-2);
+  --destructive-foreground: var(--surface);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--ink-2);
+}
+
+.dark {
+  --background: var(--ink);
+  --foreground: var(--surface);
+  --card: var(--ink);
+  --card-foreground: var(--surface);
+  --popover: var(--ink);
+  --popover-foreground: var(--surface);
+  --primary: var(--surface);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ink-2);
+  --secondary-foreground: var(--surface);
+  --muted-surface: var(--ink-2);
+  --muted-foreground: var(--muted-dark);
+  --accent: var(--ink-2);
+  --accent-foreground: var(--surface);
+  --destructive: var(--muted-dark);
+  --destructive-foreground: var(--ink);
+  --border: var(--ink-2);
+  --input: var(--ink-2);
+  --ring: var(--muted-dark);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-surface: var(--surface);
+  --color-ash: var(--ash);
+  --color-line: var(--line);
+  --color-muted: var(--muted-surface);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted-dark: var(--muted-dark);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-heading: var(--serif);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .eyebrow,
+  .label {
+    @apply font-mono uppercase;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+}
