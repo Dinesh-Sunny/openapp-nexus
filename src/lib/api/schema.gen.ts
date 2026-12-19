@@ -1392,6 +1392,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/spaces/read-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read a link into a sourced business profile
+         * @description Streams NDJSON, one event per line: `step`, `field`, `source`, then `done` (or `error`). Before the stream starts, failures return problem+json with code `url_unreachable`, `not_a_business`, `timeout` or `blocked_url`. Creates the Space, its KnowledgeItems and one AgentRun per read; `done` is sent only after they are saved.
+         */
+        post: operations["readLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/spaces/{spaceId}": {
         parameters: {
             query?: never;
@@ -2401,7 +2421,7 @@ export interface components {
                 /** Format: int32 */
                 version?: number;
             }[];
-            subject: components["schemas"]["TaskRef"] | components["schemas"]["GoalRef"];
+            subject: components["schemas"]["TaskRef"] | components["schemas"]["GoalRef"] | components["schemas"]["SpaceRef"];
             parentRunId?: string;
             /** @description What the parent asked for and the limits it set */
             handoffSummary?: string;
@@ -3038,6 +3058,77 @@ export interface components {
             type: "provider";
             providerId: string;
         };
+        ReadLinkRequest: {
+            /**
+             * Format: uri
+             * @example https://example.com
+             */
+            url: string;
+        };
+        ReadLinkCitation: {
+            /** Format: uri */
+            url: string;
+            /** @description Verbatim excerpt from the page, under 15 words */
+            quote: string;
+        };
+        ReadLinkFieldEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "field";
+            /** @enum {string} */
+            field: "what_they_sell" | "who_to" | "where" | "price_level" | "voice" | "proof";
+            /** @enum {string} */
+            status: "found" | "not_found";
+            /** @description Null when status is not_found */
+            value: string | string[] | null;
+            source: components["schemas"]["ReadLinkCitation"] | null;
+        };
+        ReadLinkSourceEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "source";
+            /** @enum {string} */
+            field: "what_they_sell" | "who_to" | "where" | "price_level" | "voice" | "proof";
+            /** Format: uri */
+            url: string;
+            quote: string;
+        };
+        ReadLinkStepEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "step";
+            /** @enum {string} */
+            step: "fetch_page" | "extract" | "model" | "save";
+            /** @enum {string} */
+            status: "start" | "done" | "failed";
+            label: string;
+        };
+        ReadLinkDoneEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "done";
+            spaceId: string;
+            agentRunId: string;
+        };
+        ReadLinkErrorEvent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "error";
+            /** @enum {string} */
+            code: "url_unreachable" | "not_a_business" | "timeout" | "blocked_url" | "model_error" | "internal_error";
+            message: string;
+        };
+        ReadLinkEvent: components["schemas"]["ReadLinkStepEvent"] | components["schemas"]["ReadLinkFieldEvent"] | components["schemas"]["ReadLinkSourceEvent"] | components["schemas"]["ReadLinkDoneEvent"] | components["schemas"]["ReadLinkErrorEvent"];
         Request: {
             /** @example req_4Yh7 */
             id: string;
@@ -6308,6 +6399,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Space"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            415: components["responses"]["E415"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    readLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadLinkRequest"];
+            };
+        };
+        responses: {
+            /** @description NDJSON stream of ReadLinkEvent, one JSON object per line */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/x-ndjson": components["schemas"]["ReadLinkEvent"];
                 };
             };
             400: components["responses"]["E400"];
