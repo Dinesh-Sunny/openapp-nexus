@@ -187,7 +187,7 @@ export function PlannerActivity({
     void load();
     const refresh = () => void load();
     window.addEventListener(GOAL_PLAN_EVENT, refresh);
-    const timer = window.setInterval(refresh, 5000);
+    const timer = window.setInterval(refresh, 1500);
     return () => {
       cancelled = true;
       window.removeEventListener(GOAL_PLAN_EVENT, refresh);

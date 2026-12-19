@@ -134,6 +134,27 @@ function describeArgs(args: unknown): string {
   return clip(text.length > 2 ? text : "no arguments", 190);
 }
 
+/** Real tool-call steps collected so far; emitted live while the agent streams. */
+function collectToolSteps(
+  messages: readonly unknown[],
+  startedAt: string,
+): PlannerStep[] {
+  const steps: PlannerStep[] = [];
+  for (const raw of messages) {
+    const message = raw as LooseMessage;
+    for (const call of message.tool_calls ?? []) {
+      if (!call.name || call.name === PLAN_TOOL_NAME) continue;
+      steps.push({
+        action: `Called ${call.name}`,
+        because: describeArgs(call.args),
+        tool: call.name,
+        occurredAt: startedAt,
+      });
+    }
+  }
+  return steps;
+}
+
 function collectRun(
   messages: readonly unknown[],
   startedAt: string,
@@ -143,7 +164,7 @@ function collectRun(
   model: string;
   usedCredits: number;
 } {
-  const steps: PlannerStep[] = [];
+  const steps: PlannerStep[] = collectToolSteps(messages, startedAt);
   let model = "";
   let tokens = 0;
   for (const raw of messages) {
@@ -156,15 +177,6 @@ function collectRun(
       tokens +=
         usage.total_tokens ??
         (usage.input_tokens ?? 0) + (usage.output_tokens ?? 0);
-    }
-    for (const call of message.tool_calls ?? []) {
-      if (!call.name || call.name === PLAN_TOOL_NAME) continue;
-      steps.push({
-        action: `Called ${call.name}`,
-        because: describeArgs(call.args),
-        tool: call.name,
-        occurredAt: startedAt,
-      });
     }
   }
   steps.push({
@@ -184,6 +196,8 @@ function collectRun(
 export interface RunPlannerOptions {
   now?: () => Date;
   threadId?: string;
+  /** Called with the steps collected so far each time a tool starts. */
+  onProgress?: (steps: PlannerStep[]) => void;
 }
 
 /** Runs the planner Deep Agent once and returns the validated structured plan. */
@@ -248,22 +262,56 @@ export async function runPlannerAgent(
   });
 
   const threadId = options.threadId ?? `plan_${randomUUID()}`;
-  let result: unknown;
+  const collected: unknown[] = [];
+  let lastEmitted = 0;
+  let state: {
+    structuredResponse?: unknown;
+    messages?: unknown[];
+    __interrupt__?: unknown[];
+  } = {};
   try {
-    result = await agent.invoke(
+    const stream = await agent.stream(
       { messages: [{ role: "user", content: buildPlannerPrompt(input) }] },
-      { configurable: { thread_id: threadId } },
+      { streamMode: "updates", configurable: { thread_id: threadId } },
     );
+    for await (const chunk of stream) {
+      if (!chunk || typeof chunk !== "object") continue;
+      for (const update of Object.values(chunk as Record<string, unknown>)) {
+        if (!update || typeof update !== "object") continue;
+        const record = update as {
+          messages?: unknown[];
+          structuredResponse?: unknown;
+        };
+        if (Array.isArray(record.messages)) collected.push(...record.messages);
+        if (record.structuredResponse !== undefined) {
+          state = { ...state, structuredResponse: record.structuredResponse };
+        }
+      }
+      if (options.onProgress) {
+        const live = collectToolSteps(collected, startedAt);
+        if (live.length > lastEmitted) {
+          lastEmitted = live.length;
+          options.onProgress(live);
+        }
+      }
+    }
+    // Final state holds the structured response written by toolStrategy.
+    const snapshot = await agent.getState({
+      configurable: { thread_id: threadId },
+    });
+    const snapshotValues = ((snapshot as { values?: unknown }).values ??
+      {}) as typeof state;
+    state = {
+      ...snapshotValues,
+      ...(snapshotValues.structuredResponse === undefined &&
+      state.structuredResponse !== undefined
+        ? { structuredResponse: state.structuredResponse }
+        : {}),
+    };
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     throw new PlannerModelError(clip(detail, 200));
   }
-
-  const state = result as {
-    structuredResponse?: unknown;
-    messages?: unknown[];
-    __interrupt__?: unknown[];
-  };
   if (Array.isArray(state.__interrupt__) && state.__interrupt__.length > 0) {
     throw new PlannerModelError(
       "planner asked to spend; the owner approves the budget from the plan",

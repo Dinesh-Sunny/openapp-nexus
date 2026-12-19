@@ -199,3 +199,34 @@ export const listAgentRunsQuerySchema = z.object({
 
 export const NOTHING_SPENDS_IF_DECLINED =
   "Nothing runs and no credits are spent.";
+
+/** Human labels for the target unit; the enum value stays on the wire. */
+export const GOAL_UNITS = [
+  { value: "covers_per_week", label: "covers a week" },
+  { value: "orders_per_week", label: "orders a week" },
+  { value: "signups_per_week", label: "sign-ups a week" },
+  { value: "followers", label: "followers" },
+  { value: "repeat_visits_per_month", label: "repeat visits a month" },
+  { value: "sales_pence", label: "sales (pence)" },
+] as const;
+
+export function unitLabel(unit: string): string {
+  return (
+    GOAL_UNITS.find((entry) => entry.value === unit)?.label ??
+    unit.replaceAll("_", " ")
+  );
+}
+
+/** Human labels for Approval kinds; the enum value stays on the wire. */
+export const APPROVAL_KIND_LABEL: Record<string, string> = {
+  book: "Booking",
+  pay: "Budget",
+  post: "Posting",
+  re_ask: "Ask again",
+  activate: "Activation",
+  accept: "Job accept",
+};
+
+export function approvalKindLabel(kind: string): string {
+  return APPROVAL_KIND_LABEL[kind] ?? kind.replaceAll("_", " ");
+}

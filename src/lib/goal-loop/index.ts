@@ -1,4 +1,9 @@
 export {
+  ACCEPT_KIND,
+  type AcceptActionInput,
+  buildAcceptAction,
+} from "./accept.ts";
+export {
   ApprovalError,
   type ApprovalErrorCode,
   ApprovalStore,

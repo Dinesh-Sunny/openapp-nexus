@@ -4,9 +4,10 @@
 import { pathToFileURL } from "node:url";
 import { sql } from "drizzle-orm";
 import { playbookText } from "../features/playbooks/schema.ts";
+import { providerText } from "../features/providers/schema.ts";
 import { embedTexts } from "../lib/ai/client.ts";
 import { createDb, type Db } from "./index.ts";
-import { playbookTemplates, spaces } from "./schema/index.ts";
+import { playbookTemplates, providers, spaces } from "./schema/index.ts";
 
 export const DEMO_SPACE = {
   id: "spc_cafe",
@@ -114,6 +115,106 @@ export const PLAYBOOKS = [
   },
 ] as const satisfies readonly (typeof playbookTemplates.$inferInsert)[];
 
+// Clearly marked DEMO creators for the showcase: realistic London personas, not real people.
+export const DEMO_PROVIDERS = [
+  {
+    id: "prv_maya",
+    name: "Maya Okafor",
+    location: "Wembley Park, London",
+    niches: ["food", "cafe", "brunch"],
+    platforms: ["instagram", "tiktok"],
+    rate: { amount: 12_000, currency: "GBP" },
+    verified: true,
+    rating: 4.9,
+    completedJobs: 38,
+    bio: "Café and brunch photographer who shoots window-seat morning light and menu close-ups for independent coffee shops across north-west London.",
+    isDemo: true,
+  },
+  {
+    id: "prv_tom",
+    name: "Tom Adeyemi",
+    location: "Harrow, London",
+    niches: ["lifestyle", "local", "community"],
+    platforms: ["instagram", "facebook"],
+    rate: { amount: 9_000, currency: "GBP" },
+    verified: true,
+    rating: 4.8,
+    completedJobs: 24,
+    bio: "Local lifestyle creator telling neighbourhood stories: regulars, staff and the everyday rituals that make a high street café worth a visit.",
+    isDemo: true,
+  },
+  {
+    id: "prv_priya",
+    name: "Priya Shah",
+    location: "Kingsbury, London",
+    niches: ["video", "short-form", "food"],
+    platforms: ["tiktok", "youtube", "instagram"],
+    rate: { amount: 15_000, currency: "GBP" },
+    verified: true,
+    rating: 4.9,
+    completedJobs: 31,
+    bio: "Short-form video producer editing vertical clips, pours and behind-the-counter moments for food and drink brands, with hooks tuned for TikTok and Reels.",
+    isDemo: true,
+  },
+  {
+    id: "prv_jess",
+    name: "Jess Whitfield",
+    location: "Ealing, London",
+    niches: ["food", "bakery", "cafe"],
+    platforms: ["instagram"],
+    rate: { amount: 8_000, currency: "GBP" },
+    verified: false,
+    rating: 4.7,
+    completedJobs: 12,
+    bio: "Food writer and Instagram photographer covering pastries, seasonal menus and table settings for bakeries and cafés in west London.",
+    isDemo: true,
+  },
+] as const satisfies readonly (typeof providers.$inferInsert)[];
+
+export async function seedProviders(db: Db) {
+  const { vectors, model, offline } = await embedTexts(
+    DEMO_PROVIDERS.map((row) => providerText(row)),
+  );
+  console.log(
+    `Provider embeddings: ${model}${offline ? " (offline ranking fallback)" : ""}`,
+  );
+  for (const [index, row] of DEMO_PROVIDERS.entries()) {
+    const embedding = vectors[index];
+    if (!embedding) throw new Error(`missing embedding for ${row.id}`);
+    const values = {
+      ...row,
+      niches: [...row.niches],
+      platforms: [...row.platforms],
+      rate: { ...row.rate },
+      embedding,
+      embeddingModel: model,
+      updatedAt: new Date(),
+    };
+    await db
+      .insert(providers)
+      .values(values)
+      .onConflictDoUpdate({
+        target: providers.id,
+        set: {
+          name: sql`excluded.name`,
+          location: sql`excluded.location`,
+          niches: sql`excluded.niches`,
+          platforms: sql`excluded.platforms`,
+          rate: sql`excluded.rate`,
+          verified: sql`excluded.verified`,
+          rating: sql`excluded.rating`,
+          completedJobs: sql`excluded.completed_jobs`,
+          avatarUrl: sql`excluded.avatar_url`,
+          bio: sql`excluded.bio`,
+          isDemo: sql`excluded.is_demo`,
+          embedding: sql`excluded.embedding`,
+          embeddingModel: sql`excluded.embedding_model`,
+          updatedAt: sql`excluded.updated_at`,
+        },
+      });
+  }
+}
+
 export async function seedPlaybooks(db: Db) {
   const { vectors, model, offline } = await embedTexts(
     PLAYBOOKS.map((row) => playbookText(row)),
@@ -161,8 +262,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const db = createDb();
   await seedDemoSpace(db);
   await seedPlaybooks(db);
+  await seedProviders(db);
   console.log(
-    `Seeded demo Space ${DEMO_SPACE.id} and ${PLAYBOOKS.length} playbook templates`,
+    `Seeded demo Space ${DEMO_SPACE.id}, ${PLAYBOOKS.length} playbook templates and ${DEMO_PROVIDERS.length} demo creators`,
   );
   process.exit(0);
 }

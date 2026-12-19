@@ -6,6 +6,7 @@ const DEFAULT_MODELS = {
   profileFallback: "accounts/fireworks/routers/kimi-k3-fast",
   plan: "accounts/fireworks/models/deepseek-v4p1-flash",
   check: "accounts/fireworks/models/deepseek-v4p1-flash",
+  match: "accounts/fireworks/models/deepseek-v4p1-flash",
   embed: "accounts/fireworks/models/qwen3-embedding-8b",
   rerank: "accounts/fireworks/models/qwen3-reranker-8b",
 } as const;
@@ -18,6 +19,7 @@ export const CHAT_STEPS = [
   "profileFallback",
   "plan",
   "check",
+  "match",
 ] as const;
 export type ChatStep = (typeof CHAT_STEPS)[number];
 
