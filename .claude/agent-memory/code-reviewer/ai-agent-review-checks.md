@@ -34,3 +34,10 @@ First seen reviewing feat/ai-backend (2026-10-03).
 - Audit decidedBy must be the actual decider, not a simulated party id.
 
 - Tool outputs bypass untrusted wrapping (S5 checker, 2026-12-19): the prompt wraps brief/caption in markers, but a read-only `get_brief` tool returns the same party-controlled text raw, and the system prompt tells the model to call it. Wrap tool results too, or drop the redundant tools.
+
+## Space routing (space-router findings)
+- New by-id write routes must bind to the cookie-backed current Space (spaceId === current.id), not just load the id sent; ETags are guessable integers.
+- Closing-tag strips (replaceAll of one marker) are bypassable by nested tags and mixed case; escape < > or use random per-request markers.
+- Idempotency replay must filter by scopeId too, or cross-Space data leaks on key reuse; concurrent same-key inserts need onConflictDoNothing + re-read.
+- In-memory rate limits are per-instance; serverless needs a DB-backed cap for anything that creates rows or spends model credits.
+- Resolver prompt summaries must filter isPrivate + status and be ordered, or private/unreviewed notes reach the model.
