@@ -58,6 +58,8 @@ Before calling a task done: `pnpm check` must pass.
 - Use the library's own APIs for everything they cover (streaming, structured output, retries/fallbacks, HITL interrupts, validation, DB, UI primitives); custom code only for Openapp rules.
 - The Engineering Principles KB applies to every line; the fresh reviewer flags hand-rolled code a library covers as High.
 
+- Structure: `docs/architecture/structure.md` is the target tree; rule `.claude/rules/structure.md` enforces placement; reviewer flags misplaced files High.
+
 ## Workflow
 
 - Non-trivial work: plan first, then implement in small verifiable steps.
@@ -141,4 +143,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - `docs/**, **/*.md, **/*.mdx` → follow `.claude/rules/docs.md`
 - `src/**` → follow `.claude/rules/frontend.md`
 - `.claude/stacks/**, **/pyproject.toml, **/package.json, skills-lock.json` → follow `.claude/rules/stacks.md`
+- `src/**` → follow `.claude/rules/structure.md`
 - `**/*.test.*, **/*.spec.*, **/__tests__/**, **/tests/**, e2e/**` → follow `.claude/rules/testing.md`

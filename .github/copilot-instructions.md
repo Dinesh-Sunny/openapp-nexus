@@ -58,6 +58,8 @@ Before calling a task done: `pnpm check` must pass.
 - Use the library's own APIs for everything they cover (streaming, structured output, retries/fallbacks, HITL interrupts, validation, DB, UI primitives); custom code only for Openapp rules.
 - The Engineering Principles KB applies to every line; the fresh reviewer flags hand-rolled code a library covers as High.
 
+- Structure: `docs/architecture/structure.md` is the target tree; rule `.claude/rules/structure.md` enforces placement; reviewer flags misplaced files High.
+
 ## Workflow
 
 - Non-trivial work: plan first, then implement in small verifiable steps.

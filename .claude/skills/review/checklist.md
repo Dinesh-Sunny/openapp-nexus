@@ -29,3 +29,4 @@
 
 ## Docs
 - [ ] Public APIs/config changes documented; CLAUDE.md updated if commands/structure changed
+- [ ] Files match `docs/architecture/structure.md` (routes mirror contract paths, thin pages/handlers, feature-owned logic, lib split) — misplaced file = blocker
