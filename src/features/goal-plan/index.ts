@@ -14,4 +14,10 @@ export {
   handleSteerGoal,
 } from "./server/handlers.ts";
 export type { NewGoalContext } from "./server/service.ts";
-export { getNewGoalContext, PlanError } from "./server/service.ts";
+export {
+  decideApproval,
+  getNewGoalContext,
+  PlanError,
+  toApproval,
+  toTask,
+} from "./server/service.ts";

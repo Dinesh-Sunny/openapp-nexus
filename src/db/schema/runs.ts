@@ -42,6 +42,7 @@ export const approvals = pgTable(
     consumedAt: timestamp("consumed_at", { withTimezone: true }),
     consumedByRunId: text("consumed_by_run_id"),
     requestedByRunId: text("requested_by_run_id"),
+    matchId: text("match_id"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
     etag: etag(),
@@ -50,6 +51,7 @@ export const approvals = pgTable(
     index("approvals_space_id_idx").on(table.spaceId),
     index("approvals_action_digest_idx").on(table.spaceId, table.actionDigest),
     index("approvals_expires_at_idx").on(table.expiresAt),
+    index("approvals_match_id_idx").on(table.matchId),
   ],
 );
 

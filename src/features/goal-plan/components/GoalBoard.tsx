@@ -42,8 +42,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { MatchedCreators } from "@/features/providers/client";
 import { client } from "@/lib/api/client";
 import type { Problem, Schema } from "@/lib/api/index.ts";
+import { approvalKindLabel, unitLabel } from "../schema.ts";
 import { GOAL_PLAN_EVENT } from "../thread-adapter.ts";
 import { PlannerActivity } from "./PlannerActivity.tsx";
 
@@ -297,8 +299,8 @@ export function GoalBoard({ goalId }: { goalId: string }) {
             </Badge>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            Target +{goal.target.value} {goal.target.unit} by {goal.dueOn} ·
-            budget cap {creditsLabel(goal.maxCreditsPerCheckIn)}
+            Target +{goal.target.value} {unitLabel(goal.target.unit)} by{" "}
+            {goal.dueOn} · budget cap {creditsLabel(goal.maxCreditsPerCheckIn)}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -344,7 +346,8 @@ export function GoalBoard({ goalId }: { goalId: string }) {
                 className="size-4 text-muted-foreground"
                 aria-hidden
               />
-              {progressValue} of {goal.target.value} {goal.target.unit}
+              {progressValue} of {goal.target.value}{" "}
+              {unitLabel(goal.target.unit)}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -472,6 +475,8 @@ export function GoalBoard({ goalId }: { goalId: string }) {
         )}
       </section>
 
+      <MatchedCreators spaceId={goal.spaceId} tasks={tasks} />
+
       <Card className="mt-6">
         <CardHeader>
           <CardTitle>Agent activity</CardTitle>
@@ -508,7 +513,7 @@ export function GoalBoard({ goalId }: { goalId: string }) {
                     {APPROVAL_STATUS_LABEL[latestApproval.status]}
                   </Badge>
                   <span className="font-mono text-xs text-muted-foreground">
-                    {latestApproval.kind} · expires{" "}
+                    {approvalKindLabel(latestApproval.kind)} · expires{" "}
                     {formatDate(latestApproval.expiresAt)}
                   </span>
                 </div>

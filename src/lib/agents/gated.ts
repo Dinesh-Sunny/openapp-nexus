@@ -10,6 +10,7 @@ export const GATED_KINDS = [
   "post",
   "re_ask",
   "activate",
+  "accept",
 ] as const satisfies readonly ApprovalKind[];
 
 export type GatedKind = (typeof GATED_KINDS)[number];

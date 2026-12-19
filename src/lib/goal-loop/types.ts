@@ -18,6 +18,9 @@ export interface ProposedAction {
   amount?: Schema<"Money">;
   /** Per-task credits the budget covers; order never matters for the digest. */
   items?: readonly { taskId: string; costCredits: number }[];
+  /** Job accept only: the exact match and creator the approval pins. */
+  matchId?: string;
+  providerId?: string;
 }
 
 /** The non-deterministic half: an agent (LLM) decides what to try next. */

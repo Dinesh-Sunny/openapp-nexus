@@ -39,6 +39,8 @@ const DESCRIPTIONS: Record<ProposedAction["kind"], string> = {
   post: "Publish content; gated by the owner's Approval.",
   re_ask: "Ask the owner again about a changed action; gated.",
   activate: "Activate a skill or agent; gated by the owner's Approval.",
+  accept:
+    "Accept a job offer as a creator; gated by an Approval consumed once.",
 };
 
 /** One LangChain tool per action kind; gated tools claim a consumed Approval once. */

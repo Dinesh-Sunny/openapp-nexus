@@ -1968,6 +1968,146 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List providers
+         * @description Verified creators available for matching, including clearly marked demo creators.
+         */
+        get: operations["listProviders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/providers/{providerId}/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List jobs offered to a provider
+         * @description Job offers and accepted jobs for one creator, with the task brief and Space context.
+         */
+        get: operations["listProviderJobs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tasks/{taskId}/matches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List matches for a task
+         * @description Ranked creator matches and job offers for one task.
+         */
+        get: operations["listTaskMatches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tasks/{taskId}/match": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Match creators to a task
+         * @description Embeds the task and goal text, finds the closest providers with pgvector, then the matcher agent ranks the top 3 with fit reasons and offers the job to the top match. `Idempotency-Key`
+         */
+        post: operations["matchTask"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/matches/{matchId}/offer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Offer a task to a matched creator
+         * @description Switches the job offer to this match and withdraws the previous offer. `Idempotency-Key`
+         */
+        post: operations["offerMatch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/matches/{matchId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept a job offer
+         * @description The creator accepts an offered job. Creates one Approval of kind `accept` (the Approval card); approving it consumes the Approval once and assigns the task to the provider. A second accept returns 409 `approval_used`. `Idempotency-Key`
+         */
+        post: operations["acceptJob"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/matches/{matchId}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Decline a job offer
+         * @description Can't make it: the match is declined and the task stays offered to other creators.
+         */
+        post: operations["declineJob"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export interface webhooks {
     "approval.requested": {
@@ -2598,7 +2738,7 @@ export interface components {
             spaceId: string;
             subject: components["schemas"]["TaskRef"] | components["schemas"]["AgentTemplateVersionRef"] | components["schemas"]["SkillVersionRef"] | components["schemas"]["ToolVersionRef"];
             /** @enum {string} */
-            kind: "book" | "pay" | "post" | "re_ask" | "activate";
+            kind: "book" | "pay" | "post" | "re_ask" | "activate" | "accept";
             /** @example Book Maya for the brunch photo shoot, Sat 26 Dec, 9-11 am */
             what: string;
             why?: string;
@@ -2628,6 +2768,8 @@ export interface components {
             readonly consumedAt?: string;
             readonly consumedByRunId?: string;
             readonly requestedByRunId?: string;
+            /** @description Job match this approval is for (kind accept) */
+            readonly matchId?: string;
             /** Format: date-time */
             readonly createdAt: string;
             /** Format: date-time */
@@ -3116,6 +3258,94 @@ export interface components {
                 code: string;
                 detail: string;
             }[];
+        };
+        Provider: {
+            /** @example prv_maya */
+            id: string;
+            /** @example Maya Okafor */
+            name: string;
+            /** @example Wembley Park, London */
+            location: string;
+            /**
+             * @example [
+             *       "food",
+             *       "cafe"
+             *     ]
+             */
+            niches: string[];
+            /**
+             * @example [
+             *       "instagram",
+             *       "tiktok"
+             *     ]
+             */
+            platforms: string[];
+            rate: components["schemas"]["Money"];
+            verified: boolean;
+            /** Format: decimal */
+            rating?: number;
+            /** Format: int32 */
+            completedJobs?: number;
+            /** Format: uri */
+            avatarUrl?: string;
+            bio: string;
+            /** @description Clearly marked demo creator for the showcase */
+            isDemo: boolean;
+            /**
+             * @description Provider lifecycle state (Active, Paused or Left)
+             * @enum {string}
+             */
+            status: "active" | "paused" | "left";
+            /** Format: date-time */
+            readonly createdAt: string;
+            /** Format: date-time */
+            readonly updatedAt: string;
+            readonly etag: string;
+        };
+        TaskMatch: {
+            /** @example mat_3Kd9 */
+            id: string;
+            spaceId: string;
+            taskId: string;
+            providerId: string;
+            /** Format: int32 */
+            rank: number;
+            fitReasons: string[];
+            suggestedAngle: string;
+            /** @enum {string} */
+            readonly status: "proposed" | "offered" | "accepted" | "declined" | "taken";
+            /** Format: date-time */
+            readonly createdAt: string;
+            /** Format: date-time */
+            readonly updatedAt: string;
+            readonly etag: string;
+        };
+        ProviderJob: {
+            /** @example mat_3Kd9 */
+            id: string;
+            spaceId: string;
+            /** @example Brew & Bloom */
+            spaceName: string;
+            /** @example Wembley Park, London */
+            spaceLocation?: string;
+            /** @example Loyalty program plus win-back email and text */
+            playbookTitle?: string;
+            taskId: string;
+            providerId: string;
+            /** @enum {string} */
+            status: "proposed" | "offered" | "accepted" | "declined" | "taken";
+            fitReasons: string[];
+            suggestedAngle: string;
+            task: components["schemas"]["Task"];
+            /** Format: date-time */
+            readonly createdAt: string;
+            /** Format: date-time */
+            readonly updatedAt: string;
+            readonly etag: string;
+        };
+        MatchTaskResult: {
+            run: components["schemas"]["AgentRun"];
+            matches: components["schemas"]["TaskMatch"][];
         };
         ProviderAssignee: {
             /**
@@ -7693,6 +7923,218 @@ export interface operations {
             415: components["responses"]["E415"];
             422: components["responses"]["E422"];
             428: components["responses"]["E428"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    listProviders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["Provider"][];
+                    };
+                };
+            };
+            401: components["responses"]["E401"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    listProviderJobs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                providerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["ProviderJob"][];
+                    };
+                };
+            };
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    listTaskMatches: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["TaskMatch"][];
+                    };
+                };
+            };
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    matchTask: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MatchTaskResult"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    offerMatch: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                matchId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskMatch"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    acceptJob: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                matchId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Approval"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    declineJob: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                matchId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaskMatch"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
             429: components["responses"]["E429"];
             500: components["responses"]["E500"];
         };

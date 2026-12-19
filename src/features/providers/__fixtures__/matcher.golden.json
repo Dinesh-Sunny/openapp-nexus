@@ -1,0 +1,196 @@
+{
+  "recordedAt": "2026-12-19T11:26:22.933Z",
+  "note": "Recorded by running the real matcher Deep Agent once with FIREWORKS_API_KEY on the demo creators; provider texts come from the real seed.",
+  "providerTexts": [
+    {
+      "id": "prv_maya",
+      "text": "Maya Okafor. Wembley Park, London. Niches: food, cafe, brunch. Platforms: instagram, tiktok. Café and brunch photographer who shoots window-seat morning light and menu close-ups for independent coffee shops across north-west London."
+    },
+    {
+      "id": "prv_tom",
+      "text": "Tom Adeyemi. Harrow, London. Niches: lifestyle, local, community. Platforms: instagram, facebook. Local lifestyle creator telling neighbourhood stories: regulars, staff and the everyday rituals that make a high street café worth a visit."
+    },
+    {
+      "id": "prv_priya",
+      "text": "Priya Shah. Kingsbury, London. Niches: video, short-form, food. Platforms: tiktok, youtube, instagram. Short-form video producer editing vertical clips, pours and behind-the-counter moments for food and drink brands, with hooks tuned for TikTok and Reels."
+    },
+    {
+      "id": "prv_jess",
+      "text": "Jess Whitfield. Ealing, London. Niches: food, bakery, cafe. Platforms: instagram. Food writer and Instagram photographer covering pastries, seasonal menus and table settings for bakeries and cafés in west London."
+    }
+  ],
+  "input": {
+    "task": {
+      "id": "tsk_golden",
+      "title": "Film three Saturday brunch clips",
+      "brief": "Hook: fresh bakes and flat whites in morning light. Format: three 20s vertical clips. Deliverable: 3 edited clips for Instagram and TikTok. Timing: by Saturday.",
+      "channel": "instagram",
+      "type": "content"
+    },
+    "goal": {
+      "title": "40 extra brunch covers a week",
+      "targetUnit": "covers_per_week",
+      "targetValue": 40,
+      "dueOn": "2027-03-31"
+    },
+    "profile": [
+      "Artisan coffee and brunch in Wembley Park, London",
+      "Local families and weekday commuters",
+      "Warm, local, friendly voice"
+    ],
+    "candidates": [
+      {
+        "id": "prv_maya",
+        "name": "Maya Okafor",
+        "location": "Wembley Park, London",
+        "niches": [
+          "food",
+          "cafe",
+          "brunch"
+        ],
+        "platforms": [
+          "instagram",
+          "tiktok"
+        ],
+        "rate": {
+          "amount": 12000,
+          "currency": "GBP"
+        },
+        "verified": true,
+        "bio": "Café and brunch photographer who shoots window-seat morning light and menu close-ups for independent coffee shops across north-west London.",
+        "rating": 4.9,
+        "completedJobs": 38
+      },
+      {
+        "id": "prv_tom",
+        "name": "Tom Adeyemi",
+        "location": "Harrow, London",
+        "niches": [
+          "lifestyle",
+          "local",
+          "community"
+        ],
+        "platforms": [
+          "instagram",
+          "facebook"
+        ],
+        "rate": {
+          "amount": 9000,
+          "currency": "GBP"
+        },
+        "verified": true,
+        "bio": "Local lifestyle creator telling neighbourhood stories: regulars, staff and the everyday rituals that make a high street café worth a visit.",
+        "rating": 4.8,
+        "completedJobs": 24
+      },
+      {
+        "id": "prv_priya",
+        "name": "Priya Shah",
+        "location": "Kingsbury, London",
+        "niches": [
+          "video",
+          "short-form",
+          "food"
+        ],
+        "platforms": [
+          "tiktok",
+          "youtube",
+          "instagram"
+        ],
+        "rate": {
+          "amount": 15000,
+          "currency": "GBP"
+        },
+        "verified": true,
+        "bio": "Short-form video producer editing vertical clips, pours and behind-the-counter moments for food and drink brands, with hooks tuned for TikTok and Reels.",
+        "rating": 4.9,
+        "completedJobs": 31
+      },
+      {
+        "id": "prv_jess",
+        "name": "Jess Whitfield",
+        "location": "Ealing, London",
+        "niches": [
+          "food",
+          "bakery",
+          "cafe"
+        ],
+        "platforms": [
+          "instagram"
+        ],
+        "rate": {
+          "amount": 8000,
+          "currency": "GBP"
+        },
+        "verified": false,
+        "bio": "Food writer and Instagram photographer covering pastries, seasonal menus and table settings for bakeries and cafés in west London.",
+        "rating": 4.7,
+        "completedJobs": 12
+      }
+    ]
+  },
+  "result": {
+    "picks": [
+      {
+        "providerId": "prv_maya",
+        "fitReasons": [
+          "Shared niche: food, cafe, brunch — exactly the artisan coffee and brunch offer",
+          "Same location: Wembley Park, London, so she can shoot on-site in the café's own morning light",
+          "Platforms: instagram + tiktok, matching both delivery channels",
+          "Verified with 4.9 rating across 38 jobs, and her bio is literally window-seat morning light and menu close-ups"
+        ],
+        "suggestedAngle": "Shoot the three 20s verticals as a 'Saturday morning in Wembley Park' series: window-seat light on fresh bakes, a flat white pour, and a family table — each clip ending on the café name and a Saturday brunch invite."
+      },
+      {
+        "providerId": "prv_priya",
+        "fitReasons": [
+          "Shared niche: short-form video and food, built for vertical clips",
+          "Platforms: tiktok + instagram, the exact channels for the deliverable",
+          "Bio cites hooks tuned for TikTok and Reels, matching the 'hook' requirement",
+          "Verified, 4.9 rating, 31 completed jobs"
+        ],
+        "suggestedAngle": "Cut three hook-first 20s edits: open on the first 2 seconds with a bake coming out of the oven or a flat white landing, then behind-the-counter moments, with on-screen text tuned for TikTok and Reels."
+      },
+      {
+        "providerId": "prv_tom",
+        "fitReasons": [
+          "Shared niche: local and community storytelling, matching the warm, local, friendly voice",
+          "Location: Harrow, London — nearby north-west London, same local audience of families and commuters",
+          "Platform: instagram, one of the two required channels",
+          "Verified, 4.8 rating, 24 completed jobs"
+        ],
+        "suggestedAngle": "Film a regulars-and-staff angle: a local family's Saturday brunch ritual and a commuter's flat white stop, framed as a neighbourhood story that gives people a reason to visit this weekend."
+      }
+    ],
+    "model": "deepseek-v4p1-flash",
+    "steps": [
+      {
+        "action": "Called get_task_brief",
+        "because": "no arguments",
+        "tool": "get_task_brief",
+        "occurredAt": "2026-12-19T11:26:14.102Z"
+      },
+      {
+        "action": "Called get_space_profile",
+        "because": "no arguments",
+        "tool": "get_space_profile",
+        "occurredAt": "2026-12-19T11:26:14.102Z"
+      },
+      {
+        "action": "Called list_candidates",
+        "because": "no arguments",
+        "tool": "list_candidates",
+        "occurredAt": "2026-12-19T11:26:14.102Z"
+      },
+      {
+        "action": "Ranked creators with deepseek-v4p1-flash",
+        "because": "Pick up to 3 creators by shared niche, location and platform for this task",
+        "tool": "submit_matches",
+        "occurredAt": "2026-12-19T11:26:22.932Z"
+      }
+    ],
+    "usedCredits": 5,
+    "startedAt": "2026-12-19T11:26:14.102Z",
+    "endedAt": "2026-12-19T11:26:22.932Z"
+  }
+}

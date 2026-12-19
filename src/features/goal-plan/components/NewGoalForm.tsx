@@ -23,8 +23,14 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/native-select";
 import { client } from "@/lib/api/client";
 import type { Problem, Schema } from "@/lib/api/index.ts";
+import { GOAL_UNITS } from "../schema.ts";
+import { PlannerActivity } from "./PlannerActivity.tsx";
 
 type PlaybookTemplate = Schema<"PlaybookTemplate">;
 
@@ -50,6 +56,7 @@ export function NewGoalForm({
   const [dueOn, setDueOn] = useState(defaultDueOn());
   const [cap, setCap] = useState("60");
   const [busy, setBusy] = useState(false);
+  const [planningGoalId, setPlanningGoalId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   if (!template) {
@@ -137,6 +144,7 @@ export function NewGoalForm({
         setBusy(false);
         return;
       }
+      setPlanningGoalId(goal.id);
       const { data: run, error: planError } = await client.POST(
         "/goals/{goalId}/plan",
         {
@@ -213,14 +221,19 @@ export function NewGoalForm({
                   >
                     Target unit
                   </label>
-                  <Input
+                  <NativeSelect
                     id="goal-unit"
                     value={unit}
-                    maxLength={60}
                     onChange={(event) => setUnit(event.target.value)}
                     disabled={busy}
-                    className="h-9"
-                  />
+                    className="w-full"
+                  >
+                    {GOAL_UNITS.map((entry) => (
+                      <NativeSelectOption key={entry.value} value={entry.value}>
+                        {entry.label}
+                      </NativeSelectOption>
+                    ))}
+                  </NativeSelect>
                 </div>
                 <div className="space-y-1.5">
                   <label
@@ -327,6 +340,16 @@ export function NewGoalForm({
                 </p>
               ) : null}
             </form>
+            {busy && planningGoalId ? (
+              <div className="mt-4 border-t border-border pt-4">
+                <p className="label text-muted-foreground">
+                  Planner steps, live
+                </p>
+                <div className="mt-2">
+                  <PlannerActivity goalId={planningGoalId} compact />
+                </div>
+              </div>
+            ) : null}
           </CardContent>
         </Card>
 

@@ -37,6 +37,8 @@ export function actionDigest(spaceId: string, action: ProposedAction): string {
     action.amount?.amount ?? null,
     action.amount?.currency ?? null,
     items,
+    action.matchId ?? null,
+    action.providerId ?? null,
   ];
   return createHash("sha256").update(JSON.stringify(fields)).digest("hex");
 }

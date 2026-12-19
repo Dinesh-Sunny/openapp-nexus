@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Openapp API
-  version: 0.6.2
+  version: 0.7.0
   summary: Openapp app API, first build slice
   description:
     Generated from the Openapp - API contract doc (https://claude.ai/artifact/Q93fHH7zJh5L5qkqTUNvCp). Edit the
@@ -23,6 +23,7 @@ tags:
   - name: Output
   - name: Playbook
   - name: PlaybookTemplate
+  - name: Provider
   - name: Request
   - name: Result
   - name: Skill
@@ -5958,6 +5959,306 @@ paths:
                   format: int32
               required:
                 - version
+  /providers:
+    get:
+      operationId: listProviders
+      summary: List providers
+      description: Verified creators available for matching, including clearly marked demo creators.
+      tags:
+        - Provider
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Provider"
+        "401":
+          $ref: "#/components/responses/E401"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
+  /providers/{providerId}/jobs:
+    get:
+      operationId: listProviderJobs
+      summary: List jobs offered to a provider
+      description: Job offers and accepted jobs for one creator, with the task brief and Space context.
+      tags:
+        - Provider
+      parameters:
+        - name: providerId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ProviderJob"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+        - provider
+      security:
+        - session: []
+  /tasks/{taskId}/matches:
+    get:
+      operationId: listTaskMatches
+      summary: List matches for a task
+      description: Ranked creator matches and job offers for one task.
+      tags:
+        - Task
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TaskMatch"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
+  /tasks/{taskId}/match:
+    post:
+      operationId: matchTask
+      summary: Match creators to a task
+      description:
+        Embeds the task and goal text, finds the closest providers with pgvector, then the matcher agent
+        ranks the top 3 with fit reasons and offers the job to the top match. `Idempotency-Key`
+      tags:
+        - Task
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "201":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatchTaskResult"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+  /matches/{matchId}/offer:
+    post:
+      operationId: offerMatch
+      summary: Offer a task to a matched creator
+      description: Switches the job offer to this match and withdraws the previous offer. `Idempotency-Key`
+      tags:
+        - Provider
+      parameters:
+        - name: matchId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaskMatch"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+  /matches/{matchId}/accept:
+    post:
+      operationId: acceptJob
+      summary: Accept a job offer
+      description:
+        The creator accepts an offered job. Creates one Approval of kind `accept` (the Approval card);
+        approving it consumes the Approval once and assigns the task to the provider. A second accept
+        returns 409 `approval_used`. `Idempotency-Key`
+      tags:
+        - Provider
+      parameters:
+        - name: matchId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "201":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Approval"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - provider
+      security:
+        - session: []
+  /matches/{matchId}/decline:
+    post:
+      operationId: declineJob
+      summary: Decline a job offer
+      description: "Can't make it: the match is declined and the task stays offered to other creators."
+      tags:
+        - Provider
+      parameters:
+        - name: matchId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaskMatch"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - provider
+      security:
+        - session: []
 webhooks:
   approval.requested:
     post:
@@ -6904,6 +7205,7 @@ components:
             - post
             - re_ask
             - activate
+            - accept
         what:
           type: string
           maxLength: 200
@@ -6964,6 +7266,10 @@ components:
         requestedByRunId:
           type: string
           readOnly: true
+        matchId:
+          type: string
+          readOnly: true
+          description: Job match this approval is for (kind accept)
         createdAt:
           type: string
           format: date-time
@@ -8010,6 +8316,217 @@ components:
                 example: too_small
               detail:
                 type: string
+    Provider:
+      type: object
+      required:
+        - id
+        - name
+        - location
+        - niches
+        - platforms
+        - rate
+        - verified
+        - bio
+        - isDemo
+        - status
+        - createdAt
+        - updatedAt
+        - etag
+      properties:
+        id:
+          type: string
+          example: prv_maya
+        name:
+          type: string
+          example: Maya Okafor
+        location:
+          type: string
+          example: Wembley Park, London
+        niches:
+          type: array
+          items:
+            type: string
+          example:
+            - food
+            - cafe
+        platforms:
+          type: array
+          items:
+            type: string
+          example:
+            - instagram
+            - tiktok
+        rate:
+          $ref: "#/components/schemas/Money"
+        verified:
+          type: boolean
+        rating:
+          type: number
+          format: decimal
+          minimum: 0
+          maximum: 5
+        completedJobs:
+          type: integer
+          format: int32
+          minimum: 0
+        avatarUrl:
+          type: string
+          format: uri
+        bio:
+          type: string
+          maxLength: 600
+        isDemo:
+          type: boolean
+          description: Clearly marked demo creator for the showcase
+        status:
+          type: string
+          enum:
+            - active
+            - paused
+            - left
+          description: Provider lifecycle state (Active, Paused or Left)
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        etag:
+          type: string
+          readOnly: true
+    TaskMatch:
+      type: object
+      required:
+        - id
+        - spaceId
+        - taskId
+        - providerId
+        - rank
+        - fitReasons
+        - suggestedAngle
+        - status
+        - createdAt
+        - updatedAt
+        - etag
+      properties:
+        id:
+          type: string
+          example: mat_3Kd9
+        spaceId:
+          type: string
+        taskId:
+          type: string
+        providerId:
+          type: string
+        rank:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 3
+        fitReasons:
+          type: array
+          maxItems: 4
+          items:
+            type: string
+            maxLength: 200
+        suggestedAngle:
+          type: string
+          maxLength: 300
+        status:
+          type: string
+          readOnly: true
+          enum:
+            - proposed
+            - offered
+            - accepted
+            - declined
+            - taken
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        etag:
+          type: string
+          readOnly: true
+    ProviderJob:
+      type: object
+      required:
+        - id
+        - spaceId
+        - spaceName
+        - taskId
+        - providerId
+        - status
+        - fitReasons
+        - suggestedAngle
+        - task
+        - createdAt
+        - updatedAt
+        - etag
+      properties:
+        id:
+          type: string
+          example: mat_3Kd9
+        spaceId:
+          type: string
+        spaceName:
+          type: string
+          example: Brew & Bloom
+        spaceLocation:
+          type: string
+          example: Wembley Park, London
+        playbookTitle:
+          type: string
+          example: Loyalty program plus win-back email and text
+        taskId:
+          type: string
+        providerId:
+          type: string
+        status:
+          type: string
+          enum:
+            - proposed
+            - offered
+            - accepted
+            - declined
+            - taken
+        fitReasons:
+          type: array
+          items:
+            type: string
+        suggestedAngle:
+          type: string
+        task:
+          $ref: "#/components/schemas/Task"
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        etag:
+          type: string
+          readOnly: true
+    MatchTaskResult:
+      type: object
+      required:
+        - run
+        - matches
+      properties:
+        run:
+          $ref: "#/components/schemas/AgentRun"
+        matches:
+          type: array
+          items:
+            $ref: "#/components/schemas/TaskMatch"
     ProviderAssignee:
       type: object
       required:
