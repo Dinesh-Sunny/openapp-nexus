@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4. States</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#525252}a:hover{color:#262626}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #d4d4d4;border-radius:10px;font-size:14px;line-height:20px;color:#262626}
+.t th{background:#f5f5f5;text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid #d4d4d4}
+.t td{padding:10px 12px;border-bottom:1px solid #e5e5e5;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 2650px; box-sizing: border-box; padding: 64px; background: #ffffff; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 32px; color: #171717">4. States</h1>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #525252; max-width: 1000px">One status list per object, and who moves it on. ⇄ means it can go back. v0.9.</p>
+<table class="t"><thead><tr><th scope="col" style="width: 14%">Object</th><th scope="col" style="width: 50%">States, in order</th><th scope="col" style="width: 36%">Who changes it</th></tr></thead><tbody>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Space</th><td>Active · Paused · Deleted</td><td>Owner</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Member</th><td>Invited → Active → Removed</td><td>Owner or Admin</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Plan</th><td>Free ⇄ Active → Cancelling (until date) → Free</td><td>User upgrades; system on the end date</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Goal</th><td>Idea → Planned → Running ⇄ Paused → Done (target reached, owner marks done, or a loop stop: due date, max Check-ins, no progress, credit cap, budget); any ⇄ Archived</td><td>Owner; system when the target is met or a loop stop hits</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Export</th><td>Building → Ready → Expired; Building → Failed</td><td>System</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Playbook</th><td>Idea → Planned → Running ⇄ Paused → Done; any ⇄ Archived</td><td>Owner starts and pauses; Done when all tasks are Done</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Task</th><td>Paid or public: Planned → Waiting for you → Booked → Running → Done. Free: Planned → Running → Done (agent alone in Run free tasks mode). Branches: Running ⇄ Paused, Skipped, Cancelled, Blocked (waits for a task), Failed → retried; Booked → Released (the provider gives the job back); Cancelled or Released → Waiting for you (Rebook)</td><td>Agent moves to Waiting for you; owner's yes books or runs it</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Approval</th><td>Waiting for you → Approved / Declined / Expired (safe default: not done); Approved → Consumed (used once, in the same task as the action it allowed); any → Voided if the action or amount changes</td><td>Owner decides; system expires and voids</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Output</th><td>Draft → Delivered → Approved / Changes asked / Turned down</td><td>Agent or provider delivers; owner decides</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Job</th><td>Offered → Accepted → Delivered → Paid; branches: Declined, Taken, Released, New time offered, Disputed, Cancelled</td><td>Provider and owner; Paid when the Payout is sent</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Payment</th><td>Pending → Charged → Refunded; or Declined</td><td>System, after the owner's OK</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Payout</th><td>Waiting for OK → Sent; Failed → retried → Sent</td><td>System; Openapp ops</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Payout method</th><td>Active → Replaced</td><td>Provider</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Playbook template</th><td>Draft → Live → Retired</td><td>Openapp ops</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Context recipe</th><td>Default ⇄ Overridden</td><td>Owner (advanced); Openapp ops</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Provider</th><td>Active ⇄ Paused → Left</td><td>Provider</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Connection</th><td>Not connected → Connected → Needs attention</td><td>Owner connects; system flags problems</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Review</th><td>New → Replied / Ignored</td><td>Owner</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Knowledge item</th><td>Suggested → Saved → Forgotten (undo 30 days); Suggested → Not saved. Saved items are Estimated or Confirmed (a flag, not a state)</td><td>Agent suggests or estimates; owner confirms or forgets</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Brand kit</th><td>Draft → Confirmed</td><td>Agent drafts; owner confirms</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Offer</th><td>Active ⇄ Paused</td><td>Owner, or the till when sold out</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Audience</th><td>Estimated → Confirmed → Forgotten</td><td>Agent estimates; owner confirms</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Competitor</th><td>Watching ⇄ Ignored</td><td>Owner</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Request</th><td>Open → Done; Open ⇄ Snoozed (back on its date)</td><td>Owner; system reopens</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Asset</th><td>Active; branches: Hidden (⇄ Active), Replaced, Forgotten</td><td>Owner</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Finding</th><td>New → Used / Dismissed</td><td>Agent finds; owner uses or dismisses</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Agent</th><td>Working ⇄ Idle; Paused</td><td>System; owner pauses and resumes</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Agent run</th><td>Running ⇄ Waiting (Approval or Request) → Done / Failed / Stopped; Interrupted → resumed from checkpoint</td><td>System; owner stops</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Agent template, Skill, Tool</th><td>Draft → Testing (evals in a sandbox) → Live ⇄ Deactivated → Retired; generated items need an activate Approval to go Live; Testing fails → Draft</td><td>Factory agent drafts; system runs evals; owner activates in a Space; Openapp ops for the catalogue</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Report</th><td>Building → Ready</td><td>System, weekly</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Dependency</th><td>Proposed → Active → Cleared (waited-for task Done) / Removed</td><td>Agent proposes; owner confirms or removes; system clears</td></tr>
+</tbody></table>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2650}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>8. Attributes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#525252}a:hover{color:#262626}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #d4d4d4;border-radius:10px;font-size:14px;line-height:20px;color:#262626}
+.t th{background:#f5f5f5;text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid #d4d4d4}
+.t td{padding:10px 12px;border-bottom:1px solid #e5e5e5;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 3550px; box-sizing: border-box; padding: 64px; background: #ffffff; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 32px; color: #171717">8. Attributes</h1>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #525252; max-width: 1000px">Core content is what people read; metadata is what they sort, filter and decide on, and becomes API fields and enums. v0.9.</p>
+<table class="t"><thead><tr><th scope="col" style="width: 13%">Object</th><th scope="col" style="width: 33%">Core content</th><th scope="col" style="width: 36%">Metadata (sort, filter, enums)</th><th scope="col" style="width: 18%">Set by</th></tr></thead><tbody>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">User</th><td>name, email, photo</td><td>plan, credits left, mode default</td><td>User</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Export</th><td>file link</td><td>scope (account or one Space), status, ready at, expires at</td><td>User; system builds it</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Space</th><td>name, type (business, app, creator, other), location, website, opening hours</td><td>monthly budget for paid tasks (£), agent mode (Ask first · Run free tasks), status</td><td>Owner; hours from Google</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Goal</th><td>title, target (number + unit), due date, baseline</td><td>focus (in or out), status, progress, Check-in cadence, max Check-ins, no-progress limit, credits per Check-in, stop reason</td><td>Owner; agents suggest</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Playbook</th><td>title, why it fits, source template and version (a snapshot; later versions never change it)</td><td>priority, status, cost estimate</td><td>Agents draft; owner starts</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Task</th><td>title, type, checklist, assignee (Agent: agentic, workflow: deterministic, Provider, you), due date</td><td>price all in (£, incl. VAT), status, blocked reason (type, needed from, resumes when), waits for, credits</td><td>Agents; owner edits</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Approval</th><td>what is approved, why, amount, alternatives (up to 3), what happens if declined</td><td>kind (book, pay, post, re-ask, activate), subject (Task or a Skill, Tool or Agent template version), status, expires at, action digest (any change voids it), requested by (Agent run), consumed at and by (Agent run), decided at, decided by</td><td>System; owner decides</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Job</th><td>brief, time slot</td><td>price (£), fee, status, provider</td><td>System; provider responds</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Payment</th><td>amount, VAT, fee</td><td>kind (job, top-up, plan, late-cancel), status, method</td><td>System</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Provider</th><td>name, photo, portfolio, rating (from cafés)</td><td>area, skills, status</td><td>Provider; rating by system</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Knowledge item</th><td>text, source, evidence</td><td>kind (fact, rule, tone, preference, learned, note, person note, brief, lesson, provider note; owner instructions to an agent are rules scoped to the Agent), owning Space, scope (User, Space, Goal, Playbook, Task, Agent, Provider (within a Space), Playbook template, Brand kit, Offer, Audience), private (yes/no), status</td><td>Owner or agent; private set by system for people</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Brand kit</th><td>logo, colours, fonts, tone of voice, do's and don'ts</td><td>status</td><td>Owner; agents draft</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Offer</th><td>name, description, photo</td><td>price (£), category, available, status</td><td>Owner; till sync</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Asset</th><td>file, caption</td><td>source, type (photo, file), hidden, used by</td><td>Owner; connections</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Agent run</th><td>what it did, why, tasks (action, because, receipt)</td><td>agent, subject (Task or Goal), kind (task, plan, sub, generate), spec snapshot (sub runs), skills and tools used (pinned versions), parent run, model and prompt version (pinned at start), knowledge used, credits, status, checkpoint, resumed from, started at; plan runs add gap at start, next plan</td><td>System</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Request</th><td>what is needed, why</td><td>for task, status, snoozed until</td><td>Agent</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Dependency</th><td>reason</td><td>waiter type (Task or Playbook), waiter, waits for (Task), created by, status</td><td>Agent proposes; owner confirms</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Member</th><td>name, email</td><td>role (Owner, Admin, Member), status; the Space's creator is a Member with Owner</td><td>Owner, Admin</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Plan</th><td>name, price (£/month incl. VAT), credits a month</td><td>status, renews or ends on</td><td>User; system</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Output</th><td>files or text, caption, sources used (citations from the Agent run)</td><td>kind (photos, post, reply, report), status, delivered by (Job or Agent run)</td><td>Agent or Provider; owner decides</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Result</th><td>what changed, number, unit</td><td>measured or estimated, source, period, caused by (Output)</td><td>System</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Playbook template</th><td>title, method, source story, lessons</td><td>industry, cost range, time to result, status</td><td>Openapp ops</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Agent template</th><td>name, purpose, method, what it can't do</td><td>version, origin (Openapp, generated), scope (Openapp, Space), generated from (brief, Goal, Agent runs), model, prompt version, skills, tools, context recipe, limits, success criteria, highest autonomy, eval snapshot (suite, cases, score, sandbox, date), status</td><td>Openapp ops; Factory agent for generated</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Skill</th><td>name, purpose, instructions, examples, files</td><td>task type, version, origin, scope, generated from, eval snapshot, status</td><td>Openapp ops; Factory agent for generated</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Tool</th><td>name (service_resource_verb), description, input schema</td><td>kind (operation, composite, code), effect (read, write, spend, book, post; worked out by code from what it calls, never declared; any unregistered host counts as post), scopes, Connections needed, sandbox (code tools), version, origin, scope, eval snapshot, status</td><td>Openapp ops; Factory agent for generated (read and write only)</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Agent</th><td>name, role (planner, copywriter, local scout, booker, reviews, reporter, factory: Openapp-only), rules (Knowledge items scoped to it)</td><td>template version, status, autonomy (Space agent mode or stricter), last run</td><td>Openapp; owner adds instructions</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Connection</th><td>service (Google, Instagram, till), account name</td><td>can see, can do, status, last used</td><td>Owner connects</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Review</th><td>author, stars, text</td><td>posted at, status, reply</td><td>Google</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Context recipe</th><td>task type, sources (object types, knowledge kinds, filters), skills</td><td>status (Default, Overridden)</td><td>Openapp ops; owner overrides</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Credit entry</th><td>reason</td><td>amount (+/-), balance after, from (top-up, plan, Agent run)</td><td>System</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Payout</th><td>amount</td><td>status, sent at, method</td><td>System</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Invoice</th><td>number, lines, VAT</td><td>issued at</td><td>System</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Payment method</th><td>card brand, last four</td><td>default, expires</td><td>User</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Payout method</th><td>bank name, last two</td><td>status</td><td>Provider</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Audience</th><td>who, when</td><td>size estimate, status</td><td>Agents estimate; owner confirms</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Competitor</th><td>name, distance, rating</td><td>status</td><td>Agents find; owner watches</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Report</th><td>week, highlights, numbers</td><td>status, period</td><td>System</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top">Finding</th><td>what, evidence, value</td><td>for goal, source, status</td><td>Agent</td></tr>
+</tbody></table>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3550}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

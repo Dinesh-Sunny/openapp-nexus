@@ -1,0 +1,152 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-18T21:00:00Z"
+ },
+ "title": "Openapp - Domain model",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2224,
+   "h": 1680,
+   "title": "1. Object map v0.9"
+  },
+  "Matrix.dc.html": {
+   "x": 0,
+   "y": 2060,
+   "w": 1440,
+   "h": 3600,
+   "title": "2. Nested object matrix"
+  },
+  "CTA.dc.html": {
+   "x": 1520,
+   "y": 2060,
+   "w": 1440,
+   "h": 3700,
+   "title": "3. CTA matrix"
+  },
+  "States.dc.html": {
+   "x": 3040,
+   "y": 2060,
+   "w": 1440,
+   "h": 2650,
+   "title": "4. States"
+  },
+  "Findings.dc.html": {
+   "x": 4600,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "title": "5. OOUX audit findings"
+  },
+  "Findings2.dc.html": {
+   "x": 4600,
+   "y": 3060,
+   "w": 1440,
+   "h": 1500,
+   "title": "5b. OOUX audit round 2"
+  },
+  "Findings3.dc.html": {
+   "x": 4600,
+   "y": 4640,
+   "w": 1440,
+   "h": 1400,
+   "title": "5c. OOUX audit round 3"
+  },
+  "Findings4.dc.html": {
+   "x": 6120,
+   "y": 3630,
+   "w": 1440,
+   "h": 1300,
+   "title": "5d. OOUX audit round 4"
+  },
+  "Findings5.dc.html": {
+   "x": 6120,
+   "y": 5010,
+   "w": 1440,
+   "h": 1500,
+   "title": "5e. OOUX audit round 5"
+  },
+  "Findings6.dc.html": {
+   "x": 7640,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "5f. OOUX audit round 6"
+  },
+  "Findings7.dc.html": {
+   "x": 7640,
+   "y": 1180,
+   "w": 1440,
+   "h": 1400,
+   "title": "5g. OOUX audit round 7"
+  },
+  "Attributes.dc.html": {
+   "x": 6120,
+   "y": 0,
+   "w": 1440,
+   "h": 3550,
+   "title": "8. Attributes"
+  },
+  "Context.dc.html": {
+   "x": 0,
+   "y": 6040,
+   "w": 1368,
+   "h": 858,
+   "title": "6. Knowledge and context"
+  },
+  "Knowledge.dc.html": {
+   "x": 1448,
+   "y": 6040,
+   "w": 1440,
+   "h": 1300,
+   "title": "7. Knowledge types and recipes"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Matrix.dc.html",
+  "CTA.dc.html",
+  "States.dc.html",
+  "Findings.dc.html",
+  "Findings2.dc.html",
+  "Findings3.dc.html",
+  "Findings4.dc.html",
+  "Findings5.dc.html",
+  "Findings6.dc.html",
+  "Findings7.dc.html",
+  "Attributes.dc.html",
+  "Context.dc.html",
+  "Knowledge.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Domain model v0.9",
+   "kind": "title1",
+   "maxW": 3400
+  },
+  "t2": {
+   "x": 0,
+   "y": 1820,
+   "text": "Specs: relations, actions, states",
+   "kind": "title1",
+   "maxW": 4400
+  },
+  "t3": {
+   "x": 0,
+   "y": 5800,
+   "text": "Knowledge and context",
+   "kind": "title1",
+   "maxW": 3400
+  }
+ },
+ "designSystems": []
+}
