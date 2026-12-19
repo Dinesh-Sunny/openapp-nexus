@@ -7,3 +7,5 @@ next-env.d.ts
 .claude/logs/
 .DS_Store
 *.tsbuildinfo
+.vercel
+.env*

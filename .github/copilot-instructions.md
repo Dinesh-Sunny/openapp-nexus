@@ -85,7 +85,7 @@ Before calling a task done: `pnpm check` must pass.
 - Types: TS strict with no `any`. Explicit types at module boundaries.
 - Errors: never swallow them; handle at boundaries with typed errors.
 - Constants and config live in one module per package. No magic numbers or strings inline.
-- Comments explain _why_. Delete commented-out code.
+- Comments explain *why*. Delete commented-out code.
 - Formatting is owned by Biome; the PostToolUse hook runs it.
 
 # Context hygiene
@@ -98,7 +98,7 @@ Before calling a task done: `pnpm check` must pass.
 # Git
 
 - Branch names: `feat|fix|chore|docs|refactor/<short-slug>`. Never commit straight to `main`.
-- Commits: Conventional Commits, imperative subject ≤ 72 chars, body explains _why_.
+- Commits: Conventional Commits, imperative subject ≤ 72 chars, body explains *why*.
 - One logical change per commit. Don't mix refactors with behavior changes.
 - Before committing: lint, type-check, and the relevant tests pass.
 - Never: force-push shared branches, rewrite published history, commit `.env*` or build output.

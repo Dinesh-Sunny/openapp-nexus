@@ -18,7 +18,9 @@
       "!.claude",
       "!context-pack.md",
       "!GEMINI.md",
-      "!DESIGN.md"
+      "!DESIGN.md",
+      "!**/.github",
+      "!**/.cursor"
     ]
   },
   "formatter": {
