@@ -20,6 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GOAL_PLAN_EVENT } from "@/features/goal-plan/client";
 import { client } from "@/lib/api/client";
 import type { Problem, Schema } from "@/lib/api/index.ts";
+import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
 
 type Task = Schema<"Task">;
 type Provider = Schema<"Provider">;
@@ -144,7 +145,11 @@ export function MatchedCreators({
   useEffect(() => {
     const refresh = () => setAttempt((count) => count + 1);
     window.addEventListener(GOAL_PLAN_EVENT, refresh);
-    return () => window.removeEventListener(GOAL_PLAN_EVENT, refresh);
+    window.addEventListener(SPACE_CHANGED_EVENT, refresh);
+    return () => {
+      window.removeEventListener(GOAL_PLAN_EVENT, refresh);
+      window.removeEventListener(SPACE_CHANGED_EVENT, refresh);
+    };
   }, []);
 
   const providerById = new Map(providers.map((item) => [item.id, item]));

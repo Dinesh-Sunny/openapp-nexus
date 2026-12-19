@@ -89,8 +89,8 @@ function idempotencyKey(
   return { key };
 }
 
-async function currentSpaceId(db: Db): Promise<string> {
-  const space = await getCurrentSpace(db);
+async function currentSpaceId(request: Request, db: Db): Promise<string> {
+  const space = await getCurrentSpace(request, db);
   if (!space) {
     throw new MatchError(
       404,
@@ -125,7 +125,7 @@ export async function handleListProviderJobs(
     const db = createDb();
     const items = await listProviderJobs(
       db,
-      await currentSpaceId(db),
+      await currentSpaceId(request, db),
       providerId,
     );
     return Response.json({ items }, { headers: { "Request-Id": requestId } });
@@ -143,7 +143,11 @@ export async function handleListTaskMatches(
   if (denied) return denied;
   try {
     const db = createDb();
-    const items = await listTaskMatches(db, await currentSpaceId(db), taskId);
+    const items = await listTaskMatches(
+      db,
+      await currentSpaceId(request, db),
+      taskId,
+    );
     return Response.json({ items }, { headers: { "Request-Id": requestId } });
   } catch (error) {
     return failure(error, requestId, "providers");
@@ -168,9 +172,14 @@ export async function handleMatchTask(
   if (limited) return limited;
   try {
     const db = createDb();
-    const result = await matchTask(db, await currentSpaceId(db), taskId, {
-      idempotencyKey: idempotency.key,
-    });
+    const result = await matchTask(
+      db,
+      await currentSpaceId(request, db),
+      taskId,
+      {
+        idempotencyKey: idempotency.key,
+      },
+    );
     return Response.json(result, {
       status: 201,
       headers: { "Request-Id": requestId },
@@ -198,9 +207,14 @@ export async function handleOfferMatch(
   if (limited) return limited;
   try {
     const db = createDb();
-    const match = await offerMatch(db, await currentSpaceId(db), matchId, {
-      idempotencyKey: idempotency.key,
-    });
+    const match = await offerMatch(
+      db,
+      await currentSpaceId(request, db),
+      matchId,
+      {
+        idempotencyKey: idempotency.key,
+      },
+    );
     return Response.json(match, {
       headers: { "Request-Id": requestId, ETag: match.etag },
     });
@@ -227,9 +241,14 @@ export async function handleAcceptJob(
   if (limited) return limited;
   try {
     const db = createDb();
-    const approval = await acceptJob(db, await currentSpaceId(db), matchId, {
-      idempotencyKey: idempotency.key,
-    });
+    const approval = await acceptJob(
+      db,
+      await currentSpaceId(request, db),
+      matchId,
+      {
+        idempotencyKey: idempotency.key,
+      },
+    );
     return Response.json(approval, {
       status: 201,
       headers: {
@@ -261,9 +280,14 @@ export async function handleDeclineJob(
   if (limited) return limited;
   try {
     const db = createDb();
-    const match = await declineJob(db, await currentSpaceId(db), matchId, {
-      idempotencyKey: idempotency.key,
-    });
+    const match = await declineJob(
+      db,
+      await currentSpaceId(request, db),
+      matchId,
+      {
+        idempotencyKey: idempotency.key,
+      },
+    );
     return Response.json(match, {
       headers: { "Request-Id": requestId, ETag: match.etag },
     });

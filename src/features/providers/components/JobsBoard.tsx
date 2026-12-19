@@ -22,6 +22,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { client } from "@/lib/api/client";
 import type { Problem, Schema } from "@/lib/api/index.ts";
+import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
 
 type Provider = Schema<"Provider">;
 type ProviderJob = Schema<"ProviderJob">;
@@ -152,6 +153,12 @@ export function JobsBoard() {
   const provider = providers.find((item) => item.id === providerId) ?? null;
 
   const refresh = () => setAttempt((count) => count + 1);
+
+  useEffect(() => {
+    const onSpaceChange = () => setAttempt((count) => count + 1);
+    window.addEventListener(SPACE_CHANGED_EVENT, onSpaceChange);
+    return () => window.removeEventListener(SPACE_CHANGED_EVENT, onSpaceChange);
+  }, []);
 
   const accept = async (job: ProviderJob) => {
     setBusy(job.id);
