@@ -16,6 +16,7 @@ import {
 } from "@/components/assistant-ui/elements/reasoning";
 import { Source } from "@/components/assistant-ui/elements/sources.aui";
 import { hostOf, safeHref } from "@/components/assistant-ui/utils/href";
+import { StepRail } from "@/components/shell/StepRail";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -83,8 +84,9 @@ export function ProfileReader() {
 
   return (
     <main className="mx-auto w-full max-w-(--max) px-(--side) py-12 sm:py-20">
-      <div className="max-w-2xl">
-        <p className="eyebrow text-muted-foreground">Step 1</p>
+      <StepRail current={1} />
+      <div className="mt-6 max-w-2xl">
+        <p className="eyebrow text-muted-foreground">Step 1 · Read</p>
         <h1 className="mt-4 font-heading text-4xl leading-tight sm:text-5xl">
           Paste your link. We&apos;ll read your business.
         </h1>
@@ -102,7 +104,7 @@ export function ProfileReader() {
         }}
       >
         <label htmlFor="business-link" className="label block">
-          Paste your website or Instagram link
+          What are you promoting? Paste your website or Instagram link
         </label>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Input

@@ -1,12 +1,23 @@
 import { ChatOpenAI } from "@langchain/openai";
 import { localEmbed, localRerank } from "./fallback.ts";
-import { type ChatStep, EMBEDDING_DIMENSIONS, modelFor } from "./models.ts";
+import {
+  type ChatStep,
+  EMBEDDING_DIMENSIONS,
+  modelFor,
+  OFFLINE_MODEL,
+} from "./models.ts";
 
 export const FIREWORKS_BASE_URL = "https://api.fireworks.ai/inference/v1";
 
-export function requireFireworksKey(
-  apiKey = process.env.FIREWORKS_API_KEY,
-): string {
+/** Embed/rerank key: the platform key when set, else the shared Fireworks key. */
+export function platformKey(
+  apiKey = process.env.FIREWORKS_PLATFORM_API_KEY ||
+    process.env.FIREWORKS_API_KEY,
+): string | undefined {
+  return apiKey || undefined;
+}
+
+export function requireFireworksKey(apiKey = platformKey()): string {
   if (!apiKey) {
     throw new Error(
       "FIREWORKS_API_KEY is not set; add it to .env before calling Fireworks",
@@ -36,25 +47,34 @@ class FireworksPlanError extends Error {
   }
 }
 
+/** Raised when no embed/rerank key is set at all. */
+class MissingKeyError extends Error {
+  constructor() {
+    super("No Fireworks key for embeddings/rerank");
+    this.name = "MissingKeyError";
+  }
+}
+
 let warnedPlanFallback = false;
 
-function warnPlanFallback(): void {
+function warnFallback(reason: string): void {
   if (warnedPlanFallback) return;
   warnedPlanFallback = true;
   console.warn(
-    "[ai] Fireworks plan rejects embeddings/rerank (403); using the local deterministic fallback until a key with those endpoints is set",
+    `[ai] ${reason}; using the local deterministic fallback (${OFFLINE_MODEL}) until a key with embeddings/rerank is set`,
   );
 }
 
 async function postFireworks<T>(
   path: string,
   body: unknown,
-  apiKey: string,
+  apiKey: string | undefined,
 ): Promise<T> {
+  if (!apiKey) throw new MissingKeyError();
   const response = await fetch(`${FIREWORKS_BASE_URL}${path}`, {
     method: "POST",
     headers: {
-      authorization: `Bearer ${requireFireworksKey(apiKey)}`,
+      authorization: `Bearer ${apiKey}`,
       "content-type": "application/json",
     },
     body: JSON.stringify(body),
@@ -80,11 +100,19 @@ interface EmbeddingsResponse {
  * `/embeddings`, documented at docs.fireworks.ai/api-reference; falls back
  * locally only when the plan rejects the endpoint.
  */
+export interface EmbeddingResult {
+  vectors: number[][];
+  model: string;
+  offline: boolean;
+}
+
 export async function embedTexts(
   inputs: string[],
-  apiKey = process.env.FIREWORKS_API_KEY,
-): Promise<number[][]> {
-  if (inputs.length === 0) return [];
+  apiKey = platformKey(),
+): Promise<EmbeddingResult> {
+  if (inputs.length === 0) {
+    return { vectors: [], model: modelFor("embed"), offline: false };
+  }
   try {
     const payload = await postFireworks<EmbeddingsResponse>(
       "/embeddings",
@@ -93,7 +121,7 @@ export async function embedTexts(
         input: inputs,
         dimensions: EMBEDDING_DIMENSIONS,
       },
-      requireFireworksKey(apiKey),
+      apiKey,
     );
     const vectors = [...payload.data]
       .sort((left, right) => left.index - right.index)
@@ -106,11 +134,20 @@ export async function embedTexts(
         `Fireworks embeddings returned an unexpected shape (want ${EMBEDDING_DIMENSIONS} dims)`,
       );
     }
-    return vectors;
+    return { vectors, model: modelFor("embed"), offline: false };
   } catch (error) {
-    if (!(error instanceof FireworksPlanError)) throw error;
-    warnPlanFallback();
-    return inputs.map((input) => localEmbed(input, EMBEDDING_DIMENSIONS));
+    if (error instanceof MissingKeyError) {
+      warnFallback("no embed/rerank key is set");
+    } else if (error instanceof FireworksPlanError) {
+      warnFallback("Fireworks plan rejects embeddings/rerank (403)");
+    } else {
+      throw error;
+    }
+    return {
+      vectors: inputs.map((input) => localEmbed(input, EMBEDDING_DIMENSIONS)),
+      model: OFFLINE_MODEL,
+      offline: true,
+    };
   }
 }
 
@@ -129,13 +166,21 @@ export interface RerankMatch {
  * `topN` as { index, score }. Fireworks `/rerank`, documented at
  * docs.fireworks.ai/api-reference/rerank-documents.
  */
+export interface RerankResultSet {
+  matches: RerankMatch[];
+  model: string;
+  offline: boolean;
+}
+
 export async function rerankDocuments(
   query: string,
   documents: string[],
   topN: number,
-  apiKey = process.env.FIREWORKS_API_KEY,
-): Promise<RerankMatch[]> {
-  if (documents.length === 0) return [];
+  apiKey = platformKey(),
+): Promise<RerankResultSet> {
+  if (documents.length === 0) {
+    return { matches: [], model: modelFor("rerank"), offline: false };
+  }
   const limit = Math.min(topN, documents.length);
   try {
     const payload = await postFireworks<RerankResponse>(
@@ -147,10 +192,10 @@ export async function rerankDocuments(
         top_n: limit,
         return_documents: false,
       },
-      requireFireworksKey(apiKey),
+      apiKey,
     );
     const entries = payload.data ?? payload.results ?? [];
-    return entries
+    const matches = entries
       .map((entry) => ({
         index: entry.index,
         score: Math.round(entry.relevance_score * 10_000) / 10_000,
@@ -159,9 +204,19 @@ export async function rerankDocuments(
         (left, right) => right.score - left.score || left.index - right.index,
       )
       .slice(0, limit);
+    return { matches, model: modelFor("rerank"), offline: false };
   } catch (error) {
-    if (!(error instanceof FireworksPlanError)) throw error;
-    warnPlanFallback();
-    return localRerank(query, documents).slice(0, limit);
+    if (error instanceof MissingKeyError) {
+      warnFallback("no embed/rerank key is set");
+    } else if (error instanceof FireworksPlanError) {
+      warnFallback("Fireworks plan rejects embeddings/rerank (403)");
+    } else {
+      throw error;
+    }
+    return {
+      matches: localRerank(query, documents).slice(0, limit),
+      model: OFFLINE_MODEL,
+      offline: true,
+    };
   }
 }

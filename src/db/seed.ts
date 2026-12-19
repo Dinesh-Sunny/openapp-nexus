@@ -115,7 +115,12 @@ export const PLAYBOOKS = [
 ] as const satisfies readonly (typeof playbookTemplates.$inferInsert)[];
 
 export async function seedPlaybooks(db: Db) {
-  const vectors = await embedTexts(PLAYBOOKS.map((row) => playbookText(row)));
+  const { vectors, model, offline } = await embedTexts(
+    PLAYBOOKS.map((row) => playbookText(row)),
+  );
+  console.log(
+    `Playbook embeddings: ${model}${offline ? " (offline ranking fallback)" : ""}`,
+  );
   for (const [index, row] of PLAYBOOKS.entries()) {
     const embedding = vectors[index];
     if (!embedding) throw new Error(`missing embedding for ${row.id}`);

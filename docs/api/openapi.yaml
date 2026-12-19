@@ -2818,6 +2818,11 @@ paths:
                         type: array
                         items:
                           $ref: "#/components/schemas/PlaybookTemplate"
+                      steps:
+                        type: array
+                        description: Search steps with the model that served each; present when `q` is given
+                        items:
+                          $ref: "#/components/schemas/PlaybookSearchStep"
         "400":
           $ref: "#/components/responses/E400"
         "401":
@@ -7819,6 +7824,23 @@ components:
         etag:
           type: string
           readOnly: true
+    PlaybookSearchStep:
+      type: object
+      required:
+        - step
+        - model
+      properties:
+        step:
+          type: string
+          enum:
+            - embed
+            - rerank
+        model:
+          type: string
+          description: Model id that served the step, or offline-ranking when the local fallback ran
+        offline:
+          type: boolean
+          description: True when the step ran on the local fallback, not Fireworks
     PostRef:
       type: object
       required:

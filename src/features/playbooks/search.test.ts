@@ -18,11 +18,16 @@ describe("Playbook search against the seeded database", { skip }, () => {
   });
 
   it("should return 3 ranked playbooks with receipts when searching the default cafe query", async () => {
-    const results = await searchPlaybooks(db, {
+    const { items: results, steps } = await searchPlaybooks(db, {
       q: DEFAULT_QUERY,
       pageSize: 3,
     });
     assert.equal(results.length, 3);
+    assert.deepEqual(
+      steps.map((step) => step.step),
+      ["embed", "rerank"],
+    );
+    assert.ok(steps.every((step) => step.model.length > 0));
     for (const item of results) {
       assert.ok(item.sourceUrl?.startsWith("https://"));
       assert.ok(item.sourceQuote && item.sourceQuote.length > 0);
@@ -37,8 +42,11 @@ describe("Playbook search against the seeded database", { skip }, () => {
   });
 
   it("should list the seeded live templates when browsing without a query", async () => {
-    const results = await searchPlaybooks(db, { pageSize: 10 });
+    const { items: results, steps } = await searchPlaybooks(db, {
+      pageSize: 10,
+    });
     assert.ok(results.length >= 4);
     assert.ok(results.every((item) => item.sourceUrl && item.sourceQuote));
+    assert.equal(steps.length, 0);
   });
 });

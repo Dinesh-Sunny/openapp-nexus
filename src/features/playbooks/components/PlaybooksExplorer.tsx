@@ -7,18 +7,18 @@ import {
   RotateCcwIcon,
   SearchIcon,
 } from "lucide-react";
-import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Source } from "@/components/assistant-ui/elements/sources.aui";
 import { hostOf, safeHref } from "@/components/assistant-ui/utils/href";
+import { StepRail } from "@/components/shell/StepRail";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { client } from "@/lib/api/client";
-import type { Problem } from "@/lib/api/index.ts";
+import type { Problem, Schema } from "@/lib/api/index.ts";
 import {
   DEFAULT_QUERY,
   type PlaybookTemplate,
@@ -26,6 +26,7 @@ import {
 } from "../schema.ts";
 
 type Phase = "loading" | "done" | "error";
+type SearchStep = Schema<"PlaybookSearchStep">;
 
 function playbookHref(pathname: string, playbookId: string | null): string {
   if (!playbookId) return pathname;
@@ -35,10 +36,14 @@ function playbookHref(pathname: string, playbookId: string | null): string {
 function PlaybookCard({
   playbook,
   selected,
+  offline,
+  startHere,
   onSelect,
 }: {
   playbook: PlaybookTemplate;
   selected: boolean;
+  offline: boolean;
+  startHere: boolean;
   onSelect: () => void;
 }) {
   const href = safeHref(playbook.sourceUrl);
@@ -56,6 +61,8 @@ function PlaybookCard({
           {playbook.industry ? (
             <Badge variant="secondary">{playbook.industry}</Badge>
           ) : null}
+          {startHere ? <Badge variant="outline">Start here</Badge> : null}
+          {offline ? <Badge variant="outline">Offline ranking</Badge> : null}
           {selected ? (
             <Badge>
               <CheckIcon aria-hidden />
@@ -136,6 +143,7 @@ export function PlaybooksExplorer() {
   const [attempt, setAttempt] = useState(0);
   const [phase, setPhase] = useState<Phase>("loading");
   const [items, setItems] = useState<PlaybookTemplate[]>([]);
+  const [steps, setSteps] = useState<SearchStep[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -166,6 +174,7 @@ export function PlaybooksExplorer() {
           return;
         }
         setItems(data.items);
+        setSteps(data.steps ?? []);
         setPhase("done");
       } catch {
         if (cancelled || runId !== attempt) return;
@@ -181,6 +190,9 @@ export function PlaybooksExplorer() {
     };
   }, [activeQuery, attempt]);
 
+  const offline = steps.some((step) => step.offline === true);
+  const selected = items.find((item) => item.id === selectedId) ?? null;
+
   const choose = (playbookId: string) => {
     const next = selectedId === playbookId ? null : playbookId;
     router.replace(playbookHref(pathname, next), { scroll: false });
@@ -188,18 +200,13 @@ export function PlaybooksExplorer() {
 
   return (
     <main className="mx-auto w-full max-w-(--max) px-(--side) py-12 sm:py-20">
-      <div className="flex items-center justify-between gap-4">
-        <p className="eyebrow text-muted-foreground">Step 2</p>
-        <Link
-          href="/"
-          className="label text-muted-foreground underline-offset-4 hover:underline"
-        >
-          Your profile
-        </Link>
-      </div>
-      <div className="mt-4 max-w-2xl">
-        <h1 className="font-heading text-4xl leading-tight sm:text-5xl">
-          Playbooks that worked for similar businesses.
+      <StepRail current={3} />
+      <div className="mt-6 max-w-2xl">
+        <p className="eyebrow text-muted-foreground">
+          Playbooks for Brew &amp; Bloom
+        </p>
+        <h1 className="mt-4 font-heading text-4xl leading-tight sm:text-5xl">
+          What worked for cafés like yours.
         </h1>
         <p className="mt-4 text-muted-foreground">
           Real plays from real businesses, each with its source and a receipt
@@ -283,17 +290,58 @@ export function PlaybooksExplorer() {
         ) : null}
 
         {phase === "done" && items.length > 0 ? (
-          <ul className="grid gap-5 md:grid-cols-3">
-            {items.map((playbook) => (
-              <li key={playbook.id}>
-                <PlaybookCard
-                  playbook={playbook}
-                  selected={selectedId === playbook.id}
-                  onSelect={() => choose(playbook.id)}
-                />
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="grid gap-5 md:grid-cols-3">
+              {items.map((playbook, index) => (
+                <li key={playbook.id}>
+                  <PlaybookCard
+                    playbook={playbook}
+                    selected={selectedId === playbook.id}
+                    offline={offline}
+                    startHere={index === 0}
+                    onSelect={() => choose(playbook.id)}
+                  />
+                </li>
+              ))}
+            </ul>
+            {steps.length > 0 ? (
+              <section
+                aria-label="How these playbooks were found"
+                className="mt-8 max-w-2xl rounded-xl border border-line p-4"
+              >
+                <p className="label text-muted-foreground">
+                  How these were found
+                </p>
+                <ol className="mt-2 space-y-1 text-sm">
+                  {steps.map((step) => (
+                    <li
+                      key={step.step}
+                      className="flex flex-wrap items-center gap-2"
+                    >
+                      <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+                        {step.step}
+                      </span>
+                      <span>{step.model}</span>
+                      {step.offline ? (
+                        <Badge variant="outline">Offline ranking</Badge>
+                      ) : null}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ) : null}
+          </>
+        ) : null}
+
+        {selected ? (
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-ash/60 px-4 py-3">
+            <p className="text-sm">
+              <span className="font-medium">Selected:</span> {selected.title}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Saved to your plan · next, set your goal
+            </p>
+          </div>
         ) : null}
       </div>
     </main>

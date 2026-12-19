@@ -21,6 +21,9 @@ export const CHAT_STEPS = [
 ] as const;
 export type ChatStep = (typeof CHAT_STEPS)[number];
 
+/** Recorded as the serving model when a step runs on the local fallback. */
+export const OFFLINE_MODEL = "offline-ranking";
+
 /** Embedding size of the embed model; must match vector(768) in src/db/schema/. */
 export const EMBEDDING_DIMENSIONS = 768;
 

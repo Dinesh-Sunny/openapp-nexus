@@ -3030,6 +3030,14 @@ export interface components {
             readonly updatedAt: string;
             readonly etag: string;
         };
+        PlaybookSearchStep: {
+            /** @enum {string} */
+            step: "embed" | "rerank";
+            /** @description Model id that served the step, or offline-ranking when the local fallback ran */
+            model: string;
+            /** @description True when the step ran on the local fallback, not Fireworks */
+            offline?: boolean;
+        };
         PostRef: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -5488,6 +5496,8 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Page"] & {
                         items?: components["schemas"]["PlaybookTemplate"][];
+                        /** @description Search steps with the model that served each; present when `q` is given */
+                        steps?: components["schemas"]["PlaybookSearchStep"][];
                     };
                 };
             };

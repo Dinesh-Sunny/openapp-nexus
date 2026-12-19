@@ -10,10 +10,6 @@ import { runProfileAgent } from "./agent.ts";
 import { extractPage } from "./extract.ts";
 import { PROFILE_FIELDS, profileSchema } from "./schema.ts";
 
-const fixtureUrl = new URL(
-  "./__fixtures__/ginger-and-white.html",
-  import.meta.url,
-);
 const html = readFileSync(
   new URL("./__fixtures__/ginger-and-white.html", import.meta.url),
   "utf8",

@@ -6,6 +6,7 @@ import { createDb, type Db } from "../../../db/index.ts";
 import { playbookTemplates } from "../../../db/schema/index.ts";
 import { embedTexts, rerankDocuments } from "../../../lib/ai/client.ts";
 import { hasSessionCookie, requiresSession } from "../../../lib/api/access.ts";
+import type { Schema } from "../../../lib/api/index.ts";
 import { problemResponse } from "../../../lib/api/problem.ts";
 import { checkRateLimit, clientKey } from "../../../lib/api/rate-limit.ts";
 import {
@@ -18,6 +19,12 @@ import {
 import { orderByRerank } from "./rank.ts";
 
 type PlaybookRow = typeof playbookTemplates.$inferSelect;
+export type PlaybookSearchStep = Schema<"PlaybookSearchStep">;
+
+export interface PlaybookSearchResult {
+  items: PlaybookTemplate[];
+  steps: PlaybookSearchStep[];
+}
 
 function toTemplate(row: PlaybookRow, matchScore?: number): PlaybookTemplate {
   const template: PlaybookTemplate = {
@@ -48,7 +55,7 @@ function toTemplate(row: PlaybookRow, matchScore?: number): PlaybookTemplate {
 async function browsePlaybooks(
   db: Db,
   params: PlaybookSearchParams,
-): Promise<PlaybookTemplate[]> {
+): Promise<PlaybookSearchResult> {
   const filters = [eq(playbookTemplates.status, "live")];
   if (params.industry) {
     filters.push(
@@ -64,19 +71,27 @@ async function browsePlaybooks(
     .where(and(...filters))
     .orderBy(desc(playbookTemplates.updatedAt))
     .limit(params.pageSize);
-  return rows.map((row) => toTemplate(row));
+  return { items: rows.map((row) => toTemplate(row)), steps: [] };
 }
 
 /** Embed the query, take the nearest templates by cosine distance, then rerank. */
 export async function searchPlaybooks(
   db: Db,
   params: PlaybookSearchParams,
-): Promise<PlaybookTemplate[]> {
+): Promise<PlaybookSearchResult> {
   const query = params.q?.trim();
   if (!query) return browsePlaybooks(db, params);
 
-  const [queryVector] = await embedTexts([query]);
-  if (!queryVector) return [];
+  const embedded = await embedTexts([query]);
+  const steps: PlaybookSearchStep[] = [
+    {
+      step: "embed",
+      model: embedded.model,
+      offline: embedded.offline,
+    },
+  ];
+  const [queryVector] = embedded.vectors;
+  if (!queryVector) return { items: [], steps };
   const distance = cosineDistance(playbookTemplates.embedding, queryVector);
   const filters = [
     eq(playbookTemplates.status, "live"),
@@ -96,7 +111,7 @@ export async function searchPlaybooks(
     .where(and(...filters))
     .orderBy(distance)
     .limit(CANDIDATE_LIMIT);
-  if (rows.length === 0) return [];
+  if (rows.length === 0) return { items: [], steps };
 
   const candidates = rows.map((entry) => entry.row);
   const reranked = await rerankDocuments(
@@ -104,9 +119,17 @@ export async function searchPlaybooks(
     candidates.map((row) => playbookText(row)),
     params.pageSize,
   );
-  return orderByRerank(candidates, reranked, params.pageSize).map(
-    ({ matchScore, ...row }) => toTemplate(row, matchScore),
-  );
+  steps.push({
+    step: "rerank",
+    model: reranked.model,
+    offline: reranked.offline,
+  });
+  const items = orderByRerank(
+    candidates,
+    reranked.matches,
+    params.pageSize,
+  ).map(({ matchScore, ...row }) => toTemplate(row, matchScore));
+  return { items, steps };
 }
 
 export async function handleListPlaybooks(request: Request): Promise<Response> {
@@ -155,8 +178,8 @@ export async function handleListPlaybooks(request: Request): Promise<Response> {
   }
 
   try {
-    const items = await searchPlaybooks(createDb(), parsed.data);
-    return Response.json({ items }, { headers: { "Request-Id": requestId } });
+    const result = await searchPlaybooks(createDb(), parsed.data);
+    return Response.json(result, { headers: { "Request-Id": requestId } });
   } catch (error) {
     console.error("[playbooks] search failed:", error);
     return problemResponse(
