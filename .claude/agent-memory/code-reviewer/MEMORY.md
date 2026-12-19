@@ -12,6 +12,9 @@
 ## Known pitfalls
 - Hook gates/regex linters fail silently (unanchored slash grep, sticky Stop state, Path.match `**`, multi-line JSX). See [hook-and-linter-pitfalls.md](hook-and-linter-pitfalls.md)
 
+## Known pitfalls
+- Approval gates: digest from own row is a no-op, expiry not enforced in SQL, Idempotency-Key not stored, by-id routes unscoped by Space. See [ai-agent-review-checks.md](ai-agent-review-checks.md)
+
 ## Detail files
 - [db-review-checks.md](db-review-checks.md): pool timeouts, lifespan leaks, preview migrations, CTE blowup, jsonpath silent, checked-out client crash, role defaults
 - [next-react-form-review-checks.md](next-react-form-review-checks.md): form auto-reset, __proto__ param lookups, error.tsx retry/layout gap, focus loss

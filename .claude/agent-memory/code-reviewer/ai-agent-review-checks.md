@@ -19,3 +19,9 @@ First seen reviewing feat/ai-backend (2026-10-03).
 **How to apply:** grep the installed `.venv/.../ag_ui_langgraph/agent.py` and the Vercel docs before signing off. See [[observability-review-checks]], [[ratelimit-review-checks]].
 - Embedding fallback (local hash/offline vectors) stored in pgvector without an embedding_model column: once the real key works, query vectors and stored vectors are in different spaces and nobody notices. Ask for per-row model plus filter or forced re-embed. (S2 playbooks, 2026-12-19)
 - "Golden" tests that replay a fixture's recorded output through a pure mapper and compare to the same fixture's expected order are tautological. Check that the test runs real code (fallback or ranker) on the fixture inputs and cross-checks seed data. (S2, 2026-12-19)
+
+## Approval gates (S3 findings)
+- A digest recomputed from the same row it is checked against is a no-op; the digest must bind the exact set/costs the owner saw (taskId:cost pairs) and be re-verified against live rows at consume.
+- Expiry shown in UI must be enforced in the conditional UPDATE (`WHERE expires_at > now`), not only by an in-memory store.
+- `Idempotency-Key` checked for presence but never stored = not idempotent; retries can double a budget cap. Check existing waiting approvals + lock the parent row.
+- By-id reads/updates must be scoped by the current Space, not looked up by id alone.
