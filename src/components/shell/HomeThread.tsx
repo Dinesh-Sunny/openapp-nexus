@@ -7,6 +7,7 @@ import {
   ComposerPrimitive,
   MessagePrimitive,
   ThreadPrimitive,
+  useAui,
   useAuiState,
 } from "@assistant-ui/react";
 import {
@@ -17,7 +18,8 @@ import {
   WrenchIcon,
 } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { type ReactNode, useEffect, useRef } from "react";
 import { MarkdownText } from "@/components/assistant-ui/elements/markdown-text";
 import { Button } from "@/components/ui/button";
 import { ProfileCard, READ_LINK_TOOL } from "@/features/profile/client";
@@ -132,9 +134,25 @@ function Composer() {
   );
 }
 
-export function HomeThread() {
+export function HomeThread({
+  initialQuery = null,
+}: {
+  initialQuery?: string | null;
+}) {
   const isEmpty = useAuiState((s) => s.thread.messages.length === 0);
   const { spaceId } = useWorkspace();
+  const aui = useAui();
+  const router = useRouter();
+  const sent = useRef(false);
+
+  // Handoff from the public hero (`/home?q=...`): send once, then drop the
+  // query so a refresh does not resend the same message.
+  useEffect(() => {
+    if (sent.current || !initialQuery) return;
+    sent.current = true;
+    aui.thread.append(initialQuery);
+    router.replace("/home");
+  }, [aui, initialQuery, router]);
 
   return (
     <ThreadPrimitive.Root className="@container flex h-svh min-h-0 flex-col bg-background">
