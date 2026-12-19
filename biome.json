@@ -24,7 +24,9 @@
       "!GEMINI.md",
       "!DESIGN.md",
       "!**/.github",
-      "!**/.cursor"
+      "!**/.cursor",
+      "!docs/design",
+      "!docs/reference"
     ]
   },
   "formatter": {
