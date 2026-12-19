@@ -1,2 +1,5 @@
 // Narrow public interface of the spaces feature.
-export { getCurrentSpaceName } from "./server/current-space.ts";
+export {
+  getCurrentSpace,
+  getCurrentSpaceName,
+} from "./server/current-space.ts";

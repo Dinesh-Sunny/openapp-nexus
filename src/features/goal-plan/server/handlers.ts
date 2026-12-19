@@ -1,12 +1,14 @@
 // HTTP handlers for the goal-plan routes: session gate, input validation,
 // rate limiting, problem+json errors and Request-Id; logic lives in service.ts.
+// Every request is scoped to the current Space resolved server-side.
 import { randomUUID } from "node:crypto";
 import type { z } from "zod";
-import { createDb } from "../../../db/index.ts";
+import { createDb, type Db } from "../../../db/index.ts";
 import { hasSessionCookie, requiresSession } from "../../../lib/api/access.ts";
 import { problemResponse } from "../../../lib/api/problem.ts";
 import { checkRateLimit, clientKey } from "../../../lib/api/rate-limit.ts";
 import { getPlaybookTemplate } from "../../playbooks/index.ts";
+import { getCurrentSpace } from "../../spaces/index.ts";
 import {
   createGoalInputSchema,
   decideInputSchema,
@@ -52,6 +54,7 @@ function sessionGate(request: Request, requestId: string): Response | null {
 
 function failure(error: unknown, requestId: string, area: string): Response {
   if (error instanceof PlanError) {
+    console.warn(`[${area}] ${error.code}: ${error.message}`);
     return problemResponse(
       error.status,
       error.code,
@@ -70,6 +73,20 @@ function failure(error: unknown, requestId: string, area: string): Response {
     "We could not complete that request right now.",
     { requestId },
   );
+}
+
+function rateLimit(
+  request: Request,
+  key: string,
+  message: string,
+  requestId: string,
+): Response | null {
+  const retryAfter = checkRateLimit(key);
+  if (retryAfter === null) return null;
+  return problemResponse(429, "rate_limited", "Too many requests", message, {
+    requestId,
+    headers: { "Retry-After": String(retryAfter) },
+  });
 }
 
 async function readJsonBody<T>(
@@ -162,18 +179,36 @@ function etagGate(
   return null;
 }
 
-function idempotencyGate(request: Request, requestId: string): Response | null {
+function idempotencyKey(
+  request: Request,
+  requestId: string,
+): { key: string } | { response: Response } {
   const key = request.headers.get("idempotency-key")?.trim();
   if (!key) {
-    return problemResponse(
-      400,
-      "bad_request",
-      "Idempotency-Key required",
-      "Send an Idempotency-Key header.",
-      { requestId },
+    return {
+      response: problemResponse(
+        400,
+        "bad_request",
+        "Idempotency-Key required",
+        "Send an Idempotency-Key header.",
+        { requestId },
+      ),
+    };
+  }
+  return { key };
+}
+
+async function currentSpaceId(db: Db): Promise<string> {
+  const space = await getCurrentSpace(db);
+  if (!space) {
+    throw new PlanError(
+      404,
+      "not_found",
+      "Space not found",
+      "No Space is set up yet.",
     );
   }
-  return null;
+  return space.id;
 }
 
 function page<T>(items: T[], requestId: string): Response {
@@ -184,10 +219,14 @@ export async function handleCreateGoal(request: Request): Promise<Response> {
   const requestId = requestIdFor();
   const denied = sessionGate(request, requestId);
   if (denied) return denied;
+  const idempotency = idempotencyKey(request, requestId);
+  if ("response" in idempotency) return idempotency.response;
   const body = await readJsonBody(request, createGoalInputSchema, requestId);
   if ("response" in body) return body.response;
   try {
-    const goal = await createGoal(createDb(), body.data);
+    const db = createDb();
+    const spaceId = await currentSpaceId(db);
+    const goal = await createGoal(db, spaceId, body.data);
     return Response.json(goal, {
       status: 201,
       headers: {
@@ -209,7 +248,8 @@ export async function handleGetGoal(
   const denied = sessionGate(request, requestId);
   if (denied) return denied;
   try {
-    const goal = await getGoal(createDb(), goalId);
+    const db = createDb();
+    const goal = await getGoal(db, await currentSpaceId(db), goalId);
     return Response.json(goal, {
       headers: { "Request-Id": requestId, ETag: goal.etag },
     });
@@ -225,22 +265,26 @@ export async function handlePlanGoal(
   const requestId = requestIdFor();
   const denied = sessionGate(request, requestId);
   if (denied) return denied;
-  const idempotency = idempotencyGate(request, requestId);
-  if (idempotency) return idempotency;
+  const idempotency = idempotencyKey(request, requestId);
+  if ("response" in idempotency) return idempotency.response;
   const body = await readJsonBody(request, planRequestSchema, requestId);
   if ("response" in body) return body.response;
-  const retryAfter = checkRateLimit(`goal-plan:${clientKey(request)}`);
-  if (retryAfter !== null) {
-    return problemResponse(
-      429,
-      "rate_limited",
-      "Too many plans",
-      "Wait a moment before planning another goal.",
-      { requestId, headers: { "Retry-After": String(retryAfter) } },
-    );
-  }
+  const limited = rateLimit(
+    request,
+    `goal-plan:${clientKey(request)}`,
+    "Wait a moment before planning another goal.",
+    requestId,
+  );
+  if (limited) return limited;
   try {
-    const run = await planGoal(createDb(), goalId, body.data.templateId);
+    const db = createDb();
+    const run = await planGoal(
+      db,
+      await currentSpaceId(db),
+      goalId,
+      body.data.templateId,
+      { idempotencyKey: idempotency.key },
+    );
     return Response.json(run, {
       status: 201,
       headers: {
@@ -260,16 +304,24 @@ export async function handleSteerGoal(
   const requestId = requestIdFor();
   const denied = sessionGate(request, requestId);
   if (denied) return denied;
-  const idempotency = idempotencyGate(request, requestId);
-  if (idempotency) return idempotency;
+  const idempotency = idempotencyKey(request, requestId);
+  if ("response" in idempotency) return idempotency.response;
   const body = await readJsonBody(request, steerInputSchema, requestId);
   if ("response" in body) return body.response;
+  const limited = rateLimit(
+    request,
+    `goal-steer:${clientKey(request)}`,
+    "Wait a moment before steering this goal again.",
+    requestId,
+  );
+  if (limited) return limited;
   try {
     const db = createDb();
-    const current = await getGoal(db, goalId);
+    const spaceId = await currentSpaceId(db);
+    const current = await getGoal(db, spaceId, goalId);
     const stale = etagGate(request, current.etag, requestId);
     if (stale) return stale;
-    const goal = await steerGoal(db, { goalId, ...body.data });
+    const goal = await steerGoal(db, spaceId, { goalId, ...body.data });
     return Response.json(goal, {
       headers: { "Request-Id": requestId, ETag: goal.etag },
     });
@@ -294,14 +346,14 @@ export async function handleListTasks(request: Request): Promise<Response> {
       400,
       "bad_request",
       "Invalid request",
-      "spaceId is required.",
-      {
-        requestId,
-      },
+      parsed.error.issues[0]?.message ?? "Check the query parameters.",
+      { requestId },
     );
   }
   try {
-    return page(await listTasks(createDb(), parsed.data), requestId);
+    const db = createDb();
+    const spaceId = await currentSpaceId(db);
+    return page(await listTasks(db, { ...parsed.data, spaceId }), requestId);
   } catch (error) {
     return failure(error, requestId, "goal-plan");
   }
@@ -321,14 +373,17 @@ export async function handleListApprovals(request: Request): Promise<Response> {
       400,
       "bad_request",
       "Invalid request",
-      "spaceId is required.",
-      {
-        requestId,
-      },
+      parsed.error.issues[0]?.message ?? "Check the query parameters.",
+      { requestId },
     );
   }
   try {
-    return page(await listApprovals(createDb(), parsed.data), requestId);
+    const db = createDb();
+    const spaceId = await currentSpaceId(db);
+    return page(
+      await listApprovals(db, { ...parsed.data, spaceId }),
+      requestId,
+    );
   } catch (error) {
     return failure(error, requestId, "goal-plan");
   }
@@ -341,28 +396,34 @@ export async function handleDecideApproval(
   const requestId = requestIdFor();
   const denied = sessionGate(request, requestId);
   if (denied) return denied;
-  const idempotency = idempotencyGate(request, requestId);
-  if (idempotency) return idempotency;
+  const idempotency = idempotencyKey(request, requestId);
+  if ("response" in idempotency) return idempotency.response;
   const body = await readJsonBody(request, decideInputSchema, requestId);
   if ("response" in body) return body.response;
+  const limited = rateLimit(
+    request,
+    `goal-decide:${clientKey(request)}`,
+    "Wait a moment before deciding again.",
+    requestId,
+  );
+  if (limited) return limited;
   try {
     const db = createDb();
+    const spaceId = await currentSpaceId(db);
     // Check If-Match against the stored etag before deciding.
-    const existing = await getApprovalEtag(db, approvalId);
+    const existing = await getApprovalEtag(db, spaceId, approvalId);
     if (!existing) {
       return problemResponse(
         404,
         "not_found",
         "Approval not found",
         "No approval with that id.",
-        {
-          requestId,
-        },
+        { requestId },
       );
     }
     const stale = etagGate(request, existing, requestId);
     if (stale) return stale;
-    const approval = await decideApproval(db, {
+    const approval = await decideApproval(db, spaceId, {
       approvalId,
       decision: body.data.decision,
     });
@@ -390,14 +451,17 @@ export async function handleListAgentRuns(request: Request): Promise<Response> {
       400,
       "bad_request",
       "Invalid request",
-      "spaceId is required.",
-      {
-        requestId,
-      },
+      parsed.error.issues[0]?.message ?? "Check the query parameters.",
+      { requestId },
     );
   }
   try {
-    return page(await listAgentRuns(createDb(), parsed.data), requestId);
+    const db = createDb();
+    const spaceId = await currentSpaceId(db);
+    return page(
+      await listAgentRuns(db, { ...parsed.data, spaceId }),
+      requestId,
+    );
   } catch (error) {
     return failure(error, requestId, "goal-plan");
   }
@@ -411,7 +475,8 @@ export async function handleGetAgentRun(
   const denied = sessionGate(request, requestId);
   if (denied) return denied;
   try {
-    const run = await getAgentRun(createDb(), agentRunId);
+    const db = createDb();
+    const run = await getAgentRun(db, await currentSpaceId(db), agentRunId);
     return Response.json(run, {
       headers: { "Request-Id": requestId, ETag: run.etag },
     });
@@ -435,9 +500,7 @@ export async function handleGetTemplate(
         "not_found",
         "Playbook not found",
         "No playbook template with that id.",
-        {
-          requestId,
-        },
+        { requestId },
       );
     }
     return Response.json(template, {

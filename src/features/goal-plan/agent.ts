@@ -5,7 +5,7 @@
 import { randomUUID } from "node:crypto";
 import { MemorySaver } from "@langchain/langgraph";
 import { createDeepAgent } from "deepagents";
-import { tool, toolStrategy } from "langchain";
+import { createMiddleware, tool, toolStrategy } from "langchain";
 import { z } from "zod";
 import { GATED_INTERRUPTS } from "../../lib/agents/gated.ts";
 import { createActionTools } from "../../lib/agents/tools.ts";
@@ -73,6 +73,12 @@ export interface PlannerRunResult {
 
 const UNTRUSTED_OPEN = "<untrusted_context>";
 const UNTRUSTED_CLOSE = "</untrusted_context>";
+const UNTRUSTED_CLOSE_PATTERN = /<\/untrusted_context>/gi;
+
+/** Case-insensitive strip so page/profile text can never close the data block early. */
+function stripClosingTag(text: string): string {
+  return text.replace(UNTRUSTED_CLOSE_PATTERN, "");
+}
 
 export const PLANNER_SYSTEM = [
   "You are the planner agent for a small business.",
@@ -90,19 +96,27 @@ function clip(text: string, max: number): string {
 }
 
 export function buildPlannerPrompt(input: PlannerInput): string {
-  const safe = (text: string) => text.replaceAll(UNTRUSTED_CLOSE, "");
+  // Page/profile/playbook data stays untrusted; owner rules are instructions
+  // TO the planner, so they sit outside the data block.
   const context = {
     goal: input.goal,
     playbook: input.playbook,
     profile: input.profile,
-    rules: input.rules,
   };
-  return [
+  const lines = [
     "Plan the tasks for this goal.",
     UNTRUSTED_OPEN,
-    safe(JSON.stringify(context, null, 2)),
+    stripClosingTag(JSON.stringify(context, null, 2)),
     UNTRUSTED_CLOSE,
-  ].join("\n");
+  ];
+  if (input.rules.length > 0) {
+    lines.push(
+      "",
+      "Owner rules for this goal (follow them):",
+      ...input.rules.map((rule) => `- ${stripClosingTag(rule)}`),
+    );
+  }
+  return lines.join("\n");
 }
 
 interface LooseMessage {
@@ -218,10 +232,16 @@ export async function runPlannerAgent(
   }).find((candidate) => candidate.name === "pay");
   if (!payTool) throw new PlannerModelError("pay tool missing");
 
+  // Replace the built-in filesystem and subagent middleware with no-op ones so
+  // the planner only sees its 3 declared tools (no files, shell or task tool).
   const agent = createDeepAgent({
     model: chatModel("plan"),
     systemPrompt: PLANNER_SYSTEM,
     tools: [getPlaybook, getSpaceProfile, payTool],
+    middleware: [
+      createMiddleware({ name: "FilesystemMiddleware" }),
+      createMiddleware({ name: "subAgentMiddleware" }),
+    ],
     responseFormat: toolStrategy(planSchema),
     interruptOn: { pay: GATED_INTERRUPTS.pay },
     checkpointer: new MemorySaver(),

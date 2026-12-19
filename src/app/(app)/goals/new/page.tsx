@@ -11,7 +11,6 @@ export default async function Page({
   const context = await getNewGoalContext(createDb(), playbook);
   return (
     <NewGoalForm
-      spaceId={context.space.id}
       spaceName={context.space.name}
       template={context.template}
       profile={context.profile}

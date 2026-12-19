@@ -114,7 +114,6 @@ export function validatePlan(plan: PlannerPlan): PlannerPlan {
 }
 
 export const createGoalInputSchema = z.object({
-  spaceId: z.string().trim().min(1).max(64),
   title: z.string().trim().min(1).max(MAX_TITLE_CHARS),
   target: measureSchema,
   dueOn: dateOnly,
@@ -143,23 +142,59 @@ export const decideInputSchema = z.object({
 });
 export type DecideInput = z.infer<typeof decideInputSchema>;
 
+export const TASK_STATUSES = [
+  "planned",
+  "waiting_for_you",
+  "queued",
+  "booked",
+  "running",
+  "paused",
+  "blocked",
+  "released",
+  "done",
+  "skipped",
+  "cancelled",
+  "failed",
+] as const;
+
+export const APPROVAL_STATUSES = [
+  "waiting_for_you",
+  "approved",
+  "declined",
+  "expired",
+  "voided",
+  "consumed",
+] as const;
+
+export const AGENT_RUN_KINDS = ["task", "plan", "sub", "generate"] as const;
+
+export const AGENT_RUN_STATUSES = [
+  "running",
+  "waiting",
+  "done",
+  "failed",
+  "stopped",
+  "interrupted",
+] as const;
+
+// spaceId is resolved server-side; the query param is accepted but ignored.
 export const listTasksQuerySchema = z.object({
-  spaceId: z.string().trim().min(1),
+  spaceId: z.string().trim().optional(),
   goalId: z.string().trim().min(1).optional(),
   playbookId: z.string().trim().min(1).optional(),
-  status: z.string().trim().min(1).optional(),
+  status: z.enum(TASK_STATUSES).optional(),
 });
 
 export const listApprovalsQuerySchema = z.object({
-  spaceId: z.string().trim().min(1),
-  status: z.string().trim().min(1).optional(),
+  spaceId: z.string().trim().optional(),
+  status: z.enum(APPROVAL_STATUSES).optional(),
 });
 
 export const listAgentRunsQuerySchema = z.object({
-  spaceId: z.string().trim().min(1),
+  spaceId: z.string().trim().optional(),
   goalId: z.string().trim().min(1).optional(),
-  kind: z.string().trim().min(1).optional(),
-  status: z.string().trim().min(1).optional(),
+  kind: z.enum(AGENT_RUN_KINDS).optional(),
+  status: z.enum(AGENT_RUN_STATUSES).optional(),
 });
 
 export const NOTHING_SPENDS_IF_DECLINED =

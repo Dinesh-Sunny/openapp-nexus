@@ -2,7 +2,7 @@
 // tasks, dependencies and one budget Approval, then gate spending on the
 // Approval's single consumption (ApprovalStore rules + shared harness gate).
 import { randomUUID } from "node:crypto";
-import { and, asc, count, desc, eq, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gt, ne, sql } from "drizzle-orm";
 import type { Db } from "../../../db/index.ts";
 import {
   agentRuns,
@@ -10,6 +10,7 @@ import {
   dependencies,
   events,
   goals,
+  idempotencyKeys,
   knowledgeItems,
   playbooks,
   playbookTemplates,
@@ -191,7 +192,10 @@ export function toAgentRun(row: AgentRunRow): Schema<"AgentRun"> {
   };
 }
 
-function approvalAction(row: ApprovalRow): ProposedAction {
+function approvalAction(
+  row: ApprovalRow,
+  items?: readonly { taskId: string; costCredits: number }[],
+): ProposedAction {
   const action: ProposedAction = {
     kind: row.kind,
     taskId: row.subject.id,
@@ -200,45 +204,53 @@ function approvalAction(row: ApprovalRow): ProposedAction {
     costCredits: row.costCredits ?? 0,
   };
   if (row.amount) action.amount = row.amount;
+  if (items) action.items = items;
   return action;
 }
 
 export async function getApprovalEtag(
   db: Db,
+  spaceId: string,
   approvalId: string,
 ): Promise<string | null> {
   const [row] = await db
     .select({ etag: approvals.etag })
     .from(approvals)
-    .where(eq(approvals.id, approvalId))
+    .where(and(eq(approvals.id, approvalId), eq(approvals.spaceId, spaceId)))
     .limit(1);
   return row?.etag ?? null;
 }
 
-export async function getGoal(db: Db, goalId: string): Promise<Schema<"Goal">> {
+export async function getGoal(
+  db: Db,
+  spaceId: string,
+  goalId: string,
+): Promise<Schema<"Goal">> {
   const [row] = await db
     .select()
     .from(goals)
-    .where(eq(goals.id, goalId))
+    .where(and(eq(goals.id, goalId), eq(goals.spaceId, spaceId)))
     .limit(1);
-  if (!row)
+  if (!row) {
     throw new PlanError(
       404,
       "not_found",
       "Goal not found",
       "No goal with that id.",
     );
+  }
   return toGoal(row);
 }
 
 export async function createGoal(
   db: Db,
+  spaceId: string,
   input: CreateGoalInput,
 ): Promise<Schema<"Goal">> {
   const [space] = await db
     .select({ id: spaces.id })
     .from(spaces)
-    .where(eq(spaces.id, input.spaceId))
+    .where(eq(spaces.id, spaceId))
     .limit(1);
   if (!space) {
     throw new PlanError(
@@ -252,7 +264,7 @@ export async function createGoal(
     .insert(goals)
     .values({
       id: newId("gol"),
-      spaceId: input.spaceId,
+      spaceId,
       title: input.title,
       targetUnit: input.target.unit,
       targetValue: input.target.value,
@@ -265,19 +277,21 @@ export async function createGoal(
       maxCreditsPerCheckIn: input.maxCreditsPerCheckIn,
     })
     .returning();
-  if (!row)
+  if (!row) {
     throw new PlanError(
       500,
       "internal_error",
       "Something went wrong",
       "Could not save the goal.",
     );
+  }
   return toGoal(row);
 }
 
 export interface PlanGoalDeps {
   runPlanner?: (input: PlannerInput) => Promise<PlannerRunResult>;
   now?: Date;
+  idempotencyKey?: string;
 }
 
 function plannerInputFrom(
@@ -415,28 +429,47 @@ async function failRun(
     startedAt: base.startedAt,
     endedAt: new Date(),
   });
+  if (failureClass === "failed_closed") {
+    throw new PlanError(
+      422,
+      "over_credit_cap",
+      "Plan over credit cap",
+      summary.slice(0, 300),
+    );
+  }
   throw new PlanError(
     500,
-    failureClass === "failed_closed" ? "over_credit_cap" : "plan_failed",
-    failureClass === "failed_closed"
-      ? "Plan over credit cap"
-      : "Planning failed",
+    "plan_failed",
+    "Planning failed",
     summary.slice(0, 300),
   );
 }
 
 export async function planGoal(
   db: Db,
+  spaceId: string,
   goalId: string,
   templateId: string,
   deps: PlanGoalDeps = {},
 ): Promise<Schema<"AgentRun">> {
   const now = deps.now ?? new Date();
   const runPlanner = deps.runPlanner ?? runPlannerAgent;
+  const idempotencyKey = deps.idempotencyKey
+    ? `plan:${goalId}:${deps.idempotencyKey}`
+    : null;
+  if (idempotencyKey) {
+    const [stored] = await db
+      .select({ response: idempotencyKeys.response })
+      .from(idempotencyKeys)
+      .where(eq(idempotencyKeys.key, idempotencyKey))
+      .limit(1);
+    if (stored) return stored.response as Schema<"AgentRun">;
+  }
+
   const [goalRow] = await db
     .select()
     .from(goals)
-    .where(eq(goals.id, goalId))
+    .where(and(eq(goals.id, goalId), eq(goals.spaceId, spaceId)))
     .limit(1);
   if (!goalRow) {
     throw new PlanError(
@@ -452,7 +485,7 @@ export async function planGoal(
     .from(agentRuns)
     .where(
       and(
-        eq(agentRuns.spaceId, goal.spaceId),
+        eq(agentRuns.spaceId, spaceId),
         eq(agentRuns.kind, "plan"),
         sql`${agentRuns.subject}->>'type' = 'goal'`,
         sql`${agentRuns.subject}->>'id' = ${goalId}`,
@@ -469,6 +502,30 @@ export async function planGoal(
       "goal_stopped",
       "Goal cannot be planned",
       `The loop stops before this check-in: ${stop}.`,
+    );
+  }
+
+  const pendingBefore = await db
+    .select({ id: approvals.id })
+    .from(approvals)
+    .innerJoin(tasks, sql`${approvals.subject}->>'id' = ${tasks.id}`)
+    .innerJoin(playbooks, eq(tasks.playbookId, playbooks.id))
+    .where(
+      and(
+        eq(approvals.spaceId, spaceId),
+        eq(approvals.status, "waiting_for_you"),
+        gt(approvals.expiresAt, now),
+        eq(playbooks.goalId, goalId),
+        eq(tasks.spaceId, spaceId),
+      ),
+    )
+    .limit(1);
+  if (pendingBefore.length > 0) {
+    throw new PlanError(
+      409,
+      "approval_pending",
+      "Budget already waiting",
+      "This goal already has a budget approval waiting for you.",
     );
   }
 
@@ -495,7 +552,7 @@ export async function planGoal(
     .from(knowledgeItems)
     .where(
       and(
-        eq(knowledgeItems.spaceId, goal.spaceId),
+        eq(knowledgeItems.spaceId, spaceId),
         eq(knowledgeItems.scope, "space"),
       ),
     )
@@ -505,7 +562,7 @@ export async function planGoal(
     .from(knowledgeItems)
     .where(
       and(
-        eq(knowledgeItems.spaceId, goal.spaceId),
+        eq(knowledgeItems.spaceId, spaceId),
         eq(knowledgeItems.scope, "goal"),
         eq(knowledgeItems.scopeId, goalId),
         eq(knowledgeItems.kind, "rule"),
@@ -532,7 +589,7 @@ export async function planGoal(
         db,
         {
           runId,
-          spaceId: goal.spaceId,
+          spaceId,
           goalId,
           startedAt,
           model: modelForRun,
@@ -560,7 +617,7 @@ export async function planGoal(
       db,
       {
         runId,
-        spaceId: goal.spaceId,
+        spaceId,
         goalId,
         startedAt,
         model: result.model,
@@ -585,6 +642,10 @@ export async function planGoal(
       "Planner returned no tasks.",
     );
   }
+  const items = plan.tasks.map((draft, index) => ({
+    taskId: taskIds[index] as string,
+    costCredits: draft.costCredits,
+  }));
   const what = `Budget: ${totalCredits} credits for ${taskCount} tasks`;
   const action: ProposedAction = {
     kind: BUDGET_KIND,
@@ -592,14 +653,66 @@ export async function planGoal(
     what,
     because: plan.nextPlan.slice(0, 300),
     costCredits: totalCredits,
+    items,
   };
   const approvalId = newId(ID_PREFIX.approval);
   const approvalExpiresAt = new Date(now.getTime() + APPROVAL_TTL_MS);
 
-  const run = await db.transaction(async (tx) => {
+  type PlanTxResult =
+    | { kind: "created"; run: AgentRunRow }
+    | { kind: "replay"; run: Schema<"AgentRun"> };
+  const outcome = await db.transaction(async (tx): Promise<PlanTxResult> => {
+    // Serialize concurrent plans for this goal so a retry can never double the budget.
+    const [locked] = await tx
+      .select({ id: goals.id })
+      .from(goals)
+      .where(and(eq(goals.id, goalId), eq(goals.spaceId, spaceId)))
+      .for("update");
+    if (!locked) {
+      throw new PlanError(
+        404,
+        "not_found",
+        "Goal not found",
+        "No goal with that id.",
+      );
+    }
+    if (idempotencyKey) {
+      const [stored] = await tx
+        .select({ response: idempotencyKeys.response })
+        .from(idempotencyKeys)
+        .where(eq(idempotencyKeys.key, idempotencyKey))
+        .limit(1);
+      if (stored) {
+        return { kind: "replay", run: stored.response as Schema<"AgentRun"> };
+      }
+    }
+    const pending = await tx
+      .select({ id: approvals.id })
+      .from(approvals)
+      .innerJoin(tasks, sql`${approvals.subject}->>'id' = ${tasks.id}`)
+      .innerJoin(playbooks, eq(tasks.playbookId, playbooks.id))
+      .where(
+        and(
+          eq(approvals.spaceId, spaceId),
+          eq(approvals.status, "waiting_for_you"),
+          gt(approvals.expiresAt, now),
+          eq(playbooks.goalId, goalId),
+          eq(tasks.spaceId, spaceId),
+        ),
+      )
+      .limit(1);
+    if (pending.length > 0) {
+      throw new PlanError(
+        409,
+        "approval_pending",
+        "Budget already waiting",
+        "This goal already has a budget approval waiting for you.",
+      );
+    }
+
     await tx.insert(playbooks).values({
       id: playbookId,
-      spaceId: goal.spaceId,
+      spaceId,
       goalId,
       templateId: template.id,
       templateVersion: template.version,
@@ -614,7 +727,7 @@ export async function planGoal(
     });
 
     const taskIdsForPlan: PlanTaskIds = {
-      spaceId: goal.spaceId,
+      spaceId,
       playbookId,
       taskIds,
       runId,
@@ -628,13 +741,13 @@ export async function planGoal(
 
     await tx.insert(approvals).values({
       id: approvalId,
-      spaceId: goal.spaceId,
+      spaceId,
       subject: { type: "task", id: firstTaskId },
       kind: BUDGET_KIND,
       what,
       why: action.because,
       costCredits: totalCredits,
-      actionDigest: actionDigest(goal.spaceId, action),
+      actionDigest: actionDigest(spaceId, action),
       ifDeclined: NOTHING_SPENDS_IF_DECLINED,
       expiresAt: approvalExpiresAt,
       status: "waiting_for_you",
@@ -645,7 +758,7 @@ export async function planGoal(
       .insert(agentRuns)
       .values({
         id: runId,
-        spaceId: goal.spaceId,
+        spaceId,
         agentId: PLANNER_AGENT_ID,
         kind: "plan",
         subject: { type: "goal", id: goalId },
@@ -666,7 +779,7 @@ export async function planGoal(
       id: newId("evt"),
       type: "approval.requested",
       occurredAt: now,
-      spaceId: goal.spaceId,
+      spaceId,
       subject: { type: "approval", id: approvalId },
       status: "waiting_for_you",
       agentRunId: runId,
@@ -679,25 +792,17 @@ export async function planGoal(
         "Could not save the run.",
       );
     }
-    return runRow;
+    if (idempotencyKey) {
+      await tx.insert(idempotencyKeys).values({
+        key: idempotencyKey,
+        scopeId: goalId,
+        response: toAgentRun(runRow),
+      });
+    }
+    return { kind: "created", run: runRow };
   });
 
-  return toAgentRun(run);
-}
-
-function approvalError(error: ApprovalError): PlanError {
-  const status = error.code === "approval_mismatch" ? 409 : 409;
-  const code =
-    error.code === "approval_mismatch" ? "approval_changed" : error.code;
-  const title =
-    code === "approval_used"
-      ? "Approval already used"
-      : code === "approval_expired"
-        ? "Approval expired"
-        : code === "approval_changed"
-          ? "Approval changed"
-          : "Approval required";
-  return new PlanError(status, code, title, error.message);
+  return outcome.kind === "replay" ? outcome.run : toAgentRun(outcome.run);
 }
 
 export interface DecideApprovalInput {
@@ -706,15 +811,123 @@ export interface DecideApprovalInput {
   now?: Date;
 }
 
+type DecideOutcome =
+  | { kind: "done"; approval: ApprovalRow }
+  | { kind: "used" }
+  | { kind: "expired" }
+  | { kind: "already"; status: string }
+  | { kind: "mismatch" };
+
+function decideError(
+  outcome: Exclude<DecideOutcome, { kind: "done" }>,
+  id: string,
+): PlanError {
+  switch (outcome.kind) {
+    case "used":
+      return new PlanError(
+        409,
+        "approval_used",
+        "Approval already used",
+        `${id} was already consumed and cannot be decided again.`,
+      );
+    case "expired":
+      return new PlanError(
+        409,
+        "approval_expired",
+        "Approval expired",
+        `${id} expired; the safe default is to do nothing.`,
+      );
+    case "mismatch":
+      return new PlanError(
+        409,
+        "approval_mismatch",
+        "Approval does not match the plan",
+        `${id} was for a different action; it is voided.`,
+      );
+    case "already":
+      return new PlanError(
+        409,
+        "already_decided",
+        "Approval already decided",
+        `${id} is ${outcome.status}.`,
+      );
+  }
+}
+
+type Tx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+
+async function expireApprovalRow(
+  tx: Tx,
+  row: ApprovalRow,
+  now: Date,
+): Promise<void> {
+  await tx
+    .update(approvals)
+    .set({
+      status: "expired",
+      updatedAt: now,
+      etag: sql`${approvals.etag}::int + 1`,
+    })
+    .where(
+      and(
+        eq(approvals.id, row.id),
+        eq(approvals.spaceId, row.spaceId),
+        eq(approvals.status, "waiting_for_you"),
+      ),
+    );
+}
+
+async function voidApprovalRow(
+  tx: Tx,
+  row: ApprovalRow,
+  now: Date,
+): Promise<void> {
+  await tx
+    .update(approvals)
+    .set({
+      status: "voided",
+      updatedAt: now,
+      etag: sql`${approvals.etag}::int + 1`,
+    })
+    .where(
+      and(
+        eq(approvals.id, row.id),
+        eq(approvals.spaceId, row.spaceId),
+        ne(approvals.status, "consumed"),
+      ),
+    );
+}
+
+/** Interprets a 0-row conditional update: expired, already consumed, or decided. */
+async function lostConditionalUpdate(
+  tx: Tx,
+  row: ApprovalRow,
+  now: Date,
+): Promise<DecideOutcome> {
+  const [current] = await tx
+    .select({ status: approvals.status })
+    .from(approvals)
+    .where(and(eq(approvals.id, row.id), eq(approvals.spaceId, row.spaceId)));
+  if (current?.status === "consumed") return { kind: "used" };
+  if (current?.status === "waiting_for_you") {
+    await expireApprovalRow(tx, row, now);
+    return { kind: "expired" };
+  }
+  return { kind: "already", status: current?.status ?? "missing" };
+}
+
 export async function decideApproval(
   db: Db,
+  spaceId: string,
   input: DecideApprovalInput,
 ): Promise<Schema<"Approval">> {
   const now = input.now ?? new Date();
   const [row] = await db
     .select()
     .from(approvals)
-    .where(eq(approvals.id, input.approvalId))
+    .where(
+      and(eq(approvals.id, input.approvalId), eq(approvals.spaceId, spaceId)),
+    )
     .limit(1);
   if (!row) {
     throw new PlanError(
@@ -724,34 +937,53 @@ export async function decideApproval(
       "No approval with that id.",
     );
   }
-  if (row.status === "consumed") {
-    throw new PlanError(
-      409,
-      "approval_used",
-      "Approval already used",
-      `${row.id} was already consumed and cannot be decided again.`,
-    );
-  }
-  if (row.status === "expired") {
-    throw new PlanError(
-      409,
-      "approval_expired",
-      "Approval expired",
-      `${row.id} expired.`,
-    );
-  }
+  if (row.status === "consumed") throw decideError({ kind: "used" }, row.id);
+  if (row.status === "expired") throw decideError({ kind: "expired" }, row.id);
   if (row.status !== "waiting_for_you") {
-    throw new PlanError(
-      409,
-      "already_decided",
-      "Approval already decided",
-      `${row.id} is ${row.status}.`,
-    );
+    throw decideError({ kind: "already", status: row.status }, row.id);
   }
-  const action = approvalAction(row);
+  if (row.expiresAt.getTime() <= now.getTime()) {
+    await db
+      .update(approvals)
+      .set({
+        status: "expired",
+        updatedAt: now,
+        etag: sql`${approvals.etag}::int + 1`,
+      })
+      .where(
+        and(
+          eq(approvals.id, row.id),
+          eq(approvals.spaceId, spaceId),
+          eq(approvals.status, "waiting_for_you"),
+        ),
+      );
+    throw decideError({ kind: "expired" }, row.id);
+  }
 
   if (input.decision === "decline") {
-    const updated = await db.transaction(async (tx) => {
+    const outcome = await db.transaction(async (tx): Promise<DecideOutcome> => {
+      const [locked] = await tx
+        .select()
+        .from(approvals)
+        .where(and(eq(approvals.id, row.id), eq(approvals.spaceId, spaceId)))
+        .for("update");
+      if (!locked) {
+        throw new PlanError(
+          404,
+          "not_found",
+          "Approval not found",
+          "No approval with that id.",
+        );
+      }
+      if (locked.status === "consumed") return { kind: "used" };
+      if (locked.status === "expired") return { kind: "expired" };
+      if (locked.status !== "waiting_for_you") {
+        return { kind: "already", status: locked.status };
+      }
+      if (locked.expiresAt.getTime() <= now.getTime()) {
+        await expireApprovalRow(tx, locked, now);
+        return { kind: "expired" };
+      }
       const [next] = await tx
         .update(approvals)
         .set({
@@ -759,56 +991,159 @@ export async function decideApproval(
           decidedAt: now,
           decidedBy: { type: "user", id: "usr_owner" },
           updatedAt: now,
-          etag: String(Number(row.etag) + 1),
+          etag: String(Number(locked.etag) + 1),
         })
         .where(
           and(
-            eq(approvals.id, row.id),
+            eq(approvals.id, locked.id),
+            eq(approvals.spaceId, spaceId),
             eq(approvals.status, "waiting_for_you"),
+            gt(approvals.expiresAt, now),
           ),
         )
         .returning();
-      if (!next) {
-        throw new PlanError(
-          409,
-          "already_decided",
-          "Approval already decided",
-          `${row.id} changed.`,
-        );
+      if (!next) return lostConditionalUpdate(tx, locked, now);
+      if (locked.requestedByRunId) {
+        await tx
+          .update(agentRuns)
+          .set({
+            status: "stopped",
+            waitingFor: null,
+            endedAt: now,
+            updatedAt: now,
+            etag: sql`${agentRuns.etag}::int + 1`,
+          })
+          .where(
+            and(
+              eq(agentRuns.id, locked.requestedByRunId),
+              eq(agentRuns.spaceId, spaceId),
+            ),
+          );
       }
       await tx.insert(events).values({
         id: newId("evt"),
         type: "approval.declined",
         occurredAt: now,
-        spaceId: row.spaceId,
-        subject: { type: "approval", id: row.id },
+        spaceId,
+        subject: { type: "approval", id: locked.id },
         status: "declined",
-        agentRunId: row.requestedByRunId,
+        agentRunId: locked.requestedByRunId,
       });
-      return next;
+      return { kind: "done", approval: next };
     });
-    return toApproval(updated);
+    if (outcome.kind !== "done") throw decideError(outcome, row.id);
+    return toApproval(outcome.approval);
   }
 
-  if (actionDigest(row.spaceId, action) !== row.actionDigest) {
-    await db
-      .update(approvals)
-      .set({
-        status: "voided",
-        updatedAt: now,
-        etag: String(Number(row.etag) + 1),
-      })
-      .where(eq(approvals.id, row.id));
-    throw new PlanError(
-      409,
-      "approval_changed",
-      "Approval changed",
-      `${row.id} was for a different action; it is voided.`,
-    );
-  }
+  const outcome = await db.transaction(async (tx): Promise<DecideOutcome> => {
+    const [locked] = await tx
+      .select()
+      .from(approvals)
+      .where(and(eq(approvals.id, row.id), eq(approvals.spaceId, spaceId)))
+      .for("update");
+    if (!locked) {
+      throw new PlanError(
+        404,
+        "not_found",
+        "Approval not found",
+        "No approval with that id.",
+      );
+    }
+    if (locked.status === "consumed") return { kind: "used" };
+    if (locked.status === "expired") return { kind: "expired" };
+    if (locked.status !== "waiting_for_you") {
+      return { kind: "already", status: locked.status };
+    }
+    if (locked.expiresAt.getTime() <= now.getTime()) {
+      await expireApprovalRow(tx, locked, now);
+      return { kind: "expired" };
+    }
 
-  const consumedByRunId = row.requestedByRunId ?? newId(ID_PREFIX.run);
-  const updated = await db.transaction(async (tx) => {
+    // Re-sum the planned task costs from the rows inside the transaction and
+    // rebuild the digest with the exact taskId:cost pairs; anything off voids.
+    const [anchor] = await tx
+      .select({ playbookId: tasks.playbookId })
+      .from(tasks)
+      .where(and(eq(tasks.id, locked.subject.id), eq(tasks.spaceId, spaceId)))
+      .limit(1);
+    const [playbook] = anchor
+      ? await tx
+          .select({ id: playbooks.id, goalId: playbooks.goalId })
+          .from(playbooks)
+          .where(
+            and(
+              eq(playbooks.id, anchor.playbookId),
+              eq(playbooks.spaceId, spaceId),
+            ),
+          )
+          .limit(1)
+      : [];
+    const [goal] = playbook
+      ? await tx
+          .select({ maxCreditsPerCheckIn: goals.maxCreditsPerCheckIn })
+          .from(goals)
+          .where(and(eq(goals.id, playbook.goalId), eq(goals.spaceId, spaceId)))
+          .limit(1)
+      : [];
+    const plannedTasks = anchor
+      ? await tx
+          .select({ id: tasks.id, estimatedCredits: tasks.estimatedCredits })
+          .from(tasks)
+          .where(
+            and(
+              eq(tasks.playbookId, anchor.playbookId),
+              eq(tasks.spaceId, spaceId),
+            ),
+          )
+      : [];
+    const items = plannedTasks.map((task) => ({
+      taskId: task.id,
+      costCredits: task.estimatedCredits ?? 0,
+    }));
+    const sum = items.reduce((total, item) => total + item.costCredits, 0);
+    const action = approvalAction(locked, items);
+    const cap = goal?.maxCreditsPerCheckIn ?? 60;
+    if (
+      !anchor ||
+      !playbook ||
+      !goal ||
+      sum !== (locked.costCredits ?? 0) ||
+      sum > cap ||
+      actionDigest(spaceId, action) !== locked.actionDigest
+    ) {
+      await voidApprovalRow(tx, locked, now);
+      return { kind: "mismatch" };
+    }
+
+    const consumedByRunId = locked.requestedByRunId ?? newId(ID_PREFIX.run);
+    // Shared harness gating: the in-memory ApprovalStore runs the real decide,
+    // digest and single-use consume rules; assertConsumedApproval then claims
+    // the consumed Approval once for this execution.
+    const store = new ApprovalStore();
+    store.restore(toApproval(locked));
+    try {
+      store.decide(locked.id, "approved", "usr_owner", now);
+      store.consume(locked.id, spaceId, action, consumedByRunId, now);
+      assertConsumedApproval(
+        { approvals: store, spaceId, runId: consumedByRunId },
+        action,
+        locked.id,
+      );
+    } catch (error) {
+      if (error instanceof ApprovalError) {
+        if (error.code === "approval_used") return { kind: "used" };
+        if (error.code === "approval_expired") {
+          await expireApprovalRow(tx, locked, now);
+          return { kind: "expired" };
+        }
+        if (error.code === "approval_mismatch") {
+          await voidApprovalRow(tx, locked, now);
+          return { kind: "mismatch" };
+        }
+      }
+      throw error;
+    }
+
     const [consumed] = await tx
       .update(approvals)
       .set({
@@ -818,80 +1153,57 @@ export async function decideApproval(
         consumedAt: now,
         consumedByRunId,
         updatedAt: now,
-        etag: String(Number(row.etag) + 1),
+        etag: String(Number(locked.etag) + 1),
       })
       .where(
-        and(eq(approvals.id, row.id), eq(approvals.status, "waiting_for_you")),
+        and(
+          eq(approvals.id, locked.id),
+          eq(approvals.spaceId, spaceId),
+          eq(approvals.status, "waiting_for_you"),
+          gt(approvals.expiresAt, now),
+        ),
       )
       .returning();
-    if (!consumed) {
-      throw new PlanError(
-        409,
-        "approval_used",
-        "Approval already used",
-        `${row.id} was already consumed.`,
+    if (!consumed) return lostConditionalUpdate(tx, locked, now);
+
+    const queued = await tx
+      .update(tasks)
+      .set({
+        status: "queued",
+        updatedAt: now,
+        etag: sql`${tasks.etag}::int + 1`,
+      })
+      .where(
+        and(
+          eq(tasks.playbookId, anchor.playbookId),
+          eq(tasks.spaceId, spaceId),
+          eq(tasks.status, "planned"),
+        ),
+      )
+      .returning({ id: tasks.id });
+    await tx
+      .update(playbooks)
+      .set({
+        status: "running",
+        updatedAt: now,
+        etag: sql`${playbooks.etag}::int + 1`,
+      })
+      .where(
+        and(
+          eq(playbooks.id, anchor.playbookId),
+          eq(playbooks.spaceId, spaceId),
+        ),
       );
-    }
+    await tx
+      .update(goals)
+      .set({
+        status: "running",
+        updatedAt: now,
+        etag: sql`${goals.etag}::int + 1`,
+      })
+      .where(and(eq(goals.id, playbook.goalId), eq(goals.spaceId, spaceId)));
 
-    // Shared harness gate: the exact action must have a consumed Approval,
-    // claimed once for this execution. A replay is refused with approval_used.
-    const store = new ApprovalStore();
-    store.restore(toApproval(consumed));
-    try {
-      assertConsumedApproval(
-        { approvals: store, spaceId: row.spaceId, runId: consumedByRunId },
-        action,
-        consumed.id,
-      );
-    } catch (error) {
-      if (error instanceof ApprovalError) throw approvalError(error);
-      throw error;
-    }
-
-    const [anchor] = await tx
-      .select({ playbookId: tasks.playbookId })
-      .from(tasks)
-      .where(eq(tasks.id, action.taskId))
-      .limit(1);
-    const queued = anchor
-      ? await tx
-          .update(tasks)
-          .set({
-            status: "queued",
-            updatedAt: now,
-            etag: sql`${tasks.etag}::int + 1`,
-          })
-          .where(
-            and(
-              eq(tasks.playbookId, anchor.playbookId),
-              eq(tasks.status, "planned"),
-            ),
-          )
-          .returning({ id: tasks.id })
-      : [];
-    if (anchor) {
-      const [playbook] = await tx
-        .update(playbooks)
-        .set({
-          status: "running",
-          updatedAt: now,
-          etag: sql`${playbooks.etag}::int + 1`,
-        })
-        .where(eq(playbooks.id, anchor.playbookId))
-        .returning({ goalId: playbooks.goalId });
-      if (playbook) {
-        await tx
-          .update(goals)
-          .set({
-            status: "running",
-            updatedAt: now,
-            etag: sql`${goals.etag}::int + 1`,
-          })
-          .where(eq(goals.id, playbook.goalId));
-      }
-    }
-
-    if (row.requestedByRunId) {
+    if (locked.requestedByRunId) {
       await tx
         .update(agentRuns)
         .set({
@@ -901,7 +1213,12 @@ export async function decideApproval(
           updatedAt: now,
           etag: sql`${agentRuns.etag}::int + 1`,
         })
-        .where(eq(agentRuns.id, row.requestedByRunId));
+        .where(
+          and(
+            eq(agentRuns.id, locked.requestedByRunId),
+            eq(agentRuns.spaceId, spaceId),
+          ),
+        );
     }
 
     const eventRows = [
@@ -909,8 +1226,8 @@ export async function decideApproval(
         id: newId("evt"),
         type: "approval.consumed",
         occurredAt: now,
-        spaceId: row.spaceId,
-        subject: { type: "approval" as const, id: row.id },
+        spaceId,
+        subject: { type: "approval" as const, id: locked.id },
         status: "consumed",
         agentRunId: consumedByRunId,
       },
@@ -918,16 +1235,18 @@ export async function decideApproval(
         id: newId("evt"),
         type: "task.queued",
         occurredAt: now,
-        spaceId: row.spaceId,
+        spaceId,
         subject: { type: "task" as const, id: task.id },
         status: "queued",
         agentRunId: consumedByRunId,
       })),
     ];
     await tx.insert(events).values(eventRows);
-    return consumed;
+    return { kind: "done", approval: consumed };
   });
-  return toApproval(updated);
+
+  if (outcome.kind !== "done") throw decideError(outcome, row.id);
+  return toApproval(outcome.approval);
 }
 
 export interface SteerGoalInput extends SteerInput {
@@ -937,13 +1256,14 @@ export interface SteerGoalInput extends SteerInput {
 
 export async function steerGoal(
   db: Db,
+  spaceId: string,
   input: SteerGoalInput,
 ): Promise<Schema<"Goal">> {
   const now = input.now ?? new Date();
   const [row] = await db
     .select()
     .from(goals)
-    .where(eq(goals.id, input.goalId))
+    .where(and(eq(goals.id, input.goalId), eq(goals.spaceId, spaceId)))
     .limit(1);
   if (!row) {
     throw new PlanError(
@@ -965,7 +1285,7 @@ export async function steerGoal(
     const [next] = await tx
       .update(goals)
       .set(patch)
-      .where(eq(goals.id, row.id))
+      .where(and(eq(goals.id, row.id), eq(goals.spaceId, spaceId)))
       .returning();
     if (!next) {
       throw new PlanError(
@@ -1078,12 +1398,13 @@ export async function listAgentRuns(
 
 export async function getAgentRun(
   db: Db,
+  spaceId: string,
   agentRunId: string,
 ): Promise<Schema<"AgentRun">> {
   const [row] = await db
     .select()
     .from(agentRuns)
-    .where(eq(agentRuns.id, agentRunId))
+    .where(and(eq(agentRuns.id, agentRunId), eq(agentRuns.spaceId, spaceId)))
     .limit(1);
   if (!row) {
     throw new PlanError(

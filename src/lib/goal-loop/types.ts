@@ -16,6 +16,8 @@ export interface ProposedAction {
   because: string;
   costCredits: number;
   amount?: Schema<"Money">;
+  /** Per-task credits the budget covers; order never matters for the digest. */
+  items?: readonly { taskId: string; costCredits: number }[];
 }
 
 /** The non-deterministic half: an agent (LLM) decides what to try next. */

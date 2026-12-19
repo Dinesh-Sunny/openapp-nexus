@@ -35,12 +35,10 @@ function defaultDueOn(): string {
 }
 
 export function NewGoalForm({
-  spaceId,
   spaceName,
   template,
   profile,
 }: {
-  spaceId: string;
   spaceName: string;
   template: PlaybookTemplate | null;
   profile: string[];
@@ -110,10 +108,10 @@ export function NewGoalForm({
     }
     setBusy(true);
     try {
-      // createGoal takes a Goal body; the server owns id, status and timestamps.
+      // createGoal takes a Goal body; the server owns id, space, status and timestamps.
       const body: Schema<"Goal"> = {
         id: "",
-        spaceId,
+        spaceId: "",
         title: title.trim(),
         target: { unit: unit.trim(), value: numericValue },
         dueOn,

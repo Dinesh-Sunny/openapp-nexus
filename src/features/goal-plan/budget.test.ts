@@ -174,6 +174,48 @@ describe("Budget approval guard", () => {
     assert.equal(approvals.get(approval.id).status, "voided");
   });
 
+  it("should include sorted task costs in the digest and void when the items change", () => {
+    const items = [
+      { taskId: "tsk_a", costCredits: 10 },
+      { taskId: "tsk_b", costCredits: 20 },
+    ];
+    const withItems: ProposedAction = { ...budget, items };
+    const reordered: ProposedAction = {
+      ...budget,
+      items: [...items].reverse(),
+    };
+    const changed: ProposedAction = {
+      ...budget,
+      items: [
+        { taskId: "tsk_a", costCredits: 10 },
+        { taskId: "tsk_b", costCredits: 25 },
+      ],
+    };
+    const approvals = new ApprovalStore();
+    const approval = approvals.request(
+      "spc_cafe",
+      "run_plan",
+      withItems,
+      START,
+    );
+    assert.equal(
+      approval.actionDigest,
+      approvals.request("spc_cafe", "run_plan2", reordered, START).actionDigest,
+    );
+    assert.notEqual(
+      approval.actionDigest,
+      approvals.request("spc_cafe", "run_plan3", changed, START).actionDigest,
+    );
+    approvals.decide(approval.id, "approved", "usr_owner", START);
+    assert.throws(
+      () =>
+        approvals.consume(approval.id, "spc_cafe", changed, "run_plan", START),
+      (error: unknown) =>
+        error instanceof ApprovalError && error.code === "approval_mismatch",
+    );
+    assert.equal(approvals.get(approval.id).status, "voided");
+  });
+
   it("should stop before planning when the goal is paused or past its due date", () => {
     const paused = { ...goal(), status: "paused" as const };
     assert.equal(
