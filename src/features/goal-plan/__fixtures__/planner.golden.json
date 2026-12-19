@@ -1,0 +1,116 @@
+{
+  "input": {
+    "goal": {
+      "title": "40 extra brunch covers a week",
+      "targetUnit": "covers_per_week",
+      "targetValue": 40,
+      "dueOn": "2027-03-31",
+      "maxCreditsPerCheckIn": 60
+    },
+    "playbook": {
+      "title": "Loyalty program plus win-back email and text",
+      "method": "Adopted Square Loyalty and Square Marketing to reward repeat visits and win back lapsed customers with targeted email and text campaigns, including a $5 coupon to loyalty customers.",
+      "result": "Earned $88,000 in attributed sales from Square Marketing and Loyalty programs in 2024; sales grew 27% within six months.",
+      "businessName": "The Daily Beet",
+      "sourceUrl": "https://squareup.com/us/en/the-bottom-line/case-studies/the-daily-beet",
+      "sourceQuote": "Overall, The Daily Beet earned $88,000 in attributed sales from Square Marketing and Loyalty programs in 2024."
+    },
+    "profile": [
+      "Artisan coffee and brunch in Wembley Park, London",
+      "Local families and weekday commuters",
+      "Warm, local, friendly voice"
+    ],
+    "rules": [
+      "No discount offers before January"
+    ]
+  },
+  "result": {
+    "plan": {
+      "tasks": [
+        {
+          "title": "Set up Square Loyalty for brunch visits",
+          "brief": "Configure Square Loyalty for The Daily Beet: 1 point per £1 spent, reward = free brunch item at 100 points, and a double-points window on Sat–Sun 9am–2pm to push brunch covers. Keep the tone warm and local ('your regular table is waiting'). Deliverable: live loyalty program plus a screenshot of the reward tiers and bonus-points window. Timing: done and tested before the December sign-up push.",
+          "channel": "square",
+          "costCredits": 0,
+          "dueOn": "2026-12-10"
+        },
+        {
+          "title": "Till prompts and table cards to sign up regulars",
+          "brief": "Print A6 table cards with a QR code to join the loyalty program and brief every barista to ask each brunch table to sign up at the till. Hook on the card: 'Brunch tastes better when it's on us.' Target 60 new loyalty sign-ups in the first two weeks, weighted to weekend brunch. Deliverable: cards in place, staff briefed, and a weekly sign-up count. Timing: live from mid-December, before any discount activity.",
+          "channel": "in_store",
+          "costCredits": 0,
+          "dueOn": "2026-12-18",
+          "waitsFor": [
+            0
+          ]
+        },
+        {
+          "title": "Segment lapsed brunch customers in Square Marketing",
+          "brief": "In Square Marketing, build a segment of customers with no visit in 60+ days who have previously ordered brunch, and a second segment of loyalty members who have never redeemed a reward. Export the counts and a sample of 20 names so the win-back messages can be personalised. Deliverable: two saved segments with counts. Timing: ready before the January campaigns.",
+          "channel": "email",
+          "costCredits": 0,
+          "dueOn": "2026-12-22",
+          "waitsFor": [
+            0
+          ]
+        },
+        {
+          "title": "Win-back email with £5 brunch coupon",
+          "brief": "Send a warm win-back email to the lapsed brunch segment: subject 'We've saved your usual table', one brunch photo, and a £5 coupon on a brunch visit of £20+ valid for 3 weeks. Include a clear 'book/come in this weekend' call to action and a link to the loyalty sign-up. Deliverable: email sent to the full lapsed segment with open and redemption tracking on. Timing: first send in mid-January, after the no-discount period ends.",
+          "channel": "email",
+          "costCredits": 15,
+          "dueOn": "2027-01-15",
+          "waitsFor": [
+            2
+          ]
+        },
+        {
+          "title": "Win-back text to non-openers with £5 coupon",
+          "brief": "Send a short SMS to lapsed customers who did not open the win-back email: under 160 characters, friendly local voice, same £5 brunch coupon and a 2-week expiry to create urgency. Deliverable: text sent to the non-opener segment with redemption tracking. Timing: one week after the email, mid-to-late January.",
+          "channel": "sms",
+          "costCredits": 20,
+          "dueOn": "2027-01-22",
+          "waitsFor": [
+            2,
+            3
+          ]
+        },
+        {
+          "title": "Double-points brunch weekends boost",
+          "brief": "Run a two-weekend 'double points on brunch' push for loyalty members: one Instagram post and one Story showing the brunch plate, plus an in-store A-board and a reminder text to members. Hook: 'Double points all weekend — brunch counts twice.' Deliverable: 2 posts, 1 Story, A-board copy and a member text, with weekend cover counts tracked against the 40-cover target. Timing: mid-February, then review results.",
+          "channel": "instagram",
+          "costCredits": 20,
+          "dueOn": "2027-02-14",
+          "waitsFor": [
+            1
+          ]
+        }
+      ],
+      "nextPlan": "We start free: switch on Square Loyalty and get regulars signing up at the till through December, while we build the lapsed-customer segments. Because of the no-discount-before-January rule, the £5 coupon email and text only go out from mid-January, with the text following the email to catch non-openers. In February we run a double-points brunch weekend push to lift covers, then measure weekend brunch covers against the 40-a-week target. Total spend is 55 of the 60-credit cap, and nothing is paid until you approve the budget."
+    },
+    "model": "deepseek-v4p1-flash",
+    "steps": [
+      {
+        "action": "Called get_playbook",
+        "because": "no arguments",
+        "tool": "get_playbook",
+        "occurredAt": "2026-12-19T11:09:19.019Z"
+      },
+      {
+        "action": "Called get_space_profile",
+        "because": "no arguments",
+        "tool": "get_space_profile",
+        "occurredAt": "2026-12-19T11:09:19.019Z"
+      },
+      {
+        "action": "Wrote the plan with deepseek-v4p1-flash",
+        "because": "Each task needs a concrete brief and a cost before the owner approves the budget",
+        "tool": "submit_plan",
+        "occurredAt": "2026-12-19T11:09:35.189Z"
+      }
+    ],
+    "usedCredits": 11,
+    "startedAt": "2026-12-19T11:09:19.019Z",
+    "endedAt": "2026-12-19T11:09:35.189Z"
+  }
+}

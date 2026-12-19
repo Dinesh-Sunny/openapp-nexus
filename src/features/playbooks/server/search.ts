@@ -52,6 +52,19 @@ function toTemplate(row: PlaybookRow, matchScore?: number): PlaybookTemplate {
   return template;
 }
 
+/** One template by id (any status); null when missing. */
+export async function getPlaybookTemplate(
+  db: Db,
+  templateId: string,
+): Promise<PlaybookTemplate | null> {
+  const [row] = await db
+    .select()
+    .from(playbookTemplates)
+    .where(eq(playbookTemplates.id, templateId))
+    .limit(1);
+  return row ? toTemplate(row) : null;
+}
+
 /** Browse live templates without a query, newest first. */
 async function browsePlaybooks(
   db: Db,

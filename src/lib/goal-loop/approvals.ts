@@ -41,6 +41,11 @@ export class ApprovalStore {
   /** Approvals already used for one execution; the atomic performedAt flip. */
   readonly #performed = new Set<string>();
 
+  /** Restores a persisted Approval (DB row) into the in-memory store for gated checks. */
+  restore(approval: Approval): void {
+    this.#items.set(approval.id, approval);
+  }
+
   request(
     spaceId: string,
     runId: string,

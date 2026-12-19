@@ -130,6 +130,8 @@ export const tasks = pgTable(
       .references(() => playbooks.id),
     title: text("title").notNull(),
     type: text("type").notNull(),
+    brief: text("brief"),
+    channel: text("channel"),
     checklist: jsonb("checklist").$type<Schema<"Task">["checklist"]>(),
     assignee: jsonb("assignee").$type<Schema<"Task">["assignee"]>().notNull(),
     dueAt: timestamp("due_at", { withTimezone: true }),

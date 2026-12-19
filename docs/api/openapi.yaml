@@ -1581,6 +1581,69 @@ paths:
         - admin
       security:
         - session: []
+  /goals/{goalId}/plan:
+    post:
+      operationId: planGoal
+      summary: Plan goal
+      description:
+        Runs the planner agent with the chosen playbook template and Space profile; creates the Playbook, Tasks with
+        briefs and dependencies, and one budget Approval. Nothing runs or spends until the Approval is consumed.
+        `Idempotency-Key`
+      tags:
+        - Goal
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "201":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+            Location:
+              $ref: "#/components/headers/Location"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentRun"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+        "415":
+          $ref: "#/components/responses/E415"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                templateId:
+                  type: string
+              required:
+                - templateId
   /goals/{goalId}/resume:
     post:
       operationId: resumeGoal
@@ -8498,6 +8561,14 @@ components:
           maxLength: 60
           example: photo_shoot
           description: Picks the Context recipe
+        brief:
+          type: string
+          maxLength: 2000
+          description: "What the creator must do: hook, format, deliverable, timing"
+        channel:
+          type: string
+          maxLength: 60
+          example: instagram
         checklist:
           type: array
           maxItems: 20
@@ -8549,6 +8620,7 @@ components:
           enum:
             - planned
             - waiting_for_you
+            - queued
             - booked
             - running
             - paused

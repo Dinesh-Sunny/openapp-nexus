@@ -1,5 +1,6 @@
 // Server-safe public interface of the playbooks feature (route handlers).
 export {
+  getPlaybookTemplate,
   handleListPlaybooks,
   type PlaybookSearchResult,
   type PlaybookSearchStep,
