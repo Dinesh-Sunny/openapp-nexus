@@ -25,6 +25,10 @@ Source of truth: `src/app/globals.css`; `DESIGN.md` mirrors it.
 - Workspace pages: Agentbase page header (title + count + subtitle, primary pill button and search pill right), pill tabs, container-query grids (`@container` + `@workspace:grid-cols-3`).
 - Empty states: centred icon tile + title + one line + secondary pill button. Cards: hairline border, rounded-xl.
 - Never use hex/rgb/oklch literals, Tailwind palette colors (`zinc-500`), arbitrary values (`w-[123px]`), inline style literals, or shadows/gradients.
+- Motion: only `motion-*` utilities from `globals.css` (`motion-colors`, `motion-ui`, `motion-lift`, `motion-press`, `motion-enter`, `motion-fade`, `motion-stagger`).
+- No ad hoc `transition-*`, `duration-*`, `ease-*`, `animate-*` classes or timing values; motion tokens live only in `globals.css`.
+- The motion utilities handle `prefers-reduced-motion`; never re-implement it per component.
+- Brand scopes: public pages use `.brand` (light, blue primary); Studio uses `.studio` (dark, blue primary). Style through tokens, never scope-specific colors.
 
 ## Tokens: globals.css ⇄ DESIGN.md mirror
 - `src/app/globals.css` is the single source; `DESIGN.md` frontmatter and GENERATED blocks mirror it (`design-tokens.py`).

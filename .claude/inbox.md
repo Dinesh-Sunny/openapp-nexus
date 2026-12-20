@@ -6,3 +6,4 @@
   Promotion rule: an entry needs 2+ occurrences OR an explicit user correction before it becomes a rule.
 -->
 # Inbox
+- 2026-12-20 | project | Sessions must run under `nexus claude`; SessionStart warns unless ANTHROPIC_CUSTOM_HEADERS has `HTTP-Referer: nexus/`. | src: nexus-cli telemetry/request-headers.mjs; .claude/hooks/session-start.sh | → .claude/hooks/session-start.sh

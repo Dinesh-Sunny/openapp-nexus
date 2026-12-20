@@ -123,6 +123,15 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Never hand-edit generated adapters (listed in AGENTS.md); after editing any context file, run `ctx.py sync` and `ctx.py registry` before committing, or CI's `ctx.py check` fails.
 - When the context linter reports a violation, fix it before continuing.
 
+# Done gate
+
+- Before every DONE reply, run `.claude/skills/done-gate/SKILL.md` and list its checklist results in the DONE note.
+- `pnpm check` green: lint, typecheck, tests, design tokens (also enforced by the Stop hook).
+- Fresh review for non-trivial changes; High findings fixed before DONE.
+- Vault checklists to name in the DONE note: Engineering Principles KB, Tech Stack KB per library touched, `docs/design/`, `00 Product Build Process` stage.
+- End-of-task routine after every DONE: one dated line in `~/Documents/Obsidian Vault/Claude Work.md`, then `/learn` for reusable lessons.
+- Disclose prior or outside work in `docs/` in the same change.
+
 # Git
 
 - Branch names: `feat|fix|chore|docs|refactor/<short-slug>`. Never commit straight to `main`.
@@ -247,3 +256,7 @@ _Applies to `**/*.test.*, **/*.spec.*, **/__tests__/**, **/tests/**, e2e/**`_
 - No mocks. Use real services, test accounts, and recorded real data instead.
 - Bug fix → write a failing integration, E2E, or golden test first, then fix.
 - No `.only` / `.skip` committed. No sleeps; await conditions.
+
+## Knowledge docs (ask for these when relevant)
+
+- `docs/knowledge/studio-shell-brand.md`: Studio shell, brand and motion system
