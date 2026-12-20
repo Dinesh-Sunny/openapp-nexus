@@ -1,7 +1,7 @@
 "use client";
 
 // Studio home (Recraft layout): headline + wide composer with workspace chips
-// in its toolbar, then Spaces, a goal banner and Playbooks/Creators discovery.
+// in its toolbar, then Spaces, a goal banner and Playbooks/People discovery.
 // Once a thread starts it becomes the chat column. Wired to the assistant-ui
 // LocalRuntime so a pasted link runs the profile read in-thread.
 import {
