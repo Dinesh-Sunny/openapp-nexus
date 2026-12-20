@@ -23,6 +23,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { client } from "@/lib/api/client";
 import type { Problem, Schema } from "@/lib/api/index.ts";
 import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
+import { formatMoney } from "../lib/format-money.ts";
 
 type Provider = Schema<"Provider">;
 type ProviderJob = Schema<"ProviderJob">;
@@ -43,14 +44,6 @@ function initials(name: string): string {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
-}
-
-function money(amount: number, currency: string): string {
-  return new Intl.NumberFormat("en-GB", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  }).format(amount / 100);
 }
 
 function formatDate(iso: string): string {
@@ -320,7 +313,7 @@ export function JobsBoard() {
       ) : null}
 
       {provider ? (
-        <Card className="mt-4">
+        <Card className="motion-enter mt-4">
           <CardContent className="flex flex-wrap items-center gap-3">
             <Avatar>
               <AvatarFallback>{initials(provider.name)}</AvatarFallback>
@@ -347,7 +340,8 @@ export function JobsBoard() {
               </p>
             </div>
             <p className="font-mono text-sm">
-              {money(provider.rate.amount, provider.rate.currency)} per job
+              {formatMoney(provider.rate.amount, provider.rate.currency)} per
+              job
             </p>
           </CardContent>
         </Card>
@@ -362,7 +356,10 @@ export function JobsBoard() {
       ) : null}
 
       {approval ? (
-        <Card className="mt-4 border-primary" aria-label="Approval card">
+        <Card
+          className="motion-enter mt-4 border-primary"
+          aria-label="Approval card"
+        >
           <CardHeader>
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="default">Approval needed</Badge>
@@ -383,7 +380,10 @@ export function JobsBoard() {
               {approval.amount ? (
                 <span className="font-medium">
                   You get{" "}
-                  {money(approval.amount.amount, approval.amount.currency)}
+                  {formatMoney(
+                    approval.amount.amount,
+                    approval.amount.currency,
+                  )}
                 </span>
               ) : null}
               {approval.costCredits !== undefined ? (
@@ -495,7 +495,10 @@ export function JobsBoard() {
                       {provider ? (
                         <span className="font-medium">
                           You get{" "}
-                          {money(provider.rate.amount, provider.rate.currency)}
+                          {formatMoney(
+                            provider.rate.amount,
+                            provider.rate.currency,
+                          )}
                         </span>
                       ) : null}
                       <span className="flex items-center gap-1 text-muted-foreground">
@@ -552,7 +555,7 @@ export function JobsBoard() {
                         {busy === job.id
                           ? "Opening approval..."
                           : provider
-                            ? `Accept, you get ${money(provider.rate.amount, provider.rate.currency)}`
+                            ? `Accept, you get ${formatMoney(provider.rate.amount, provider.rate.currency)}`
                             : "Accept"}
                       </Button>
                       <Button

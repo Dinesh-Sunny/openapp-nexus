@@ -54,7 +54,7 @@ function PlaybookCard({
       className={
         selected
           ? "h-full ring-2 ring-primary"
-          : "h-full transition-colors hover:ring-foreground/25"
+          : "h-full motion-colors hover:ring-foreground/25"
       }
       data-selected={selected ? "true" : undefined}
     >
@@ -328,7 +328,7 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
 
         {phase === "done" && items.length > 0 ? (
           <>
-            <ul className="grid gap-4 @workspace:grid-cols-3">
+            <ul className="motion-stagger grid gap-4 @workspace:grid-cols-3">
               {items.map((playbook, index) => (
                 <li key={playbook.id}>
                   <PlaybookCard

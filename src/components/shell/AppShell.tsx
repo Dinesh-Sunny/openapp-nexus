@@ -20,6 +20,7 @@ import {
   ChevronDownIcon,
   ChevronsUpDownIcon,
   FolderIcon,
+  HomeIcon,
   ListChecksIcon,
   MenuIcon,
   PanelLeftIcon,
@@ -27,6 +28,7 @@ import {
   SearchIcon,
   TargetIcon,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
@@ -77,10 +79,15 @@ import { createOnboardingAdapter } from "@/features/onboarding/client";
 import { SpaceSwitcher } from "@/features/spaces/client";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { Schema } from "@/lib/api/index.ts";
+import { cn } from "@/lib/utils";
 import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
 import { WorkspaceProvider } from "./workspace-context";
 
+/** Agentbase nav item: 32px tall, 10px side padding, 13px text, 14px radius. */
+const NAV_ITEM = "motion-colors h-8 gap-2 rounded-xl px-2.5 text-ui";
+
 const NAV_ITEMS = [
+  { label: "Studio", icon: HomeIcon, href: "/studio" },
   { label: "Today", icon: CalendarDaysIcon },
   { label: "Goals", icon: TargetIcon, href: "/goals/new" },
   { label: "Playbooks", icon: BookOpenIcon, href: "/playbooks" },
@@ -112,14 +119,23 @@ function SidebarBody({
     if (pathname !== "/studio") router.push("/studio");
   };
 
+  const navActive = (href: string) =>
+    href === "/goals/new"
+      ? pathname.startsWith("/goals")
+      : href === "/spaces"
+        ? pathname.startsWith("/spaces")
+        : pathname === href;
+
   return (
     <div className="flex h-full min-h-0 w-full flex-col">
-      <SidebarHeader className="gap-3 p-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1">
+      {/* Agentbase metrics: 40px control row, 32px brand row, 8px side gutter. */}
+      <SidebarHeader className="gap-0 p-0">
+        <div className="flex h-10 items-center justify-between px-2">
+          <div className="flex items-center gap-0.5">
             <Button
               variant="ghost"
               size="icon-sm"
+              className="rounded-full"
               aria-label="Back"
               onClick={() => router.back()}
             >
@@ -128,6 +144,7 @@ function SidebarBody({
             <Button
               variant="ghost"
               size="icon-sm"
+              className="rounded-full"
               aria-label="Forward"
               onClick={() => router.forward()}
             >
@@ -137,18 +154,27 @@ function SidebarBody({
           <Button
             variant="ghost"
             size="icon-sm"
+            className="rounded-full"
             aria-label="Collapse sidebar"
             onClick={onCollapse}
           >
             <PanelLeftIcon aria-hidden />
           </Button>
         </div>
-        <div className="flex items-center justify-between px-2">
+        <div className="flex items-center justify-between px-2 pt-2">
           <Link
             href="/studio"
-            className="text-base font-semibold tracking-tight"
+            aria-label="Openapp Studio"
+            className="inline-flex h-8 items-center rounded-xl px-1 focus-ring"
           >
-            Openapp
+            <Image
+              src="/brand/openapp-logo-dark.svg"
+              alt="Openapp"
+              width={706}
+              height={204}
+              preload
+              className="h-8 w-auto"
+            />
           </Link>
           <span title="Search is coming with goals">
             <Button
@@ -157,38 +183,38 @@ function SidebarBody({
               aria-label="Search"
               aria-disabled="true"
               tabIndex={-1}
-              className="pointer-events-none opacity-60"
+              className="pointer-events-none rounded-full opacity-60"
             >
               <SearchIcon aria-hidden />
             </Button>
           </span>
         </div>
-        <SpaceSwitcher spaces={spaces} currentSpaceId={currentSpaceId} />
-        <Button
-          variant="secondary"
-          className="w-full justify-start gap-2 rounded-lg"
-          onClick={newThread}
-        >
-          <PlusIcon aria-hidden />
-          New Thread
-        </Button>
+        <div className="px-2 pt-1 pb-2">
+          <SpaceSwitcher
+            spaces={spaces}
+            currentSpaceId={currentSpaceId}
+            variant="plain"
+          />
+        </div>
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup className="py-1">
-          <SidebarMenu>
+        <SidebarGroup className="px-2 py-0">
+          <SidebarMenu className="motion-stagger gap-0.5">
+            <SidebarMenuItem>
+              <SidebarMenuButton onClick={newThread} className={NAV_ITEM}>
+                <PlusIcon aria-hidden />
+                <span>New thread</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               if ("href" in item) {
-                const active =
-                  item.href === "/goals/new"
-                    ? pathname.startsWith("/goals")
-                    : item.href === "/spaces"
-                      ? pathname.startsWith("/spaces")
-                      : pathname === item.href;
+                const active = navActive(item.href);
                 return (
                   <SidebarMenuItem key={item.label}>
                     <SidebarMenuButton
+                      className={NAV_ITEM}
                       render={
                         <Link
                           href={item.href}
@@ -209,7 +235,7 @@ function SidebarBody({
                     <SidebarMenuButton
                       aria-disabled="true"
                       tabIndex={-1}
-                      className="pointer-events-none opacity-50"
+                      className={cn(NAV_ITEM, "pointer-events-none opacity-50")}
                     >
                       <Icon aria-hidden />
                       <span>{item.label}</span>
@@ -221,48 +247,40 @@ function SidebarBody({
           </SidebarMenu>
         </SidebarGroup>
 
-        <div className="mt-2 px-3">
+        {/* History, aligned to the nav text (8px gutter + 10px item padding). */}
+        <div className="mt-4 px-2">
           <Collapsible open={recentsOpen} onOpenChange={setRecentsOpen}>
-            <CollapsibleTrigger className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground">
+            <CollapsibleTrigger className="flex h-7 items-center gap-1 px-2.5 text-ui text-muted-foreground motion-colors hover:text-foreground">
               Recents
               <ChevronDownIcon
-                className="size-3.5 data-open:rotate-180"
+                className="motion-ui size-3.5 data-open:rotate-180"
                 aria-hidden
               />
             </CollapsibleTrigger>
-            <CollapsibleContent className="mt-2">
+            <CollapsibleContent className="motion-fade mt-1 pb-3">
               {hasThreads ? (
                 <ThreadListRoot className="gap-0.5">
                   <ThreadListItems />
                 </ThreadListRoot>
               ) : (
-                <p className="text-sm text-muted-foreground">No threads yet.</p>
+                <p className="px-2.5 text-ui text-muted-foreground">
+                  No threads yet.
+                </p>
               )}
             </CollapsibleContent>
           </Collapsible>
         </div>
       </SidebarContent>
 
-      <SidebarFooter className="mt-auto gap-3 border-t border-sidebar-border p-3">
-        <div className="rounded-xl border border-sidebar-border bg-card p-3">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-medium">Free during beta</p>
-            <span className="font-mono text-xs text-muted-foreground">
-              no card needed
-            </span>
-          </div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Nothing posts or spends without your yes.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 px-1">
-          <Avatar className="size-7">
-            <AvatarFallback>G</AvatarFallback>
+      <SidebarFooter className="mt-auto border-t border-sidebar-border p-2">
+        <div className="flex h-9 items-center gap-2 rounded-2xl pr-2.5 pl-2">
+          <Avatar className="size-5">
+            <AvatarFallback className="text-xs">G</AvatarFallback>
           </Avatar>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm">Guest</p>
-            <p className="truncate text-xs text-muted-foreground">Anonymous</p>
-          </div>
+          <p className="min-w-0 flex-1 truncate text-sm">
+            Guest
+            <span className="text-muted-foreground"> · Anonymous</span>
+          </p>
           <ChevronsUpDownIcon
             className="size-4 text-muted-foreground"
             aria-hidden
@@ -335,9 +353,14 @@ export function AppShell({
     >
       <TooltipProvider>
         <WorkspaceProvider
-          value={{ spaceId: currentSpaceId, spaceName, profileModel }}
+          value={{
+            spaceId: currentSpaceId,
+            spaceName,
+            profileModel,
+            spaces,
+          }}
         >
-          <SidebarProvider className="[--sidebar-width:18rem]">
+          <SidebarProvider>
             {isMobile ? (
               <div className="flex h-svh w-full flex-col">
                 <div className="flex items-center gap-2 border-b border-border px-3 py-2">
@@ -349,8 +372,14 @@ export function AppShell({
                   >
                     <MenuIcon aria-hidden />
                   </Button>
-                  <Link href="/studio" className="text-sm font-semibold">
-                    Openapp
+                  <Link href="/studio" aria-label="Openapp Studio">
+                    <Image
+                      src="/brand/openapp-logo-dark.svg"
+                      alt="Openapp"
+                      width={706}
+                      height={204}
+                      className="h-9 w-auto"
+                    />
                   </Link>
                 </div>
                 <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>

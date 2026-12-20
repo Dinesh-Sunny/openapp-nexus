@@ -34,6 +34,15 @@ tokens:
     sidebar-accent-foreground: oklch(0.21 0.006 285.885)
     sidebar-border: oklch(0.92 0.004 286.32)
     sidebar-ring: oklch(0.705 0.015 286.067)
+    highlight: "#ff1493"
+    highlight-foreground: "#ffffff"
+    duration-fast: 120ms
+    duration-base: 200ms
+    duration-slow: 360ms
+    stagger-step: 50ms
+    enter-distance: 0.5rem
+    lift-distance: 0.125rem
+    press-scale: 0.97
   dark:
     background: oklch(0.141 0.005 285.823)
     foreground: oklch(0.985 0 0)
@@ -41,8 +50,8 @@ tokens:
     card-foreground: oklch(0.985 0 0)
     popover: oklch(0.21 0.006 285.885)
     popover-foreground: oklch(0.985 0 0)
-    primary: oklch(0.92 0.004 286.32)
-    primary-foreground: oklch(0.21 0.006 285.885)
+    primary: "#0066ff"
+    primary-foreground: "#ffffff"
     secondary: oklch(0.274 0.006 286.033)
     secondary-foreground: oklch(0.985 0 0)
     muted-foreground: oklch(0.705 0.015 286.067)
@@ -51,7 +60,7 @@ tokens:
     destructive: oklch(0.704 0.191 22.216)
     border: "oklch(1 0 0 / 10%)"
     input: "oklch(1 0 0 / 15%)"
-    ring: oklch(0.552 0.016 285.938)
+    ring: "#0066ff"
     muted: oklch(0.274 0.006 286.033)
     chart-1: oklch(0.871 0.006 286.286)
     chart-2: oklch(0.552 0.016 285.938)
@@ -60,12 +69,12 @@ tokens:
     chart-5: oklch(0.274 0.006 286.033)
     sidebar: oklch(0.21 0.006 285.885)
     sidebar-foreground: oklch(0.985 0 0)
-    sidebar-primary: oklch(0.488 0.243 264.376)
-    sidebar-primary-foreground: oklch(0.985 0 0)
+    sidebar-primary: "#0066ff"
+    sidebar-primary-foreground: "#ffffff"
     sidebar-accent: oklch(0.274 0.006 286.033)
     sidebar-accent-foreground: oklch(0.985 0 0)
     sidebar-border: "oklch(1 0 0 / 10%)"
-    sidebar-ring: oklch(0.552 0.016 285.938)
+    sidebar-ring: "#0066ff"
   typography:
     font-heading: var(--font-sans)
     font-sans: var(--font-sans)
@@ -103,8 +112,8 @@ No shadows, no gradients. Values come only from `src/app/globals.css`; this file
 | `--card-foreground` | `bg-card-foreground` / `text-card-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
 | `--popover` | `bg-popover` / `text-popover` | `oklch(1 0 0)` | `oklch(0.21 0.006 285.885)` |
 | `--popover-foreground` | `bg-popover-foreground` / `text-popover-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
-| `--primary` | `bg-primary` / `text-primary` | `oklch(0.21 0.006 285.885)` | `oklch(0.92 0.004 286.32)` |
-| `--primary-foreground` | `bg-primary-foreground` / `text-primary-foreground` | `oklch(0.985 0 0)` | `oklch(0.21 0.006 285.885)` |
+| `--primary` | `bg-primary` / `text-primary` | `oklch(0.21 0.006 285.885)` | `#0066ff` |
+| `--primary-foreground` | `bg-primary-foreground` / `text-primary-foreground` | `oklch(0.985 0 0)` | `#ffffff` |
 | `--secondary` | `bg-secondary` / `text-secondary` | `oklch(0.967 0.001 286.375)` | `oklch(0.274 0.006 286.033)` |
 | `--secondary-foreground` | `bg-secondary-foreground` / `text-secondary-foreground` | `oklch(0.21 0.006 285.885)` | `oklch(0.985 0 0)` |
 | `--muted` | `bg-muted` / `text-muted` | `oklch(0.967 0.001 286.375)` | `oklch(0.274 0.006 286.033)` |
@@ -114,7 +123,7 @@ No shadows, no gradients. Values come only from `src/app/globals.css`; this file
 | `--destructive` | `bg-destructive` / `text-destructive` | `oklch(0.577 0.245 27.325)` | `oklch(0.704 0.191 22.216)` |
 | `--border` | `bg-border` / `text-border` | `oklch(0.92 0.004 286.32)` | `oklch(1 0 0 / 10%)` |
 | `--input` | `bg-input` / `text-input` | `oklch(0.92 0.004 286.32)` | `oklch(1 0 0 / 15%)` |
-| `--ring` | `bg-ring` / `text-ring` | `oklch(0.705 0.015 286.067)` | `oklch(0.552 0.016 285.938)` |
+| `--ring` | `bg-ring` / `text-ring` | `oklch(0.705 0.015 286.067)` | `#0066ff` |
 | `--background` | `bg-background` / `text-background` | `oklch(1 0 0)` | `oklch(0.141 0.005 285.823)` |
 | `--foreground` | `bg-foreground` / `text-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
 | `--chart-1` | `bg-chart-1` / `text-chart-1` | `oklch(0.871 0.006 286.286)` | `oklch(0.871 0.006 286.286)` |
@@ -124,12 +133,21 @@ No shadows, no gradients. Values come only from `src/app/globals.css`; this file
 | `--chart-5` | `bg-chart-5` / `text-chart-5` | `oklch(0.274 0.006 286.033)` | `oklch(0.274 0.006 286.033)` |
 | `--sidebar` | `bg-sidebar` / `text-sidebar` | `oklch(0.985 0 0)` | `oklch(0.21 0.006 285.885)` |
 | `--sidebar-foreground` | `bg-sidebar-foreground` / `text-sidebar-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
-| `--sidebar-primary` | `bg-sidebar-primary` / `text-sidebar-primary` | `oklch(0.21 0.006 285.885)` | `oklch(0.488 0.243 264.376)` |
-| `--sidebar-primary-foreground` | `bg-sidebar-primary-foreground` / `text-sidebar-primary-foreground` | `oklch(0.985 0 0)` | `oklch(0.985 0 0)` |
+| `--sidebar-primary` | `bg-sidebar-primary` / `text-sidebar-primary` | `oklch(0.21 0.006 285.885)` | `#0066ff` |
+| `--sidebar-primary-foreground` | `bg-sidebar-primary-foreground` / `text-sidebar-primary-foreground` | `oklch(0.985 0 0)` | `#ffffff` |
 | `--sidebar-accent` | `bg-sidebar-accent` / `text-sidebar-accent` | `oklch(0.967 0.001 286.375)` | `oklch(0.274 0.006 286.033)` |
 | `--sidebar-accent-foreground` | `bg-sidebar-accent-foreground` / `text-sidebar-accent-foreground` | `oklch(0.21 0.006 285.885)` | `oklch(0.985 0 0)` |
 | `--sidebar-border` | `bg-sidebar-border` / `text-sidebar-border` | `oklch(0.92 0.004 286.32)` | `oklch(1 0 0 / 10%)` |
-| `--sidebar-ring` | `bg-sidebar-ring` / `text-sidebar-ring` | `oklch(0.705 0.015 286.067)` | `oklch(0.552 0.016 285.938)` |
+| `--sidebar-ring` | `bg-sidebar-ring` / `text-sidebar-ring` | `oklch(0.705 0.015 286.067)` | `#0066ff` |
+| `--highlight` | `bg-highlight` / `text-highlight` | `#ff1493` | `-` |
+| `--highlight-foreground` | `bg-highlight-foreground` / `text-highlight-foreground` | `#ffffff` | `-` |
+| `--duration-fast` | `bg-duration-fast` / `text-duration-fast` | `120ms` | `-` |
+| `--duration-base` | `bg-duration-base` / `text-duration-base` | `200ms` | `-` |
+| `--duration-slow` | `bg-duration-slow` / `text-duration-slow` | `360ms` | `-` |
+| `--stagger-step` | `bg-stagger-step` / `text-stagger-step` | `50ms` | `-` |
+| `--enter-distance` | `bg-enter-distance` / `text-enter-distance` | `0.5rem` | `-` |
+| `--lift-distance` | `bg-lift-distance` / `text-lift-distance` | `0.125rem` | `-` |
+| `--press-scale` | `bg-press-scale` / `text-press-scale` | `0.97` | `-` |
 <!-- GENERATED:semantic:end -->
 
 ## Typography

@@ -26,7 +26,8 @@
       "!**/.github",
       "!**/.cursor",
       "!docs/design",
-      "!docs/reference"
+      "!docs/reference",
+      "!**/*.svg"
     ]
   },
   "formatter": {

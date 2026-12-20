@@ -1,11 +1,13 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import type { Schema } from "@/lib/api/index.ts";
 
 export type WorkspaceInfo = {
   spaceId: string | null;
   spaceName: string;
   profileModel: string;
+  spaces: Schema<"Space">[];
 };
 
 const WorkspaceContext = createContext<WorkspaceInfo | null>(null);
