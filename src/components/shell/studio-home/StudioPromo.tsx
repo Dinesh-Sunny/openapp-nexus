@@ -34,7 +34,7 @@ export function StudioPromo() {
           nativeButton={false}
           render={<Link href="/goals/new" />}
         >
-          Plan a goal
+          New goal
         </Button>
       </div>
       <div className="hidden grid-cols-3 grid-rows-2 @2xl:grid">

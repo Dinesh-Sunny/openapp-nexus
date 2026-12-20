@@ -1,7 +1,7 @@
 "use client";
 
 // Studio home discovery (Recraft's Inspiration / Mockups tabs): Playbooks that
-// worked for real businesses, filtered by industry, and verified Creators.
+// worked for real businesses, filtered by industry, and verified People.
 // Masonry via CSS columns so cards keep their natural height.
 import {
   AlertCircleIcon,
@@ -166,7 +166,7 @@ export function StudioDiscover() {
           </TabsTrigger>
           <TabsTrigger value="creators" className="gap-1.5 px-2.5 text-sm">
             <UsersIcon aria-hidden />
-            Creators
+            People
           </TabsTrigger>
         </TabsList>
 
@@ -224,10 +224,10 @@ export function StudioDiscover() {
         >
           {creators.phase === "loading" ? <GridSkeleton /> : null}
           {creators.phase === "error" ? (
-            <LoadError what="creators" onRetry={() => setRetry((n) => n + 1)} />
+            <LoadError what="people" onRetry={() => setRetry((n) => n + 1)} />
           ) : null}
           {creators.phase === "done" && creators.items.length === 0 ? (
-            <Empty icon={<UsersIcon aria-hidden />} title="No creators yet" />
+            <Empty icon={<UsersIcon aria-hidden />} title="No people yet" />
           ) : null}
           {creators.phase === "done" && creators.items.length > 0 ? (
             <div className={cn(MASONRY, "motion-stagger")}>
