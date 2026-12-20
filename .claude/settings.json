@@ -69,7 +69,7 @@
   "env": {
     "CLAUDE_HOOK_FORMAT_MAP": "ts,tsx,js,jsx,mjs,cjs,json,jsonc,css=pnpm exec biome check --write --no-errors-on-unmatched",
     "CLAUDE_HOOK_FORMAT_CMD": "",
-    "CLAUDE_HOOK_STOP_CHECK_CMD": "pnpm lint && pnpm typecheck",
+    "CLAUDE_HOOK_STOP_CHECK_CMD": "pnpm check",
     "CLAUDE_HOOK_LOG": "1",
     "CLAUDE_HOOK_PROTECTED_GLOBS": ".env:.env.*:*.lock:package-lock.json:pnpm-lock.yaml:yarn.lock:bun.lock:secrets/*:GEMINI.md:context-pack*.md:.github/copilot-instructions.md:.github/instructions/*:.cursor/rules/*:.claude/registry.json:*/node_modules/*:node_modules/*:*/.next/*:next-env.d.ts:*/next-env.d.ts"
   },
@@ -206,7 +206,7 @@
           {
             "type": "command",
             "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop-check.sh",
-            "timeout": 300
+            "timeout": 600
           }
         ]
       },

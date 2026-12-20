@@ -23,6 +23,7 @@ import { OFFLINE_MODEL } from "@/lib/ai/models";
 import { client } from "@/lib/api/client";
 import type { Problem, Schema } from "@/lib/api/index.ts";
 import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
+import { formatMoney } from "../lib/format-money.ts";
 
 type Task = Schema<"Task">;
 type Provider = Schema<"Provider">;
@@ -53,14 +54,6 @@ function initials(name: string): string {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
-}
-
-function money(amount: number, currency: string): string {
-  return new Intl.NumberFormat("en-GB", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  }).format(amount / 100);
 }
 
 function runIsOffline(run: AgentRun): boolean {
@@ -272,7 +265,7 @@ export function MatchedCreators({
                 ) : null}
 
                 {taskMatches.length > 0 ? (
-                  <ul className="grid gap-3 @workspace:grid-cols-3">
+                  <ul className="motion-stagger grid gap-3 @workspace:grid-cols-3">
                     {taskMatches.map((match) => {
                       const provider = providerById.get(match.providerId);
                       if (!provider) return null;
@@ -329,7 +322,7 @@ export function MatchedCreators({
                           </div>
                           <p className="mt-1.5 text-xs text-muted-foreground">
                             {provider.platforms.join(", ")} ·{" "}
-                            {money(
+                            {formatMoney(
                               provider.rate.amount,
                               provider.rate.currency,
                             )}{" "}

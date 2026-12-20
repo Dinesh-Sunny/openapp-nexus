@@ -4,6 +4,7 @@
 // hero variant, and a Start free handoff that carries the text to Studio.
 import { useRouter } from "next/navigation";
 import { SharedComposer } from "@/components/composer/SharedComposer";
+import { Badge } from "@/components/ui/badge";
 
 const HELPER_TEXT = "No account needed · your plan in about a minute";
 
@@ -26,12 +27,24 @@ export function HomeHero() {
   return (
     <section
       aria-label="Start"
-      className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-6 px-4 py-12 sm:px-6 sm:py-20"
+      className="motion-stagger mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-6 px-4 py-12 sm:px-6 sm:py-20"
     >
-      <div className="flex flex-col items-center gap-3 text-center">
-        <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
+      <div className="motion-stagger flex flex-col items-center gap-4 text-center">
+        <Badge
+          variant="outline"
+          className="gap-2 bg-card py-1 pr-3 pl-1 text-foreground"
+        >
+          <span className="rounded-full bg-primary px-2 py-0.5 text-primary-foreground">
+            New
+          </span>
+          AI marketing plans for small businesses
+        </Badge>
+        <h1 className="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-6xl">
           More people finding you.{" "}
-          <span className="sm:block">Your plan in a minute.</span>
+          <span className="text-primary sm:block">
+            Your plan in a minute
+            <span className="text-highlight">.</span>
+          </span>
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           Drop in whatever you're promoting. We find what worked for others like

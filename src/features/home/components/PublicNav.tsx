@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -11,10 +12,21 @@ const NAV_LINKS = [
 
 export function PublicNav() {
   return (
-    <header className="border-b border-border">
+    <header className="border-b border-border bg-background">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="text-base font-semibold tracking-tight">
-          Openapp
+        <Link
+          href="/"
+          aria-label="Openapp home"
+          className="inline-flex min-h-11 items-center rounded-lg focus-ring"
+        >
+          <Image
+            src="/brand/openapp-logo.svg"
+            alt="Openapp"
+            width={706}
+            height={204}
+            preload
+            className="h-10 w-auto sm:h-11"
+          />
         </Link>
 
         <nav
@@ -25,7 +37,7 @@ export function PublicNav() {
             <a
               key={item.label}
               href={item.href}
-              className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-foreground motion-colors hover:text-primary focus-ring"
             >
               {item.label}
             </a>
@@ -35,14 +47,14 @@ export function PublicNav() {
         <div className="flex items-center gap-1 sm:gap-2">
           <Button
             variant="ghost"
-            className="min-h-11 rounded-full px-3 text-sm"
+            className="min-h-11 rounded-full px-3 text-sm font-medium"
             nativeButton={false}
             render={<a href="#signin" />}
           >
             Sign in
           </Button>
           <Button
-            className="min-h-11 rounded-full px-4 text-sm"
+            className="min-h-11 rounded-full px-5 text-sm font-semibold"
             nativeButton={false}
             render={<a href="#start" />}
           >

@@ -27,7 +27,7 @@ import {
   XIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { ComposerAttachments } from "@/components/assistant-ui/elements/attachment.aui";
 import { ComposerTriggerPopover } from "@/components/assistant-ui/elements/composer-trigger-popover.aui";
 import { DraftRestore } from "@/components/assistant-ui/elements/draft-restore";
@@ -71,6 +71,8 @@ export type SharedComposerProps = {
   submitLabel?: string;
   autoFocus?: boolean;
   className?: string;
+  /** Extra controls in the toolbar, after the attachment button (Studio chips). */
+  toolbar?: ReactNode;
 };
 
 const HERO_CAPABILITIES: Required<ComposerCapabilities> = {
@@ -172,6 +174,7 @@ function ComposerSurface({
   submitLabel,
   autoFocus = true,
   className,
+  toolbar,
 }: SharedComposerProps) {
   const aui = useAui();
   const router = useRouter();
@@ -280,10 +283,10 @@ function ComposerSurface({
               <div
                 data-slot="shared-composer-box"
                 className={cn(
-                  "flex w-full flex-col gap-2 rounded-2xl bg-card p-2 transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 data-dragging:border-dashed data-dragging:border-ring data-dragging:bg-muted/40",
+                  "motion-ui flex w-full flex-col rounded-2xl bg-card p-2 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 data-dragging:border-dashed data-dragging:border-ring data-dragging:bg-muted/40",
                   variant === "hero"
-                    ? "border-2 border-input"
-                    : "border border-border",
+                    ? "gap-2 border-2 border-input"
+                    : "gap-1 border border-border",
                 )}
               />
             }
@@ -293,14 +296,17 @@ function ComposerSurface({
             <ComposerPrimitive.Input
               id={inputId}
               placeholder={placeholder}
-              className="max-h-48 min-h-16 w-full resize-none bg-transparent px-2 py-1.5 text-base leading-6 outline-none placeholder:text-muted-foreground"
-              rows={2}
+              className={cn(
+                "max-h-48 w-full resize-none bg-transparent px-2 py-1.5 text-base leading-6 outline-none placeholder:text-muted-foreground",
+                variant === "hero" ? "min-h-16" : "min-h-9",
+              )}
+              rows={variant === "hero" ? 2 : 1}
               autoFocus={autoFocus}
               enterKeyHint="send"
               aria-label="Message input"
             />
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1">
+              <div className="flex min-w-0 flex-wrap items-center gap-1">
                 {caps.attachments ? (
                   <ComposerPrimitive.AddAttachment
                     multiple
@@ -309,7 +315,12 @@ function ComposerSurface({
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="size-11 rounded-full text-muted-foreground"
+                        className={cn(
+                          "rounded-full text-muted-foreground",
+                          variant === "hero"
+                            ? "size-11"
+                            : "size-7 pointer-coarse:size-11",
+                        )}
                         aria-label="Add attachment"
                       />
                     }
@@ -317,6 +328,7 @@ function ComposerSurface({
                     <PlusIcon aria-hidden />
                   </ComposerPrimitive.AddAttachment>
                 ) : null}
+                {toolbar}
               </div>
               <div className="flex items-center gap-1.5">
                 {caps.dictation && canDictate && !dictating ? (
@@ -326,7 +338,12 @@ function ComposerSurface({
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="size-11 rounded-full text-muted-foreground"
+                        className={cn(
+                          "rounded-full text-muted-foreground",
+                          variant === "hero"
+                            ? "size-11"
+                            : "size-8 pointer-coarse:size-11",
+                        )}
                         aria-label="Start voice input"
                       />
                     }
@@ -341,7 +358,12 @@ function ComposerSurface({
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="size-11 rounded-full text-destructive"
+                        className={cn(
+                          "rounded-full text-destructive",
+                          variant === "hero"
+                            ? "size-11"
+                            : "size-8 pointer-coarse:size-11",
+                        )}
                         aria-label="Stop voice input"
                       />
                     }
@@ -355,7 +377,12 @@ function ComposerSurface({
                       <Button
                         type="button"
                         size="icon"
-                        className="size-11 rounded-full"
+                        className={cn(
+                          "rounded-full",
+                          variant === "hero"
+                            ? "size-11"
+                            : "size-8 pointer-coarse:size-11",
+                        )}
                         aria-label="Stop generating"
                       />
                     }
@@ -373,7 +400,7 @@ function ComposerSurface({
                           "rounded-full",
                           variant === "hero"
                             ? "min-h-11 px-5 text-sm"
-                            : "size-11",
+                            : "size-8 pointer-coarse:size-11",
                         )}
                         aria-label={submitLabel ?? "Send message"}
                       />
@@ -424,7 +451,10 @@ function ComposerSurface({
             aui.composer.setText(value);
             aui.composer.send();
           }}
-          className="max-w-none self-center"
+          className={cn(
+            "max-w-none self-center",
+            variant === "studio" && "gap-1.5 *:px-3 *:py-1.5",
+          )}
         />
       ) : null}
     </div>

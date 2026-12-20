@@ -5,7 +5,17 @@ source "$(dirname "$0")/_lib.sh"
 source_type="$(json_get '.source')"
 log "source=$source_type"
 
-ctx="Session source: ${source_type:-unknown}."
+# Nexus detection (nexus-cli source: telemetry headers). `nexus claude` routes
+# Claude Code through Fireworks and stamps ANTHROPIC_CUSTOM_HEADERS with
+# `HTTP-Referer: nexus/v<version>` (and `X-Title: Claude Code`).
+headers="${ANTHROPIC_CUSTOM_HEADERS:-}"
+if [[ "$headers" == *"HTTP-Referer: nexus/"* ]] \
+   || [[ "$headers" == *"X-Title: Claude Code"* && "${ANTHROPIC_BASE_URL:-}" == *"api.fireworks.ai"* ]]; then
+  ctx="Session runs under nexus claude (model auto)."
+else
+  ctx="WARNING: THIS SESSION IS NOT RUNNING THROUGH \`nexus claude\`. Start it with \`nexus claude\` (Fireworks routing, model auto) and restart before any Openapp work."
+fi
+ctx+=$'\n'"Session source: ${source_type:-unknown}."
 if git -C "$PROJECT_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   branch="$(git -C "$PROJECT_DIR" branch --show-current 2>/dev/null || echo detached)"
   dirty="$(git -C "$PROJECT_DIR" status --porcelain 2>/dev/null | head -20)"

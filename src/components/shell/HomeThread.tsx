@@ -1,10 +1,11 @@
 "use client";
 
-// Agentbase home: centred welcome + shared composer, wired to the
-// assistant-ui LocalRuntime so a pasted link runs the profile read in-thread.
+// Studio home (Recraft layout): headline + wide composer with workspace chips
+// in its toolbar, then Spaces, a goal banner and Playbooks/Creators discovery.
+// Once a thread starts it becomes the chat column. Wired to the assistant-ui
+// LocalRuntime so a pasted link runs the profile read in-thread.
 import {
   ActionBarPrimitive,
-  AuiIf,
   ComposerPrimitive,
   MessagePrimitive,
   ThreadPrimitive,
@@ -43,6 +44,7 @@ import { ProfileCard, READ_LINK_TOOL } from "@/features/profile/client";
 import { client } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
+import { StudioDiscover, StudioPromo, StudioSpaces } from "./studio-home";
 import { useWorkspace } from "./workspace-context";
 
 const MESSAGE_COMPONENTS = {
@@ -68,7 +70,7 @@ const WELCOME_SUGGESTIONS = [
 
 function EditComposer() {
   return (
-    <MessagePrimitive.Root className="ms-auto flex w-full max-w-xl flex-col">
+    <MessagePrimitive.Root className="motion-enter ms-auto flex w-full max-w-xl flex-col">
       <ComposerPrimitive.Root className="flex w-full flex-col gap-2 rounded-2xl border border-border bg-card p-2">
         <ComposerPrimitive.Input
           className="max-h-48 min-h-16 w-full resize-none bg-transparent px-2 py-1.5 text-base leading-6 outline-none"
@@ -114,7 +116,7 @@ function HomeMessage() {
   if (isEditing) return <EditComposer />;
   if (role === "user") {
     return (
-      <MessagePrimitive.Root className="ms-auto flex max-w-xl flex-col items-end gap-1">
+      <MessagePrimitive.Root className="motion-enter ms-auto flex max-w-xl flex-col items-end gap-1">
         <MessagePrimitive.Quote>
           {(quote) => <QuoteBlock {...quote} />}
         </MessagePrimitive.Quote>
@@ -142,7 +144,7 @@ function HomeMessage() {
     );
   }
   return (
-    <MessagePrimitive.Root className="text-sm leading-relaxed">
+    <MessagePrimitive.Root className="motion-enter text-sm leading-relaxed">
       <MessagePrimitive.Parts components={MESSAGE_COMPONENTS} />
     </MessagePrimitive.Root>
   );
@@ -160,10 +162,10 @@ function Chip({
   return (
     <span
       title={title}
-      className="flex items-center gap-1.5 rounded-full px-3 py-1 text-sm text-muted-foreground"
+      className="flex h-7 items-center gap-1.5 rounded-full px-3 text-ui text-muted-foreground"
     >
       {icon}
-      <span className="max-w-48 truncate text-foreground/80">{label}</span>
+      <span className="max-w-40 truncate">{label}</span>
     </span>
   );
 }
@@ -172,7 +174,7 @@ function WorkspaceChips() {
   const { spaceName, profileModel } = useWorkspace();
   const shortModel = profileModel.split("/").pop() ?? profileModel;
   return (
-    <div className="flex flex-wrap items-center justify-center gap-1 self-center rounded-full bg-muted/60 p-1">
+    <div className="flex min-w-0 flex-wrap items-center gap-0.5">
       <Chip
         icon={<SparklesIcon className="size-3.5" aria-hidden />}
         label={shortModel}
@@ -255,19 +257,15 @@ export function HomeThread() {
       >
         <div
           className={cn(
-            "mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 py-6",
-            isEmpty && "justify-center",
+            "mx-auto flex w-full flex-1 flex-col px-4",
+            isEmpty
+              ? "motion-stagger max-w-5xl gap-8 py-12 @3xl:px-8 @3xl:py-16"
+              : "max-w-2xl py-6",
           )}
         >
-          <AuiIf condition={(s) => s.thread.messages.length === 0}>
-            <div className="mb-8 flex flex-col items-center gap-4 text-center">
-              <div className="flex size-16 items-center justify-center rounded-full bg-muted">
-                <SparklesIcon
-                  className="size-6 text-muted-foreground"
-                  aria-hidden
-                />
-              </div>
-              <h1 className="text-3xl font-semibold tracking-tight">
+          {isEmpty ? (
+            <div className="flex flex-col items-center gap-3 text-center">
+              <h1 className="text-2xl font-medium tracking-tight text-balance">
                 What should we grow today?
               </h1>
               {!spaceId ? (
@@ -275,7 +273,7 @@ export function HomeThread() {
                   No Space yet.{" "}
                   <Link
                     href="/spaces/new"
-                    className="underline underline-offset-4 hover:text-foreground"
+                    className="motion-colors underline underline-offset-4 hover:text-foreground"
                   >
                     Add a Space
                   </Link>{" "}
@@ -283,7 +281,7 @@ export function HomeThread() {
                 </p>
               ) : null}
             </div>
-          </AuiIf>
+          ) : null}
 
           <div className="mb-10 flex flex-col gap-6 empty:hidden">
             <ThreadPrimitive.Messages>
@@ -294,17 +292,28 @@ export function HomeThread() {
           <ThreadPrimitive.ViewportFooter
             className={cn(
               "flex flex-col gap-3",
-              !isEmpty && "sticky bottom-0 mt-auto bg-background pb-4",
+              isEmpty
+                ? "mx-auto w-full max-w-2xl"
+                : "sticky bottom-0 mt-auto bg-background pb-4",
             )}
           >
             <ThreadFollowupSuggestions />
             <SharedComposer
               variant="studio"
+              placeholder="Describe your goal. Use @ to bring in a Space or playbook"
               suggestions={WELCOME_SUGGESTIONS}
               mentions={mentions}
+              toolbar={<WorkspaceChips />}
             />
-            <WorkspaceChips />
           </ThreadPrimitive.ViewportFooter>
+
+          {isEmpty ? (
+            <div className="motion-stagger mt-8 flex flex-col gap-10">
+              <StudioSpaces />
+              <StudioPromo />
+              <StudioDiscover />
+            </div>
+          ) : null}
         </div>
       </ThreadPrimitive.Viewport>
       <SelectionToolbar />
