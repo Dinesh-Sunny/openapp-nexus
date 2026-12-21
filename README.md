@@ -150,14 +150,14 @@ $$\text{value} \approx 20\ \text{h} \times \pounds 30/\text{h} = \pounds 600\ \t
 
 **Measured vs estimated, so nothing is mixed up**
 
-| Number                                                   | Measured or estimated | Where it comes from                                           |
-| -------------------------------------------------------- | --------------------- | ------------------------------------------------------------- |
-| 1,871 opportunities, 30 streams, 19 trends, 65 win posts | Measured              | Counted by `scripts/explore/validate.ts` from `data/explore/` |
-| 14 of 15 agent models answer                             | Measured              | Live call per model, `scripts/check-models.mjs`               |
-| 647M tokens, 96% cache hits, $7 spend                    | Measured              | My Nexus dashboard, 19-21 Dec                                 |
-| $233 on Claude Opus 5.5                                  | Estimated by Nexus    | Nexus Savings page                                            |
-| ~20 hours a month saved                                  | My estimate           | The table above, with its assumptions                         |
-| Customer numbers                                         | None yet              | Pre-launch                                                    |
+| Number                                                                                 | Measured or estimated | Where it comes from                                           |
+| -------------------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------- |
+| 1,871 opportunities, 30 streams, 19 trends, 65 win posts                               | Measured              | Counted by `scripts/explore/validate.ts` from `data/explore/` |
+| All 14 agent models + Nexus Auto answer (15/15); `gpt-oss-120b` failed and is excluded | Measured              | Live call per model, `scripts/check-models.mjs`               |
+| 647M tokens, 96% cache hits, $7 spend                                                  | Measured              | My Nexus dashboard, 19-21 Dec                                 |
+| $233 on Claude Opus 5.5                                                                | Estimated by Nexus    | Nexus Savings page                                            |
+| ~20 hours a month saved                                                                | My estimate           | The table above, with its assumptions                         |
+| Customer numbers                                                                       | None yet              | Pre-launch                                                    |
 
 **Cost of the AI that does it.** Building this app on Fireworks Nexus over 19-21 Dec used about **647M tokens for $7**, against an estimated **$233** for the same work on Claude Opus 5.5, with a **96% cache hit rate**. That is why agents doing real work for £29 a month is viable.
 
@@ -625,14 +625,14 @@ pnpm typecheck && pnpm lint             # strict TypeScript + Biome
 pnpm build                              # production build
 ```
 
-| Check                             | Result on 21 Dec 2026                                                                  |
-| --------------------------------- | -------------------------------------------------------------------------------------- |
-| Unit and integration tests        | **167 tests: 162 pass, 5 skipped, 0 failing**                                          |
-| TypeScript (strict, typed routes) | **0 errors**                                                                           |
-| Production build                  | **passes, 55 static pages, no warnings**                                               |
-| Explore data                      | **1,871 opportunities · 30 streams · 19 trends · 65 win posts**, all with source links |
-| Fireworks models in the menu      | **14 of 15 live-tested OK**                                                            |
-| Dead-click scan of every route    | **no buttons without a handler**                                                       |
+| Check                             | Result on 21 Dec 2026                                                                         |
+| --------------------------------- | --------------------------------------------------------------------------------------------- |
+| Unit and integration tests        | **167 tests: 162 pass, 5 skipped, 0 failing**                                                 |
+| TypeScript (strict, typed routes) | **0 errors**                                                                                  |
+| Production build                  | **passes, 55 static pages, no warnings**                                                      |
+| Explore data                      | **1,871 opportunities · 30 streams · 19 trends · 65 win posts**, all with source links        |
+| Fireworks models in the menu      | **15/15 answered** (14 menu models + Nexus `auto`), see `docs/evidence/models-live-test.json` |
+| Dead-click scan of every route    | **no buttons without a handler**                                                              |
 
 ---
 
