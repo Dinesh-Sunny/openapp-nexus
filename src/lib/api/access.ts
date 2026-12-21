@@ -3,7 +3,11 @@
 // Production: fail closed unless the flag is explicitly "0"; cookie presence is only a
 // presence check, never proof of identity — TODO(S7): verify the Better Auth session
 // server-side and check roles before any real data is scoped to a user.
-const SESSION_COOKIE = "better-auth.session_token";
+// Better Auth adds the __Secure- prefix on https (production), not on http.
+const SESSION_COOKIES = new Set([
+  "better-auth.session_token",
+  "__Secure-better-auth.session_token",
+]);
 
 export function hasSessionCookie(request: Request): boolean {
   // An AI tool's API key; checked for real where the person is needed.
@@ -13,7 +17,7 @@ export function hasSessionCookie(request: Request): boolean {
   for (const part of header.split(";")) {
     const eq = part.indexOf("=");
     if (eq === -1) continue;
-    if (part.slice(0, eq).trim() === SESSION_COOKIE) {
+    if (SESSION_COOKIES.has(part.slice(0, eq).trim())) {
       return part.slice(eq + 1).trim().length > 0;
     }
   }
