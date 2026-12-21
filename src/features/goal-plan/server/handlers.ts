@@ -3,9 +3,11 @@
 // Every request is scoped to the current Space resolved server-side.
 
 import { randomUUID } from "node:crypto";
-import { eq } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import type { z } from "zod";
 import { createDb, type Db } from "../../../db/index.ts";
+import { user } from "../../../db/schema/auth.ts";
+import { goals, spaces } from "../../../db/schema/index.ts";
 import { agentRuns } from "../../../db/schema/runs.ts";
 import { isAgentModel } from "../../../lib/ai/catalog.ts";
 import { withMeter } from "../../../lib/ai/meter.ts";
@@ -14,7 +16,7 @@ import { problemResponse } from "../../../lib/api/problem.ts";
 import { checkRateLimit, clientKey } from "../../../lib/api/rate-limit.ts";
 import { chargeCredits, checkCredits } from "../../../lib/charge.ts";
 import { getPlaybookTemplate } from "../../playbooks/index.ts";
-import { getCurrentSpace } from "../../spaces/index.ts";
+import { getCurrentSpace, requestOwner } from "../../spaces/index.ts";
 import {
   createCriterionSchema,
   createGoalInputSchema,
@@ -245,6 +247,37 @@ function page<T>(items: T[], requestId: string): Response {
   return Response.json({ items }, { headers: { "Request-Id": requestId } });
 }
 
+/** Goals a free account can create (decided 21 Dec 2026); paid plans: no cap. */
+export const FREE_GOAL_LIMIT = 10;
+
+async function freeGoalLimit(
+  request: Request,
+  db: Db,
+  requestId: string,
+): Promise<Response | null> {
+  const owner = await requestOwner(request);
+  if (!owner) return null;
+  const [person] = await db
+    .select({ plan: user.plan })
+    .from(user)
+    .where(eq(user.id, owner))
+    .limit(1);
+  if (person && person.plan !== "free") return null;
+  const [row] = await db
+    .select({ n: count() })
+    .from(goals)
+    .innerJoin(spaces, eq(goals.spaceId, spaces.id))
+    .where(eq(spaces.ownerId, owner));
+  if ((row?.n ?? 0) < FREE_GOAL_LIMIT) return null;
+  return problemResponse(
+    402,
+    "goal_limit",
+    "Free Goal limit reached",
+    `The free plan includes ${FREE_GOAL_LIMIT} Goals. Upgrade to Grow for more.`,
+    { requestId },
+  );
+}
+
 export async function handleCreateGoal(request: Request): Promise<Response> {
   const requestId = requestIdFor();
   const denied = sessionGate(request, requestId);
@@ -256,6 +289,8 @@ export async function handleCreateGoal(request: Request): Promise<Response> {
   try {
     const db = createDb();
     const spaceId = await currentSpaceId(request, db);
+    const limited = await freeGoalLimit(request, db, requestId);
+    if (limited) return limited;
     const goal = await createGoal(db, spaceId, body.data);
     return Response.json(goal, {
       status: 201,

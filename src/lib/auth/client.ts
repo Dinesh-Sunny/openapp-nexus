@@ -1,9 +1,27 @@
 "use client";
 // Browser side of email-code sign-in: send a code, then sign in with it.
-import { emailOTPClient } from "better-auth/client/plugins";
+import { anonymousClient, emailOTPClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 
-export const authClient = createAuthClient({ plugins: [emailOTPClient()] });
+export const authClient = createAuthClient({
+  plugins: [emailOTPClient(), anonymousClient()],
+});
+
+let guestStart: Promise<boolean> | null = null;
+/**
+ * Starts a guest session so people can try Openapp before signing in. One at a
+ * time; true when a session now exists. Signing in later keeps their work.
+ */
+export function startGuestSession(): Promise<boolean> {
+  guestStart ??= authClient.signIn
+    .anonymous()
+    .then(({ error }) => !error)
+    .catch(() => false)
+    .finally(() => {
+      guestStart = null;
+    });
+  return guestStart;
+}
 
 export const useSession = authClient.useSession;
 
@@ -25,4 +43,7 @@ export async function signInWithCode(
 
 export async function signOut(): Promise<void> {
   await authClient.signOut();
+  // Fresh page: drops the in-tab data caches so the next person on a shared
+  // browser never sees the last account's data, even for a moment.
+  if (typeof window !== "undefined") window.location.assign("/");
 }

@@ -4,14 +4,15 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { testUtils } from "better-auth/plugins";
+import { anonymous, testUtils } from "better-auth/plugins";
 import { emailOTP } from "better-auth/plugins/email-otp";
 import { eq } from "drizzle-orm";
 import { Resend } from "resend";
 import { createDb } from "../../db/index.ts";
 import { account, session, user, verification } from "../../db/schema/auth.ts";
+import { apiKeys, fitProfiles, spaces } from "../../db/schema/index.ts";
 import { identityFromKey } from "../api-keys.ts";
-import { grantCredits, SIGNUP_CREDITS } from "../credits.ts";
+import { GUEST_CREDITS, grantCredits, SIGNUP_CREDITS } from "../credits.ts";
 import { siteUrl } from "../site.ts";
 
 /** Test sign-in: never in production, and only when switched on locally. */
@@ -70,16 +71,25 @@ export const auth = betterAuth({
     expiresIn: 60 * 60 * 24 * 30,
     updateAge: 60 * 60 * 24,
   },
-  rateLimit: { enabled: true, window: 60, max: 10 },
+  rateLimit: {
+    enabled: true,
+    window: 60,
+    max: 10,
+    // Guests: a few per hour per address, so nobody farms free credits.
+    customRules: { "/sign-in/anonymous": { window: 3600, max: 3 } },
+  },
   databaseHooks: {
     user: {
       create: {
         after: async (created) => {
+          const guest = Boolean(
+            (created as { isAnonymous?: boolean | null }).isAnonymous,
+          );
           await grantCredits(createDb(), {
             userId: created.id,
-            delta: SIGNUP_CREDITS,
+            delta: guest ? GUEST_CREDITS : SIGNUP_CREDITS,
             kind: "signup_bonus",
-            note: "Welcome credits",
+            note: guest ? "Guest credits" : "Welcome credits",
             refId: `signup:${created.id}`,
           });
         },
@@ -95,6 +105,36 @@ export const auth = betterAuth({
       // Awaited so a failed send shows an error instead of "We sent a code".
       sendVerificationOTP: async ({ email, otp }) => {
         await sendCode(email, otp);
+      },
+    }),
+    // Try before signing in: a guest session, kept when they sign in later.
+    anonymous({
+      emailDomainName: "guest.openapp.ai",
+      generateName: () => "Guest",
+      onLinkAccount: async ({ anonymousUser, newUser }) => {
+        const db = createDb();
+        const from = anonymousUser.user.id;
+        const to = newUser.user.id;
+        // Their Goals live in their Spaces: hand the Spaces over.
+        await db
+          .update(spaces)
+          .set({ ownerId: to })
+          .where(eq(spaces.ownerId, from));
+        await db
+          .update(apiKeys)
+          .set({ userId: to })
+          .where(eq(apiKeys.userId, from));
+        // Keep the guest's profile unless the account already has one.
+        const [has] = await db
+          .select({ id: fitProfiles.userId })
+          .from(fitProfiles)
+          .where(eq(fitProfiles.userId, to))
+          .limit(1);
+        if (!has)
+          await db
+            .update(fitProfiles)
+            .set({ userId: to })
+            .where(eq(fitProfiles.userId, from));
       },
     }),
     nextCookies(),

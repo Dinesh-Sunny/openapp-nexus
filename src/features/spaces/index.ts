@@ -12,10 +12,12 @@ export {
   type SpaceType,
 } from "./constants.ts";
 export {
+  cookieOwner,
   getCurrentSpace,
   getCurrentSpaceFromCookies,
   getCurrentSpaceName,
   parseSpaceCookie,
+  requestOwner,
   resolveCurrentSpace,
   type SpaceSummary,
   spaceCookieHeader,

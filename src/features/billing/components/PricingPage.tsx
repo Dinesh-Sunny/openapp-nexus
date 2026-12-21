@@ -25,13 +25,13 @@ const PLANS: {
   {
     id: "free",
     name: "Free",
-    for: "Try it on one Goal",
+    for: "Try it, no sign-in needed",
     monthly: 0,
     yearly: 0,
     credits: 50,
     feats: [
-      "1,000 welcome credits to start",
-      "1 agent team",
+      "1,000 welcome credits when you sign in",
+      "Up to 10 Goals",
       "Weekly check-in from your agents",
       "Explore every open event",
     ],

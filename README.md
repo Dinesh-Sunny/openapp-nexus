@@ -171,12 +171,12 @@ xychart-beta
 
 **Adoption barriers and how we lower them**
 
-| Barrier                             | What Openapp does                                                                                              |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| "I don't trust an AI to act for me" | Agents only prepare. Send, spend, post and submit need your yes, and that rule can't be removed                |
-| "AI makes things up"                | Every opportunity keeps its source link; agents cite sources; the Checker tests work against the real criteria |
-| "Another tool to learn"             | Plain-language Goals, and an MCP server so you can use Openapp from Claude Code, Cursor or any MCP client      |
-| "It will cost too much"             | Free plan with 50 credits a month (1,000 welcome credits); Fireworks keeps the per-task cost low               |
+| Barrier                             | What Openapp does                                                                                                             |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| "I don't trust an AI to act for me" | Agents only prepare. Send, spend, post and submit need your yes, and that rule can't be removed                               |
+| "AI makes things up"                | Every opportunity keeps its source link; agents cite sources; the Checker tests work against the real criteria                |
+| "Another tool to learn"             | Plain-language Goals, and an MCP server so you can use Openapp from Claude Code, Cursor or any MCP client                     |
+| "It will cost too much"             | Free plan with 50 credits a month (1,000 welcome credits) and no sign-in needed to try; Fireworks keeps the per-task cost low |
 
 **Unit economics (from the code: [`src/lib/ai/pricing.ts`](src/lib/ai/pricing.ts), [`src/lib/credits.ts`](src/lib/credits.ts))**
 
@@ -645,12 +645,12 @@ pnpm build                              # production build
 - **Deployed:** on Vercel with Neon Postgres (London), at [openapp.ai](https://openapp.ai). On 21 Dec the domain was moved to the new app and is waiting for DNS verification; until that finishes, run it locally with the steps below. Production config is in [`next.config.ts`](next.config.ts); `NEXT_PUBLIC_APP_URL` sets the real domain for links, sitemap and sign-in.
 - **Fits existing workflows:** use it in the browser, or from Claude Code, Cursor and other MCP tools.
 
-| Plan   | Price                     | Credits                            |
-| ------ | ------------------------- | ---------------------------------- |
-| Free   | £0                        | 50 a month + 1,000 welcome credits |
-| Grow   | £29 a month (£290 a year) | 600 a month                        |
-| Pro    | £79 a month (£790 a year) | 2,000 a month                      |
-| Top-up | £10                       | 250 credits, never expire          |
+| Plan   | Price                     | Credits                                            |
+| ------ | ------------------------- | -------------------------------------------------- |
+| Free   | £0                        | 50 a month + 1,000 welcome credits, up to 10 Goals |
+| Grow   | £29 a month (£290 a year) | 600 a month                                        |
+| Pro    | £79 a month (£790 a year) | 2,000 a month                                      |
+| Top-up | £10                       | 250 credits, never expire                          |
 
 Paid help from real people is priced at their price plus 10%.
 
