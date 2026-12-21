@@ -23,6 +23,7 @@ Every day, we see people sharing what they built, won and earned with AI, and we
 [![Demo video](https://img.shields.io/badge/%E2%96%B6%20demo-video-E0117F)](https://ultra-fast-buildathon.fireworks.ai/api/project-demos/0acebd34-207e-4f7a-8e1e-41ff729300d0/horizontal)
 
 [**Live app: openapp.ai**](https://openapp.ai) ·
+[**Buildathon submission**](https://ultra-fast-buildathon.fireworks.ai/dashboard/submit) ·
 [**▶ Demo video**](https://ultra-fast-buildathon.fireworks.ai/api/project-demos/0acebd34-207e-4f7a-8e1e-41ff729300d0/horizontal) ·
 [**Judge quick path**](#-judge-quick-path) ·
 [**Demo**](#-demo) ·
@@ -168,6 +169,8 @@ xychart-beta
 ## 🎬 Demo
 
 > [!TIP]
+> **[Buildathon submission: Openapp, Startup track](https://ultra-fast-buildathon.fireworks.ai/dashboard/submit)**
+>
 > **[▶ Watch the demo video](https://ultra-fast-buildathon.fireworks.ai/api/project-demos/0acebd34-207e-4f7a-8e1e-41ff729300d0/horizontal)** - recorded by me, in my own voice, for the Buildathon submission. It walks through the problem, a real input in Studio, a Goal with its criteria and plan, the agent team and the Fireworks model menu, real failed runs with retry, the locked "never without my yes" rule, the Get hired marketplace and my Nexus usage.
 
 |                                                                                                                                                                 |                                                                                                                                                     |
