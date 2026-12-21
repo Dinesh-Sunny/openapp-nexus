@@ -72,7 +72,7 @@ const STATUS_WORDS: Partial<Record<Task["status"], string>> = {
 export function TaskBoard({ tasks }: { tasks: readonly Task[] }) {
   const groups = groupTasks(tasks);
   return (
-    <div className="grid gap-3 @3xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 @3xl:grid-cols-4">
       {TASK_COLUMNS.map((column) => (
         <section
           key={column.key}

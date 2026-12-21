@@ -146,7 +146,7 @@ export function TrendingWins() {
       ) : null}
       {shown.length > 0 ? (
         <>
-          <div className="motion-stagger grid gap-3 @2xl:grid-cols-3">
+          <div className="motion-stagger grid grid-cols-1 gap-3 @2xl:grid-cols-3">
             {shown.map((trend) => (
               <TrendCard
                 key={trend.id}

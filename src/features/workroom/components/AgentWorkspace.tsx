@@ -206,7 +206,7 @@ function FieldForm({
       }}
       className="flex flex-col gap-3 rounded-xl border border-primary/40 bg-card p-3"
     >
-      <div className="grid gap-3 @2xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-2">
         {fields.map((f) => {
           const id = `f-${f.name}`;
           if (f.kind === "check") {
@@ -917,7 +917,7 @@ function PermissionsSection({
           ))}
         </div>
       ) : null}
-      <div className="grid gap-3 @2xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-2">
         <Choice
           checked={agent.escalateTo !== "main_agent"}
           onSelect={() => save({ escalateTo: "you" }, "asks you when stuck")}
@@ -1108,7 +1108,7 @@ function ToolsSection({ agent, save, offer, runs }: Ctx) {
         />
       ) : null}
       {/* access map: the agent in the middle, tools on both sides */}
-      <div className="grid items-center gap-3 rounded-xl border border-border bg-muted/20 p-4 @3xl:grid-cols-5 @3xl:gap-x-0">
+      <div className="grid grid-cols-1 items-center gap-3 rounded-xl border border-border bg-muted/20 p-4 @3xl:grid-cols-5 @3xl:gap-x-0">
         <div className="flex flex-col gap-2 @3xl:order-1 @3xl:col-span-2">
           {tools.slice(0, half).map((t) => (
             <ToolNode
@@ -1315,7 +1315,7 @@ function SkillsSection({ agent, save, offer }: Ctx) {
           Yours · {skills.length} of {MAX.skills}
         </span>
         {mine.length ? (
-          <ul className="grid gap-2 @2xl:grid-cols-2 @5xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-2 @2xl:grid-cols-2 @5xl:grid-cols-3">
             {mine.map((sk) =>
               editing === sk ? (
                 <li key={sk} className="@2xl:col-span-2 @5xl:col-span-3">
@@ -1396,7 +1396,7 @@ function SkillsSection({ agent, save, offer }: Ctx) {
           <span className="label text-muted-foreground">
             Add from the library
           </span>
-          <ul className="grid gap-2 @2xl:grid-cols-2 @5xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-2 @2xl:grid-cols-2 @5xl:grid-cols-3">
             {discover.map((l) => (
               <li
                 key={l.name}
@@ -2211,7 +2211,7 @@ export function AgentWorkspace({
         </Button>
       </header>
 
-      <div className="grid gap-4 @4xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-4">
         <nav
           aria-label={`${agent.name} sections`}
           className="flex gap-1 overflow-x-auto @4xl:sticky @4xl:top-20 @4xl:flex-col @4xl:self-start @4xl:overflow-visible"
@@ -2346,7 +2346,7 @@ function Overview({
         run={run}
         tone={tone}
       />
-      <div className="grid gap-4 @3xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-2">
         <Link
           href={href("instructions") as Route}
           scroll={false}

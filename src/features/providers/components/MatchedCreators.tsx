@@ -265,7 +265,7 @@ export function MatchedCreators({
                 ) : null}
 
                 {taskMatches.length > 0 ? (
-                  <ul className="motion-stagger grid gap-3 @workspace:grid-cols-3">
+                  <ul className="motion-stagger grid grid-cols-1 gap-3 @workspace:grid-cols-3">
                     {taskMatches.map((match) => {
                       const provider = providerById.get(match.providerId);
                       if (!provider) return null;

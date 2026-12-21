@@ -52,7 +52,7 @@ export function AgentsSection() {
             A team for every goal. You only say yes.
           </h2>
         </div>
-        <ul className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
           {AGENTS.map(({ name, Art, does }) => (
             <li
               key={name}

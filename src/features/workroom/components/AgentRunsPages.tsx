@@ -510,9 +510,9 @@ function Waterfall({
   const ticks = [0, 0.25, 0.5, 0.75, 1];
   return (
     <div className="flex flex-col gap-1">
-      <div className="grid grid-cols-5 gap-3 px-2 pb-1 text-xs text-muted-foreground">
-        <span className="col-span-2">Step</span>
-        <span className="col-span-3 flex justify-between tabular-nums">
+      <div className="grid grid-cols-1 gap-1 px-2 pb-1 text-xs text-muted-foreground @lg:grid-cols-5 @lg:gap-3">
+        <span className="@lg:col-span-2">Step</span>
+        <span className="flex justify-between tabular-nums @lg:col-span-3">
           {ticks.map((t) => (
             <span key={t}>{formatMs(Math.round(span * t))}</span>
           ))}
@@ -533,18 +533,18 @@ function Waterfall({
                 type="button"
                 aria-pressed={active}
                 onClick={() => onSelect(index)}
-                className={`motion-colors focus-ring grid min-h-11 w-full grid-cols-5 items-center gap-3 rounded-lg px-2 text-left ${
+                className={`motion-colors focus-ring grid min-h-11 w-full grid-cols-1 items-center gap-1 rounded-lg px-2 py-1 text-left @lg:grid-cols-5 @lg:gap-3 @lg:py-0 ${
                   active ? "bg-muted" : "hover:bg-muted"
                 }`}
               >
-                <span className="col-span-2 flex min-w-0 items-center gap-2">
+                <span className="flex min-w-0 items-center gap-2 @lg:col-span-2">
                   <Icon
                     className="size-4 shrink-0 text-muted-foreground"
                     aria-label={KIND_LABEL[kind]}
                   />
                   <span className="truncate text-sm">{step.action}</span>
                 </span>
-                <span className="relative col-span-3 flex h-5 items-center">
+                <span className="relative flex h-5 items-center @lg:col-span-3">
                   <span className="absolute inset-x-0 h-px bg-border" />
                   {width ? (
                     <span
@@ -705,7 +705,7 @@ export function TracePage({
         ) : null}
       </div>
 
-      <div className="grid gap-6 @3xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 @3xl:grid-cols-3">
         <Card className="@3xl:col-span-2">
           <CardHeader>
             <CardTitle className="text-sm">

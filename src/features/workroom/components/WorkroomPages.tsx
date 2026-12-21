@@ -36,7 +36,7 @@ function PageSkeleton() {
     <Frame>
       <div role="status" aria-label="Loading" className="flex flex-col gap-6">
         <Skeleton className="h-8 w-48" />
-        <div className="grid gap-4 @3xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-2">
           <Skeleton className="h-56 rounded-2xl" />
           <Skeleton className="h-20 rounded-2xl" />
         </div>
@@ -137,7 +137,7 @@ export function WorkroomOverview({ goalId }: { goalId: string }) {
     <Gate>
       <Frame>
         <PageBar goalId={goalId} title="Overview" />
-        <div className="grid gap-6 @3xl:grid-cols-main-aside">
+        <div className="grid grid-cols-1 gap-6 @3xl:grid-cols-main-aside">
           <div className="flex flex-col gap-4">
             <CriteriaCard goalId={goalId} facts={facts} tasks={plan.tasks} />
             {decisions ? (

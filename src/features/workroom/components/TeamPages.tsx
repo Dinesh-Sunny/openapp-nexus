@@ -521,7 +521,7 @@ export function ReviewPage({ goalId }: { goalId: string }) {
   const count = (k: Waiting["kind"]) =>
     items.filter((i) => i.kind === k).length;
   return (
-    <div className="grid gap-4 @3xl:grid-cols-5">
+    <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-5">
       <Card className="@3xl:col-span-2">
         <CardHeader className="gap-3">
           <CardTitle className="text-base">Waiting for you</CardTitle>

@@ -84,7 +84,11 @@ export const auth = betterAuth({
     window: 60,
     max: 10,
     // Guests: a few per hour per address, so nobody farms free credits.
-    customRules: { "/sign-in/anonymous": { window: 3600, max: 3 } },
+    customRules: {
+      "/sign-in/anonymous": { window: 3600, max: 3 },
+      // Every page reads the session; limiting it signs busy people out.
+      "/get-session": false,
+    },
   },
   databaseHooks: {
     user: {

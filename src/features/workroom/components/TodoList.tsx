@@ -363,7 +363,7 @@ function ListView({
 
 function BoardView({ tasks, ctx }: { tasks: Task[]; ctx: Ctx }) {
   return (
-    <div className="grid gap-3 @2xl:grid-cols-2 @4xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-2 @4xl:grid-cols-4">
       {COLUMNS.map((col) => {
         const list = tasks.filter((t) => columnOf(t) === col.id).sort(byDue);
         return (
@@ -519,7 +519,7 @@ function CriteriaView({
               </span>
             </header>
             {g.tasks.length ? (
-              <div className="grid gap-2 @3xl:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 @3xl:grid-cols-2">
                 {g.tasks.map((t) => (
                   <TaskCard key={t.id} t={t} ctx={ctx} />
                 ))}

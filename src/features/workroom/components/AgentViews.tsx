@@ -355,7 +355,7 @@ export function AgentCrew({
             status={railStatus(agents)}
             className="mx-8 @2xl:mx-16"
           />
-          <ul className="grid gap-x-3 @2xl:grid-cols-2 @4xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-x-3 @2xl:grid-cols-2 @4xl:grid-cols-3">
             {agents.map((a, i) => (
               <li key={a.key} className="flex flex-col pb-3">
                 {/* only the first row hangs off the rail */}

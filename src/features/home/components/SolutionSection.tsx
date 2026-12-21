@@ -60,7 +60,7 @@ export function SolutionSection() {
           </p>
         </div>
 
-        <ul className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map(({ Art, title, body }) => (
             <li
               key={title}

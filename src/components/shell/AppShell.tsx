@@ -292,6 +292,7 @@ export function AppShell({
                   <Button
                     variant="ghost"
                     size="icon"
+                    className="size-11"
                     aria-label="Open navigation"
                     onClick={() => setMobileOpen(true)}
                   >

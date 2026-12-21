@@ -546,7 +546,7 @@ export function ConnectPage() {
           chat: approvals stay here in Openapp. Anything that uses credits or
           reaches people asks you first.
         </p>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {groups.map((g) => (
             <div
               key={g.kind}

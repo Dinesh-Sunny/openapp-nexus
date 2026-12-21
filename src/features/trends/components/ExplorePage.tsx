@@ -624,7 +624,7 @@ function Results({
           shown.length === 0 ? (
             <EmptyState title="No trends match these filters" />
           ) : (
-            <div className="motion-stagger grid gap-3 @2xl:grid-cols-2 @5xl:grid-cols-3">
+            <div className="motion-stagger grid grid-cols-1 gap-3 @2xl:grid-cols-2 @5xl:grid-cols-3">
               {shown.map((trend) => (
                 <TrendCard
                   key={trend.id}
