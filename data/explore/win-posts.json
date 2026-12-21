@@ -1,0 +1,1399 @@
+[
+  {
+    "id": "wnp_aihack_01",
+    "trendId": "trd_ai_hackathon_prizes",
+    "platform": "dev.to",
+    "url": "https://dev.to/goroman/how-we-won-a-hackathon-without-writing-a-single-line-of-code-part-2-ai-judging-the-pitch-and-3nmf",
+    "authorHandle": "GOROman",
+    "summary": "A dev.to build retrospective by GOROman describes how his team, Team Null., took first place at the GrokBot Tokyo Hackathon with a project called Menu of the Future, judged first by Grok Bot and then by a human pitch panel.",
+    "claimedResult": "1st place, GrokBot Tokyo Hackathon",
+    "claimSource": "self_claim",
+    "postedAt": "2026-10-23T22:51:23Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:55:00.000Z",
+      "httpStatus": 200,
+      "quote": "We took first place!"
+    },
+    "attributes": {
+      "teamSize": 3,
+      "region": "Japan"
+    },
+    "createdAt": "2026-12-20T13:00:00Z"
+  },
+  {
+    "id": "wnp_aihack_02",
+    "trendId": "trd_ai_hackathon_prizes",
+    "platform": "oshsu.kg",
+    "url": "https://www.oshsu.kg/en/news/4691",
+    "authorHandle": "Osh State University",
+    "summary": "Osh State University reports that fourth-year student Amantur Erkinov took first place at the Build Global AI Hackathon 2026 in Osh with Webordo.kg, a booking and online menu platform for cafes, restaurants and barbershops.",
+    "claimedResult": "1st place, $2,000",
+    "claimSource": "press_article",
+    "postedAt": "2026-10-13T12:10:06+06:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:55:00.000Z",
+      "httpStatus": 200,
+      "quote": "His Webordo.kg project earned him a $2,000 prize."
+    },
+    "attributes": {
+      "teamSize": 1,
+      "region": "Kyrgyzstan",
+      "audience": "Students",
+      "format": "in_person"
+    },
+    "createdAt": "2026-12-20T13:00:00Z",
+    "resultValue": {
+      "amount": 200000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_aihack_03",
+    "trendId": "trd_ai_hackathon_prizes",
+    "platform": "bizwest.com",
+    "url": "https://bizwest.com/2026/10/18/gloo-awards-200000-in-ai-hackathon/",
+    "authorHandle": "BizWest",
+    "summary": "BizWest reports that a team from Austin Christian University claimed the $100,000 grand prize at Gloo's 2026 AI Hackathon with Fosterly, an AI tool connecting young people leaving Texas foster care to services and people who can help them.",
+    "claimedResult": "Grand prize, $100,000",
+    "claimSource": "press_article",
+    "postedAt": "2026-10-18T16:53:05-06:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:55:00.000Z",
+      "httpStatus": 200,
+      "quote": "A team from Austin Christian University claimed a $100,000 grand prize"
+    },
+    "attributes": {
+      "region": "United States"
+    },
+    "createdAt": "2026-12-20T13:00:00Z",
+    "resultValue": {
+      "amount": 10000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_aihack_04",
+    "trendId": "trd_ai_hackathon_prizes",
+    "platform": "news.northeastern.edu",
+    "url": "https://news.northeastern.edu/2026/11/23/ai-scribe-for-ems-hackathon/",
+    "authorHandle": "Hannah Morse, Northeastern University",
+    "summary": "Northeastern University reports that Earshot, a team of five students, won a $10,000 prize at its AI hackathon with a product that transcribes ambulance calls and drafts patient care reports without an internet connection.",
+    "claimedResult": "1st place, $10,000",
+    "claimSource": "press_article",
+    "postedAt": "2026-11-23T16:32:48+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:55:00.000Z",
+      "httpStatus": 200,
+      "quote": "bested 16 other groups to win a $10,000 prize"
+    },
+    "attributes": {
+      "teamSize": 5,
+      "region": "United States",
+      "audience": "Students",
+      "format": "in_person"
+    },
+    "createdAt": "2026-12-20T13:00:00Z",
+    "resultValue": {
+      "amount": 1000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_aihack_05",
+    "trendId": "trd_ai_hackathon_prizes",
+    "platform": "rit.edu",
+    "url": "https://www.rit.edu/news/rit-students-win-microsoft-hackathon-ai-powered-shopping-solution",
+    "authorHandle": "Rochester Institute of Technology",
+    "summary": "RIT reports that five students on team Los Tigres de RIT won first place at Microsoft's LEAD Aspire 2026 hackathon in New York City with Align Buddy, a tool that checks AI agent purchases against customer preferences.",
+    "claimedResult": "1st place, trophy and headphones",
+    "claimSource": "press_article",
+    "postedAt": "2026-11-12T12:34:36-05:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:55:00.000Z",
+      "httpStatus": 200,
+      "quote": "Five Rochester Institute of Technology students won first place at a Microsoft hackathon"
+    },
+    "attributes": {
+      "teamSize": 5,
+      "region": "United States",
+      "audience": "Students",
+      "format": "in_person"
+    },
+    "createdAt": "2026-12-20T13:00:00Z"
+  },
+  {
+    "id": "wnp_aihack_06",
+    "trendId": "trd_ai_hackathon_prizes",
+    "platform": "media-outreach.com",
+    "url": "https://www.media-outreach.com/news/singapore/2026/10/26/496792/coupang-and-openai-co-host-ai-grand-prix-singapore-2026-hackathon/",
+    "authorHandle": "Coupang via Media OutReach Newswire",
+    "summary": "A Coupang and OpenAI press release says Kay Hng Quek took the top spot at the overnight AI Grand Prix Singapore 2026 hackathon, where 60 participants solved challenges with OpenAI Codex, winning a Champion's Builder Kit.",
+    "claimedResult": "Top prize, Champion's Builder Kit (Mac mini, DJI Mic 3, Elgato Stream Deck Plus)",
+    "claimSource": "press_article",
+    "postedAt": "2026-10-26T15:35:00+08:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:55:00.000Z",
+      "httpStatus": 200,
+      "quote": "Taking the top spot was Kay Hng Quek"
+    },
+    "attributes": {
+      "teamSize": 1,
+      "region": "Singapore"
+    },
+    "createdAt": "2026-12-20T13:00:00Z"
+  },
+  {
+    "id": "wnp_aihack_07",
+    "trendId": "trd_ai_hackathon_prizes",
+    "platform": "blogs.reskilll.com",
+    "url": "https://blogs.reskilll.com/iqoo-hackathon-2026-grand-finale-winners/",
+    "authorHandle": "Reskilll",
+    "summary": "Reskilll's recap of the iQOO Hackathon 2026 finale in Bengaluru says Team SKAY, made up of REVA University students, won Rs 4,00,000 in the Students track with an on-device gesture recognition project.",
+    "claimedResult": "Students track winner, Rs 4,00,000",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-10T10:57:22+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:55:00.000Z",
+      "httpStatus": 200,
+      "quote": "ran gesture recognition entirely on the device and won ₹4,00,000"
+    },
+    "attributes": {
+      "region": "India",
+      "audience": "Students",
+      "format": "in_person"
+    },
+    "createdAt": "2026-12-20T13:00:00Z",
+    "resultValue": {
+      "amount": 40000000,
+      "currency": "INR"
+    }
+  },
+  {
+    "id": "wnp_aihack_08",
+    "trendId": "trd_ai_hackathon_prizes",
+    "platform": "mcgill.ca",
+    "url": "https://www.mcgill.ca/bensadoun-school/featured-events/retail-gen-ai-hackathon/2026-winners",
+    "authorHandle": "McGill Bensadoun School of Retail Management",
+    "summary": "McGill's Bensadoun School of Retail Management lists team Ascent as the first-place winner of $6,000 in its fourth Retail Gen AI Hackathon, whose final was held on October 16, 2026 with a real returns problem from ALDO Group.",
+    "claimedResult": "1st place, $6,000",
+    "claimSource": "official_list",
+    "postedAt": "2026-10-16T00:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:55:00.000Z",
+      "httpStatus": 200,
+      "quote": "1 st place: Ascent ($6,000)"
+    },
+    "attributes": {
+      "region": "Canada"
+    },
+    "createdAt": "2026-12-20T13:00:00Z",
+    "resultValue": {
+      "amount": 600000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_aihack_09",
+    "trendId": "trd_ai_hackathon_prizes",
+    "platform": "victoriavr.com",
+    "url": "https://www.victoriavr.com/news/ai-builder-hackathon-2026-meet-the-winners-building-the-future-of-ai-native-3d-8efc3eb7",
+    "authorHandle": "VictoriaVR",
+    "summary": "VictoriaVR's results announcement names Theras AI first place with a score of 9.25 out of 10 and a prize of EUR 10,000 in its AI Builder Hackathon 2026 for AI-native 3D tools.",
+    "claimedResult": "1st place, EUR 10,000",
+    "claimSource": "official_list",
+    "postedAt": "2026-11-25T00:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:55:00.000Z",
+      "httpStatus": 200,
+      "quote": "1st Place — Theras AI Final Score: 9.25/10 · Prize: €10,000"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T13:00:00Z",
+    "resultValue": {
+      "amount": 1000000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "wnp_aihack_10",
+    "trendId": "trd_ai_hackathon_prizes",
+    "platform": "dev.meta.ai",
+    "url": "https://dev.meta.ai/resources/blog/meet-the-winners-of-the-meta-global-ai-developer-hackathon",
+    "authorHandle": "Maya Perry, Meta for Developers",
+    "summary": "Meta's official winners post names Consai, built by Luciano Bogomolni, first place in the Startup track of the Meta Global AI Developer Hackathon for Punchwalk, which turns site inspection videos into a documented punch list.",
+    "claimedResult": "1st place, Startup track (Consai)",
+    "claimSource": "official_list",
+    "postedAt": "2026-11-11T00:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:55:00.000Z",
+      "httpStatus": 200,
+      "quote": "Startup track 1st place: Consai, Punchwalk"
+    },
+    "attributes": {
+      "teamSize": 1
+    },
+    "createdAt": "2026-12-20T13:00:00Z"
+  },
+  {
+    "id": "wnp_freelance_01",
+    "trendId": "trd_freelance_income_reports",
+    "platform": "substack.com",
+    "url": "https://lkmcreative.substack.com/p/what-i-earned-in-november-as-a-full",
+    "authorHandle": "Lauren Gouws",
+    "summary": "A full-time freelance copywriter publishes a monthly income report: November brought 17 projects and almost $10,000 in revenue, plus one expensive lesson.",
+    "claimedResult": "November: 17 projects, almost $10K revenue",
+    "claimSource": "self_claim",
+    "postedAt": "2026-12-16T16:06:26+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "17 projects, almost $10K in revenue"
+    },
+    "attributes": {
+      "teamSize": 1
+    },
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 1000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_freelance_02",
+    "trendId": "trd_freelance_income_reports",
+    "platform": "substack.com",
+    "url": "https://storieswithtanya.substack.com/p/what-you-need-to-know-about-building",
+    "authorHandle": "Tanya (Stories with Tanya)",
+    "summary": "A freelancer calls November her record-breaking month and describes signing an ethical AI client and raising rates to three international clients on a fixed day rate.",
+    "claimedResult": "Record-breaking November; signed an ethical AI client",
+    "claimSource": "self_claim",
+    "postedAt": "2026-12-12T20:36:09+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "November was my record-breaking month"
+    },
+    "attributes": {
+      "teamSize": 1
+    },
+    "createdAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "wnp_freelance_03",
+    "trendId": "trd_freelance_income_reports",
+    "platform": "substack.com",
+    "url": "https://versedmoney.substack.com/p/freelance-reflections-on-finding",
+    "authorHandle": "Brian (Money for Creatives)",
+    "summary": "A one-year freelance reflection notes a new client, a major research university, signed at the end of 2026 after a smaller project years earlier.",
+    "claimedResult": "New major research university client signed at the end of 2026",
+    "claimSource": "self_claim",
+    "postedAt": "2026-12-09T17:02:10+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "I began working with this client only at the end of 2026"
+    },
+    "attributes": {
+      "teamSize": 1
+    },
+    "createdAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "wnp_tiktok_01",
+    "trendId": "trd_tiktok_income_sales",
+    "platform": "cnbc.com",
+    "url": "https://www.cnbc.com/make-it/2026/12/19/the-mail-carrier-earning-44k-a-year-who-wants-to-be-a-tiktok-star.html",
+    "authorHandle": "CNBC Make It",
+    "summary": "CNBC Make It profiles a USPS mail carrier who reached 10,000 TikTok followers in October 2026, joined the Creator Rewards Program and earned $1,100 in November.",
+    "claimedResult": "$1,100 in November from TikTok Creator Rewards",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-19T13:00:01+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "In November, Richardson earned $1,100 from the side gig."
+    },
+    "attributes": {
+      "teamSize": 1,
+      "audience": "Employees"
+    },
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 110000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_tiktok_02",
+    "trendId": "trd_tiktok_income_sales",
+    "platform": "military.com",
+    "url": "https://www.military.com/veteran-business-owners-turn-to-tiktok-for-growth-does-more-than-any-ad-could",
+    "authorHandle": "Katherine Plummer, Military.com",
+    "summary": "Military.com reports that Coast Guard veteran Andrew Lynam built Custom Jacks on TikTok to nearly 79,000 followers, with his flags sold in 22 states.",
+    "claimedResult": "Nearly 79,000 TikTok followers; products sold in 22 states",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-05T10:00:16+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "Andrew Lynam, a Coast Guard veteran from Henderson, Nevada, has nearly 79,000 followers on TikTok"
+    },
+    "attributes": {
+      "audience": "Veterans"
+    },
+    "createdAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "wnp_tiktok_03",
+    "trendId": "trd_tiktok_income_sales",
+    "platform": "cnbc.com",
+    "url": "https://www.cnbc.com/make-it/2026/12/12/evan-coxon-ride-fx-ai-side-hustle.html",
+    "authorHandle": "CNBC Make It",
+    "summary": "CNBC Make It reports two high-school students behind Ride FX, an AI video platform promoted through TikTok clips, took in over $22,700 on October 1 and $94,400 in total sales.",
+    "claimedResult": "$22,700 in sales on Oct 1; $94,400 total",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-12T13:00:01+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "Their side hustle brought in over $22,700 in sales on Oct. 1 alone"
+    },
+    "attributes": {
+      "teamSize": 2,
+      "audience": "Students"
+    },
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 9440000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_scholar_01",
+    "trendId": "trd_scholarships_student_awards",
+    "platform": "yahoo.com",
+    "url": "https://finance.yahoo.com/small-business/articles/npg-brings-back-photo-scholarship-191800412.html",
+    "authorHandle": "NPG via Yahoo Finance",
+    "summary": "The National Portrait Gallery's photo scholarship contest awarded seven undergraduates $1,000 to $2,500; Miya Silva of California State University, Northridge took first prize.",
+    "claimedResult": "First prize, $2,500 photo scholarship",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-09T19:18:00+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "Miya Silva from California State University, Northridge, received $2,500"
+    },
+    "attributes": {
+      "audience": "Students",
+      "teamSize": 1
+    },
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 250000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_scholar_02",
+    "trendId": "trd_scholarships_student_awards",
+    "platform": "thejcr.com",
+    "url": "https://www.thejcr.com/2026/12/17/2026-case-scholarship-winners-announced/",
+    "authorHandle": "The JCR",
+    "summary": "NCRA's CASE scholarships named Anna Sohn the top winner with $1,500 and Amelia Minter the $1,000 winner, among five court reporting student scholarships.",
+    "claimedResult": "Top prize, $1,500 CASE scholarship",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-17T12:00:00+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "is the recipient of the top prize of $1,500"
+    },
+    "attributes": {
+      "audience": "Students",
+      "teamSize": 1
+    },
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 150000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_scholar_03",
+    "trendId": "trd_scholarships_student_awards",
+    "platform": "epicflightacademy.com",
+    "url": "https://epicflightacademy.com/epic-buzz-vol-9-issue-12-december-2026/",
+    "authorHandle": "Epic Flight Academy",
+    "summary": "Epic Flight Academy awarded $135,000 in aviation scholarships to 16 US high school students, with three $20,000 awards for aircraft mechanic training.",
+    "claimedResult": "$135,000 to 16 students; up to $20,000 each",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-01T05:05:00+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "Epic awarded a total of $135,000 to 16 U.S. high school students."
+    },
+    "attributes": {
+      "audience": "Students"
+    },
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 2000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_award_01",
+    "trendId": "trd_small_business_awards",
+    "platform": "sanangelolive.com",
+    "url": "https://sanangelolive.com/news/san-angelo/2026-12-15/markets-along-concho-announces-2026-small-business-awards",
+    "authorHandle": "San Angelo Live",
+    "summary": "Markets Along the Concho named The Tasty Kraut, a German restaurant and biergarten run by the Buchwalder family, its Small Business Super Hero in the 2026 awards.",
+    "claimedResult": "2026 Small Business Super Hero award",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-15T11:08:49-06:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "The Small Business Super Hero award went to The Tasty Kraut"
+    },
+    "attributes": {
+      "audience": "Local businesses"
+    },
+    "createdAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "wnp_award_02",
+    "trendId": "trd_small_business_awards",
+    "platform": "stpaul.gov",
+    "url": "https://www.stpaul.gov/news/2026-business-awards-winners-and-runners",
+    "authorHandle": "City of Saint Paul",
+    "summary": "Saint Paul's 2026 Business Awards named Shwe Ozi Market on Payne Avenue the Small But Mighty winner, among six award categories for local businesses.",
+    "claimedResult": "Small But Mighty Award winner, 2026 Saint Paul Business Awards",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-16T12:00:00+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "Winner: Shwe Ozi Market (Ward 6), 1139 Payne Avenue"
+    },
+    "attributes": {
+      "audience": "Local businesses"
+    },
+    "createdAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "wnp_award_03",
+    "trendId": "trd_small_business_awards",
+    "platform": "leedsareachamber.com",
+    "url": "https://leedsareachamber.com/chamber-celebrates-2026-award-recipients",
+    "authorHandle": "Leeds Area Chamber of Commerce",
+    "summary": "The Leeds Area Chamber of Commerce named Remnant Coffee, grown from a traveling coffee trailer into a downtown shop, its 2026 Business of the Year.",
+    "claimedResult": "2026 Business of the Year",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-18T01:03:23+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "Business of the Year – Remnant Coffee"
+    },
+    "attributes": {
+      "audience": "Local businesses"
+    },
+    "createdAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "wnp_grant_01",
+    "trendId": "trd_nonprofit_grants",
+    "platform": "purina.com",
+    "url": "https://newscenter.purina.com/2026-12-16-The-Purina-Foundation-Awards-More-Than-1-4-Million-in-Grants-to-Nonprofits",
+    "authorHandle": "Purina Foundation",
+    "summary": "The Purina Foundation awarded more than $1.4 million in grants to 35 nonprofit organisations across the US in 2026, a 24% increase on 2025.",
+    "claimedResult": "$1.4M+ in grants to 35 nonprofits",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-16T12:00:00+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "awarding more than $1.4 million in grants to 35 different organizations"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 140000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_grant_02",
+    "trendId": "trd_nonprofit_grants",
+    "platform": "aboutamazon.com",
+    "url": "https://press.aboutamazon.com/aws/2026/12/amazon-announces-28-aws-nonprofit-imagine-grant-recipients-delivering-ai-solutions-in-health-climate-and-community-resilience",
+    "authorHandle": "Amazon Web Services",
+    "summary": "AWS named 28 nonprofits as 2026-2027 Imagine Grant recipients for AI projects in health, climate and community resilience, passing $25 million in total support.",
+    "claimedResult": "28 nonprofit Imagine Grant recipients",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-01T11:00:00+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "today announced 28 nonprofits as recipients of the 2026-2027 AWS Imagine Grant"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "wnp_grant_03",
+    "trendId": "trd_nonprofit_grants",
+    "platform": "ironmountainsolutions.com",
+    "url": "https://www.ironmountainsolutions.com/epf-winter-2026/",
+    "authorHandle": "IronMountain Solutions",
+    "summary": "IronMountain Solutions awarded $57,100 from its Employee Peaks Fund to 15 nonprofits at its annual winter grant reception on December 8.",
+    "claimedResult": "$57,100 to 15 nonprofits",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-09T13:38:18+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "A total of $57,100 was awarded to 15 nonprofit organizations"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 5710000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_grant_04",
+    "trendId": "trd_nonprofit_grants",
+    "platform": "insidephilanthropy.com",
+    "url": "https://www.insidephilanthropy.com/home/the-philanthropy-wire-december-18-2026",
+    "authorHandle": "Inside Philanthropy",
+    "summary": "Inside Philanthropy's December 18 wire reports MacKenzie Scott gave Say Yes Buffalo $20 million to fully fund its scholarship endowment.",
+    "claimedResult": "MacKenzie Scott gives $20 million to Say Yes Buffalo",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-18T12:00:00+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "MacKenzie Scott gives Say Yes Buffalo $20 million"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 2000000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_fund_01",
+    "trendId": "trd_startup_funding_rounds",
+    "platform": "techcrunch.com",
+    "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+    "authorHandle": "TechCrunch",
+    "summary": "TechCrunch reports AI search startup Exa, founded by two Harvard friends, raised $500 million at a $7 billion valuation, three times higher than seven months earlier.",
+    "claimedResult": "$500M raised at $7B valuation",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-09T19:11:23+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "Exa raises $500M at $7B valuation"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 50000000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_fund_02",
+    "trendId": "trd_startup_funding_rounds",
+    "platform": "techcrunch.com",
+    "url": "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/",
+    "authorHandle": "TechCrunch",
+    "summary": "TechCrunch reports Bites, an AI-native food-ordering startup co-founded by a former Grubhub head, raised $6 million.",
+    "claimedResult": "$6M raised",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-08T14:00:00+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "food-ordering startup Bites raises $6M"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 600000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_fund_03",
+    "trendId": "trd_startup_funding_rounds",
+    "platform": "techcrunch.com",
+    "url": "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/",
+    "authorHandle": "TechCrunch",
+    "summary": "TechCrunch reports Formal, founded by Mokhtar Bacha, raised $35 million from a16z and Thrive to tackle AI cybersecurity.",
+    "claimedResult": "$35M raised from a16z and Thrive",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-08T16:41:00+00:00",
+    "evidence": {
+      "fetchedAt": "2026-12-20T12:58:00.000Z",
+      "httpStatus": 200,
+      "quote": "A crypto wunderkind raised $35M from a16z, Thrive"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T14:30:00Z",
+    "resultValue": {
+      "amount": 3500000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_resgrant_01",
+    "trendId": "trd_research_education_grants",
+    "platform": "uc.edu",
+    "url": "https://www.uc.edu/news/articles/2026/12/3-million-nih-grant-uc-study-fat-cell-immune-environment.html",
+    "authorHandle": "University of Cincinnati",
+    "summary": "University of Cincinnati news reports a four-year, $2.9 million NIH grant to study the immune environment of fat cells, led by Alireza Hassani Najafabadi.",
+    "claimedResult": "$2.9 million NIH grant",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-15T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "$2.9 million NIH grant funds UC study of fat cell immune environment"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 290000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_resgrant_02",
+    "trendId": "trd_research_education_grants",
+    "platform": "udc.edu",
+    "url": "https://www.udc.edu/news/2026/12/nearly-400000-nsf-grant-will-expand-undergraduate-research-opportunities",
+    "authorHandle": "University of the District of Columbia",
+    "summary": "UDC announces a three-year NSF grant of nearly $400,000 to expand undergraduate research opportunities in chemistry.",
+    "claimedResult": "Nearly $400,000 NSF grant",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-15T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Nearly $400,000 NSF Grant Will Expand Undergraduate Research Opportunities"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 40000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_resgrant_03",
+    "trendId": "trd_research_education_grants",
+    "platform": "clintoncountydailynews.com",
+    "url": "https://clintoncountydailynews.com/parkview-health-researcher-awarded-2-5-million-national-institutes-of-health-grant-for-five-year-study/",
+    "authorHandle": "Clinton County Daily News",
+    "summary": "Clinton County Daily News reports a five-year, $2.5 million NIH grant to Parkview Health researcher Brandon T. McDaniel to study smartphone use and infant care.",
+    "claimedResult": "$2.5 million NIH grant",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-19T11:38:21Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Parkview Health Researcher Awarded $2.5 Million National Institutes of Health Grant"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 250000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_govgrant_01",
+    "trendId": "trd_government_public_grants",
+    "platform": "hyperlocalloop.com",
+    "url": "https://hyperlocalloop.com/epa-awards-10-million-grant-to-fund-first-wastewater-system-for-tornillo-residents/",
+    "authorHandle": "Hyperlocal Loop",
+    "summary": "EPA awards a $10 million grant to build the first municipal wastewater system for Tornillo, Texas.",
+    "claimedResult": "$10 million EPA grant",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-16T13:10:30Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "EPA awards $10 million grant to fund first wastewater system for Tornillo residents"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 1000000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_govgrant_02",
+    "trendId": "trd_government_public_grants",
+    "platform": "concordmonitor.com",
+    "url": "https://www.concordmonitor.com/2026/12/14/boscawen-secures-1-million-grant-for-commercial-street-improvements/",
+    "authorHandle": "Concord Monitor",
+    "summary": "The town of Boscawen, New Hampshire secures a $1 million Northern Border Regional Commission grant for Commercial Street improvements.",
+    "claimedResult": "$1 million grant",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-14T06:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Boscawen secures $1 million grant for Commercial Street improvements"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 100000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_govgrant_03",
+    "trendId": "trd_government_public_grants",
+    "platform": "epa.gov",
+    "url": "https://www.epa.gov/pacific-southwest-media-center/october-december-2026-newsletter",
+    "authorHandle": "U.S. EPA Pacific Southwest",
+    "summary": "EPA awards $82 million to 20 projects for water quality improvements and habitat restoration across the San Francisco Bay.",
+    "claimedResult": "$82 million awarded",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-07T12:57:30Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "EPA Awards $82 Million for San Francisco Bay Restoration"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 8200000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_climategrant_01",
+    "trendId": "trd_climate_environment_grants",
+    "platform": "nfwf.org",
+    "url": "https://www.nfwf.org/media-center/press-releases/nfwf-announces-50-7-million-nature-based-coastal-resilience-projects",
+    "authorHandle": "National Fish and Wildlife Foundation",
+    "summary": "NFWF announces $50.7 million for 40 nature-based coastal resilience projects in 24 coastal states and territories.",
+    "claimedResult": "$50.7 million in grants",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-08T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "NFWF Announces $50.7 Million for Nature-Based Coastal Resilience Projects"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 5070000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_climategrant_02",
+    "trendId": "trd_climate_environment_grants",
+    "platform": "casrai.org",
+    "url": "https://casrai.org/news/allen-family-philanthropies-13-4-million-natural-climate-solutions-grants-2026",
+    "authorHandle": "CASRAI",
+    "summary": "Allen Family Philanthropies and six partners award $13.45 million across 10 three-year US natural climate solutions projects.",
+    "claimedResult": "$13.45 million awarded",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-02T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Allen Family Philanthropies Awards $13.45 Million for Natural Climate Solutions Research"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 1345000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_climategrant_03",
+    "trendId": "trd_climate_environment_grants",
+    "platform": "thedailystar.net",
+    "url": "https://www.thedailystar.net/news/world/news/first-tranche-84m-approved-five-countries-4364426",
+    "authorHandle": "The Daily Star",
+    "summary": "The climate loss and damage fund approves $83.6 million in funding requests from Armenia, Somalia, Jamaica, Ivory Coast and Vanuatu.",
+    "claimedResult": "$83.6 million approved",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-19T05:44:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "First tranche of $84m approved for five countries"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 8360000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_govcontract_01",
+    "trendId": "trd_government_contracts",
+    "platform": "govly.com",
+    "url": "https://app.govly.com/public/signals/273018",
+    "authorHandle": "Govly",
+    "summary": "Critical Materials Group, a Texas manufacturer, wins $87 million in US government contract awards for next-generation energetics.",
+    "claimedResult": "$87 million in contracts",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-13T03:01:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "U.S. Awards Texas Firm $87M Energetics Contracts"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 8700000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_govcontract_02",
+    "trendId": "trd_government_contracts",
+    "platform": "thedefensepost.com",
+    "url": "https://thedefensepost.com/2026/12/14/israel-elbit-contract/",
+    "authorHandle": "The Defense Post",
+    "summary": "Israel defense ministry awards Elbit Systems a contract worth about $500 million for advanced defense solutions over four years.",
+    "claimedResult": "$500 million contract",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-14T15:28:49Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Israel Awards Elbit $500 Million Contract for Unspecified Defense Systems"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 50000000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_govcontract_03",
+    "trendId": "trd_government_contracts",
+    "platform": "govly.com",
+    "url": "https://app.govly.com/public/signals/274011",
+    "authorHandle": "Govly",
+    "summary": "The US Army awards major defense production contracts, including a $6 billion radio contract modification and $605.7 million for autonomous transport vehicles.",
+    "claimedResult": "Major Army contract awards",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-12T00:23:51Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Army Awards Major Defense Production Contracts"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  },
+  {
+    "id": "wnp_commgrant_01",
+    "trendId": "trd_community_grants",
+    "platform": "readthereporter.com",
+    "url": "https://readthereporter.com/hamilton-county-community-foundation-awards-1-1m-to-32-local-nonprofits/",
+    "authorHandle": "Hamilton County Reporter",
+    "summary": "Hamilton County Community Foundation awards $1.1 million to 32 local nonprofits through its 2026 competitive grant round.",
+    "claimedResult": "$1.1 million to 32 nonprofits",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-18T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Hamilton County Community Foundation awards $1.1M to 32 local nonprofits"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 110000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_commgrant_02",
+    "trendId": "trd_community_grants",
+    "platform": "gsmglobalnews.com",
+    "url": "https://gsmglobalnews.com/article/d20261207-sub10777-ngcf1.html",
+    "authorHandle": "GSM Global News",
+    "summary": "North Georgia Community Foundation awards $1,001,199 in community grants to 82 nonprofits serving 18 counties.",
+    "claimedResult": "$1,001,199 in community grants",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-07T20:22:49Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "North Georgia Community Foundation Awards $1,001,199 in 2026 Community Grants"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 100119900,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_commgrant_03",
+    "trendId": "trd_community_grants",
+    "platform": "heraldstandard.com",
+    "url": "https://www.heraldstandard.com/community_life/local_album/2026/dec/15/community-foundation-of-greene-county-awards-109000-in-grants",
+    "authorHandle": "Herald-Standard",
+    "summary": "Community Foundation of Greene County awards $109,000 to 17 nonprofit organisations through its fall community grants programme.",
+    "claimedResult": "$109,000 in grants",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-15T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Community Foundation of Greene County awards $109,000 in grants"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 10900000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_sghack_01",
+    "trendId": "trd_social_good_hackathons",
+    "platform": "eastleighvoice.co.ke",
+    "url": "https://eastleighvoice.co.ke/news/436203/ugandan-innovator-prossy-eyabu-wins-2026-youth4climate-services-innovation-hackathon",
+    "authorHandle": "Eastleigh Voice",
+    "summary": "Prossy Eyabu wins the 2026 Youth4Climate Services Innovation Hackathon in Nairobi and receives $3,500 for her climate-smart farming tool.",
+    "claimedResult": "Winner, 2026 Youth4Climate Services Innovation Hackathon",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-17T23:11:05Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Prossy Eyabu received $3,500 for her innovation"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 350000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_sghack_02",
+    "trendId": "trd_social_good_hackathons",
+    "platform": "thestar.com.my",
+    "url": "https://www.thestar.com.my/starpicks/2026/12/14/nurturing-emerging-talent-through-university-hackathon-2026",
+    "authorHandle": "The Star (Malaysia)",
+    "summary": "Team Mind Your Own Deeds wins first place at the Sime Darby Property University Hackathon 2026 with The Cool Stop and receives RM6,000.",
+    "claimedResult": "First place, Sime Darby Property University Hackathon 2026",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-13T16:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "First-place winner, Team Mind Your Own Deeds, showcased their prototype called The Cool Stop"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 600000,
+      "currency": "MYR"
+    }
+  },
+  {
+    "id": "wnp_sghack_03",
+    "trendId": "trd_social_good_hackathons",
+    "platform": "africasciencenews.org",
+    "url": "https://africasciencenews.org/ai-disaster-response-solution-wins-the-2026-ai-x-city-climate-action-hackathon/",
+    "authorHandle": "Africa Science News",
+    "summary": "Project TRACE takes first place at the 2026 AI x City Climate Action Hackathon and moves toward a real-world city pilot.",
+    "claimedResult": "First place, 2026 AI x City Climate Action Hackathon",
+    "claimSource": "press_article",
+    "postedAt": "2026-09-26T19:32:27Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "TRACE takes first place in this year’s edition"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  },
+  {
+    "id": "wnp_sbizgrant_01",
+    "trendId": "trd_small_business_grants",
+    "platform": "sba.gov",
+    "url": "https://legacy.sba.gov/article/2026/12/17/sba-awards-3-million-strengthen-cybersecurity-readiness-small-businesses",
+    "authorHandle": "U.S. Small Business Administration",
+    "summary": "SBA awards $3 million to two organisations to expand cybersecurity training and certification for small businesses.",
+    "claimedResult": "$3 million in awards",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-17T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "SBA Awards $3 Million to Strengthen Cybersecurity Readiness for Small Businesses"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 300000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_sbizgrant_02",
+    "trendId": "trd_small_business_grants",
+    "platform": "harlanenterprise.net",
+    "url": "https://harlanenterprise.net/2026/12/09/one-harlan-county-awards-over-65000-to-22l-local-businesses/",
+    "authorHandle": "Harlan Enterprise",
+    "summary": "One Harlan County awards more than $65,000 to 22 local small businesses in its inaugural grant programme.",
+    "claimedResult": "$65,000 to 22 businesses",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-10T02:31:32Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "One Harlan County awards over $65,000 to 22 local businesses"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 6500000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_sbizgrant_03",
+    "trendId": "trd_small_business_grants",
+    "platform": "georgiamainstreet.org",
+    "url": "https://www.georgiamainstreet.org/news/georgia-small-businesses-named-among-2026-amex-shop-small-grant-recipients/",
+    "authorHandle": "Georgia Main Street",
+    "summary": "Georgia small businesses are named among more than 500 recipients of the 2026 Amex Shop Small grants, each receiving $20,000.",
+    "claimedResult": "2026 Amex Shop Small Grant recipient",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-20T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Georgia Small Businesses Named Among 2026 Amex Shop Small Grant Recipients"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 2000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_comphack_01",
+    "trendId": "trd_company_hackathons",
+    "platform": "sas.com",
+    "url": "https://www.sas.com/en_in/news/press-releases/2026/december/2026-hackathon-champions.html",
+    "authorHandle": "SAS",
+    "summary": "SAS names the 2026 SAS Hackathon champions across 27 categories; a Brazilian state tax authority team won four awards.",
+    "claimedResult": "2026 SAS Hackathon champion",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-17T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "SAS Hackathon 2026 champions harness AI to tackle global challenges, improve lives"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  },
+  {
+    "id": "wnp_comphack_02",
+    "trendId": "trd_company_hackathons",
+    "platform": "zudoworks.com",
+    "url": "https://zudoworks.com/insights/zoho-creator-partner-hackathon-2026-winners/",
+    "authorHandle": "Zudo Works",
+    "summary": "Zoho names IncquetOS, Averro URD and TOTA360 as winners of the 2026 Zoho Creator Partner Hackathon.",
+    "claimedResult": "Winner, Zoho Creator Partner Hackathon 2026",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-01T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Zoho Creator Partner Hackathon 2026 Winners: IncquetOS, Averro URD and TOTA360"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  },
+  {
+    "id": "wnp_comphack_03",
+    "trendId": "trd_company_hackathons",
+    "platform": "infor.com",
+    "url": "https://www.infor.com/apac/blog/hackathon-winners-2026",
+    "authorHandle": "Infor",
+    "summary": "Infor announces the 2026 Infor Community Hackathon winners for APAC, including brothers Johan and Bram de Jong from Interduct.",
+    "claimedResult": "2026 Infor Community Hackathon winner",
+    "claimSource": "official_list",
+    "postedAt": "2026-10-29T00:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Meet the 2026 Infor Community Hackathon winners"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  },
+  {
+    "id": "wnp_startgrant_01",
+    "trendId": "trd_startup_grants_competitions",
+    "platform": "unm.edu",
+    "url": "https://innovations.unm.edu/2026/12/07/2026-pitch-deck-competition-awards-20000-to-new-mexico-student-entrepreneurs/",
+    "authorHandle": "UNM Rainforest Innovations",
+    "summary": "The 2026 Pitch Deck Competition awards $20,000 to New Mexico student entrepreneurs; FireSentry takes first place and $10,000.",
+    "claimedResult": "First place, 2026 Pitch Deck Competition",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-07T09:36:05Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "2026 Pitch Deck Competition Awards $20,000 to New Mexico Student Entrepreneurs"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 2000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_startgrant_02",
+    "trendId": "trd_startup_grants_competitions",
+    "platform": "news.mit.edu",
+    "url": "https://news.mit.edu/2026/anharmoniq-wins-pitchnano-competition-1207",
+    "authorHandle": "MIT News",
+    "summary": "MIT News reports AnharmoniQ wins the 2026 PITCH.nano competition with hardware for large-scale quantum computing.",
+    "claimedResult": "Grand prize, 2026 PITCH.nano competition",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-07T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "The grand prize winner of the 2026 PITCH.nano competition is building the critical hardware backbone"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  },
+  {
+    "id": "wnp_startgrant_03",
+    "trendId": "trd_startup_grants_competitions",
+    "platform": "troy.edu",
+    "url": "https://today.troy.edu/news/2026-pitch-competition/",
+    "authorHandle": "Troy Today",
+    "summary": "Students win $10,500 in Troy University fourth annual Business IDEA Pitch Competition; Jadon Demange takes first place and $5,000.",
+    "claimedResult": "First place, Business IDEA Pitch Competition",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-09T22:07:21Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Students win $10,500 in 4th annual Business IDEA Pitch Competition"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 1050000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_kaggle_01",
+    "trendId": "trd_kaggle_competitions",
+    "platform": "kaggle.com",
+    "url": "https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/by-yurnero-alehandreus-conor",
+    "authorHandle": "Yurnero, Alehandreus, conor",
+    "summary": "The first-place writeup for the Gemma 4 Developer Agent competition by Yurnero, Alehandreus and conor, published Dec 3, 2026.",
+    "claimedResult": "1st place, Gemma 4 Developer Agent competition",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-03T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "[1st place solution] On the Robustness and Integrity of SWE Benchmarks"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  },
+  {
+    "id": "wnp_kaggle_02",
+    "trendId": "trd_kaggle_competitions",
+    "platform": "kaggle.com",
+    "url": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/writeups/general-approaches-now-beat-domain-specific-tricks",
+    "authorHandle": "Tufa Labs",
+    "summary": "Tufa Labs writeup for their 1st place public submission in ARC Prize 2026 ARC-AGI-2, published Nov 9, 2026.",
+    "claimedResult": "1st place (public), ARC Prize 2026 ARC-AGI-2",
+    "claimSource": "official_list",
+    "postedAt": "2026-11-09T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "[1st public] General approaches now beat domain-specific tricks"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  },
+  {
+    "id": "wnp_kaggle_03",
+    "trendId": "trd_kaggle_competitions",
+    "platform": "kaggle.com",
+    "url": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/1st-place-solution",
+    "authorHandle": "Team Kangaroo",
+    "summary": "Team Kangaroo first-place solution writeup for RSNA Knee Abnormality Detection, published Oct 25, 2026.",
+    "claimedResult": "1st place, RSNA Knee Abnormality Detection",
+    "claimSource": "official_list",
+    "postedAt": "2026-10-25T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "1st Place Solution — RSNA Knee Abnormality Detection"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  },
+  {
+    "id": "wnp_artsgrant_01",
+    "trendId": "trd_arts_culture_grants",
+    "platform": "alreporter.com",
+    "url": "https://www.alreporter.com/2026/12/11/alabama-arts-council-grants-2027",
+    "authorHandle": "Alabama Reporter",
+    "summary": "The Alabama State Council on the Arts awards more than $1.5 million in grants for 207 projects and 17 folk arts apprenticeships.",
+    "claimedResult": "$1.5 million in arts grants",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-11T12:27:06Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Alabama arts council awards more than $1.5 million in statewide grants"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 150000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_artsgrant_02",
+    "trendId": "trd_arts_culture_grants",
+    "platform": "portcitydaily.com",
+    "url": "https://portcitydaily.com/news-briefs/2026/12/01/arts-council-awards-nearly-100000-in-grants/",
+    "authorHandle": "Port City Daily",
+    "summary": "The Arts Council of Wilmington and New Hanover County awards nearly $100,000 in grants to local arts programmes.",
+    "claimedResult": "Nearly $100,000 in arts grants",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-01T15:42:41Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Arts Council awards nearly $100K in grants"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 10000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_artsgrant_03",
+    "trendId": "trd_arts_culture_grants",
+    "platform": "newspress.com",
+    "url": "https://www.newspress.com/2026/12/10/santa-barbara-announces-annual-cultural-arts-grants/",
+    "authorHandle": "Santa Barbara News-Press",
+    "summary": "Santa Barbara awards more than $240,000 to 29 local nonprofits through its annual Cultural Arts Grants Program.",
+    "claimedResult": "$240,000 in cultural arts grants",
+    "claimSource": "press_article",
+    "postedAt": "2026-12-10T17:40:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "More than $240,000 was awarded to 29 local nonprofits for arts programs"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z",
+    "resultValue": {
+      "amount": 24000000,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "wnp_fellowship_01",
+    "trendId": "trd_research_fellowships",
+    "platform": "helmholtz-munich.de",
+    "url": "https://helmholtz-munich.de/en/newsroom/news-all/artikel/dr-zhi-zong-awarded-postdoctoral-fellowship",
+    "authorHandle": "Helmholtz Munich",
+    "summary": "Helmholtz Munich announces Dr. Zhi Zong has been awarded a two-year postdoctoral fellowship from the Peter und Traudl Engelhorn Stiftung.",
+    "claimedResult": "Two-year postdoctoral fellowship",
+    "claimSource": "official_list",
+    "postedAt": "2026-12-18T15:05:13Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "Dr. Zhi Zong awarded postdoctoral fellowship"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  },
+  {
+    "id": "wnp_fellowship_02",
+    "trendId": "trd_research_fellowships",
+    "platform": "news.cornell.edu",
+    "url": "https://news.cornell.edu/stories/2026/10/cti-announces-2026-active-learning-postdoctoral-fellowship-recipients",
+    "authorHandle": "Cornell Chronicle",
+    "summary": "Cornell Center for Teaching Innovation awards three postdoctoral grant fellowships to departments incorporating active learning into courses.",
+    "claimedResult": "2026 Active Learning Postdoctoral Fellowship",
+    "claimSource": "official_list",
+    "postedAt": "2026-10-27T13:15:09Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "has awarded three postdoctoral grant fellowships to Cornell departments"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  },
+  {
+    "id": "wnp_fellowship_03",
+    "trendId": "trd_research_fellowships",
+    "platform": "science.nasa.gov",
+    "url": "https://science.nasa.gov/missions/hubble/nasa-awards-astrophysics-postdoctoral-fellowships-for-2026/",
+    "authorHandle": "NASA Science",
+    "summary": "NASA names the 2026 awardees of its astrophysics postdoctoral fellowships, with host institutions and research topics.",
+    "claimedResult": "2026 NASA Astrophysics Postdoctoral Fellowship",
+    "claimSource": "official_list",
+    "postedAt": "2026-03-25T12:00:00Z",
+    "evidence": {
+      "fetchedAt": "2026-12-20T22:19:59.000Z",
+      "httpStatus": 200,
+      "quote": "NASA Awards Astrophysics Postdoctoral Fellowships for 2026"
+    },
+    "attributes": {},
+    "createdAt": "2026-12-20T22:19:59Z"
+  }
+]

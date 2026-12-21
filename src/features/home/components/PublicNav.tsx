@@ -1,60 +1,50 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-// Board 1.0 top nav: plain links for now; mobile keeps logo, Sign in, Start free.
+// Top nav in the openapp.ai style: serif wordmark, DM Mono caps links, one
+// square primary button. Mobile keeps the wordmark, Sign in and Start free.
 const NAV_LINKS = [
-  { label: "For businesses", href: "#for-businesses" },
-  { label: "Earn with Openapp", href: "#earn-with-openapp" },
-  { label: "Playbooks", href: "#playbooks" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Explore", href: "/trends" },
+  { label: "Get hired", href: "/get-hired" },
+  { label: "For AI tools", href: "/connect" },
+  { label: "Pricing", href: "/pricing" },
 ] as const;
+
+const LABEL = "font-mono text-xs tracking-wider uppercase";
 
 export function PublicNav() {
   return (
     <header className="border-b border-border bg-background">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-18 w-full max-w-6xl items-center justify-between gap-4 px-6 lg:px-16">
         <Link
           href="/"
           aria-label="Openapp home"
-          className="inline-flex min-h-11 items-center rounded-lg focus-ring"
+          className="focus-ring inline-flex min-h-11 items-center font-display text-2xl tracking-tight"
         >
-          <Image
-            src="/brand/openapp-logo.svg"
-            alt="Openapp"
-            width={706}
-            height={204}
-            preload
-            className="h-10 w-auto sm:h-11"
-          />
+          Openapp
         </Link>
 
-        <nav
-          aria-label="Main"
-          className="hidden items-center gap-1 md:flex lg:gap-2"
-        >
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
-              className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-foreground motion-colors hover:text-primary focus-ring"
+              className={`${LABEL} motion-colors focus-ring inline-flex min-h-11 items-center hover:text-highlight`}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-2">
-          <Button
-            variant="ghost"
-            className="min-h-11 rounded-full px-3 text-sm font-medium"
-            nativeButton={false}
-            render={<a href="#signin" />}
+        <div className="flex items-center gap-2 sm:gap-4">
+          <Link
+            href="/studio"
+            className={`${LABEL} motion-colors focus-ring inline-flex min-h-11 items-center px-2 hover:text-highlight`}
           >
             Sign in
-          </Button>
+          </Link>
           <Button
-            className="min-h-11 rounded-full px-5 text-sm font-semibold"
+            className={`${LABEL} h-11 rounded-none px-5`}
             nativeButton={false}
             render={<a href="#start" />}
           >

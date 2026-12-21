@@ -1,9 +1,5 @@
 "use client";
 
-// Studio home (Recraft layout): headline + wide composer with workspace chips
-// in its toolbar, then Spaces, a goal banner and Playbooks/People discovery.
-// Once a thread starts it becomes the chat column. Wired to the assistant-ui
-// LocalRuntime so a pasted link runs the profile read in-thread.
 import {
   ActionBarPrimitive,
   ComposerPrimitive,
@@ -12,9 +8,10 @@ import {
   useAui,
   useAuiState,
 } from "@assistant-ui/react";
-import { FolderIcon, PencilIcon, SparklesIcon, WrenchIcon } from "lucide-react";
+import { FolderIcon, PencilIcon, StoreIcon } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThreadFollowupSuggestions } from "@/components/assistant-ui/elements/follow-up-suggestions.aui";
 import { MarkdownText } from "@/components/assistant-ui/elements/markdown-text";
 import {
@@ -25,7 +22,10 @@ import {
   type ComposerMention,
   SharedComposer,
 } from "@/components/composer/SharedComposer";
+import { EmptyState } from "@/components/states";
 import { Button } from "@/components/ui/button";
+import { AnswerCard, ASSISTANT_TOOL } from "@/features/assistant/client";
+import { GoalsList } from "@/features/goal-plan/client";
 import {
   ASK_SPACE_TOOL,
   CREATE_SPACE_TOOL,
@@ -41,32 +41,98 @@ import {
   USE_SPACE_TOOL,
 } from "@/features/onboarding/client";
 import { ProfileCard, READ_LINK_TOOL } from "@/features/profile/client";
+import { TrendingWins } from "@/features/trends/client";
 import { client } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
-import { StudioDiscover, StudioPromo, StudioSpaces } from "./studio-home";
+// Studio home (Win mode): intent chips, headline and the composer, then
+// Continue (active goals) and Trending wins, or the business entry when the
+// owner picks "Grow my business". Once a thread starts it becomes the chat
+// column. Wired to the assistant-ui LocalRuntime so a pasted link runs the
+// profile read in-thread.
+import { useAddSpaceHref } from "./add-space";
+import { MODES } from "./modes";
 import { useWorkspace } from "./workspace-context";
+
+/** Tool cards for the main agent's thread, shared with MainAgentPanel. */
+export const HOME_TOOLS = {
+  [ASSISTANT_TOOL]: AnswerCard,
+  [READ_LINK_TOOL]: ProfileCard,
+  [RESOLVE_TOOL]: ResolverCard,
+  [CREATE_SPACE_TOOL]: NewSpaceCard,
+  [USE_SPACE_TOOL]: SpaceUsedCard,
+  [ASK_SPACE_TOOL]: QuestionCard,
+  [IDEA_TOOL]: IdeaProfileCard,
+  [IDEA_QUESTION_TOOL]: IdeaQuestionCard,
+};
 
 const MESSAGE_COMPONENTS = {
   Text: MarkdownText,
-  tools: {
-    by_name: {
-      [READ_LINK_TOOL]: ProfileCard,
-      [RESOLVE_TOOL]: ResolverCard,
-      [CREATE_SPACE_TOOL]: NewSpaceCard,
-      [USE_SPACE_TOOL]: SpaceUsedCard,
-      [ASK_SPACE_TOOL]: QuestionCard,
-      [IDEA_TOOL]: IdeaProfileCard,
-      [IDEA_QUESTION_TOOL]: IdeaQuestionCard,
-    },
-  },
+  tools: { by_name: HOME_TOOLS },
 };
 
-const WELCOME_SUGGESTIONS = [
-  "Plan a goal for my cafe",
-  "Find a playbook for weekday afternoons",
-  "Match creators for my next task",
-] as const;
+type Intent = "business" | "win";
+
+const INTENTS = {
+  business: {
+    label: "Grow my business",
+    placeholder:
+      "Paste your website, Instagram or Google listing, or ask a question",
+    suggestions: [
+      "Get more Google reviews for my cafe",
+      "Fill my weekday afternoons",
+      "Find my first 100 customers",
+    ],
+  },
+  win: {
+    label: "Win prizes and credits",
+    placeholder:
+      "Ask anything, or say what you want to win. / for shortcuts, @ for a Goal",
+    suggestions: [
+      "Which events can I win this month?",
+      "Show earning streams I could start",
+      "How are my goals going?",
+    ],
+  },
+} as const satisfies Record<
+  Intent,
+  { label: string; placeholder: string; suggestions: readonly string[] }
+>;
+
+function IntentChips({
+  intent,
+  onChange,
+}: {
+  intent: Intent;
+  onChange: (intent: Intent) => void;
+}) {
+  return (
+    <div className="flex flex-wrap justify-center gap-1.5">
+      {(Object.keys(INTENTS) as Intent[]).map((key) => (
+        <Button
+          key={key}
+          type="button"
+          size="sm"
+          variant={intent === key ? "default" : "outline"}
+          aria-pressed={intent === key}
+          className="rounded-full"
+          onClick={() => onChange(key)}
+        >
+          {INTENTS[key].label}
+        </Button>
+      ))}
+      <Button
+        size="sm"
+        variant="outline"
+        className="rounded-full"
+        nativeButton={false}
+        render={<Link href={MODES.get_hired.home} />}
+      >
+        Get hired
+      </Button>
+    </div>
+  );
+}
 
 function EditComposer() {
   return (
@@ -150,59 +216,36 @@ function HomeMessage() {
   );
 }
 
-function Chip({
-  icon,
-  label,
-  title,
-}: {
-  icon: ReactNode;
-  label: string;
-  title: string;
-}) {
-  return (
-    <span
-      title={title}
-      className="flex h-7 items-center gap-1.5 rounded-full px-3 text-ui text-muted-foreground"
-    >
-      {icon}
-      <span className="max-w-40 truncate">{label}</span>
-    </span>
-  );
-}
-
+/** Which Space the agent works in; tap to change it. */
 function WorkspaceChips() {
-  const { spaceName, profileModel } = useWorkspace();
-  const shortModel = profileModel.split("/").pop() ?? profileModel;
+  const { spaceName } = useWorkspace();
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-0.5">
-      <Chip
-        icon={<SparklesIcon className="size-3.5" aria-hidden />}
-        label={shortModel}
-        title={`Profile model: ${profileModel}`}
-      />
-      <Chip
-        icon={<WrenchIcon className="size-3.5" aria-hidden />}
-        label="Tools"
-        title="Tools: read a business link (read_link)"
-      />
-      <Chip
-        icon={<FolderIcon className="size-3.5" aria-hidden />}
-        label={spaceName}
-        title={`Project: ${spaceName}`}
-      />
-    </div>
+    <Link
+      href="/spaces"
+      title="Your agents work in this Space. Tap to change it."
+      className="flex h-9 items-center gap-1.5 rounded-full px-3 text-ui text-muted-foreground motion-colors hover:bg-muted hover:text-foreground focus-ring"
+    >
+      <FolderIcon className="size-3.5" aria-hidden />
+      <span className="max-w-40 truncate">{spaceName}</span>
+    </Link>
   );
 }
 
-function useMentions(): ComposerMention[] {
+function useMentions(spaceId: string | null): ComposerMention[] {
   const [mentions, setMentions] = useState<ComposerMention[]>([]);
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
       try {
-        const [spacesRes, playbooksRes] = await Promise.all([
+        const [spacesRes, goalsRes] = await Promise.all([
           client.GET("/spaces"),
-          client.GET("/playbooks"),
+          spaceId
+            ? client.GET("/goals", {
+                params: {
+                  query: { spaceId, status: "planned,running,paused" },
+                },
+              })
+            : Promise.resolve({ data: { items: [] } }),
         ]);
         if (cancelled) return;
         const spaces = (spacesRes.data?.items ?? []).map((space) => ({
@@ -210,12 +253,12 @@ function useMentions(): ComposerMention[] {
           label: space.name,
           type: "space" as const,
         }));
-        const playbooks = (playbooksRes.data?.items ?? []).map((playbook) => ({
-          id: playbook.id,
-          label: playbook.title,
-          type: "playbook" as const,
+        const goals = (goalsRes.data?.items ?? []).map((goal) => ({
+          id: goal.id,
+          label: goal.title,
+          type: "goal" as const,
         }));
-        setMentions([...spaces, ...playbooks]);
+        setMentions([...goals, ...spaces]);
       } catch {
         // Mentions stay empty when the lists cannot load; the composer still works.
       }
@@ -227,16 +270,18 @@ function useMentions(): ComposerMention[] {
       cancelled = true;
       window.removeEventListener(SPACE_CHANGED_EVENT, refresh);
     };
-  }, []);
+  }, [spaceId]);
   return mentions;
 }
 
 export function HomeThread() {
+  const addSpace = useAddSpaceHref();
   const isEmpty = useAuiState((s) => s.thread.messages.length === 0);
   const { spaceId } = useWorkspace();
   const aui = useAui();
   const sent = useRef(false);
-  const mentions = useMentions();
+  const mentions = useMentions(spaceId);
+  const [intent, setIntent] = useState<Intent>("win");
 
   // Same-origin handoff from the public hero (sessionStorage, one-shot): a
   // crafted link can never auto-submit a prompt.
@@ -264,15 +309,16 @@ export function HomeThread() {
           )}
         >
           {isEmpty ? (
-            <div className="flex flex-col items-center gap-3 text-center">
+            <div className="flex flex-col items-center gap-4 text-center">
+              <IntentChips intent={intent} onChange={setIntent} />
               <h1 className="text-2xl font-medium tracking-tight text-balance">
-                What should we grow today?
+                What do you want to win next?
               </h1>
               {!spaceId ? (
                 <p className="text-sm text-muted-foreground">
                   No Space yet.{" "}
                   <Link
-                    href="/spaces/new"
+                    href={addSpace as Route}
                     className="motion-colors underline underline-offset-4 hover:text-foreground"
                   >
                     Add a Space
@@ -300,8 +346,8 @@ export function HomeThread() {
             <ThreadFollowupSuggestions />
             <SharedComposer
               variant="studio"
-              placeholder="Describe your goal. Use @ to bring in a Space or playbook"
-              suggestions={WELCOME_SUGGESTIONS}
+              placeholder={INTENTS[intent].placeholder}
+              suggestions={INTENTS[intent].suggestions}
               mentions={mentions}
               toolbar={<WorkspaceChips />}
             />
@@ -309,9 +355,29 @@ export function HomeThread() {
 
           {isEmpty ? (
             <div className="motion-stagger mt-8 flex flex-col gap-10">
-              <StudioSpaces />
-              <StudioPromo />
-              <StudioDiscover />
+              {intent === "win" ? (
+                <>
+                  {spaceId ? (
+                    <GoalsList spaceId={spaceId} activeOnly title="Continue" />
+                  ) : null}
+                  <TrendingWins />
+                </>
+              ) : (
+                <EmptyState
+                  icon={<StoreIcon className="size-6" />}
+                  title="See where your business stands"
+                  description="Paste your link above to talk it through, or get a free growth score that compares you with similar businesses nearby."
+                  action={
+                    <Button
+                      size="sm"
+                      nativeButton={false}
+                      render={<Link href="/business" />}
+                    >
+                      Get my growth score
+                    </Button>
+                  }
+                />
+              )}
             </div>
           ) : null}
         </div>

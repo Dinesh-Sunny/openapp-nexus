@@ -1,4 +1,4 @@
-import { GoalBoard } from "@/features/goal-plan/client";
+import { WorkroomOverview } from "@/features/workroom/client";
 
 export default async function Page({
   params,
@@ -6,5 +6,5 @@ export default async function Page({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  return <GoalBoard goalId={id} />;
+  return <WorkroomOverview goalId={id} />;
 }

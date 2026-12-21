@@ -64,6 +64,55 @@
       "when": 1797683381260,
       "tag": "0008_glossy_the_santerians",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797798619577,
+      "tag": "0009_criteria",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797807441647,
+      "tag": "0010_auth_credits",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797808669916,
+      "tag": "0011_credit_cost",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797808718987,
+      "tag": "0012_monthly_cap",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797810998031,
+      "tag": "0013_market",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797812054248,
+      "tag": "0014_api_keys",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1797813642239,
+      "tag": "0015_goals_one_live",
+      "breakpoints": true
     }
   ]
 }

@@ -88,6 +88,7 @@ export class GoalLoop {
     this.#counters.checkIns += 1;
     const run = this.#startRun(now);
     let plan: Awaited<ReturnType<Planner["plan"]>>;
+    const planStarted = performance.now();
     try {
       plan = await this.deps.planner.plan({
         goal: this.#goal,
@@ -109,6 +110,14 @@ export class GoalLoop {
       return this.#stop("credit_cap");
     }
 
+    // The planner's own model call is the first step of the trace.
+    const planStep: RunStep = {
+      action: `Planned ${plan.actions.length} ${plan.actions.length === 1 ? "action" : "actions"}`,
+      because: plan.nextPlan?.slice(0, 200) || "Check-in plan",
+      kind: "model",
+      durationMs: Math.round(performance.now() - planStarted),
+      occurredAt: now.toISOString(),
+    };
     const attempts: Attempt[] = [];
     for (const action of plan.actions) {
       // Re-check before every action: a pause while the planner or executor was busy wins.
@@ -122,7 +131,7 @@ export class GoalLoop {
     const finished = this.#finishRun(run, {
       status: isHeld(this.#goal) ? "stopped" : waiting ? "waiting" : "done",
       nextPlan: plan.nextPlan,
-      steps: attempts.map((attempt) => attempt.step),
+      steps: [planStep, ...attempts.map((attempt) => attempt.step)],
       outputIds: attempts.flatMap((attempt) =>
         attempt.outputId ? [attempt.outputId] : [],
       ),
@@ -131,6 +140,14 @@ export class GoalLoop {
   }
 
   async #attempt(action: ProposedAction, runId: string): Promise<Attempt> {
+    const started = performance.now();
+    const attempt = await this.#attemptOnce(action, runId);
+    const durationMs = Math.round(performance.now() - started);
+    const kind: RunStep["kind"] = attempt.waiting ? "wait" : "tool";
+    return { ...attempt, step: { ...attempt.step, kind, durationMs } };
+  }
+
+  async #attemptOnce(action: ProposedAction, runId: string): Promise<Attempt> {
     const now = this.deps.clock.now();
     const base = {
       action: action.what,

@@ -2,11 +2,23 @@
 // tasks, dependencies and one budget Approval, then gate spending on the
 // Approval's single consumption (ApprovalStore rules + shared harness gate).
 import { randomUUID } from "node:crypto";
-import { and, asc, count, desc, eq, gt, ne, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  gt,
+  inArray,
+  ne,
+  notInArray,
+  sql,
+} from "drizzle-orm";
 import type { Db } from "../../../db/index.ts";
 import {
   agentRuns,
   approvals,
+  criteria,
   dependencies,
   events,
   goals,
@@ -61,13 +73,21 @@ export class PlanError extends Error {
   readonly status: number;
   readonly code: string;
   readonly title: string;
+  readonly instance?: string;
 
-  constructor(status: number, code: string, title: string, detail: string) {
+  constructor(
+    status: number,
+    code: string,
+    title: string,
+    detail: string,
+    instance?: string,
+  ) {
     super(detail);
     this.name = "PlanError";
     this.status = status;
     this.code = code;
     this.title = title;
+    if (instance) this.instance = instance;
   }
 }
 
@@ -85,6 +105,7 @@ export function toGoal(row: GoalRow): Schema<"Goal"> {
     id: row.id,
     spaceId: row.spaceId,
     title: row.title,
+    ...(row.opportunityId ? { opportunityId: row.opportunityId } : {}),
     target: { unit: row.targetUnit, value: row.targetValue },
     dueOn: row.dueOn,
     isInFocus: row.isInFocus,
@@ -132,6 +153,7 @@ export function toTask(row: TaskRow): Schema<"Task"> {
       ? { estimatedCredits: row.estimatedCredits }
       : {}),
     ...(row.blockedReason ? { blockedReason: row.blockedReason } : {}),
+    ...(row.criterionId ? { criterionId: row.criterionId } : {}),
   };
 }
 
@@ -250,6 +272,36 @@ export async function getGoal(
   return toGoal(row);
 }
 
+async function refuseDuplicateGoal(
+  db: Db,
+  spaceId: string,
+  input: CreateGoalInput,
+): Promise<void> {
+  // One live Goal per opportunity (or per title) in a Space: no duplicates.
+  const [existing] = await db
+    .select({ id: goals.id, title: goals.title })
+    .from(goals)
+    .where(
+      and(
+        eq(goals.spaceId, spaceId),
+        notInArray(goals.status, ["archived", "done"]),
+        input.opportunityId
+          ? eq(goals.opportunityId, input.opportunityId)
+          : sql`lower(${goals.title}) = ${input.title.trim().toLowerCase()}`,
+      ),
+    )
+    .limit(1);
+  if (existing) {
+    throw new PlanError(
+      409,
+      "goal_exists",
+      "You already have this Goal",
+      `"${existing.title}" is already going for this. Open it instead of starting another.`,
+      `/goals/${existing.id}`,
+    );
+  }
+}
+
 export async function createGoal(
   db: Db,
   spaceId: string,
@@ -268,23 +320,38 @@ export async function createGoal(
       "No Space with that id.",
     );
   }
-  const [row] = await db
-    .insert(goals)
-    .values({
-      id: newId("gol"),
-      spaceId,
-      title: input.title,
-      targetUnit: input.target.unit,
-      targetValue: input.target.value,
-      dueOn: input.dueOn,
-      isInFocus: input.isInFocus,
-      status: "planned",
-      checkInEvery: input.checkInEvery,
-      maxCheckIns: 12,
-      noProgressCheckIns: 3,
-      maxCreditsPerCheckIn: input.maxCreditsPerCheckIn,
-    })
-    .returning();
+  await refuseDuplicateGoal(db, spaceId, input);
+  let inserted: (typeof goals.$inferSelect)[];
+  try {
+    inserted = await db
+      .insert(goals)
+      .values({
+        id: newId("gol"),
+        spaceId,
+        title: input.title,
+        opportunityId: input.opportunityId ?? null,
+        targetUnit: input.target.unit,
+        targetValue: input.target.value,
+        dueOn: input.dueOn,
+        isInFocus: input.isInFocus,
+        status: "planned",
+        checkInEvery: input.checkInEvery,
+        maxCheckIns: 12,
+        noProgressCheckIns: 3,
+        maxCreditsPerCheckIn: input.maxCreditsPerCheckIn,
+      })
+      .returning();
+  } catch (error) {
+    // Two requests at once: the database's unique index stops the second.
+    if (
+      (error as { code?: string; cause?: { code?: string } }).code ===
+        "23505" ||
+      (error as { cause?: { code?: string } }).cause?.code === "23505"
+    )
+      await refuseDuplicateGoal(db, spaceId, input);
+    throw error;
+  }
+  const [row] = inserted;
   if (!row) {
     throw new PlanError(
       500,
@@ -304,9 +371,10 @@ export interface PlanGoalDeps {
 
 function plannerInputFrom(
   goal: Schema<"Goal">,
-  template: Schema<"PlaybookTemplate">,
+  template: Schema<"PlaybookTemplate"> | null,
   profile: string[],
   rules: string[],
+  criteriaTexts: string[] = [],
 ): PlannerInput {
   return {
     goal: {
@@ -316,14 +384,17 @@ function plannerInputFrom(
       dueOn: goal.dueOn,
       maxCreditsPerCheckIn: goal.maxCreditsPerCheckIn ?? 60,
     },
-    playbook: {
-      title: template.title,
-      method: template.method,
-      result: template.result ?? null,
-      businessName: template.businessName ?? null,
-      sourceUrl: template.sourceUrl ?? null,
-      sourceQuote: template.sourceQuote ?? null,
-    },
+    playbook: template
+      ? {
+          title: template.title,
+          method: template.method,
+          result: template.result ?? null,
+          businessName: template.businessName ?? null,
+          sourceUrl: template.sourceUrl ?? null,
+          sourceQuote: template.sourceQuote ?? null,
+        }
+      : null,
+    criteria: criteriaTexts,
     profile,
     rules,
   };
@@ -334,6 +405,18 @@ export interface PlanTaskIds {
   playbookId: string;
   taskIds: readonly string[];
   runId: string;
+  /** Criterion ids in the order the planner saw them. */
+  criterionIds?: readonly string[];
+  /** Due dates are kept between today and the Goal's due date (YYYY-MM-DD). */
+  dueRange?: { from: string; to: string };
+}
+
+/** The model sometimes dates a Task in the past or after the Goal: clamp it. */
+export function clampDue(day: string, range?: { from: string; to: string }) {
+  if (!range) return day;
+  if (day < range.from) return range.from;
+  if (day > range.to) return range.to;
+  return day;
 }
 
 /** Pure mapping from the structured plan to task insert rows. */
@@ -345,12 +428,22 @@ export function planTaskRows(
     id: ids.taskIds[index] as string,
     spaceId: ids.spaceId,
     playbookId: ids.playbookId,
+    criterionId:
+      draft.criterion !== undefined
+        ? (ids.criterionIds?.[draft.criterion] ?? null)
+        : null,
     title: draft.title,
     type: "content",
     brief: draft.brief,
     channel: draft.channel,
-    assignee: { type: "agent" as const, agentId: "creator" },
-    dueAt: new Date(`${draft.dueOn}T09:00:00.000Z`),
+    ...(draft.doneWhen
+      ? { checklist: [{ text: `Done when ${draft.doneWhen}`, isDone: false }] }
+      : {}),
+    assignee:
+      draft.agent === "owner"
+        ? { type: "owner" as const }
+        : { type: "agent" as const, agentId: draft.agent ?? "creator" },
+    dueAt: new Date(`${clampDue(draft.dueOn, ids.dueRange)}T09:00:00.000Z`),
     estimatedCredits: draft.costCredits,
     isPaid: draft.costCredits > 0,
     requiresApproval: true,
@@ -473,7 +566,7 @@ export async function planGoal(
   db: Db,
   spaceId: string,
   goalId: string,
-  templateId: string,
+  templateId: string | undefined,
   deps: PlanGoalDeps = {},
 ): Promise<Schema<"AgentRun">> {
   const now = deps.now ?? new Date();
@@ -553,8 +646,11 @@ export async function planGoal(
     );
   }
 
-  const template = await getPlaybookTemplate(db, templateId);
-  if (!template) {
+  // A pattern is optional: without one the plan comes from the criteria alone.
+  const template = templateId
+    ? await getPlaybookTemplate(db, templateId)
+    : null;
+  if (templateId && !template) {
     throw new PlanError(
       404,
       "not_found",
@@ -562,7 +658,12 @@ export async function planGoal(
       "No playbook template with that id.",
     );
   }
-  if (template.status !== "live") {
+  const criterionRows = await db
+    .select({ id: criteria.id, text: criteria.text })
+    .from(criteria)
+    .where(and(eq(criteria.goalId, goalId), eq(criteria.spaceId, spaceId)))
+    .orderBy(asc(criteria.position), asc(criteria.createdAt));
+  if (template && template.status !== "live") {
     throw new PlanError(
       422,
       "invalid_template",
@@ -628,6 +729,7 @@ export async function planGoal(
         template,
         profileRows.map((row) => row.text),
         ruleRows.map((row) => row.text),
+        criterionRows.map((row) => row.text),
       ),
       { onProgress: publishSteps },
     );
@@ -762,14 +864,13 @@ export async function planGoal(
       id: playbookId,
       spaceId,
       goalId,
-      templateId: template.id,
-      templateVersion: template.version,
-      title: template.title.slice(0, 120),
-      whyItFits:
-        `Planned from ${template.businessName ?? "a sourced playbook"}: ${template.title}`.slice(
-          0,
-          500,
-        ),
+      templateId: template?.id ?? null,
+      templateVersion: template?.version ?? null,
+      title: (template?.title ?? `To-do list: ${goal.title}`).slice(0, 120),
+      whyItFits: (template
+        ? `Planned from ${template.businessName ?? "a sourced playbook"}: ${template.title}`
+        : "Planned from this Goal's success criteria"
+      ).slice(0, 500),
       priority: 1,
       status: "planned",
     });
@@ -779,6 +880,11 @@ export async function planGoal(
       playbookId,
       taskIds,
       runId,
+      criterionIds: criterionRows.map((row) => row.id),
+      dueRange: {
+        from: now.toISOString().slice(0, 10),
+        to: goal.dueOn,
+      },
     };
     await tx.insert(tasks).values(planTaskRows(plan, taskIdsForPlan));
 
@@ -1715,6 +1821,27 @@ export async function steerGoal(
   });
 }
 
+export async function listGoals(
+  db: Db,
+  query: {
+    spaceId: string;
+    status?: Schema<"Goal">["status"][];
+    isInFocus?: boolean;
+  },
+): Promise<Schema<"Goal">[]> {
+  const filters = [eq(goals.spaceId, query.spaceId)];
+  if (query.status?.length) filters.push(inArray(goals.status, query.status));
+  if (query.isInFocus !== undefined) {
+    filters.push(eq(goals.isInFocus, query.isInFocus));
+  }
+  const rows = await db
+    .select()
+    .from(goals)
+    .where(and(...filters))
+    .orderBy(desc(goals.isInFocus), asc(goals.dueOn));
+  return rows.map(toGoal);
+}
+
 export async function listTasks(
   db: Db,
   query: {
@@ -1764,13 +1891,14 @@ export async function listAgentRuns(
     goalId?: string;
     kind?: string;
     status?: string;
+    parentRunId?: string;
   },
 ): Promise<Schema<"AgentRun">[]> {
   const filters = [eq(agentRuns.spaceId, query.spaceId)];
   if (query.goalId) {
+    // A Goal's runs: plan runs on the Goal and task runs on its plan's Tasks.
     filters.push(
-      sql`${agentRuns.subject}->>'type' = 'goal'`,
-      sql`${agentRuns.subject}->>'id' = ${query.goalId}`,
+      sql`((${agentRuns.subject}->>'type' = 'goal' and ${agentRuns.subject}->>'id' = ${query.goalId}) or (${agentRuns.subject}->>'type' = 'task' and ${agentRuns.subject}->>'id' in (select ${tasks.id} from ${tasks} join ${playbooks} on ${tasks.playbookId} = ${playbooks.id} where ${playbooks.goalId} = ${query.goalId})))`,
     );
   }
   if (query.kind) {
@@ -1780,6 +1908,9 @@ export async function listAgentRuns(
     filters.push(
       eq(agentRuns.status, query.status as Schema<"AgentRun">["status"]),
     );
+  }
+  if (query.parentRunId) {
+    filters.push(eq(agentRuns.parentRunId, query.parentRunId));
   }
   const rows = await db
     .select()
@@ -1851,4 +1982,108 @@ export async function getNewGoalContext(
     template,
     profile: profileRows.map((row) => row.text),
   };
+}
+
+const LIVE_RUN: Schema<"AgentRun">["status"][] = ["running", "waiting"];
+
+/**
+ * stopRun: a stop always wins. A live run is marked stopped at once (new tool
+ * calls are refused because the loop re-reads status), with stopState
+ * stop_requested until any in-flight call has settled.
+ */
+export async function stopAgentRun(
+  db: Db,
+  spaceId: string,
+  agentRunId: string,
+  now = new Date(),
+): Promise<Schema<"AgentRun">> {
+  const run = await getAgentRun(db, spaceId, agentRunId);
+  if (!LIVE_RUN.includes(run.status)) {
+    throw new PlanError(
+      409,
+      "conflict",
+      "Run already finished",
+      `This run is ${run.status}; only running or waiting runs can be stopped.`,
+    );
+  }
+  const [row] = await db
+    .update(agentRuns)
+    .set({
+      status: "stopped",
+      stopState: "stop_requested",
+      endedAt: now,
+      updatedAt: now,
+      etag: sql`${agentRuns.etag}::int + 1`,
+    })
+    .where(and(eq(agentRuns.id, agentRunId), eq(agentRuns.spaceId, spaceId)))
+    .returning();
+  // Children stop with their parent, so nothing keeps working after a stop.
+  await db
+    .update(agentRuns)
+    .set({
+      status: "stopped",
+      stopState: "stop_requested",
+      endedAt: now,
+      updatedAt: now,
+      etag: sql`${agentRuns.etag}::int + 1`,
+    })
+    .where(
+      and(
+        eq(agentRuns.parentRunId, agentRunId),
+        eq(agentRuns.spaceId, spaceId),
+        inArray(agentRuns.status, LIVE_RUN),
+      ),
+    );
+  if (!row) return run;
+  return toAgentRun(row);
+}
+
+/**
+ * retryRun: from failed or stopped. Plan runs re-plan the same Goal with the
+ * Playbook template it was planned from; the new run records resumedFromRunId.
+ */
+export async function retryAgentRun(
+  db: Db,
+  spaceId: string,
+  agentRunId: string,
+  deps: PlanGoalDeps = {},
+): Promise<Schema<"AgentRun">> {
+  const run = await getAgentRun(db, spaceId, agentRunId);
+  if (run.status !== "failed" && run.status !== "stopped") {
+    throw new PlanError(
+      409,
+      "conflict",
+      "Run can't be retried",
+      `This run is ${run.status}; only failed or stopped runs can be retried.`,
+    );
+  }
+  if (run.kind !== "plan" || run.subject.type !== "goal") {
+    throw new PlanError(
+      422,
+      "unprocessable",
+      "Retry isn't available for this run",
+      "Only Goal plan runs can be retried for now.",
+    );
+  }
+  const goalId = run.subject.id;
+  const [playbook] = await db
+    .select({ templateId: playbooks.templateId })
+    .from(playbooks)
+    .where(and(eq(playbooks.goalId, goalId), eq(playbooks.spaceId, spaceId)))
+    .orderBy(desc(playbooks.createdAt))
+    .limit(1);
+  // Plans come from the Goal's criteria; reuse the last pattern if there was one.
+  const next = await planGoal(
+    db,
+    spaceId,
+    goalId,
+    playbook?.templateId ?? undefined,
+    deps,
+  );
+  const [row] = await db
+    .update(agentRuns)
+    .set({ resumedFromRunId: agentRunId })
+    .where(eq(agentRuns.id, next.id))
+    .returning();
+  return row ? toAgentRun(row) : next;
 }

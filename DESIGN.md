@@ -3,76 +3,85 @@ name: openapp-nexus design system
 description: Visual system for Openapp, mirrored from src/app/globals.css
 tokens:
   semantic:
-    card: oklch(1 0 0)
-    card-foreground: oklch(0.141 0.005 285.823)
-    popover: oklch(1 0 0)
-    popover-foreground: oklch(0.141 0.005 285.823)
-    primary: oklch(0.21 0.006 285.885)
-    primary-foreground: oklch(0.985 0 0)
-    secondary: oklch(0.967 0.001 286.375)
-    secondary-foreground: oklch(0.21 0.006 285.885)
-    muted: oklch(0.967 0.001 286.375)
-    muted-foreground: oklch(0.552 0.016 285.938)
-    accent: oklch(0.967 0.001 286.375)
-    accent-foreground: oklch(0.21 0.006 285.885)
+    door: "#0066ff"
+    paper: "#ffffff"
+    ink: "#280016"
+    pink: "#ffc0e7"
+    hot: "#e0117f"
+    font-sans: var(--font-inter), Inter, Arial, sans-serif
+    card: "#ffffff"
+    card-foreground: "#280016"
+    popover: "#ffffff"
+    popover-foreground: "#280016"
+    primary: "#0066ff"
+    primary-foreground: "#ffffff"
+    secondary: "#fdeef7"
+    secondary-foreground: "#280016"
+    muted: "#f1ece8"
+    muted-foreground: "#6e5d66"
+    accent: "#fdeef7"
+    accent-foreground: "#280016"
     destructive: oklch(0.577 0.245 27.325)
-    border: oklch(0.92 0.004 286.32)
-    input: oklch(0.92 0.004 286.32)
-    ring: oklch(0.705 0.015 286.067)
-    background: oklch(1 0 0)
-    foreground: oklch(0.141 0.005 285.823)
-    chart-1: oklch(0.871 0.006 286.286)
-    chart-2: oklch(0.552 0.016 285.938)
-    chart-3: oklch(0.442 0.017 285.786)
-    chart-4: oklch(0.37 0.013 285.805)
-    chart-5: oklch(0.274 0.006 286.033)
-    sidebar: oklch(0.985 0 0)
-    sidebar-foreground: oklch(0.141 0.005 285.823)
-    sidebar-primary: oklch(0.21 0.006 285.885)
-    sidebar-primary-foreground: oklch(0.985 0 0)
-    sidebar-accent: oklch(0.967 0.001 286.375)
-    sidebar-accent-foreground: oklch(0.21 0.006 285.885)
-    sidebar-border: oklch(0.92 0.004 286.32)
-    sidebar-ring: oklch(0.705 0.015 286.067)
-    highlight: "#ff1493"
+    border: "#e8e0dc"
+    input: "#ddd3ce"
+    ring: "#0066ff"
+    background: "#f9f7f5"
+    foreground: "#280016"
+    chart-1: "#257de0"
+    chart-2: "#f47230"
+    chart-3: "#00b894"
+    chart-4: "#f2a600"
+    chart-5: "#ee7fac"
+    sidebar: "#fcfbfa"
+    sidebar-foreground: "#280016"
+    sidebar-primary: "#0066ff"
+    sidebar-primary-foreground: "#ffffff"
+    sidebar-accent: "#f1ece8"
+    sidebar-accent-foreground: "#280016"
+    sidebar-border: "#e8e0dc"
+    sidebar-ring: "#0066ff"
+    highlight: "#e0117f"
     highlight-foreground: "#ffffff"
     duration-fast: 120ms
     duration-base: 200ms
     duration-slow: 360ms
     stagger-step: 50ms
+    aside-width: 20rem
+    filters-width: 15rem
     enter-distance: 0.5rem
     lift-distance: 0.125rem
     press-scale: 0.97
   dark:
-    background: oklch(0.141 0.005 285.823)
-    foreground: oklch(0.985 0 0)
-    card: oklch(0.21 0.006 285.885)
-    card-foreground: oklch(0.985 0 0)
-    popover: oklch(0.21 0.006 285.885)
-    popover-foreground: oklch(0.985 0 0)
+    highlight: "#e0117f"
+    background: "#0f0d0e"
+    foreground: "#f9f7f5"
+    card: "#1a1618"
+    card-foreground: "#f9f7f5"
+    popover: "#1a1618"
+    popover-foreground: "#f9f7f5"
     primary: "#0066ff"
     primary-foreground: "#ffffff"
-    secondary: oklch(0.274 0.006 286.033)
-    secondary-foreground: oklch(0.985 0 0)
-    muted-foreground: oklch(0.705 0.015 286.067)
-    accent: oklch(0.274 0.006 286.033)
-    accent-foreground: oklch(0.985 0 0)
+    secondary: "#241e21"
+    secondary-foreground: "#f9f7f5"
+    muted-foreground: "#a69ca1"
+    accent: "#241e21"
+    accent-foreground: "#f9f7f5"
     destructive: oklch(0.704 0.191 22.216)
     border: "oklch(1 0 0 / 10%)"
     input: "oklch(1 0 0 / 15%)"
     ring: "#0066ff"
-    muted: oklch(0.274 0.006 286.033)
-    chart-1: oklch(0.871 0.006 286.286)
-    chart-2: oklch(0.552 0.016 285.938)
-    chart-3: oklch(0.442 0.017 285.786)
-    chart-4: oklch(0.37 0.013 285.805)
-    chart-5: oklch(0.274 0.006 286.033)
-    sidebar: oklch(0.21 0.006 285.885)
-    sidebar-foreground: oklch(0.985 0 0)
+    muted: "#241e21"
+    chart-1: "#338ced"
+    chart-2: "#e76624"
+    chart-3: "#00a888"
+    chart-4: "#d28e05"
+    chart-5: "#e24d8b"
+    sidebar: "#141113"
+    sidebar-foreground: "#f9f7f5"
     sidebar-primary: "#0066ff"
     sidebar-primary-foreground: "#ffffff"
-    sidebar-accent: oklch(0.274 0.006 286.033)
-    sidebar-accent-foreground: oklch(0.985 0 0)
+    sidebar-accent: "#241e21"
+    sidebar-accent-foreground: "#f9f7f5"
     sidebar-border: "oklch(1 0 0 / 10%)"
     sidebar-ring: "#0066ff"
   typography:
@@ -108,43 +117,51 @@ No shadows, no gradients. Values come only from `src/app/globals.css`; this file
 <!-- GENERATED:semantic:start -->
 | Token | Tailwind | Light | Dark |
 | --- | --- | --- | --- |
-| `--card` | `bg-card` / `text-card` | `oklch(1 0 0)` | `oklch(0.21 0.006 285.885)` |
-| `--card-foreground` | `bg-card-foreground` / `text-card-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
-| `--popover` | `bg-popover` / `text-popover` | `oklch(1 0 0)` | `oklch(0.21 0.006 285.885)` |
-| `--popover-foreground` | `bg-popover-foreground` / `text-popover-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
-| `--primary` | `bg-primary` / `text-primary` | `oklch(0.21 0.006 285.885)` | `#0066ff` |
-| `--primary-foreground` | `bg-primary-foreground` / `text-primary-foreground` | `oklch(0.985 0 0)` | `#ffffff` |
-| `--secondary` | `bg-secondary` / `text-secondary` | `oklch(0.967 0.001 286.375)` | `oklch(0.274 0.006 286.033)` |
-| `--secondary-foreground` | `bg-secondary-foreground` / `text-secondary-foreground` | `oklch(0.21 0.006 285.885)` | `oklch(0.985 0 0)` |
-| `--muted` | `bg-muted` / `text-muted` | `oklch(0.967 0.001 286.375)` | `oklch(0.274 0.006 286.033)` |
-| `--muted-foreground` | `bg-muted-foreground` / `text-muted-foreground` | `oklch(0.552 0.016 285.938)` | `oklch(0.705 0.015 286.067)` |
-| `--accent` | `bg-accent` / `text-accent` | `oklch(0.967 0.001 286.375)` | `oklch(0.274 0.006 286.033)` |
-| `--accent-foreground` | `bg-accent-foreground` / `text-accent-foreground` | `oklch(0.21 0.006 285.885)` | `oklch(0.985 0 0)` |
+| `--door` | `bg-door` / `text-door` | `#0066ff` | `-` |
+| `--paper` | `bg-paper` / `text-paper` | `#ffffff` | `-` |
+| `--ink` | `bg-ink` / `text-ink` | `#280016` | `-` |
+| `--pink` | `bg-pink` / `text-pink` | `#ffc0e7` | `-` |
+| `--hot` | `bg-hot` / `text-hot` | `#e0117f` | `-` |
+| `--font-sans` | `bg-font-sans` / `text-font-sans` | `var(--font-inter), Inter, Arial, sans-serif` | `-` |
+| `--card` | `bg-card` / `text-card` | `#ffffff` | `#1a1618` |
+| `--card-foreground` | `bg-card-foreground` / `text-card-foreground` | `#280016` | `#f9f7f5` |
+| `--popover` | `bg-popover` / `text-popover` | `#ffffff` | `#1a1618` |
+| `--popover-foreground` | `bg-popover-foreground` / `text-popover-foreground` | `#280016` | `#f9f7f5` |
+| `--primary` | `bg-primary` / `text-primary` | `#0066ff` | `#0066ff` |
+| `--primary-foreground` | `bg-primary-foreground` / `text-primary-foreground` | `#ffffff` | `#ffffff` |
+| `--secondary` | `bg-secondary` / `text-secondary` | `#fdeef7` | `#241e21` |
+| `--secondary-foreground` | `bg-secondary-foreground` / `text-secondary-foreground` | `#280016` | `#f9f7f5` |
+| `--muted` | `bg-muted` / `text-muted` | `#f1ece8` | `#241e21` |
+| `--muted-foreground` | `bg-muted-foreground` / `text-muted-foreground` | `#6e5d66` | `#a69ca1` |
+| `--accent` | `bg-accent` / `text-accent` | `#fdeef7` | `#241e21` |
+| `--accent-foreground` | `bg-accent-foreground` / `text-accent-foreground` | `#280016` | `#f9f7f5` |
 | `--destructive` | `bg-destructive` / `text-destructive` | `oklch(0.577 0.245 27.325)` | `oklch(0.704 0.191 22.216)` |
-| `--border` | `bg-border` / `text-border` | `oklch(0.92 0.004 286.32)` | `oklch(1 0 0 / 10%)` |
-| `--input` | `bg-input` / `text-input` | `oklch(0.92 0.004 286.32)` | `oklch(1 0 0 / 15%)` |
-| `--ring` | `bg-ring` / `text-ring` | `oklch(0.705 0.015 286.067)` | `#0066ff` |
-| `--background` | `bg-background` / `text-background` | `oklch(1 0 0)` | `oklch(0.141 0.005 285.823)` |
-| `--foreground` | `bg-foreground` / `text-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
-| `--chart-1` | `bg-chart-1` / `text-chart-1` | `oklch(0.871 0.006 286.286)` | `oklch(0.871 0.006 286.286)` |
-| `--chart-2` | `bg-chart-2` / `text-chart-2` | `oklch(0.552 0.016 285.938)` | `oklch(0.552 0.016 285.938)` |
-| `--chart-3` | `bg-chart-3` / `text-chart-3` | `oklch(0.442 0.017 285.786)` | `oklch(0.442 0.017 285.786)` |
-| `--chart-4` | `bg-chart-4` / `text-chart-4` | `oklch(0.37 0.013 285.805)` | `oklch(0.37 0.013 285.805)` |
-| `--chart-5` | `bg-chart-5` / `text-chart-5` | `oklch(0.274 0.006 286.033)` | `oklch(0.274 0.006 286.033)` |
-| `--sidebar` | `bg-sidebar` / `text-sidebar` | `oklch(0.985 0 0)` | `oklch(0.21 0.006 285.885)` |
-| `--sidebar-foreground` | `bg-sidebar-foreground` / `text-sidebar-foreground` | `oklch(0.141 0.005 285.823)` | `oklch(0.985 0 0)` |
-| `--sidebar-primary` | `bg-sidebar-primary` / `text-sidebar-primary` | `oklch(0.21 0.006 285.885)` | `#0066ff` |
-| `--sidebar-primary-foreground` | `bg-sidebar-primary-foreground` / `text-sidebar-primary-foreground` | `oklch(0.985 0 0)` | `#ffffff` |
-| `--sidebar-accent` | `bg-sidebar-accent` / `text-sidebar-accent` | `oklch(0.967 0.001 286.375)` | `oklch(0.274 0.006 286.033)` |
-| `--sidebar-accent-foreground` | `bg-sidebar-accent-foreground` / `text-sidebar-accent-foreground` | `oklch(0.21 0.006 285.885)` | `oklch(0.985 0 0)` |
-| `--sidebar-border` | `bg-sidebar-border` / `text-sidebar-border` | `oklch(0.92 0.004 286.32)` | `oklch(1 0 0 / 10%)` |
-| `--sidebar-ring` | `bg-sidebar-ring` / `text-sidebar-ring` | `oklch(0.705 0.015 286.067)` | `#0066ff` |
-| `--highlight` | `bg-highlight` / `text-highlight` | `#ff1493` | `-` |
+| `--border` | `bg-border` / `text-border` | `#e8e0dc` | `oklch(1 0 0 / 10%)` |
+| `--input` | `bg-input` / `text-input` | `#ddd3ce` | `oklch(1 0 0 / 15%)` |
+| `--ring` | `bg-ring` / `text-ring` | `#0066ff` | `#0066ff` |
+| `--background` | `bg-background` / `text-background` | `#f9f7f5` | `#0f0d0e` |
+| `--foreground` | `bg-foreground` / `text-foreground` | `#280016` | `#f9f7f5` |
+| `--chart-1` | `bg-chart-1` / `text-chart-1` | `#257de0` | `#338ced` |
+| `--chart-2` | `bg-chart-2` / `text-chart-2` | `#f47230` | `#e76624` |
+| `--chart-3` | `bg-chart-3` / `text-chart-3` | `#00b894` | `#00a888` |
+| `--chart-4` | `bg-chart-4` / `text-chart-4` | `#f2a600` | `#d28e05` |
+| `--chart-5` | `bg-chart-5` / `text-chart-5` | `#ee7fac` | `#e24d8b` |
+| `--sidebar` | `bg-sidebar` / `text-sidebar` | `#fcfbfa` | `#141113` |
+| `--sidebar-foreground` | `bg-sidebar-foreground` / `text-sidebar-foreground` | `#280016` | `#f9f7f5` |
+| `--sidebar-primary` | `bg-sidebar-primary` / `text-sidebar-primary` | `#0066ff` | `#0066ff` |
+| `--sidebar-primary-foreground` | `bg-sidebar-primary-foreground` / `text-sidebar-primary-foreground` | `#ffffff` | `#ffffff` |
+| `--sidebar-accent` | `bg-sidebar-accent` / `text-sidebar-accent` | `#f1ece8` | `#241e21` |
+| `--sidebar-accent-foreground` | `bg-sidebar-accent-foreground` / `text-sidebar-accent-foreground` | `#280016` | `#f9f7f5` |
+| `--sidebar-border` | `bg-sidebar-border` / `text-sidebar-border` | `#e8e0dc` | `oklch(1 0 0 / 10%)` |
+| `--sidebar-ring` | `bg-sidebar-ring` / `text-sidebar-ring` | `#0066ff` | `#0066ff` |
+| `--highlight` | `bg-highlight` / `text-highlight` | `#e0117f` | `#e0117f` |
 | `--highlight-foreground` | `bg-highlight-foreground` / `text-highlight-foreground` | `#ffffff` | `-` |
 | `--duration-fast` | `bg-duration-fast` / `text-duration-fast` | `120ms` | `-` |
 | `--duration-base` | `bg-duration-base` / `text-duration-base` | `200ms` | `-` |
 | `--duration-slow` | `bg-duration-slow` / `text-duration-slow` | `360ms` | `-` |
 | `--stagger-step` | `bg-stagger-step` / `text-stagger-step` | `50ms` | `-` |
+| `--aside-width` | `bg-aside-width` / `text-aside-width` | `20rem` | `-` |
+| `--filters-width` | `bg-filters-width` / `text-filters-width` | `15rem` | `-` |
 | `--enter-distance` | `bg-enter-distance` / `text-enter-distance` | `0.5rem` | `-` |
 | `--lift-distance` | `bg-lift-distance` / `text-lift-distance` | `0.125rem` | `-` |
 | `--press-scale` | `bg-press-scale` / `text-press-scale` | `0.97` | `-` |

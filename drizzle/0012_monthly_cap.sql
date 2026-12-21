@@ -1,0 +1,1 @@
+ALTER TABLE "user" ADD COLUMN "monthly_cap" integer;

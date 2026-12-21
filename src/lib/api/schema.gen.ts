@@ -408,6 +408,114 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/audits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List audits
+         * @description Audits of the Space, newest first
+         */
+        get: operations["listAudits"];
+        put?: never;
+        /**
+         * Run an audit
+         * @description Free growth check from a link; may run on a draft Space before sign-up. `Idempotency-Key`
+         */
+        post: operations["createAudit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/audits/{auditId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get audit
+         * @description Audit; `expand=findings`
+         */
+        get: operations["getAudit"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/connections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List connections
+         * @description Connections of the Space
+         */
+        get: operations["listConnections"];
+        put?: never;
+        /**
+         * Connect a service
+         * @description Starts a Connection of kind `ai_account` or `posting`. `Idempotency-Key`
+         */
+        post: operations["connectConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/connections/{connectionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Disconnect a connection
+         * @description 204; connected data stays, sync stops
+         */
+        delete: operations["disconnectConnection"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/findings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List findings
+         * @description Findings of one Audit
+         */
+        get: operations["listFindings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/goals": {
         parameters: {
             query?: never;
@@ -527,7 +635,7 @@ export interface paths {
         put?: never;
         /**
          * Plan goal
-         * @description Runs the planner agent with the chosen playbook template and Space profile; creates the Playbook, Tasks with briefs and dependencies, and one budget Approval. Nothing runs or spends until the Approval is consumed. `Idempotency-Key`
+         * @description Runs the planner agent on the Goal's confirmed criteria and Space profile; creates the Playbook (the Goal's to-do list), Tasks with briefs, dependencies and a criterion each, and one budget Approval. templateId is optional; without it the plan comes from the criteria alone. Nothing runs or spends until the Approval is consumed. `Idempotency-Key`
          */
         post: operations["planGoal"];
         delete?: never;
@@ -590,6 +698,275 @@ export interface paths {
          * @description Back to its last status
          */
         post: operations["unarchiveGoal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/talent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** People you can hire */
+        get: operations["listTalent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/talent/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your own hire profile (404 until you publish one) */
+        get: operations["getMyTalentProfile"];
+        /** Publish or update your hire profile */
+        put: operations["saveMyTalentProfile"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/talent/{talentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One person's profile */
+        get: operations["getTalent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your conversations */
+        get: operations["listConversations"];
+        put?: never;
+        /** Start or reopen a conversation */
+        post: operations["startConversation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations/{conversationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One conversation with its messages */
+        get: operations["getConversation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations/{conversationId}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a message */
+        post: operations["sendMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hire-offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Offers you sent or received */
+        get: operations["listHireOffers"];
+        put?: never;
+        /** Send someone an offer to hire them */
+        post: operations["createHireOffer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hire-offers/{offerId}/respond": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept or decline an offer */
+        post: operations["respondToHireOffer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api-keys": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your API keys for AI tools (MCP) */
+        get: operations["listApiKeys"];
+        put?: never;
+        /** Create an API key for the current Space; the full key is returned once */
+        post: operations["createApiKey"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api-keys/{keyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke an API key; tools using it stop working at once */
+        delete: operations["revokeApiKey"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List jobs
+         * @description Paid jobs: open listings for Get hired, or the Space's jobs
+         */
+        get: operations["listJobs"];
+        put?: never;
+        /** Post a paid job for people to apply to */
+        post: operations["postJob"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/jobs/{jobId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get job
+         * @description Job with brief, price and fee
+         */
+        get: operations["getJob"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/jobs/{jobId}/applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** People who applied to your job */
+        get: operations["listJobApplications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/jobs/{jobId}/applications/{applicationId}/respond": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hire or turn down an applicant */
+        post: operations["respondToJobApplication"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/jobs/{jobId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Apply to a job
+         * @description Open to applied; `Idempotency-Key`
+         */
+        post: operations["applyToJob"];
         delete?: never;
         options?: never;
         head?: never;
@@ -804,6 +1181,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/opportunities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List opportunities
+         * @description Opportunities from a Trend, a listing feed or a Finding
+         */
+        get: operations["listOpportunities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/opportunities/{opportunityId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get opportunity
+         * @description Opportunity with host, value, deadline and fit
+         */
+        get: operations["getOpportunity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/outputs": {
         parameters: {
             query?: never;
@@ -918,6 +1335,46 @@ export interface paths {
          * @description Body `note`; status `changes_asked`; the Task runs again. `If-Match`
          */
         post: operations["requestChanges"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List payouts
+         * @description Money sent to a Provider for approved Jobs, newest first
+         */
+        get: operations["listPayouts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List payments
+         * @description Payments of the Space, newest first
+         */
+        get: operations["listPayments"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1839,9 +2296,29 @@ export interface paths {
         put?: never;
         /**
          * Run task
-         * @description 202 with the Agent run; `Idempotency-Key`. Free task: runs alone only if `agentMode` is `run_free_tasks`. Paid or public: 409 `approval_required` and a `book` or `post` Approval; call again with body `approvalId` (checked and consumed, see Retries)
+         * @description 202 with the Agent run; `Idempotency-Key`. A queued Task of an approved plan runs under that plan's consumed budget Approval, so no body is needed; it reads public pages and writes a draft Output, never sends, posts, pays or submits. 409 `approval_required` before the budget is approved, `owner_task` for the owner's own Tasks, `waits_for_task` while an earlier Task is open. Paid or public actions still need a `book` or `post` Approval passed as `approvalId`.
          */
         post: operations["runTask"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tasks/{taskId}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Complete task
+         * @description The owner marks a Task that is theirs, or waits on them, as done. The Checker then looks at its criterion.
+         */
+        post: operations["completeTask"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2028,6 +2505,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/trends": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List trends
+         * @description Merged patterns of Win posts, by outcome family
+         */
+        get: operations["listTrends"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/trends/{trendId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get trend
+         * @description Trend with patterns and suggested templates
+         */
+        get: operations["getTrend"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/win-posts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List win posts
+         * @description Win posts behind a Trend
+         */
+        get: operations["listWinPosts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/providers": {
         parameters: {
             query?: never;
@@ -2162,6 +2699,282 @@ export interface paths {
          * @description Can't make it: the match is declined and the task stays offered to other creators.
          */
         post: operations["declineJob"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/fit-profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the fit profile
+         * @description The facts and rules used to work out what you qualify for. One profile per Space; without a Space it is the visitor's own profile.
+         */
+        get: operations["getFitProfile"];
+        /**
+         * Save the fit profile
+         * @description Replaces the facts and rules for this Space or visitor.
+         */
+        put: operations["putFitProfile"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/fit-profile/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read facts and rules from your own words
+         * @description Turns a sentence like "solo dev in London, 34, skip crypto, online only" into fit facts and rules. Saves nothing; the caller merges and saves.
+         */
+        post: operations["readFitText"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/assistant/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask the main agent anything about the platform
+         * @description The main agent beside every page. It reads open events, trends, your fit, Goals, Tasks and credits, and answers with rows and links. It changes nothing: anything that would change data comes back as an action the owner taps (update fit, start a Goal, run a Task, connect an app). Approvals and payments are never actions.
+         */
+        post: operations["askAssistant"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/commit-setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Build the setup questions for committing to opportunities
+         * @description Generates the short setup flow shown after Commit to this: questions and options written for these opportunities and this person, with a recommended answer each. Saves nothing.
+         */
+        post: operations["planCommitSetup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/commit-setup/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask Scout a question during setup
+         * @description Answers a question or idea typed during setup, grounded in the opportunities and the current answers. May suggest changing one answer or adding a new option; the person applies it. Saves nothing.
+         */
+        post: operations["askCommitSetup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/goals/{goalId}/criteria": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List criteria
+         * @description What winning this Goal takes, in order. Plan Tasks link to these.
+         */
+        get: operations["listCriteria"];
+        put?: never;
+        /**
+         * Add a criterion
+         * @description The owner adds one thing winning takes. Source is owner; it starts confirmed.
+         */
+        post: operations["createCriterion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/goals/{goalId}/criteria/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draft criteria
+         * @description The Scout reads the Goal, its opportunity and setup answers and drafts 3 to 6 criteria with evidence. Never overwrites criteria the owner wrote or edited. `Idempotency-Key`
+         */
+        post: operations["draftCriteria"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/goals/{goalId}/criteria/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm criteria
+         * @description The owner confirms the list once; planning starts only after this.
+         */
+        post: operations["confirmCriteria"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/criteria/{criterionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a criterion
+         * @description Removes it and unlinks its Tasks; the Tasks stay.
+         */
+        delete: operations["deleteCriterion"];
+        options?: never;
+        head?: never;
+        /**
+         * Update a criterion
+         * @description Edit text or order, or mark met or open (shown as marked by you). `If-Match`
+         */
+        patch: operations["updateCriterion"];
+        trace?: never;
+    };
+    "/criteria/{criterionId}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check a criterion
+         * @description The Checker reviews the linked Tasks and their Outputs and marks the criterion met with evidence, or says what is missing. `Idempotency-Key`
+         */
+        post: operations["checkCriterion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/goals/{goalId}/workroom": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the Workroom of a Goal
+         * @description The Goal's Workroom layout and content, as last saved.
+         */
+        get: operations["getWorkroom"];
+        /**
+         * Save the Workroom of a Goal
+         * @description Replaces the Workroom after the owner applies a change.
+         */
+        put: operations["saveWorkroom"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/goals/{goalId}/workroom/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Write the Workroom for a Goal
+         * @description Writes every section of the Goal's Workroom from the Goal, its opportunity and the setup answers, using the block kit. Saves nothing; the caller saves.
+         */
+        post: operations["generateWorkroom"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/goals/{goalId}/workroom/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Talk to the Workroom's main agent
+         * @description Answers a message about the Workroom and may propose changes to its sections. Changes apply only when the owner taps Apply. Saves nothing.
+         */
+        post: operations["askWorkroom"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2573,6 +3386,363 @@ export interface webhooks {
 }
 export interface components {
     schemas: {
+        /**
+         * @description What the person is, for eligibility checks.
+         * @enum {string}
+         */
+        FitRole: "student" | "working" | "business_owner" | "other";
+        /** @description Facts about the person used to check eligibility. All optional. */
+        FitFacts: {
+            /** @description What to call them on their profile. */
+            name?: string;
+            role?: components["schemas"]["FitRole"];
+            age?: number;
+            city?: string;
+            country?: string;
+            /** @description 1 means solo. */
+            teamSize?: number;
+            hasCompany?: boolean;
+        };
+        SetupRequest: {
+            /** @description Return the offline draft at once, without the model. */
+            fast?: boolean;
+            opportunityIds: string[];
+            facts?: components["schemas"]["FitFacts"];
+            rules?: components["schemas"]["FitRule"][];
+        };
+        /**
+         * @description fit - check it fits you; limits - your time, spend and trust; team - tools and start.
+         * @enum {string}
+         */
+        SetupPhase: "fit" | "limits" | "team";
+        SetupOption: {
+            id: string;
+            label: string;
+            hint?: string;
+            recommended?: boolean;
+            /** @description Added from an Ask Scout suggestion. */
+            fromChat?: boolean;
+        };
+        SetupFact: {
+            key: string;
+            label: string;
+            value: string;
+        };
+        /**
+         * @description single - pick one of 2 to 6 options; multi - pick several (up to maxPicks); number - a quantity with min, max, step and unit; text - a short answer in their words; date - a calendar date; facts - confirm facts from Your fit; connect - tools to link now or later.
+         * @enum {string}
+         */
+        SetupInputKind: "single" | "multi" | "number" | "text" | "date" | "facts" | "connect";
+        SetupQuestion: {
+            id: string;
+            phase: components["schemas"]["SetupPhase"];
+            kind: components["schemas"]["SetupInputKind"];
+            title: string;
+            help?: string;
+            options: components["schemas"]["SetupOption"][];
+            facts?: components["schemas"]["SetupFact"][];
+            /** @description multi only - most options that can be picked. */
+            maxPicks?: number;
+            /** @description number only. */
+            min?: number;
+            /** @description number only. */
+            max?: number;
+            /** @description number only. */
+            step?: number;
+            /** @description number only, shown after the box (hours a week, GBP). */
+            unit?: string;
+            /** @description text and number only. */
+            placeholder?: string;
+            /** @description number, text and date only - the recommended value. */
+            suggested?: string;
+            /**
+             * @description Which Goal input the answer fills, if any.
+             * @enum {string}
+             */
+            maps?: "hours_per_week" | "budget" | "team_size" | "none";
+        };
+        SetupQualify: {
+            /** @enum {string} */
+            status: "qualify" | "unknown" | "almost" | "rules" | "blocked";
+            note: string;
+        };
+        CommitSetup: {
+            goalTitle: string;
+            /** @description Rough minutes the setup takes. */
+            minutes: number;
+            questions: components["schemas"]["SetupQuestion"][];
+            qualify: components["schemas"]["SetupQualify"];
+            /** @description Model id, or the offline builder. */
+            by: string;
+        };
+        SetupAnswer: {
+            questionId: string;
+            /** @description single and multi. */
+            optionIds?: string[];
+            /** @description number, text and date. */
+            value?: string;
+        };
+        SetupMessage: {
+            /** @enum {string} */
+            role: "you" | "scout";
+            text: string;
+        };
+        SetupAsk: {
+            opportunityIds: string[];
+            questions: components["schemas"]["SetupQuestion"][];
+            answers: components["schemas"]["SetupAnswer"][];
+            facts?: components["schemas"]["FitFacts"];
+            history?: components["schemas"]["SetupMessage"][];
+            message: string;
+        };
+        SetupSuggestion: {
+            questionId: string;
+            /** @description An existing option to pick. */
+            optionId?: string;
+            newOption?: components["schemas"]["SetupOption"];
+            /** @description A new value for a number, text or date question. */
+            value?: string;
+            /** @description What applying changes, in plain words. */
+            label: string;
+        };
+        SetupReply: {
+            text: string;
+            /**
+             * @description Where the answer comes from.
+             * @enum {string}
+             */
+            basis?: "rules" | "reported" | "modelled";
+            suggestion?: components["schemas"]["SetupSuggestion"];
+            by: string;
+        };
+        /**
+         * @description decisions - up to 3 ranked things that need the owner; progress - milestones or gates toward the Goal; agents - the agent team with status; playbooks - ranked ways to win; tasks - the work in order; rules - Do and Don't rules; ideas - ideas to react to; money - every pound with state and date; knowledge - facts with their source; notes - free text.
+         * @enum {string}
+         */
+        WorkroomBlockKind: "decisions" | "progress" | "agents" | "playbooks" | "tasks" | "rules" | "ideas" | "money" | "knowledge" | "notes";
+        WorkroomItem: {
+            id: string;
+            title: string;
+            detail?: string;
+            because?: string;
+            /**
+             * @description done, working, waiting (needs the owner), stuck, todo; or a money state.
+             * @enum {string}
+             */
+            status?: "done" | "working" | "waiting" | "stuck" | "todo" | "spent" | "planned" | "needs_yes";
+            owner?: string;
+            /** @description A count, amount or date shown with the item. */
+            value?: string;
+            /** @description decisions only - the button label. */
+            action?: string;
+            /** @description agents only - what it does next, with a time. */
+            next?: string;
+            source?: string;
+            /**
+             * @description knowledge and money - how sure it is.
+             * @enum {string}
+             */
+            label?: "reported" | "modelled" | "placeholder";
+        };
+        WorkroomSection: {
+            id: string;
+            kind: components["schemas"]["WorkroomBlockKind"];
+            title: string;
+            note?: string;
+            items: components["schemas"]["WorkroomItem"][];
+        };
+        Workroom: {
+            goalId: string;
+            title: string;
+            summary?: string;
+            sections: components["schemas"]["WorkroomSection"][];
+            /** @description How each agent on this Goal works; edited by the owner without code */
+            agentSettings?: components["schemas"]["WorkroomAgent"][];
+            by?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        WorkroomAgent: {
+            /** @description Lower-case agent name; matches agentName(agentId) of its runs */
+            key: string;
+            name: string;
+            instructions?: string;
+            /** @enum {string} */
+            speed?: "fast" | "thorough";
+            /** @description Fireworks model this agent runs on (one of the Openapp agent catalog); unset means the speed default */
+            model?: string;
+            /**
+             * @description Never above the Space agent mode; run_free_tasks unlocks after 3 approvals
+             * @enum {string}
+             */
+            autonomy?: "ask_first" | "run_free_tasks";
+            schedules?: {
+                id: string;
+                /** @enum {string} */
+                every: "day" | "weekday" | "week";
+                at: string;
+                task: string;
+                /** @description Paused schedules keep their settings but start no runs */
+                paused?: boolean;
+                /** Format: date */
+                until?: string;
+            }[];
+            skills?: string[];
+            tools?: {
+                id: string;
+                label: string;
+                /** @description Sends, spends, posts or submits; always asks first */
+                needsYes?: boolean;
+                on: boolean;
+            }[];
+            connections?: {
+                id: string;
+                label: string;
+                /** @enum {string} */
+                actsAs: "you" | "agent";
+            }[];
+            channels?: ("workroom" | "whatsapp" | "email" | "slack")[];
+            subagents?: {
+                id: string;
+                name: string;
+                brief?: string;
+            }[];
+            /** @enum {string} */
+            escalateTo?: "you" | "main_agent";
+            memory?: {
+                id: string;
+                text: string;
+                source: string;
+                /** Format: date-time */
+                at?: string;
+                /** @enum {string} */
+                category?: "preference" | "work" | "goal";
+                /** @description Kept but not used until turned back on */
+                paused?: boolean;
+            }[];
+            /** @description False stops the agent reading its memory; nothing is deleted */
+            useMemory?: boolean;
+        };
+        WorkroomRequest: {
+            title: string;
+            opportunityId?: string;
+            /** Format: date */
+            dueOn?: string;
+            inputs?: components["schemas"]["GoalInputs"];
+            facts?: components["schemas"]["FitFacts"];
+        };
+        WorkroomChange: {
+            /** @enum {string} */
+            op: "add_section" | "update_section" | "remove_section" | "add_item" | "update_item" | "remove_item";
+            sectionId?: string;
+            itemId?: string;
+            section?: components["schemas"]["WorkroomSection"];
+            item?: components["schemas"]["WorkroomItem"];
+            /** @description What applying changes, in plain words. */
+            label: string;
+        };
+        WorkroomAsk: {
+            workroom: components["schemas"]["Workroom"];
+            history?: components["schemas"]["SetupMessage"][];
+            message: string;
+        };
+        WorkroomReply: {
+            text: string;
+            changes?: components["schemas"]["WorkroomChange"][];
+            by: string;
+        };
+        /**
+         * @description online_only - remote work only; near_me - in-person only near city; min_prize - value at least amount (major units); max_cost - cost to start at most amount; skip_topic - avoid items mentioning text; max_difficulty - no harder than value; free_text - checked by the AI.
+         * @enum {string}
+         */
+        FitRuleKind: "online_only" | "near_me" | "min_prize" | "max_cost" | "skip_topic" | "max_difficulty" | "free_text";
+        FitRule: {
+            id: string;
+            kind: components["schemas"]["FitRuleKind"];
+            /** @description Value for skip_topic, near_me (city) and free_text. */
+            text?: string;
+            amount?: components["schemas"]["Money"];
+            difficulty?: components["schemas"]["DifficultyLevel"];
+            /**
+             * @description must - outside it is flagged; prefer - only changes the order.
+             * @enum {string}
+             */
+            strength: "must" | "prefer";
+            /** @description Applies only in this category; empty means everywhere. */
+            category?: string;
+            /** @enum {string} */
+            source: "you" | "learned";
+            /** @enum {string} */
+            status: "on" | "paused";
+            /** Format: date-time */
+            createdAt: string;
+        };
+        /** @description A rule read from text, before it gets an id. */
+        FitRuleDraft: {
+            kind: components["schemas"]["FitRuleKind"];
+            text?: string;
+            amount?: components["schemas"]["Money"];
+            difficulty?: components["schemas"]["DifficultyLevel"];
+            /** @enum {string} */
+            strength: "must" | "prefer";
+        };
+        FitRead: {
+            facts: components["schemas"]["FitFacts"];
+            rules: components["schemas"]["FitRuleDraft"][];
+            /** @description Model id that read it, or "simple-reader" when no model ran. */
+            by: string;
+        };
+        AssistantAsk: {
+            message: string;
+            /** @description The path the owner is on, for context */
+            page?: string;
+            spaceId?: string;
+            fitProfile?: components["schemas"]["FitProfile"];
+            history?: {
+                /** @enum {string} */
+                role: "you" | "agent";
+                text: string;
+            }[];
+        };
+        AssistantEventRow: {
+            id: string;
+            title: string;
+            host?: string;
+            value?: components["schemas"]["Money"];
+            /** Format: date-time */
+            deadline?: string;
+            /** @enum {string} */
+            fit?: "qualify" | "unknown" | "almost" | "rules" | "blocked";
+            sourceUrl?: string;
+            href: string;
+        };
+        AssistantAction: {
+            /** @enum {string} */
+            kind: "open_page" | "update_fit" | "start_goal" | "run_task" | "connect";
+            label: string;
+            detail?: string;
+            /** @description Internal path for open_page and start_goal */
+            href?: string;
+            /** @description Words to read into the fit profile, for update_fit */
+            fitText?: string;
+            taskId?: string;
+            service?: string;
+        };
+        AssistantAnswer: {
+            reply: string;
+            rows: components["schemas"]["AssistantEventRow"][];
+            actions: components["schemas"]["AssistantAction"][];
+            model: string;
+        };
+        FitProfile: {
+            spaceId?: string;
+            /** @description Their own words about themselves, shown as the profile bio. */
+            about?: string;
+            facts: components["schemas"]["FitFacts"];
+            rules: components["schemas"]["FitRule"][];
+            /** Format: date-time */
+            updatedAt?: string;
+        };
         Actor: {
             /** @enum {string} */
             type: "user" | "agent" | "system";
@@ -2677,6 +3847,13 @@ export interface components {
             citations?: components["schemas"]["Citation"][];
             /** Format: int32 */
             usedCredits?: number;
+            /**
+             * @description What started the run, for runs-over-time grouping
+             * @enum {string}
+             */
+            trigger?: "chat" | "check_in" | "schedule" | "approval" | "setup" | "owner";
+            /** @description Summed across steps */
+            usage?: components["schemas"]["TokenUsage"];
             outputIds?: string[];
             /** @description Plan runs only; target minus progress */
             gapAtStart?: components["schemas"]["Measure"];
@@ -2928,6 +4105,55 @@ export interface components {
             agentRunIds?: string[];
             readonly factoryRunId?: string;
         };
+        /** @description One thing winning a Goal takes. Plan Tasks link to it; the Checker marks it met with evidence. */
+        Criterion: {
+            /** @example crt_7Qm2 */
+            id: string;
+            spaceId: string;
+            goalId: string;
+            /** @example Submit before 5 Jan 2027, 23:59 PT */
+            text: string;
+            /**
+             * @description agent = drafted by the Scout; becomes owner once the owner edits it
+             * @enum {string}
+             */
+            source: "owner" | "agent";
+            /** @description Where it comes from, e.g. a quote from the rules page */
+            evidence?: string;
+            /** Format: uri */
+            sourceUrl?: string;
+            /** @enum {string} */
+            readonly status: "open" | "checking" | "met";
+            /** @enum {string} */
+            readonly metBy?: "checker" | "owner";
+            /** @description What the Checker saw, or what is still missing */
+            readonly metNote?: string;
+            /** @description The Output that proves it, when the Checker found one */
+            readonly metOutputId?: string;
+            /** Format: int32 */
+            position: number;
+            /** Format: date-time */
+            readonly confirmedAt?: string;
+            /** Format: date-time */
+            readonly createdAt: string;
+            /** Format: date-time */
+            readonly updatedAt: string;
+            readonly etag: string;
+        };
+        CriterionCreate: {
+            text: string;
+            evidence?: string;
+        };
+        CriterionPatch: {
+            text?: string;
+            /** Format: int32 */
+            position?: number;
+            /**
+             * @description Owner override; met by the owner is shown as marked by you
+             * @enum {string}
+             */
+            status?: "open" | "met";
+        };
         Goal: {
             /** @example gol_K3p9 */
             id: string;
@@ -2944,6 +4170,9 @@ export interface components {
             baseline?: components["schemas"]["Measure"];
             /** @description Sum of Results in the period */
             readonly progress?: components["schemas"]["Measure"];
+            /** @description The Opportunity this Goal goes after; required once Commit creates a Goal (S3) */
+            opportunityId?: string;
+            inputs?: components["schemas"]["GoalInputs"];
             /** Format: date */
             dueOn: string;
             /** @description At most 5 Goals in focus per Space */
@@ -3227,6 +4456,8 @@ export interface components {
             /** Format: int32 */
             priority: number;
             costEstimate?: components["schemas"]["Money"];
+            /** @description Sources the research agent used to build this Playbook */
+            researchSources?: components["schemas"]["Citation"][];
             /** @enum {string} */
             readonly status: "idea" | "planned" | "running" | "paused" | "done" | "archived";
             /** Format: date-time */
@@ -3365,6 +4596,18 @@ export interface components {
             bio: string;
             /** @description Clearly marked demo creator for the showcase */
             isDemo: boolean;
+            /**
+             * @description Provider type shown as a chip where the list mixes types
+             * @enum {string}
+             */
+            type?: "creator" | "freelancer" | "local_business";
+            /**
+             * Format: int32
+             * @description Provider profile score (Provider Playbooks)
+             */
+            profileScore?: number;
+            /** @description Top Rated status (Provider Playbooks) */
+            topRated?: boolean;
             /**
              * @description Provider lifecycle state (Active, Paused or Left)
              * @enum {string}
@@ -3553,6 +4796,8 @@ export interface components {
             /** Format: date */
             periodEnd: string;
             causedByOutputIds?: string[];
+            /** @description Win post the owner shared for this Result; feeds Trends */
+            winPostId?: string;
             /** Format: date-time */
             readonly createdAt: string;
             /** Format: date-time */
@@ -3567,12 +4812,34 @@ export interface components {
             type: "result";
             id: string;
         };
+        /** @description Model tokens; absent fields were not reported by the model */
+        TokenUsage: {
+            /** Format: int32 */
+            input?: number;
+            /** Format: int32 */
+            cached?: number;
+            /** Format: int32 */
+            output?: number;
+        };
         RunStep: {
             /** @example Checked Saturday weather */
             action: string;
             /** @example Outdoor seating changes which photo leads */
             because: string;
             tool?: string;
+            /**
+             * @description What the step spent its time on; drives the run trace split
+             * @enum {string}
+             */
+            kind?: "model" | "tool" | "handoff" | "wait" | "other";
+            /** @description Model ID, for model steps */
+            model?: string;
+            /**
+             * Format: int32
+             * @description Wall time of the step; absent when it wasn't measured
+             */
+            durationMs?: number;
+            tokens?: components["schemas"]["TokenUsage"];
             receipt?: components["schemas"]["ApprovalRef"] | components["schemas"]["PaymentRef"] | components["schemas"]["JobRef"] | components["schemas"]["OutputRef"] | components["schemas"]["PostRef"];
             /** Format: date-time */
             occurredAt: string;
@@ -3789,6 +5056,8 @@ export interface components {
             id: string;
             spaceId: string;
             playbookId: string;
+            /** @description The criterion this Task works toward; cleared when that criterion is deleted */
+            criterionId?: string;
             /** @example Brunch photo shoot */
             title: string;
             /**
@@ -3926,6 +5195,537 @@ export interface components {
              */
             type: "workflow";
             workflowId: string;
+        };
+        Audit: {
+            /** @example aud_4Tz2 */
+            id: string;
+            /** @description Absent when the audit ran on a draft Space before sign-up */
+            spaceId?: string;
+            /**
+             * Format: uri
+             * @example https://brewandbloom.example
+             */
+            url: string;
+            /**
+             * Format: int32
+             * @example 62
+             */
+            growthScore: number;
+            /**
+             * Format: int32
+             * @example 54
+             */
+            peerAverage: number;
+            /**
+             * @example [
+             *       "website",
+             *       "google"
+             *     ]
+             */
+            sources: string[];
+            /** Format: date-time */
+            runAt: string;
+            /** Format: date-time */
+            readonly createdAt: string;
+        };
+        AuditCreate: {
+            /** Format: uri */
+            url: string;
+            spaceId?: string;
+        };
+        Connection: {
+            /** @example con_7Hq1 */
+            id: string;
+            spaceId: string;
+            /**
+             * @description ai_account runs agents (Claude, ChatGPT, Gemini); posting covers many networks (Buffer)
+             * @enum {string}
+             */
+            kind: "ai_account" | "posting" | "data";
+            /** @enum {string} */
+            service: "claude" | "chatgpt" | "gemini" | "buffer" | "google" | "instagram" | "till";
+            /** @example dinesh@example.com */
+            accountName: string;
+            canSee: string[];
+            canDo: string[];
+            /** @enum {string} */
+            status: "not_connected" | "connected" | "needs_attention";
+            /** Format: date-time */
+            lastUsedAt?: string;
+            /** Format: date-time */
+            readonly createdAt: string;
+            /** Format: date-time */
+            readonly updatedAt: string;
+            readonly etag: string;
+        };
+        ConnectionCreate: {
+            spaceId: string;
+            /** @enum {string} */
+            kind: "ai_account" | "posting" | "data";
+            /** @enum {string} */
+            service: "claude" | "chatgpt" | "gemini" | "buffer" | "google" | "instagram" | "till";
+            accountName?: string;
+        };
+        Finding: {
+            /** @example fnd_2Yp8 */
+            id: string;
+            auditId: string;
+            /** @example No opening hours on the Google profile */
+            what: string;
+            evidence: string;
+            valueForGoal: string;
+            /** @example google */
+            source: string;
+            /** @enum {string} */
+            status: "new" | "used" | "dismissed";
+            recommendedTemplateIds: string[];
+            /** @description Set once the Finding is turned into an Opportunity of kind recommendation */
+            opportunityId?: string;
+            /** Format: date-time */
+            readonly createdAt: string;
+            /** Format: date-time */
+            readonly updatedAt: string;
+            readonly etag: string;
+        };
+        GoalInputs: {
+            skills?: string[];
+            /** Format: int32 */
+            hoursPerWeek?: number;
+            budget?: components["schemas"]["Money"];
+            /** @description Answers from the commit setup, as shown to the person. */
+            setup?: {
+                question: string;
+                answer: string;
+            }[];
+        };
+        Job: {
+            /** @example job_5Nw3 */
+            id: string;
+            /** @description Absent on a public Get hired listing */
+            spaceId?: string;
+            taskId?: string;
+            providerId?: string;
+            title: string;
+            brief: string;
+            /** Format: date-time */
+            timeSlotAt?: string;
+            price: components["schemas"]["Money"];
+            fee: components["schemas"]["Money"];
+            /** @description Who posted it, as shown on a public listing */
+            business?: {
+                name: string;
+                location?: string;
+                about?: string;
+            };
+            category?: string;
+            skills?: string[];
+            format?: components["schemas"]["WorkFormat"];
+            applicationNote?: string;
+            /** @description Sample data shown before real listings arrive */
+            sample?: boolean;
+            /** @description You posted this job */
+            mine?: boolean;
+            applicants?: number;
+            /** @enum {string} */
+            status: "open" | "applied" | "accepted" | "submitted" | "approved" | "paid" | "declined" | "released" | "cancelled";
+            /** Format: date-time */
+            readonly createdAt: string;
+            /** Format: date-time */
+            readonly updatedAt: string;
+            readonly etag: string;
+        };
+        Opportunity: {
+            /** @example opp_8Rk4 */
+            id: string;
+            /**
+             * @description Picks the Pick screen view (list, comparison, set-up form, recommendation card)
+             * @enum {string}
+             */
+            kind: "listing" | "comparison" | "self_start" | "recommendation";
+            trendId?: string;
+            findingId?: string;
+            title: string;
+            /** @example Devpost */
+            host: string;
+            /** @enum {string} */
+            outcomeFamily: "money" | "savings" | "customers" | "credibility" | "press" | "career" | "skills" | "impact";
+            summary?: string;
+            value?: components["schemas"]["Money"];
+            /** Format: date */
+            deadline?: string;
+            /** @enum {string} */
+            timing: "recurring" | "seasonal" | "one_off" | "always_open";
+            eligibility: string[];
+            /** Format: int32 */
+            fitPercent: number;
+            /** Format: uri */
+            sourceUrl: string;
+            /** @enum {string} */
+            proofStrength?: "screenshot" | "official_list" | "public_dashboard" | "press_article" | "self_claim";
+            /** @description Category inside the outcome family, sentence case (e.g. Hackathons and competitions) */
+            category?: string;
+            /** @description Subcategory inside the category (e.g. AI hackathons) */
+            subcategory?: string;
+            tags?: string[];
+            effort?: components["schemas"]["EffortLevel"];
+            difficulty?: components["schemas"]["DifficultyLevel"];
+            format?: components["schemas"]["WorkFormat"];
+            location?: string;
+            stream?: components["schemas"]["EarningStream"];
+            /** Format: date-time */
+            readonly createdAt: string;
+            /** Format: date-time */
+            readonly updatedAt: string;
+            readonly etag: string;
+        };
+        /** @description Set only on always-open earning streams (people paid each month for results). Every rule and number is read from the official page. */
+        EarningStream: {
+            /** @example X */
+            platform: string;
+            /** @enum {string} */
+            streamKind: "creator_payout" | "newsletter" | "bounty" | "gig" | "affiliate" | "other";
+            /** @enum {string} */
+            payoutModel: "per_impression" | "per_view" | "cpm" | "cpc" | "per_bounty" | "per_order" | "commission" | "per_subscriber" | "revenue_share";
+            /** @description How the money is worked out, in plain words */
+            payoutRule?: string;
+            requirements: components["schemas"]["StreamRequirement"][];
+            startCost?: components["schemas"]["Money"];
+            startCostNote?: string;
+            /** @example every 2 weeks */
+            payoutCadence?: string;
+            minPayout?: components["schemas"]["Money"];
+            regions?: string;
+            automation: components["schemas"]["StreamAutomation"];
+            typicalEarnings?: components["schemas"]["StreamEarnings"];
+            youDo?: string[];
+            agentsDo?: string[];
+            /** Format: date */
+            checkedOn: string;
+        };
+        StreamRequirement: {
+            /** @example verified_followers */
+            id: string;
+            /** @example 500 verified followers */
+            label: string;
+            /** @enum {string} */
+            metric?: "followers" | "verified_followers" | "impressions" | "verified_impressions" | "views" | "subscribers" | "age" | "subscription" | "account" | "country" | "other";
+            threshold?: number;
+            /** @example last 90 days */
+            window?: string;
+            sourceQuote?: string;
+            /** Format: uri */
+            sourceUrl?: string;
+        };
+        StreamAutomation: {
+            /**
+             * @description prepare_only - agents draft, the person publishes
+             * @enum {string}
+             */
+            mode: "allowed" | "prepare_only" | "not_allowed";
+            rule: string;
+            /** Format: uri */
+            sourceUrl?: string;
+        };
+        StreamEarnings: {
+            perMonthMedian: components["schemas"]["Money"];
+            perMonthLow?: components["schemas"]["Money"];
+            perMonthHigh?: components["schemas"]["Money"];
+            /** @enum {string} */
+            proofStrength: "screenshot" | "official_list" | "public_dashboard" | "press_article" | "self_claim";
+            sampleSize: number;
+            proofUrls?: string[];
+        };
+        Talent: {
+            /** @example tal_3kq */
+            id: string;
+            name: string;
+            headline: string;
+            location?: string;
+            bio?: string;
+            skills: string[];
+            rate?: components["schemas"]["Money"];
+            /** @enum {string} */
+            rateUnit?: "hour" | "day" | "project";
+            rating?: number;
+            reviews?: number;
+            jobsDone?: number;
+            responseTime?: string;
+            available: boolean;
+            format?: components["schemas"]["WorkFormat"];
+            portfolio?: {
+                title: string;
+                summary?: string;
+            }[];
+            reviewQuotes?: {
+                by: string;
+                text: string;
+            }[];
+            sample?: boolean;
+        };
+        Conversation: {
+            /** @example cnv_9ab */
+            id: string;
+            talentId?: string;
+            jobId?: string;
+            withName: string;
+            withHeadline?: string;
+            lastMessage?: string;
+            unread: number;
+            /** Format: date-time */
+            updatedAt: string;
+            sample?: boolean;
+        };
+        ConversationThread: components["schemas"]["Conversation"] & {
+            messages: components["schemas"]["ChatMessage"][];
+            offers?: components["schemas"]["HireOffer"][];
+        };
+        ConversationStart: {
+            talentId?: string;
+            jobId?: string;
+            text?: string;
+        };
+        ChatMessage: {
+            id: string;
+            conversationId: string;
+            /** @enum {string} */
+            from: "you" | "them" | "system";
+            text: string;
+            offerId?: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ChatMessageInput: {
+            text: string;
+        };
+        HireOffer: {
+            /** @example hof_2mx */
+            id: string;
+            /** @enum {string} */
+            direction: "sent" | "received";
+            talentId?: string;
+            conversationId?: string;
+            counterpartName?: string;
+            title: string;
+            brief?: string;
+            price: components["schemas"]["Money"];
+            /** Format: date */
+            dueOn?: string;
+            /** @enum {string} */
+            status: "sent" | "accepted" | "declined" | "withdrawn";
+            /** Format: date-time */
+            createdAt: string;
+        };
+        HireOfferInput: {
+            talentId: string;
+            title: string;
+            brief?: string;
+            price: components["schemas"]["Money"];
+            /** Format: date */
+            dueOn?: string;
+        };
+        HireOfferResponse: {
+            /** @enum {string} */
+            decision: "accept" | "decline";
+        };
+        TalentInput: {
+            name: string;
+            headline: string;
+            location?: string;
+            bio?: string;
+            skills: string[];
+            rate?: components["schemas"]["Money"];
+            /** @enum {string} */
+            rateUnit?: "hour" | "day" | "project";
+            available: boolean;
+            format?: components["schemas"]["WorkFormat"];
+        };
+        JobPostInput: {
+            title: string;
+            brief: string;
+            businessName: string;
+            location?: string;
+            category?: string;
+            skills?: string[];
+            price: components["schemas"]["Money"];
+            format?: components["schemas"]["WorkFormat"];
+            /** Format: date-time */
+            dueAt?: string;
+        };
+        JobApplication: {
+            id: string;
+            jobId: string;
+            applicantName: string;
+            applicantHeadline?: string;
+            talentId?: string;
+            note?: string;
+            conversationId?: string;
+            /** @enum {string} */
+            status: "applied" | "accepted" | "declined";
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ApiKey: {
+            /** @example key_8sd2 */
+            id: string;
+            name: string;
+            /** @description First characters of the key, to tell keys apart */
+            prefix: string;
+            spaceId?: string;
+            spaceName?: string;
+            /** Format: date-time */
+            lastUsedAt?: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ApiKeyInput: {
+            /** @example Claude Code on my laptop */
+            name: string;
+        };
+        ApiKeyCreated: components["schemas"]["ApiKey"] & {
+            /** @description The full key. Shown once; only a hash is stored. */
+            key: string;
+        };
+        Payout: {
+            /** @example pyo_8Kd1 */
+            id: string;
+            providerId: string;
+            jobId?: string;
+            amount: components["schemas"]["Money"];
+            /** @enum {string} */
+            status: "pending" | "sent" | "failed";
+            /** Format: date-time */
+            sentAt?: string;
+            /** Format: date-time */
+            readonly createdAt: string;
+        };
+        Payment: {
+            /** @example pay_3Vb7 */
+            id: string;
+            spaceId: string;
+            /**
+             * @description task_fee is charged after an Approval for an agent task
+             * @enum {string}
+             */
+            kind: "job" | "top_up" | "plan" | "late_cancel" | "task_fee";
+            amount: components["schemas"]["Money"];
+            vat?: components["schemas"]["Money"];
+            /** @enum {string} */
+            status: "pending" | "charged" | "refunded" | "declined";
+            /** @example Visa 4242 */
+            method?: string;
+            jobId?: string;
+            taskId?: string;
+            /** Format: date-time */
+            readonly createdAt: string;
+            /** Format: date-time */
+            readonly updatedAt: string;
+            readonly etag: string;
+        };
+        /**
+         * @description How much work it takes; low = an evening or less, medium = a few days, high = weeks
+         * @enum {string}
+         */
+        EffortLevel: "low" | "medium" | "high";
+        /**
+         * @description Skill it takes; beginner needs no special skills
+         * @enum {string}
+         */
+        DifficultyLevel: "beginner" | "intermediate" | "advanced";
+        /** @enum {string} */
+        WorkFormat: "online" | "in_person" | "hybrid";
+        Trend: {
+            /** @example trd_6Mm2 */
+            id: string;
+            /** @example AI hackathon prizes */
+            title: string;
+            /** @enum {string} */
+            outcomeFamily: "money" | "savings" | "customers" | "credibility" | "press" | "career" | "skills" | "impact";
+            /** Format: int32 */
+            winCount: number;
+            typicalResult: components["schemas"]["TrendResult"];
+            /** Format: decimal */
+            growthPercent: number;
+            patterns: string[];
+            /** @description The win posts behind each pattern (3 or more each) */
+            patternEvidence?: {
+                pattern: string;
+                postIds: string[];
+            }[];
+            suggestedTemplateIds: string[];
+            /** @description Category inside the outcome family, sentence case (e.g. Hackathons and competitions) */
+            category?: string;
+            /** @description Subcategory inside the category (e.g. AI hackathons) */
+            subcategory?: string;
+            tags?: string[];
+            effort?: components["schemas"]["EffortLevel"];
+            difficulty?: components["schemas"]["DifficultyLevel"];
+            /**
+             * Format: int32
+             * @description Median days from starting to the result, computed from the win posts
+             */
+            typicalDays?: number;
+            typicalCost?: components["schemas"]["Money"];
+            /** @description Who won this way, sentence case (e.g. Students, Solo founders) */
+            audiences?: string[];
+            formats?: components["schemas"]["WorkFormat"][];
+            regions?: string[];
+            /**
+             * Format: int32
+             * @description Share of win posts confirmed by an official list, dashboard or press
+             */
+            verifiedPercent?: number;
+            /** Format: date-time */
+            readonly createdAt: string;
+            /** Format: date-time */
+            readonly updatedAt: string;
+        };
+        TrendResult: {
+            value: components["schemas"]["Measure"];
+            /** @example typical prize */
+            label: string;
+        };
+        WinPost: {
+            /** @example wnp_9Cc5 */
+            id: string;
+            trendId: string;
+            /** @example reddit */
+            platform: string;
+            /** Format: uri */
+            url: string;
+            /** @example u/maker_jo */
+            authorHandle: string;
+            /** @description Short summary and link, never a copy of the post */
+            summary: string;
+            claimedResult: string;
+            /** @enum {string} */
+            claimSource: "screenshot" | "official_list" | "public_dashboard" | "press_article" | "self_claim";
+            /** Format: date-time */
+            postedAt: string;
+            /** @description What was won, as money, when the post states an amount */
+            resultValue?: components["schemas"]["Money"];
+            /** @description Proof the agent fetched the page itself */
+            evidence?: {
+                /** Format: date-time */
+                fetchedAt: string;
+                /** Format: int32 */
+                httpStatus: number;
+                /** @description Short verbatim quote (15 words max) that proves the claim */
+                quote: string;
+            };
+            /** @description Facts the post itself states; empty when it does not say */
+            attributes?: {
+                /** Format: int32 */
+                teamSize?: number;
+                hoursSpent?: number;
+                /** Format: int32 */
+                daysToResult?: number;
+                cost?: components["schemas"]["Money"];
+                audience?: string;
+                format?: components["schemas"]["WorkFormat"];
+                region?: string;
+            };
+            /** Format: date-time */
+            readonly createdAt: string;
         };
     };
     responses: {
@@ -4860,6 +6660,242 @@ export interface operations {
             500: components["responses"]["E500"];
         };
     };
+    listAudits: {
+        parameters: {
+            query?: {
+                /** @description Optional; audits of this Space */
+                spaceId?: string;
+                pageSize?: components["parameters"]["PageSize"];
+                cursor?: components["parameters"]["Cursor"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["Audit"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    createAudit: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuditCreate"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Audit"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            415: components["responses"]["E415"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    getAudit: {
+        parameters: {
+            query?: {
+                /** @description Comma-separated related objects to embed */
+                expand?: components["parameters"]["Expand"];
+            };
+            header?: never;
+            path: {
+                auditId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Audit"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    listConnections: {
+        parameters: {
+            query: {
+                spaceId: string;
+                kind?: string;
+                pageSize?: components["parameters"]["PageSize"];
+                cursor?: components["parameters"]["Cursor"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["Connection"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    connectConnection: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectionCreate"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Connection"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            415: components["responses"]["E415"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    disconnectConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                connectionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            204: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    listFindings: {
+        parameters: {
+            query: {
+                auditId: string;
+                status?: string;
+                pageSize?: components["parameters"]["PageSize"];
+                cursor?: components["parameters"]["Cursor"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["Finding"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
     listGoals: {
         parameters: {
             query: {
@@ -5132,7 +7168,7 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
-                    templateId: string;
+                    templateId?: string;
                 };
             };
         };
@@ -5269,6 +7305,564 @@ export interface operations {
             412: components["responses"]["E412"];
             422: components["responses"]["E422"];
             428: components["responses"]["E428"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    listTalent: {
+        parameters: {
+            query?: {
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["Talent"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+        };
+    };
+    getMyTalentProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Talent"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+        };
+    };
+    saveMyTalentProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TalentInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Talent"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+        };
+    };
+    getTalent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                talentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Talent"];
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+        };
+    };
+    listConversations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["Conversation"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+        };
+    };
+    startConversation: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConversationStart"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conversation"];
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+        };
+    };
+    getConversation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationThread"];
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+        };
+    };
+    sendMessage: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                conversationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatMessageInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatMessage"];
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+        };
+    };
+    listHireOffers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["HireOffer"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+        };
+    };
+    createHireOffer: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HireOfferInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HireOffer"];
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+        };
+    };
+    respondToHireOffer: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                offerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HireOfferResponse"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HireOffer"];
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+        };
+    };
+    listApiKeys: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["ApiKey"][];
+                    };
+                };
+            };
+            401: components["responses"]["E401"];
+        };
+    };
+    createApiKey: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiKeyInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiKeyCreated"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+        };
+    };
+    revokeApiKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                keyId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Revoked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+        };
+    };
+    listJobs: {
+        parameters: {
+            query?: {
+                status?: string;
+                spaceId?: string;
+                pageSize?: components["parameters"]["PageSize"];
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Field name; prefix - for descending */
+                orderBy?: components["parameters"]["OrderBy"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["Job"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    postJob: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JobPostInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+        };
+    };
+    getJob: {
+        parameters: {
+            query?: {
+                /** @description Comma-separated related objects to embed */
+                expand?: components["parameters"]["Expand"];
+            };
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    listJobApplications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["JobApplication"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+        };
+    };
+    respondToJobApplication: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                jobId: string;
+                applicationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HireOfferResponse"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobApplication"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+        };
+    };
+    applyToJob: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @description A short note to the business */
+                    note?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            415: components["responses"]["E415"];
+            422: components["responses"]["E422"];
             429: components["responses"]["E429"];
             500: components["responses"]["E500"];
         };
@@ -5727,6 +8321,80 @@ export interface operations {
             500: components["responses"]["E500"];
         };
     };
+    listOpportunities: {
+        parameters: {
+            query?: {
+                trendId?: string;
+                kind?: string;
+                outcomeFamily?: string;
+                findingId?: string;
+                effort?: string;
+                difficulty?: string;
+                format?: string;
+                deadlineBefore?: string;
+                pageSize?: components["parameters"]["PageSize"];
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Field name; prefix - for descending */
+                orderBy?: components["parameters"]["OrderBy"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["Opportunity"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    getOpportunity: {
+        parameters: {
+            query?: {
+                /** @description Comma-separated related objects to embed */
+                expand?: components["parameters"]["Expand"];
+            };
+            header?: never;
+            path: {
+                opportunityId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Opportunity"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
     listOutputs: {
         parameters: {
             query: {
@@ -5961,6 +8629,75 @@ export interface operations {
             415: components["responses"]["E415"];
             422: components["responses"]["E422"];
             428: components["responses"]["E428"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    listPayouts: {
+        parameters: {
+            query: {
+                providerId: string;
+                status?: string;
+                pageSize?: components["parameters"]["PageSize"];
+                cursor?: components["parameters"]["Cursor"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["Payout"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    listPayments: {
+        parameters: {
+            query: {
+                spaceId: string;
+                kind?: string;
+                status?: string;
+                pageSize?: components["parameters"]["PageSize"];
+                cursor?: components["parameters"]["Cursor"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["Payment"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
             429: components["responses"]["E429"];
             500: components["responses"]["E500"];
         };
@@ -7828,10 +10565,19 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody: {
+        requestBody?: {
             content: {
                 "application/json": {
-                    approvalId: string;
+                    approvalId?: string;
+                    /** @description The owner's answer when the Task waits on them; the agent picks the Task up again with it */
+                    ownerNote?: string;
+                    /** @description How the owner set this agent up in the Workroom (instructions, skills and model); the agent follows it on this run */
+                    agentBrief?: {
+                        /** @description Fireworks model id from the agent catalog; ignored when not in the catalog */
+                        model?: string;
+                        instructions?: string;
+                        skills?: string[];
+                    };
                 };
             };
         };
@@ -7855,6 +10601,36 @@ export interface operations {
             415: components["responses"]["E415"];
             422: components["responses"]["E422"];
             429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    completeTask: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Task"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
             500: components["responses"]["E500"];
         };
     };
@@ -8208,6 +10984,116 @@ export interface operations {
             500: components["responses"]["E500"];
         };
     };
+    listTrends: {
+        parameters: {
+            query?: {
+                outcomeFamily?: string;
+                category?: string;
+                subcategory?: string;
+                tag?: string;
+                effort?: string;
+                difficulty?: string;
+                audience?: string;
+                format?: string;
+                q?: string;
+                pageSize?: components["parameters"]["PageSize"];
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Field name; prefix - for descending */
+                orderBy?: components["parameters"]["OrderBy"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["Trend"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    getTrend: {
+        parameters: {
+            query?: {
+                /** @description Comma-separated related objects to embed */
+                expand?: components["parameters"]["Expand"];
+            };
+            header?: never;
+            path: {
+                trendId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Trend"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    listWinPosts: {
+        parameters: {
+            query?: {
+                trendId?: string;
+                pageSize?: components["parameters"]["PageSize"];
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Field name; prefix - for descending */
+                orderBy?: components["parameters"]["OrderBy"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page"] & {
+                        items?: components["schemas"]["WinPost"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
     listProviders: {
         parameters: {
             query?: never;
@@ -8418,6 +11304,565 @@ export interface operations {
             409: components["responses"]["E409"];
             429: components["responses"]["E429"];
             500: components["responses"]["E500"];
+        };
+    };
+    getFitProfile: {
+        parameters: {
+            query?: {
+                spaceId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FitProfile"];
+                };
+            };
+            400: components["responses"]["E400"];
+        };
+    };
+    putFitProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FitProfile"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FitProfile"];
+                };
+            };
+            400: components["responses"]["E400"];
+            422: components["responses"]["E422"];
+        };
+    };
+    readFitText: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    text: string;
+                };
+            };
+        };
+        responses: {
+            /** @description What was understood */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FitRead"];
+                };
+            };
+            400: components["responses"]["E400"];
+            /** @description Too many reads */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    askAssistant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistantAsk"];
+            };
+        };
+        responses: {
+            /** @description The answer */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantAnswer"];
+                };
+            };
+            400: components["responses"]["E400"];
+            /** @description Too many questions */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    planCommitSetup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetupRequest"];
+            };
+        };
+        responses: {
+            /** @description The setup to show */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommitSetup"];
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    askCommitSetup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetupAsk"];
+            };
+        };
+        responses: {
+            /** @description Scout's reply */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SetupReply"];
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listCriteria: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                goalId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["Criterion"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    createCriterion: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                goalId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CriterionCreate"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Criterion"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    draftCriteria: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                goalId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @description Official facts the Workroom already holds (rules, dates, prizes), to ground the draft */
+                    facts?: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            201: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["Criterion"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    confirmCriteria: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                goalId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["Criterion"][];
+                    };
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    deleteCriterion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                criterionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            204: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    updateCriterion: {
+        parameters: {
+            query?: never;
+            header: {
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                criterionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CriterionPatch"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Criterion"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    checkCriterion: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                criterionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    "Request-Id": components["headers"]["RequestId"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Criterion"];
+                };
+            };
+            400: components["responses"]["E400"];
+            401: components["responses"]["E401"];
+            403: components["responses"]["E403"];
+            404: components["responses"]["E404"];
+            409: components["responses"]["E409"];
+            422: components["responses"]["E422"];
+            429: components["responses"]["E429"];
+            500: components["responses"]["E500"];
+        };
+    };
+    getWorkroom: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                goalId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Workroom"];
+                };
+            };
+            404: components["responses"]["E404"];
+        };
+    };
+    saveWorkroom: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                goalId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Workroom"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Workroom"];
+                };
+            };
+            422: components["responses"]["E422"];
+        };
+    };
+    generateWorkroom: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                goalId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkroomRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Workroom"];
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    askWorkroom: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                goalId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkroomAsk"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkroomReply"];
+                };
+            };
+            400: components["responses"]["E400"];
+            404: components["responses"]["E404"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
         };
     };
     on_approval_requested: {

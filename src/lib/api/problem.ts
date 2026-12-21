@@ -7,6 +7,8 @@ export const PROBLEM_BASE_URL = "https://openapp.ai/problems";
 export interface ProblemOptions {
   requestId?: string;
   headers?: Record<string, string>;
+  /** Path of the thing the problem is about, e.g. the Goal that already exists. */
+  instance?: string;
 }
 
 export function problemResponse(
@@ -23,6 +25,7 @@ export function problemResponse(
     status,
     code,
     detail,
+    ...(options.instance ? { instance: options.instance } : {}),
     requestId,
     retryable:
       status >= 500 || code === "timeout" || code === "url_unreachable",

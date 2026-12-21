@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "goals_one_live_per_opportunity" ON "goals" USING btree ("space_id","opportunity_id") WHERE "goals"."opportunity_id" is not null and "goals"."status" not in ('archived', 'done');

@@ -4,8 +4,9 @@
 // flow as Home, which creates and selects the Space) or enter a name only
 // (contract createSpace). The new Space becomes current either way.
 import { AlertCircleIcon, LoaderIcon } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -33,8 +34,14 @@ function lastStepLabel(state: ReadLinkState): string {
   return latest?.label ?? "Reading the page";
 }
 
+/** Only same-site paths are followed after creating a Space. */
+function safeNext(value: string | null): string {
+  return value?.startsWith("/") && !value.startsWith("//") ? value : "/studio";
+}
+
 export function AddSpaceForm() {
   const router = useRouter();
+  const next = safeNext(useSearchParams().get("next"));
   const [type, setType] = useState<SpaceType>("business");
   const [value, setValue] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -82,7 +89,7 @@ export function AddSpaceForm() {
         }
         await selectSpace(data.id);
       }
-      router.push("/studio");
+      router.push(next as Route);
       router.refresh();
     } catch (caught) {
       console.error("[spaces] add failed:", caught);
@@ -94,7 +101,7 @@ export function AddSpaceForm() {
   const working = phase === "working";
 
   return (
-    <div className="@container mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6">
+    <div className="@container mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10 @3xl:px-8">
       <div className="space-y-1">
         <p className="text-xs text-muted-foreground">
           <Link href="/spaces" className="hover:text-foreground">
@@ -102,9 +109,9 @@ export function AddSpaceForm() {
           </Link>{" "}
           › Add a Space
         </p>
-        <h1 className="text-2xl font-semibold tracking-tight">Add a Space</h1>
+        <h1 className="text-2xl font-medium tracking-tight">Add a Space</h1>
         <p className="text-sm text-muted-foreground">
-          Setup is free. Agent work uses your shared credits.
+          Setup is free. A Space is your business, app or you.
         </p>
       </div>
 
@@ -175,7 +182,7 @@ export function AddSpaceForm() {
             Continue
           </Button>
           <Link
-            href="/spaces"
+            href={(next === "/studio" ? "/spaces" : next) as Route}
             className={cn(buttonVariants({ variant: "ghost" }))}
           >
             Cancel

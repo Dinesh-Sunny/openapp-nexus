@@ -8,6 +8,11 @@ const DEFAULT_MODELS = {
   resolve: "accounts/fireworks/models/glm-5p3-flash",
   idea: "accounts/fireworks/models/glm-5p3-flash",
   plan: "accounts/fireworks/models/deepseek-v4p1-flash",
+  // Agents doing one plan Task: the fast chat model, so long deliverables
+  // finish inside a request.
+  task: "accounts/fireworks/models/glm-5p3-flash",
+  // The main agent beside every page: fast chat model with read tools.
+  assistant: "accounts/fireworks/models/glm-5p3-flash",
   check: "accounts/fireworks/models/deepseek-v4p1-flash",
   match: "accounts/fireworks/models/deepseek-v4p1-flash",
   embed: "accounts/fireworks/models/qwen3-embedding-8b",
@@ -23,6 +28,8 @@ export const CHAT_STEPS = [
   "resolve",
   "idea",
   "plan",
+  "task",
+  "assistant",
   "check",
   "match",
 ] as const;

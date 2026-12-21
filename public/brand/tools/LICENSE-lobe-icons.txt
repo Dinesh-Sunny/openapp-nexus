@@ -1,0 +1,35 @@
+Source: https://unpkg.com/@lobehub/icons-static-svg@1.107.0/LICENSE (404: this package publishes no LICENSE file at that path).
+License declared in https://unpkg.com/@lobehub/icons-static-svg@1.107.0/package.json:
+
+{
+  "name": "@lobehub/icons-static-svg",
+  "version": "1.107.0",
+  "description": "Popular AI / LLM Model Brand SVG Logo and Icon Collection",
+  "keywords": [
+    "lobehub",
+    "llm icons",
+    "llm brand logo",
+    "react components",
+    "svg icons"
+  ],
+  "homepage": "https://github.com/lobehub/lobe-icons",
+  "bugs": {
+    "url": "https://github.com/lobehub/lobe-icons/issues/new"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lobehub/lobe-icons.git"
+  },
+  "license": "MIT",
+  "author": "LobeHub <i@lobehub.com>",
+  "sideEffects": false,
+  "files": [
+    "icons"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
+
+Upstream repository license: https://github.com/lobehub/lobe-icons/blob/master/LICENSE (MIT).

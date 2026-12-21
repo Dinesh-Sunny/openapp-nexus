@@ -1,34 +1,18 @@
 "use client";
 
-// Agentbase shell (board 4.S): 288px sidebar with resizable divider, workspace
-// with page content. Built from shadcn sidebar/resizable primitives and the
-// assistant-ui runtime; restyled only through the tokens in globals.css.
 import {
   AssistantRuntimeProvider,
-  useAui,
   useAuiState,
   useLocalRuntime,
 } from "@assistant-ui/react";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
-  BarChart3Icon,
-  BookOpenIcon,
-  BrainIcon,
-  BriefcaseIcon,
-  CalendarDaysIcon,
   ChevronDownIcon,
-  ChevronsUpDownIcon,
-  FolderIcon,
-  HomeIcon,
-  ListChecksIcon,
   MenuIcon,
   PanelLeftIcon,
-  PlusIcon,
-  SearchIcon,
-  TargetIcon,
+  SparklesIcon,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
@@ -41,18 +25,12 @@ import {
   composerDictationAdapter,
   studioSuggestionAdapter,
 } from "@/components/composer/adapters";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-} from "@/components/ui/resizable";
 import {
   Sheet,
   SheetContent,
@@ -63,68 +41,56 @@ import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarGroup,
   SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
   SidebarProvider,
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { createGoalSteerAdapter } from "@/features/goal-plan/client";
 import {
-  createGoalSteerAdapter,
-  GoalSidePanel,
-} from "@/features/goal-plan/client";
-import { createOnboardingAdapter } from "@/features/onboarding/client";
-import { SpaceSwitcher } from "@/features/spaces/client";
+  createWorkroomAgentAdapter,
+  useWorkroomRailGroups,
+  useWorkroomStore,
+  WorkroomHeader,
+  WorkroomNav,
+  WorkroomProvider,
+  WorkroomRail,
+  WorkroomSidePanel,
+} from "@/features/workroom/client";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { Schema } from "@/lib/api/index.ts";
-import { cn } from "@/lib/utils";
 import { SPACE_CHANGED_EVENT } from "@/lib/workspace-events";
+// Agentbase shell (board 4.S): 288px sidebar with resizable divider, workspace
+// with page content. Built from shadcn sidebar/resizable primitives and the
+// assistant-ui runtime; restyled only through the tokens in globals.css.
+import { AccountMenu } from "./AccountMenu";
+import { BrandLogo } from "./BrandLogo";
+import { MainAgentPanel, MainAgentRail } from "./MainAgentPanel";
+import { ModeSwitch } from "./ModeSwitch";
+import { modeForPath } from "./modes";
+import { NavRail } from "./NavRail";
+import { PanelControls, PanelReveal, usePanelShortcuts } from "./PanelControls";
+import { setPanel, usePanel } from "./panel-state";
+import { railGroups, SidebarNav, SidebarSettings } from "./SidebarNav";
+import { createStudioAdapter } from "./studio-adapter";
+import { ThemeToggle } from "./ThemeToggle";
 import { WorkspaceProvider } from "./workspace-context";
-
-/** Agentbase nav item: 32px tall, 10px side padding, 13px text, 14px radius. */
-const NAV_ITEM = "motion-colors h-8 gap-2 rounded-xl px-2.5 text-ui";
-
-const NAV_ITEMS = [
-  { label: "Studio", icon: HomeIcon, href: "/studio" },
-  { label: "Today", icon: CalendarDaysIcon },
-  { label: "Goals", icon: TargetIcon, href: "/goals/new" },
-  { label: "Playbooks", icon: BookOpenIcon, href: "/playbooks" },
-  { label: "Tasks", icon: ListChecksIcon },
-  { label: "Jobs", icon: BriefcaseIcon, href: "/jobs" },
-  { label: "Results", icon: BarChart3Icon },
-  { label: "What we know", icon: BrainIcon },
-  { label: "Spaces", icon: FolderIcon, href: "/spaces" },
-] as const;
 
 function SidebarBody({
   pathname,
   onCollapse,
-  spaces,
-  currentSpaceId,
+  goalId,
+  mobile = false,
 }: {
   pathname: string;
   onCollapse: () => void;
-  spaces: Schema<"Space">[];
-  currentSpaceId: string | null;
+  mobile?: boolean;
+  goalId: string | null;
 }) {
   const router = useRouter();
-  const aui = useAui();
   const hasThreads = useAuiState((s) => s.threads.threadIds.length > 0);
   const [recentsOpen, setRecentsOpen] = useState(true);
 
-  const newThread = () => {
-    aui.threads.switchToNewThread();
-    if (pathname !== "/studio") router.push("/studio");
-  };
-
-  const navActive = (href: string) =>
-    href === "/goals/new"
-      ? pathname.startsWith("/goals")
-      : href === "/spaces"
-        ? pathname.startsWith("/spaces")
-        : pathname === href;
+  const mode = modeForPath(pathname);
 
   return (
     <div className="flex h-full min-h-0 w-full flex-col">
@@ -151,141 +117,68 @@ function SidebarBody({
               <ArrowRightIcon aria-hidden />
             </Button>
           </div>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="rounded-full"
-            aria-label="Collapse sidebar"
-            onClick={onCollapse}
-          >
-            <PanelLeftIcon aria-hidden />
-          </Button>
-        </div>
-        <div className="flex items-center justify-between px-2 pt-2">
-          <Link
-            href="/studio"
-            aria-label="Openapp Studio"
-            className="inline-flex h-8 items-center rounded-xl px-1 focus-ring"
-          >
-            <Image
-              src="/brand/openapp-logo-dark.svg"
-              alt="Openapp"
-              width={706}
-              height={204}
-              preload
-              className="h-8 w-auto"
-            />
-          </Link>
-          <span title="Search is coming with goals">
+          {mobile ? (
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Search"
-              aria-disabled="true"
-              tabIndex={-1}
-              className="pointer-events-none rounded-full opacity-60"
+              className="rounded-full"
+              aria-label="Close navigation"
+              onClick={onCollapse}
             >
-              <SearchIcon aria-hidden />
+              <PanelLeftIcon aria-hidden />
             </Button>
-          </span>
+          ) : (
+            <PanelControls side="left" />
+          )}
         </div>
-        <div className="px-2 pt-1 pb-2">
-          <SpaceSwitcher
-            spaces={spaces}
-            currentSpaceId={currentSpaceId}
-            variant="plain"
-          />
+        <div className="flex items-center px-2 pt-3">
+          <Link
+            href="/"
+            aria-label="Openapp home page"
+            className="inline-flex h-8 items-center rounded-xl px-1 focus-ring"
+          >
+            <BrandLogo preload className="h-8" />
+          </Link>
+        </div>
+        <div className="px-2 pt-5 pb-4">
+          <ModeSwitch mode={mode} />
         </div>
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup className="px-2 py-0">
-          <SidebarMenu className="motion-stagger gap-0.5">
-            <SidebarMenuItem>
-              <SidebarMenuButton onClick={newThread} className={NAV_ITEM}>
-                <PlusIcon aria-hidden />
-                <span>New thread</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              if ("href" in item) {
-                const active = navActive(item.href);
-                return (
-                  <SidebarMenuItem key={item.label}>
-                    <SidebarMenuButton
-                      className={NAV_ITEM}
-                      render={
-                        <Link
-                          href={item.href}
-                          aria-current={active ? "page" : undefined}
-                        />
-                      }
-                      isActive={active}
-                    >
-                      <Icon aria-hidden />
-                      <span>{item.label}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              }
-              return (
-                <SidebarMenuItem key={item.label}>
-                  <span title={`${item.label} is coming soon`}>
-                    <SidebarMenuButton
-                      aria-disabled="true"
-                      tabIndex={-1}
-                      className={cn(NAV_ITEM, "pointer-events-none opacity-50")}
-                    >
-                      <Icon aria-hidden />
-                      <span>{item.label}</span>
-                    </SidebarMenuButton>
-                  </span>
-                </SidebarMenuItem>
-              );
-            })}
-          </SidebarMenu>
-        </SidebarGroup>
+        {goalId ? (
+          <WorkroomNav goalId={goalId} pathname={pathname} />
+        ) : (
+          <SidebarNav mode={mode} pathname={pathname} />
+        )}
 
-        {/* History, aligned to the nav text (8px gutter + 10px item padding). */}
-        <div className="mt-4 px-2">
-          <Collapsible open={recentsOpen} onOpenChange={setRecentsOpen}>
-            <CollapsibleTrigger className="flex h-7 items-center gap-1 px-2.5 text-ui text-muted-foreground motion-colors hover:text-foreground">
-              Recents
-              <ChevronDownIcon
-                className="motion-ui size-3.5 data-open:rotate-180"
-                aria-hidden
-              />
-            </CollapsibleTrigger>
-            <CollapsibleContent className="motion-fade mt-1 pb-3">
-              {hasThreads ? (
-                <ThreadListRoot className="gap-0.5">
-                  <ThreadListItems />
-                </ThreadListRoot>
-              ) : (
-                <p className="px-2.5 text-ui text-muted-foreground">
-                  No threads yet.
-                </p>
-              )}
-            </CollapsibleContent>
-          </Collapsible>
-        </div>
+        {mode === "win" && hasThreads && !goalId ? (
+          <>
+            {/* History, aligned to the nav text (8px gutter + 10px item padding). */}
+            <div className="mt-4 px-2">
+              <Collapsible open={recentsOpen} onOpenChange={setRecentsOpen}>
+                <CollapsibleTrigger className="flex h-7 items-center gap-1 px-2.5 text-ui text-muted-foreground motion-colors hover:text-foreground">
+                  Recents
+                  <ChevronDownIcon
+                    className="motion-ui size-3.5 data-open:rotate-180"
+                    aria-hidden
+                  />
+                </CollapsibleTrigger>
+                <CollapsibleContent className="motion-fade mt-1 pb-3">
+                  <ThreadListRoot className="gap-0.5">
+                    <ThreadListItems />
+                  </ThreadListRoot>
+                </CollapsibleContent>
+              </Collapsible>
+            </div>
+          </>
+        ) : null}
+        <SidebarSettings mode={mode} pathname={pathname} />
       </SidebarContent>
 
-      <SidebarFooter className="mt-auto border-t border-sidebar-border p-2">
-        <div className="flex h-9 items-center gap-2 rounded-2xl pr-2.5 pl-2">
-          <Avatar className="size-5">
-            <AvatarFallback className="text-xs">G</AvatarFallback>
-          </Avatar>
-          <p className="min-w-0 flex-1 truncate text-sm">
-            Guest
-            <span className="text-muted-foreground"> · Anonymous</span>
-          </p>
-          <ChevronsUpDownIcon
-            className="size-4 text-muted-foreground"
-            aria-hidden
-          />
-        </div>
+      <SidebarFooter className="@container mt-auto gap-2 border-t border-sidebar-border p-2">
+        <ThemeToggle />
+        <AccountMenu />
       </SidebarFooter>
     </div>
   );
@@ -300,10 +193,17 @@ function ShellRuntime({
   currentSpaceId: string | null;
   children: ReactNode;
 }) {
+  const store = useWorkroomStore();
   const runtime = useLocalRuntime(
-    goalId
-      ? createGoalSteerAdapter(goalId)
-      : createOnboardingAdapter(currentSpaceId),
+    goalId && store
+      ? createWorkroomAgentAdapter(
+          goalId,
+          store,
+          () => window.location.pathname.split("/")[3] || "overview",
+        )
+      : goalId
+        ? createGoalSteerAdapter(goalId)
+        : createStudioAdapter(currentSpaceId),
     {
       adapters: {
         attachments: composerAttachmentAdapter,
@@ -317,6 +217,26 @@ function ShellRuntime({
       {children}
     </AssistantRuntimeProvider>
   );
+}
+
+function GoalRail({ goalId, pathname }: { goalId: string; pathname: string }) {
+  const groups = useWorkroomRailGroups(goalId);
+  return <NavRail pathname={pathname} groups={groups} />;
+}
+
+function MainRail({
+  pathname,
+  spaces,
+  currentSpaceId,
+}: {
+  pathname: string;
+  spaces: Schema<"Space">[];
+  currentSpaceId: string | null;
+}) {
+  const isBusiness =
+    spaces.find((space) => space.id === currentSpaceId)?.type === "business";
+  const groups = railGroups(modeForPath(pathname), isBusiness);
+  return <NavRail pathname={pathname} groups={groups} />;
 }
 
 export function AppShell({
@@ -339,13 +259,18 @@ export function AppShell({
     window.addEventListener(SPACE_CHANGED_EVENT, refresh);
     return () => window.removeEventListener(SPACE_CHANGED_EVENT, refresh);
   }, [router]);
-  const goalMatch = /^\/goals\/(?!new$)([^/]+)$/.exec(pathname);
+  const goalMatch = /^\/goals\/(?!new$)([^/]+)(?:\/[^/]+){0,2}$/.exec(pathname);
   const goalId = goalMatch?.[1] ?? null;
   const isMobile = useIsMobile();
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const left = usePanel("left");
+  const right = usePanel("right");
+  // The main agent sits on the right of every page; Goals use their Workroom
+  // panel, and Studio home is the main agent's own full-width chat.
+  const agentPanel = !goalId && pathname !== "/studio";
+  usePanelShortcuts(Boolean(goalId) || agentPanel);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  return (
+  const shell = (
     <ShellRuntime
       key={`${goalId ? (currentSpaceId ?? "none") : "home"}:${goalId ?? "home"}`}
       goalId={goalId}
@@ -372,14 +297,8 @@ export function AppShell({
                   >
                     <MenuIcon aria-hidden />
                   </Button>
-                  <Link href="/studio" aria-label="Openapp Studio">
-                    <Image
-                      src="/brand/openapp-logo-dark.svg"
-                      alt="Openapp"
-                      width={706}
-                      height={204}
-                      className="h-9 w-auto"
-                    />
+                  <Link href="/" aria-label="Openapp home page">
+                    <BrandLogo className="h-9" />
                   </Link>
                 </div>
                 <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -390,77 +309,194 @@ export function AppShell({
                     <SidebarBody
                       pathname={pathname}
                       onCollapse={() => setMobileOpen(false)}
-                      spaces={spaces}
-                      currentSpaceId={currentSpaceId}
+                      mobile
+                      goalId={goalId}
                     />
                   </SheetContent>
                 </Sheet>
                 <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
-                {goalId ? (
+                {goalId && right === "open" ? (
                   <div className="h-80 shrink-0 border-t border-border">
-                    <GoalSidePanel goalId={goalId} />
+                    <WorkroomSidePanel
+                      controls={<PanelControls side="right" />}
+                    />
+                  </div>
+                ) : null}
+                {goalId && right === "collapsed" ? (
+                  <div className="flex shrink-0 items-center gap-2 border-t border-border px-3 py-1">
+                    <Button
+                      variant="ghost"
+                      className="min-h-11 flex-1 justify-start"
+                      onClick={() => setPanel("right", "open")}
+                    >
+                      Main agent
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      className="min-h-11"
+                      onClick={() => setPanel("right", "hidden")}
+                    >
+                      Hide
+                    </Button>
+                  </div>
+                ) : null}
+                {agentPanel && right === "open" ? (
+                  <div className="h-80 shrink-0 border-t border-border">
+                    <MainAgentPanel
+                      pathname={pathname}
+                      controls={<PanelControls side="right" />}
+                    />
+                  </div>
+                ) : null}
+                {agentPanel && right !== "open" ? (
+                  <div className="shrink-0 border-t border-border px-3 py-1">
+                    <Button
+                      variant="ghost"
+                      className="min-h-11 w-full justify-start"
+                      onClick={() => setPanel("right", "open")}
+                    >
+                      <SparklesIcon aria-hidden />
+                      Ask the main agent
+                    </Button>
+                  </div>
+                ) : null}
+                {goalId && right === "hidden" ? (
+                  <div className="relative">
+                    <div className="absolute right-3 bottom-3">
+                      <Button onClick={() => setPanel("right", "open")}>
+                        Main agent
+                      </Button>
+                    </div>
                   </div>
                 ) : null}
               </div>
             ) : (
               <div className="flex h-svh w-full">
-                {!sidebarOpen ? (
-                  <div className="flex w-12 shrink-0 flex-col items-center border-r border-border py-3">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label="Open sidebar"
-                      onClick={() => setSidebarOpen(true)}
-                    >
-                      <PanelLeftIcon aria-hidden />
-                    </Button>
+                {/* Sidebar: open (288px), an icon rail (68px) or hidden; the width animates. */}
+                <aside
+                  aria-label="Sidebar"
+                  className={`motion-panel relative h-svh shrink-0 overflow-hidden border-r bg-sidebar ${
+                    left === "open"
+                      ? "w-72 border-sidebar-border"
+                      : left === "collapsed"
+                        ? "w-17 border-sidebar-border"
+                        : "w-0 border-transparent border-l-0 border-r-0"
+                  }`}
+                >
+                  <div
+                    inert={left !== "open"}
+                    className={`motion-panel h-full w-72 ${left === "open" ? "opacity-100" : "opacity-0"}`}
+                  >
+                    <Sidebar collapsible="none" className="h-full w-full">
+                      <SidebarBody
+                        pathname={pathname}
+                        onCollapse={() => setPanel("left", "collapsed")}
+                        goalId={goalId}
+                      />
+                    </Sidebar>
                   </div>
-                ) : null}
-                <ResizablePanelGroup orientation="horizontal" className="h-svh">
-                  {sidebarOpen ? (
-                    <>
-                      <ResizablePanel
-                        defaultSize={288}
-                        minSize={232}
-                        maxSize={380}
-                      >
-                        <Sidebar collapsible="none" className="h-full w-full">
-                          <SidebarBody
-                            pathname={pathname}
-                            onCollapse={() => setSidebarOpen(false)}
-                            spaces={spaces}
-                            currentSpaceId={currentSpaceId}
-                          />
-                        </Sidebar>
-                      </ResizablePanel>
-                      <ResizableHandle withHandle />
-                    </>
-                  ) : null}
-                  <ResizablePanel minSize={480}>
-                    <div className="flex h-full min-w-0 flex-col overflow-hidden">
-                      <div className="@container min-h-0 flex-1 overflow-y-auto">
-                        {children}
-                      </div>
-                    </div>
-                  </ResizablePanel>
+                  <div
+                    inert={left !== "collapsed"}
+                    className={`motion-panel absolute inset-y-0 left-0 ${left === "collapsed" ? "opacity-100" : "opacity-0"}`}
+                  >
+                    {goalId ? (
+                      <GoalRail goalId={goalId} pathname={pathname} />
+                    ) : (
+                      <MainRail
+                        pathname={pathname}
+                        spaces={spaces}
+                        currentSpaceId={currentSpaceId}
+                      />
+                    )}
+                  </div>
+                </aside>
+                <div className="@container relative flex h-svh min-w-0 flex-1 flex-col overflow-hidden">
                   {goalId ? (
-                    <>
-                      <ResizableHandle withHandle />
-                      <ResizablePanel
-                        defaultSize={360}
-                        minSize={300}
-                        maxSize={520}
-                      >
-                        <GoalSidePanel goalId={goalId} />
-                      </ResizablePanel>
-                    </>
+                    <WorkroomHeader goalId={goalId} />
+                  ) : left === "hidden" ? (
+                    <PanelReveal side="left" />
                   ) : null}
-                </ResizablePanelGroup>
+                  <div className="@container min-h-0 flex-1 overflow-y-auto">
+                    {children}
+                  </div>
+                </div>
+                {goalId ? (
+                  /* Agent panel: open (360px), an icon rail (68px) or hidden; the width animates. */
+                  <aside
+                    aria-label="Main agent panel"
+                    className={`motion-panel relative h-svh shrink-0 overflow-hidden border-l ${
+                      right === "open"
+                        ? "w-90 border-border"
+                        : right === "collapsed"
+                          ? "w-17 border-border"
+                          : "w-0 border-transparent border-l-0 border-r-0"
+                    }`}
+                  >
+                    <div
+                      inert={right !== "open"}
+                      className={`motion-panel absolute inset-y-0 right-0 w-90 ${right === "open" ? "opacity-100" : "opacity-0"}`}
+                    >
+                      <WorkroomSidePanel
+                        controls={<PanelControls side="right" />}
+                      />
+                    </div>
+                    <div
+                      inert={right !== "collapsed"}
+                      className={`motion-panel absolute inset-y-0 right-0 ${right === "collapsed" ? "opacity-100" : "opacity-0"}`}
+                    >
+                      <WorkroomRail goalId={goalId} />
+                    </div>
+                  </aside>
+                ) : null}
+                {agentPanel ? (
+                  <aside
+                    aria-label="Main agent panel"
+                    className={`motion-panel relative h-svh shrink-0 overflow-hidden border-l ${
+                      right === "open"
+                        ? "w-90 border-border"
+                        : right === "collapsed"
+                          ? "w-17 border-border"
+                          : "w-0 border-transparent border-l-0 border-r-0"
+                    }`}
+                  >
+                    <div
+                      inert={right !== "open"}
+                      className={`motion-panel absolute inset-y-0 right-0 w-90 ${right === "open" ? "opacity-100" : "opacity-0"}`}
+                    >
+                      <MainAgentPanel
+                        pathname={pathname}
+                        controls={<PanelControls side="right" />}
+                      />
+                    </div>
+                    <div
+                      inert={right !== "collapsed"}
+                      className={`motion-panel absolute inset-y-0 right-0 ${right === "collapsed" ? "opacity-100" : "opacity-0"}`}
+                    >
+                      <MainAgentRail />
+                    </div>
+                  </aside>
+                ) : null}
+                {agentPanel && right === "hidden" ? (
+                  <Button
+                    className="fixed right-6 bottom-6 z-20 h-11 rounded-full px-4 shadow-sm"
+                    onClick={() => setPanel("right", "open")}
+                  >
+                    <SparklesIcon aria-hidden />
+                    Ask the main agent
+                  </Button>
+                ) : null}
               </div>
             )}
           </SidebarProvider>
         </WorkspaceProvider>
       </TooltipProvider>
     </ShellRuntime>
+  );
+  return goalId ? (
+    <WorkroomProvider key={goalId} goalId={goalId}>
+      {shell}
+    </WorkroomProvider>
+  ) : (
+    shell
   );
 }

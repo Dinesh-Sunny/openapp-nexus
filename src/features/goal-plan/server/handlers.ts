@@ -1,24 +1,44 @@
 // HTTP handlers for the goal-plan routes: session gate, input validation,
 // rate limiting, problem+json errors and Request-Id; logic lives in service.ts.
 // Every request is scoped to the current Space resolved server-side.
+
 import { randomUUID } from "node:crypto";
+import { eq } from "drizzle-orm";
 import type { z } from "zod";
 import { createDb, type Db } from "../../../db/index.ts";
+import { agentRuns } from "../../../db/schema/runs.ts";
+import { isAgentModel } from "../../../lib/ai/catalog.ts";
+import { withMeter } from "../../../lib/ai/meter.ts";
 import { hasSessionCookie, requiresSession } from "../../../lib/api/access.ts";
 import { problemResponse } from "../../../lib/api/problem.ts";
 import { checkRateLimit, clientKey } from "../../../lib/api/rate-limit.ts";
+import { chargeCredits, checkCredits } from "../../../lib/charge.ts";
 import { getPlaybookTemplate } from "../../playbooks/index.ts";
 import { getCurrentSpace } from "../../spaces/index.ts";
 import {
+  createCriterionSchema,
   createGoalInputSchema,
   decideInputSchema,
+  draftCriteriaRequestSchema,
   listAgentRunsQuerySchema,
   listApprovalsQuerySchema,
+  listGoalsQuerySchema,
   listTasksQuerySchema,
   MAX_BODY_CHARS,
+  patchCriterionSchema,
   planRequestSchema,
   steerInputSchema,
 } from "../schema.ts";
+import {
+  checkCriterion,
+  confirmCriteria,
+  createCriterion,
+  deleteCriterion,
+  draftCriteria,
+  getCriterionEtag,
+  listCriteria,
+  updateCriterion,
+} from "./criteria.ts";
 import {
   createGoal,
   decideApproval,
@@ -27,11 +47,20 @@ import {
   getGoal,
   listAgentRuns,
   listApprovals,
+  listGoals,
   listTasks,
   PlanError,
   planGoal,
+  retryAgentRun,
   steerGoal,
+  stopAgentRun,
 } from "./service.ts";
+import {
+  completeTask,
+  listTaskOutputs,
+  runTask,
+  toOutput,
+} from "./task-run.ts";
 
 const SESSION_FLAG = "GOAL_PLAN_REQUIRE_SESSION";
 
@@ -62,6 +91,7 @@ function failure(error: unknown, requestId: string, area: string): Response {
       error.message,
       {
         requestId,
+        ...(error.instance ? { instance: error.instance } : {}),
       },
     );
   }
@@ -278,13 +308,15 @@ export async function handlePlanGoal(
   if (limited) return limited;
   try {
     const db = createDb();
-    const run = await planGoal(
-      db,
-      await currentSpaceId(request, db),
-      goalId,
-      body.data.templateId,
-      { idempotencyKey: idempotency.key },
+    const payer = await checkCredits(db, request, "plan_goal", requestId);
+    if (payer instanceof Response) return payer;
+    const spaceId = await currentSpaceId(request, db);
+    const { result: run, meter } = await withMeter(() =>
+      planGoal(db, spaceId, goalId, body.data.templateId, {
+        idempotencyKey: idempotency.key,
+      }),
     );
+    await chargeCredits(db, payer, meter, "Planned a Goal", `plan:${run.id}`);
     return Response.json(run, {
       status: 201,
       headers: {
@@ -325,6 +357,43 @@ export async function handleSteerGoal(
     return Response.json(goal, {
       headers: { "Request-Id": requestId, ETag: goal.etag },
     });
+  } catch (error) {
+    return failure(error, requestId, "goal-plan");
+  }
+}
+
+export async function handleListGoals(request: Request): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  const url = new URL(request.url);
+  const parsed = listGoalsQuerySchema.safeParse({
+    spaceId: url.searchParams.get("spaceId") ?? undefined,
+    status: url.searchParams.get("status") ?? undefined,
+    isInFocus: url.searchParams.get("isInFocus") ?? undefined,
+  });
+  if (!parsed.success) {
+    return problemResponse(
+      400,
+      "bad_request",
+      "Invalid request",
+      parsed.error.issues[0]?.message ?? "Check the query parameters.",
+      { requestId },
+    );
+  }
+  try {
+    const db = createDb();
+    const spaceId = await currentSpaceId(request, db);
+    if (spaceId !== parsed.data.spaceId) {
+      return problemResponse(
+        403,
+        "forbidden",
+        "Not your Space",
+        "You can only list goals in your current Space.",
+        { requestId },
+      );
+    }
+    return page(await listGoals(db, { ...parsed.data, spaceId }), requestId);
   } catch (error) {
     return failure(error, requestId, "goal-plan");
   }
@@ -445,6 +514,7 @@ export async function handleListAgentRuns(request: Request): Promise<Response> {
     goalId: url.searchParams.get("goalId") ?? undefined,
     kind: url.searchParams.get("kind") ?? undefined,
     status: url.searchParams.get("status") ?? undefined,
+    parentRunId: url.searchParams.get("parentRunId") ?? undefined,
   });
   if (!parsed.success) {
     return problemResponse(
@@ -512,5 +582,389 @@ export async function handleGetTemplate(
     });
   } catch (error) {
     return failure(error, requestId, "goal-plan");
+  }
+}
+
+export async function handleStopAgentRun(
+  request: Request,
+  agentRunId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  try {
+    const db = createDb();
+    const run = await stopAgentRun(
+      db,
+      await currentSpaceId(request, db),
+      agentRunId,
+    );
+    return Response.json(run, {
+      status: 202,
+      headers: {
+        "Request-Id": requestId,
+        Location: `/api/agent-runs/${run.id}`,
+      },
+    });
+  } catch (error) {
+    return failure(error, requestId, "goal-plan");
+  }
+}
+
+export async function handleRetryAgentRun(
+  request: Request,
+  agentRunId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  const idempotency = idempotencyKey(request, requestId);
+  if ("response" in idempotency) return idempotency.response;
+  const limited = rateLimit(
+    request,
+    `goal-plan:${clientKey(request)}`,
+    "Wait a moment before retrying.",
+    requestId,
+  );
+  if (limited) return limited;
+  try {
+    const db = createDb();
+    const run = await retryAgentRun(
+      db,
+      await currentSpaceId(request, db),
+      agentRunId,
+      { idempotencyKey: idempotency.key },
+    );
+    return Response.json(run, {
+      headers: { "Request-Id": requestId, ETag: run.etag },
+    });
+  } catch (error) {
+    return failure(error, requestId, "goal-plan");
+  }
+}
+
+// ---------- criteria ----------
+
+export async function handleListCriteria(
+  request: Request,
+  goalId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  try {
+    const db = createDb();
+    const items = await listCriteria(
+      db,
+      await currentSpaceId(request, db),
+      goalId,
+    );
+    return page(items, requestId);
+  } catch (error) {
+    return failure(error, requestId, "criteria");
+  }
+}
+
+export async function handleCreateCriterion(
+  request: Request,
+  goalId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  const idempotency = idempotencyKey(request, requestId);
+  if ("response" in idempotency) return idempotency.response;
+  const body = await readJsonBody(request, createCriterionSchema, requestId);
+  if ("response" in body) return body.response;
+  try {
+    const db = createDb();
+    const item = await createCriterion(
+      db,
+      await currentSpaceId(request, db),
+      goalId,
+      body.data,
+    );
+    return Response.json(item, {
+      status: 201,
+      headers: {
+        "Request-Id": requestId,
+        Location: `/api/criteria/${item.id}`,
+        ETag: item.etag,
+      },
+    });
+  } catch (error) {
+    return failure(error, requestId, "criteria");
+  }
+}
+
+export async function handleDraftCriteria(
+  request: Request,
+  goalId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  const idempotency = idempotencyKey(request, requestId);
+  if ("response" in idempotency) return idempotency.response;
+  const hasBody = (request.headers.get("content-type") ?? "").includes("json");
+  const body = hasBody
+    ? await readJsonBody(request, draftCriteriaRequestSchema, requestId)
+    : { data: {} };
+  if ("response" in body) return body.response;
+  const limited = rateLimit(
+    request,
+    `criteria:${clientKey(request)}`,
+    "Wait a moment before drafting again.",
+    requestId,
+  );
+  if (limited) return limited;
+  try {
+    const db = createDb();
+    const items = await draftCriteria(
+      db,
+      await currentSpaceId(request, db),
+      goalId,
+      body.data.facts ?? [],
+    );
+    return Response.json(
+      { items },
+      { status: 201, headers: { "Request-Id": requestId } },
+    );
+  } catch (error) {
+    return failure(error, requestId, "criteria");
+  }
+}
+
+export async function handleConfirmCriteria(
+  request: Request,
+  goalId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  const idempotency = idempotencyKey(request, requestId);
+  if ("response" in idempotency) return idempotency.response;
+  try {
+    const db = createDb();
+    const items = await confirmCriteria(
+      db,
+      await currentSpaceId(request, db),
+      goalId,
+    );
+    return page(items, requestId);
+  } catch (error) {
+    return failure(error, requestId, "criteria");
+  }
+}
+
+export async function handleUpdateCriterion(
+  request: Request,
+  criterionId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  const body = await readJsonBody(request, patchCriterionSchema, requestId);
+  if ("response" in body) return body.response;
+  try {
+    const db = createDb();
+    const spaceId = await currentSpaceId(request, db);
+    const gate = etagGate(
+      request,
+      await getCriterionEtag(db, spaceId, criterionId),
+      requestId,
+    );
+    if (gate) return gate;
+    const item = await updateCriterion(db, spaceId, criterionId, body.data);
+    return Response.json(item, {
+      headers: { "Request-Id": requestId, ETag: item.etag },
+    });
+  } catch (error) {
+    return failure(error, requestId, "criteria");
+  }
+}
+
+export async function handleDeleteCriterion(
+  request: Request,
+  criterionId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  try {
+    const db = createDb();
+    await deleteCriterion(db, await currentSpaceId(request, db), criterionId);
+    return new Response(null, {
+      status: 204,
+      headers: { "Request-Id": requestId },
+    });
+  } catch (error) {
+    return failure(error, requestId, "criteria");
+  }
+}
+
+export async function handleCheckCriterion(
+  request: Request,
+  criterionId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  const idempotency = idempotencyKey(request, requestId);
+  if ("response" in idempotency) return idempotency.response;
+  const limited = rateLimit(
+    request,
+    `criteria:${clientKey(request)}`,
+    "Wait a moment before checking again.",
+    requestId,
+  );
+  if (limited) return limited;
+  try {
+    const db = createDb();
+    const item = await checkCriterion(
+      db,
+      await currentSpaceId(request, db),
+      criterionId,
+    );
+    return Response.json(item, {
+      headers: { "Request-Id": requestId, ETag: item.etag },
+    });
+  } catch (error) {
+    return failure(error, requestId, "criteria");
+  }
+}
+
+// ---------- running Tasks ----------
+
+export async function handleRunTask(
+  request: Request,
+  taskId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  const idempotency = idempotencyKey(request, requestId);
+  if ("response" in idempotency) return idempotency.response;
+  const limited = rateLimit(
+    request,
+    `task-run:${clientKey(request)}`,
+    "Wait a moment before running another Task.",
+    requestId,
+  );
+  if (limited) return limited;
+  try {
+    const db = createDb();
+    const payer = await checkCredits(db, request, "run_task", requestId);
+    if (payer instanceof Response) return payer;
+    let ownerNote: string | undefined;
+    let agentBrief:
+      | { instructions?: string; skills?: string[]; model?: string }
+      | undefined;
+    if ((request.headers.get("content-type") ?? "").includes("json")) {
+      const raw = (await request.json().catch(() => ({}))) as {
+        ownerNote?: unknown;
+        agentBrief?: {
+          instructions?: unknown;
+          skills?: unknown;
+          model?: unknown;
+        };
+      };
+      if (typeof raw.ownerNote === "string") ownerNote = raw.ownerNote;
+      if (raw.agentBrief && typeof raw.agentBrief === "object")
+        agentBrief = {
+          instructions:
+            typeof raw.agentBrief.instructions === "string"
+              ? raw.agentBrief.instructions.slice(0, 1000)
+              : undefined,
+          model: isAgentModel(raw.agentBrief.model)
+            ? raw.agentBrief.model
+            : undefined,
+          skills: Array.isArray(raw.agentBrief.skills)
+            ? raw.agentBrief.skills
+                .filter((x): x is string => typeof x === "string")
+                .slice(0, 8)
+            : undefined,
+        };
+    }
+    const spaceId = await currentSpaceId(request, db);
+    const { result: ran, meter } = await withMeter(() =>
+      runTask(db, spaceId, taskId, {}, ownerNote, agentBrief),
+    );
+    const used = await chargeCredits(
+      db,
+      payer,
+      meter,
+      "Agent ran a Task",
+      `run:${ran.id}`,
+    );
+    // The run shows what it really used (Money page, by Task).
+    if (used)
+      await db
+        .update(agentRuns)
+        .set({ usedCredits: used })
+        .where(eq(agentRuns.id, ran.id));
+    const run = used ? { ...ran, usedCredits: used } : ran;
+    return Response.json(run, {
+      status: 202,
+      headers: {
+        "Request-Id": requestId,
+        Location: `/api/agent-runs/${run.id}`,
+      },
+    });
+  } catch (error) {
+    return failure(error, requestId, "task-run");
+  }
+}
+
+export async function handleCompleteTask(
+  request: Request,
+  taskId: string,
+): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  const idempotency = idempotencyKey(request, requestId);
+  if ("response" in idempotency) return idempotency.response;
+  try {
+    const db = createDb();
+    const task = await completeTask(
+      db,
+      await currentSpaceId(request, db),
+      taskId,
+    );
+    return Response.json(task, {
+      headers: { "Request-Id": requestId, ETag: task.etag },
+    });
+  } catch (error) {
+    return failure(error, requestId, "task-run");
+  }
+}
+
+export async function handleListOutputs(request: Request): Promise<Response> {
+  const requestId = requestIdFor();
+  const denied = sessionGate(request, requestId);
+  if (denied) return denied;
+  const url = new URL(request.url);
+  const taskIds = url.searchParams
+    .getAll("taskId")
+    .flatMap((v) => v.split(","))
+    .map((v) => v.trim())
+    .filter(Boolean)
+    .slice(0, 50);
+  try {
+    const db = createDb();
+    const rows = await listTaskOutputs(
+      db,
+      await currentSpaceId(request, db),
+      taskIds,
+    );
+    return page(
+      rows
+        .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+        .map(toOutput),
+      requestId,
+    );
+  } catch (error) {
+    return failure(error, requestId, "task-run");
   }
 }

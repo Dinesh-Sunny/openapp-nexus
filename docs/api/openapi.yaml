@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Openapp API
-  version: 0.7.0
+  version: 0.8.0
   summary: Openapp app API, first build slice
   description:
     Generated from the Openapp - API contract doc (https://claude.ai/artifact/Q93fHH7zJh5L5qkqTUNvCp). Edit the
@@ -13,14 +13,24 @@ servers:
   - url: https://openapp.ai/api
 tags:
   - name: Agent
+  - name: Audit
   - name: AgentRun
   - name: AgentTemplate
   - name: Approval
+  - name: Connection
   - name: Dependency
   - name: Export
+  - name: Finding
   - name: Goal
+  - name: Job
   - name: KnowledgeItem
+  - name: Opportunity
   - name: Output
+  - name: Payment
+  - name: Payout
+  - name: Commit
+  - name: Workroom
+  - name: Fit
   - name: Playbook
   - name: PlaybookTemplate
   - name: Provider
@@ -30,6 +40,8 @@ tags:
   - name: Space
   - name: Task
   - name: Tool
+  - name: Trend
+  - name: WinPost
 security:
   - session: []
 paths:
@@ -1215,6 +1227,350 @@ paths:
                     - decline
               required:
                 - decision
+  /audits:
+    get:
+      operationId: listAudits
+      summary: List audits
+      description: Audits of the Space, newest first
+      tags:
+        - Audit
+      parameters:
+        - name: spaceId
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Optional; audits of this Space
+
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Audit"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
+    post:
+      operationId: createAudit
+      summary: Run an audit
+      description: Free growth check from a link; may run on a draft Space before sign-up. `Idempotency-Key`
+      tags:
+        - Audit
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "201":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+            Location:
+              $ref: "#/components/headers/Location"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Audit"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+        "415":
+          $ref: "#/components/responses/E415"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuditCreate"
+  /audits/{auditId}:
+    get:
+      operationId: getAudit
+      summary: Get audit
+      description: Audit; `expand=findings`
+      tags:
+        - Audit
+      parameters:
+        - name: auditId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/Expand"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Audit"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
+  /connections:
+    get:
+      operationId: listConnections
+      summary: List connections
+      description: Connections of the Space
+      tags:
+        - Connection
+      parameters:
+        - name: spaceId
+          in: query
+          required: true
+          schema:
+            type: string
+
+        - name: kind
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Connection"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
+    post:
+      operationId: connectConnection
+      summary: Connect a service
+      description: Starts a Connection of kind `ai_account` or `posting`. `Idempotency-Key`
+      tags:
+        - Connection
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "201":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+            Location:
+              $ref: "#/components/headers/Location"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Connection"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+        "415":
+          $ref: "#/components/responses/E415"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConnectionCreate"
+  /connections/{connectionId}:
+    delete:
+      operationId: disconnectConnection
+      summary: Disconnect a connection
+      description: "204; connected data stays, sync stops"
+      tags:
+        - Connection
+      parameters:
+        - name: connectionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+  /findings:
+    get:
+      operationId: listFindings
+      summary: List findings
+      description: Findings of one Audit
+      tags:
+        - Finding
+      parameters:
+        - name: auditId
+          in: query
+          required: true
+          schema:
+            type: string
+
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Finding"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
   /goals:
     get:
       operationId: listGoals
@@ -1587,8 +1943,9 @@ paths:
       operationId: planGoal
       summary: Plan goal
       description:
-        Runs the planner agent with the chosen playbook template and Space profile; creates the Playbook, Tasks with
-        briefs and dependencies, and one budget Approval. Nothing runs or spends until the Approval is consumed.
+        Runs the planner agent on the Goal's confirmed criteria and Space profile; creates the Playbook (the Goal's
+        to-do list), Tasks with briefs, dependencies and a criterion each, and one budget Approval. templateId is
+        optional; without it the plan comes from the criteria alone. Nothing runs or spends until the Approval is consumed.
         `Idempotency-Key`
       tags:
         - Goal
@@ -1643,8 +2000,6 @@ paths:
               properties:
                 templateId:
                   type: string
-              required:
-                - templateId
   /goals/{goalId}/resume:
     post:
       operationId: resumeGoal
@@ -1806,6 +2161,634 @@ paths:
           $ref: "#/components/responses/E500"
       x-roles:
         - owner
+      security:
+        - session: []
+  /talent:
+    get:
+      operationId: listTalent
+      summary: People you can hire
+      tags:
+        - Talent
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Talent"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /talent/me:
+    get:
+      operationId: getMyTalentProfile
+      summary: Your own hire profile (404 until you publish one)
+      tags:
+        - Talent
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Talent"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+    put:
+      operationId: saveMyTalentProfile
+      summary: Publish or update your hire profile
+      tags:
+        - Talent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TalentInput"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Talent"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /talent/{talentId}:
+    get:
+      operationId: getTalent
+      summary: One person's profile
+      tags:
+        - Talent
+      parameters:
+        - name: talentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Talent"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /conversations:
+    get:
+      operationId: listConversations
+      summary: Your conversations
+      tags:
+        - Conversation
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Conversation"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+    post:
+      operationId: startConversation
+      summary: Start or reopen a conversation
+      tags:
+        - Conversation
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConversationStart"
+      responses:
+        "201":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /conversations/{conversationId}:
+    get:
+      operationId: getConversation
+      summary: One conversation with its messages
+      tags:
+        - Conversation
+      parameters:
+        - name: conversationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConversationThread"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /conversations/{conversationId}/messages:
+    post:
+      operationId: sendMessage
+      summary: Send a message
+      tags:
+        - Conversation
+      parameters:
+        - name: conversationId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatMessageInput"
+      responses:
+        "201":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatMessage"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /hire-offers:
+    get:
+      operationId: listHireOffers
+      summary: Offers you sent or received
+      tags:
+        - Talent
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/HireOffer"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+    post:
+      operationId: createHireOffer
+      summary: Send someone an offer to hire them
+      tags:
+        - Talent
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HireOfferInput"
+      responses:
+        "201":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HireOffer"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /hire-offers/{offerId}/respond:
+    post:
+      operationId: respondToHireOffer
+      summary: Accept or decline an offer
+      tags:
+        - Talent
+      parameters:
+        - name: offerId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HireOfferResponse"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HireOffer"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /api-keys:
+    get:
+      operationId: listApiKeys
+      summary: Your API keys for AI tools (MCP)
+      tags:
+        - ApiKey
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/ApiKey"
+        "401":
+          $ref: "#/components/responses/E401"
+      security:
+        - session: []
+    post:
+      operationId: createApiKey
+      summary: Create an API key for the current Space; the full key is returned once
+      tags:
+        - ApiKey
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApiKeyInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiKeyCreated"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+      security:
+        - session: []
+  /api-keys/{keyId}:
+    delete:
+      operationId: revokeApiKey
+      summary: Revoke an API key; tools using it stop working at once
+      tags:
+        - ApiKey
+      parameters:
+        - name: keyId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Revoked
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /jobs:
+    get:
+      operationId: listJobs
+      summary: List jobs
+      description: "Paid jobs: open listings for Get hired, or the Space's jobs"
+      tags:
+        - Job
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: spaceId
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/OrderBy"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Job"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
+    post:
+      operationId: postJob
+      summary: Post a paid job for people to apply to
+      tags:
+        - Job
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobPostInput"
+      responses:
+        "201":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /jobs/{jobId}:
+    get:
+      operationId: getJob
+      summary: Get job
+      description: Job with brief, price and fee
+      tags:
+        - Job
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/Expand"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
+  /jobs/{jobId}/applications:
+    get:
+      operationId: listJobApplications
+      summary: People who applied to your job
+      tags:
+        - Job
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/JobApplication"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /jobs/{jobId}/applications/{applicationId}/respond:
+    post:
+      operationId: respondToJobApplication
+      summary: Hire or turn down an applicant
+      tags:
+        - Job
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HireOfferResponse"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobApplication"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+      security:
+        - session: []
+  /jobs/{jobId}/apply:
+    post:
+      operationId: applyToJob
+      summary: Apply to a job
+      description: "Open to applied; `Idempotency-Key`"
+      tags:
+        - Job
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                note:
+                  type: string
+                  maxLength: 1000
+                  description: A short note to the business
+      responses:
+        "201":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+        "415":
+          $ref: "#/components/responses/E415"
+      x-roles:
+        - owner
+        - admin
+        - member
       security:
         - session: []
   /knowledge-items:
@@ -2479,6 +3462,142 @@ paths:
         - admin
       security:
         - session: []
+  /opportunities:
+    get:
+      operationId: listOpportunities
+      summary: List opportunities
+      description: Opportunities from a Trend, a listing feed or a Finding
+      tags:
+        - Opportunity
+      parameters:
+        - name: trendId
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: kind
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: outcomeFamily
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: findingId
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: effort
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: difficulty
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: format
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: deadlineBefore
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/OrderBy"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Opportunity"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
+  /opportunities/{opportunityId}:
+    get:
+      operationId: getOpportunity
+      summary: Get opportunity
+      description: Opportunity with host, value, deadline and fit
+      tags:
+        - Opportunity
+      parameters:
+        - name: opportunityId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/Expand"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Opportunity"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
   /outputs:
     get:
       operationId: listOutputs
@@ -2836,6 +3955,124 @@ paths:
                   maxLength: 2000
               required:
                 - note
+  /payouts:
+    get:
+      operationId: listPayouts
+      summary: List payouts
+      description: Money sent to a Provider for approved Jobs, newest first
+      tags:
+        - Payout
+      parameters:
+        - name: providerId
+          in: query
+          required: true
+          schema:
+            type: string
+
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Payout"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - provider
+      security:
+        - session: []
+  /payments:
+    get:
+      operationId: listPayments
+      summary: List payments
+      description: Payments of the Space, newest first
+      tags:
+        - Payment
+      parameters:
+        - name: spaceId
+          in: query
+          required: true
+          schema:
+            type: string
+
+        - name: kind
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Payment"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
   /playbook-templates:
     get:
       operationId: listTemplates
@@ -5524,9 +6761,11 @@ paths:
       operationId: runTask
       summary: Run task
       description:
-        "202 with the Agent run; `Idempotency-Key`. Free task: runs alone only if `agentMode` is `run_free_tasks`.
-        Paid or public: 409 `approval_required` and a `book` or `post` Approval; call again with body `approvalId` (checked
-        and consumed, see Retries)"
+        "202 with the Agent run; `Idempotency-Key`. A queued Task of an approved plan runs under that plan's consumed
+        budget Approval, so no body is needed; it reads public pages and writes a draft Output, never sends, posts, pays or
+        submits. 409 `approval_required` before the budget is approved, `owner_task` for the owner's own Tasks,
+        `waits_for_task` while an earlier Task is open. Paid or public actions still need a `book` or `post` Approval
+        passed as `approvalId`."
       tags:
         - Task
       parameters:
@@ -5574,7 +6813,7 @@ paths:
         - session: []
         - agentToken: []
       requestBody:
-        required: true
+        required: false
         content:
           application/json:
             schema:
@@ -5582,8 +6821,66 @@ paths:
               properties:
                 approvalId:
                   type: string
-              required:
-                - approvalId
+                ownerNote:
+                  type: string
+                  maxLength: 1000
+                  description: The owner's answer when the Task waits on them; the agent picks the Task up again with it
+                agentBrief:
+                  type: object
+                  description: How the owner set this agent up in the Workroom (instructions, skills and model); the agent follows it on this run
+                  properties:
+                    model:
+                      type: string
+                      maxLength: 120
+                      description: Fireworks model id from the agent catalog; ignored when not in the catalog
+                    instructions:
+                      type: string
+                      maxLength: 1000
+                    skills:
+                      type: array
+                      maxItems: 8
+                      items:
+                        type: string
+                        maxLength: 80
+  /tasks/{taskId}/complete:
+    post:
+      operationId: completeTask
+      summary: Complete task
+      description: The owner marks a Task that is theirs, or waits on them, as done. The Checker then looks at its criterion.
+      tags:
+        - Task
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
   /tasks/{taskId}/skip:
     post:
       operationId: skipTask
@@ -6108,6 +7405,200 @@ paths:
                   format: int32
               required:
                 - version
+  /trends:
+    get:
+      operationId: listTrends
+      summary: List trends
+      description: Merged patterns of Win posts, by outcome family
+      tags:
+        - Trend
+      parameters:
+        - name: outcomeFamily
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: subcategory
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: tag
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: effort
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: difficulty
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: audience
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: format
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/OrderBy"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Trend"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
+  /trends/{trendId}:
+    get:
+      operationId: getTrend
+      summary: Get trend
+      description: Trend with patterns and suggested templates
+      tags:
+        - Trend
+      parameters:
+        - name: trendId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/Expand"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Trend"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
+  /win-posts:
+    get:
+      operationId: listWinPosts
+      summary: List win posts
+      description: Win posts behind a Trend
+      tags:
+        - WinPost
+      parameters:
+        - name: trendId
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/OrderBy"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/WinPost"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
   /providers:
     get:
       operationId: listProviders
@@ -6408,6 +7899,667 @@ paths:
         - provider
       security:
         - session: []
+  /fit-profile:
+    get:
+      operationId: getFitProfile
+      summary: Read the fit profile
+      description: >-
+        The facts and rules used to work out what you qualify for. One profile
+        per Space; without a Space it is the visitor's own profile.
+      tags:
+        - Fit
+      parameters:
+        - name: spaceId
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FitProfile"
+        "400":
+          $ref: "#/components/responses/E400"
+    put:
+      operationId: putFitProfile
+      summary: Save the fit profile
+      description: Replaces the facts and rules for this Space or visitor.
+      tags:
+        - Fit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FitProfile"
+      responses:
+        "200":
+          description: Saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FitProfile"
+        "400":
+          $ref: "#/components/responses/E400"
+        "422":
+          $ref: "#/components/responses/E422"
+  /fit-profile/read:
+    post:
+      operationId: readFitText
+      summary: Read facts and rules from your own words
+      description: >-
+        Turns a sentence like "solo dev in London, 34, skip crypto, online only"
+        into fit facts and rules. Saves nothing; the caller merges and saves.
+      tags:
+        - Fit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - text
+              properties:
+                text:
+                  type: string
+                  minLength: 1
+                  maxLength: 1000
+      responses:
+        "200":
+          description: What was understood
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FitRead"
+        "400":
+          $ref: "#/components/responses/E400"
+        "429":
+          description: Too many reads
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /assistant/ask:
+    post:
+      operationId: askAssistant
+      summary: Ask the main agent anything about the platform
+      description: >-
+        The main agent beside every page. It reads open events, trends, your
+        fit, Goals, Tasks and credits, and answers with rows and links. It
+        changes nothing: anything that would change data comes back as an
+        action the owner taps (update fit, start a Goal, run a Task, connect an
+        app). Approvals and payments are never actions.
+      tags:
+        - Assistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssistantAsk"
+      responses:
+        "200":
+          description: The answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssistantAnswer"
+        "400":
+          $ref: "#/components/responses/E400"
+        "429":
+          description: Too many questions
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /commit-setup:
+    post:
+      operationId: planCommitSetup
+      summary: Build the setup questions for committing to opportunities
+      description: >-
+        Generates the short setup flow shown after Commit to this: questions and
+        options written for these opportunities and this person, with a
+        recommended answer each. Saves nothing.
+      tags:
+        - Commit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetupRequest"
+      responses:
+        "200":
+          description: The setup to show
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommitSetup"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          description: Too many requests
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /commit-setup/ask:
+    post:
+      operationId: askCommitSetup
+      summary: Ask Scout a question during setup
+      description: >-
+        Answers a question or idea typed during setup, grounded in the
+        opportunities and the current answers. May suggest changing one answer
+        or adding a new option; the person applies it. Saves nothing.
+      tags:
+        - Commit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetupAsk"
+      responses:
+        "200":
+          description: Scout's reply
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SetupReply"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          description: Too many requests
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /goals/{goalId}/criteria:
+    get:
+      operationId: listCriteria
+      summary: List criteria
+      description: "What winning this Goal takes, in order. Plan Tasks link to these."
+      tags:
+        - Goal
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Criterion"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+        - member
+      security:
+        - session: []
+    post:
+      operationId: createCriterion
+      summary: Add a criterion
+      description: "The owner adds one thing winning takes. Source is owner; it starts confirmed."
+      tags:
+        - Goal
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "201":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Criterion"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CriterionCreate"
+  /goals/{goalId}/criteria/draft:
+    post:
+      operationId: draftCriteria
+      summary: Draft criteria
+      description: "The Scout reads the Goal, its opportunity and setup answers and drafts 3 to 6 criteria with evidence. Never overwrites criteria the owner wrote or edited. `Idempotency-Key`"
+      tags:
+        - Goal
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "201":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Criterion"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                facts:
+                  type: array
+                  maxItems: 20
+                  description: Official facts the Workroom already holds (rules, dates, prizes), to ground the draft
+                  items:
+                    type: string
+                    maxLength: 500
+  /goals/{goalId}/criteria/confirm:
+    post:
+      operationId: confirmCriteria
+      summary: Confirm criteria
+      description: "The owner confirms the list once; planning starts only after this."
+      tags:
+        - Goal
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Criterion"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+  /criteria/{criterionId}:
+    patch:
+      operationId: updateCriterion
+      summary: Update a criterion
+      description: "Edit text or order, or mark met or open (shown as marked by you). `If-Match`"
+      tags:
+        - Goal
+      parameters:
+        - name: criterionId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IfMatch"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Criterion"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CriterionPatch"
+    delete:
+      operationId: deleteCriterion
+      summary: Delete a criterion
+      description: "Removes it and unlinks its Tasks; the Tasks stay."
+      tags:
+        - Goal
+      parameters:
+        - name: criterionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+  /criteria/{criterionId}/check:
+    post:
+      operationId: checkCriterion
+      summary: Check a criterion
+      description: "The Checker reviews the linked Tasks and their Outputs and marks the criterion met with evidence, or says what is missing. `Idempotency-Key`"
+      tags:
+        - Goal
+      parameters:
+        - name: criterionId
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200":
+          description: OK
+          headers:
+            Request-Id:
+              $ref: "#/components/headers/RequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Criterion"
+        "400":
+          $ref: "#/components/responses/E400"
+        "401":
+          $ref: "#/components/responses/E401"
+        "403":
+          $ref: "#/components/responses/E403"
+        "404":
+          $ref: "#/components/responses/E404"
+        "409":
+          $ref: "#/components/responses/E409"
+        "422":
+          $ref: "#/components/responses/E422"
+        "429":
+          $ref: "#/components/responses/E429"
+        "500":
+          $ref: "#/components/responses/E500"
+      x-roles:
+        - owner
+        - admin
+      security:
+        - session: []
+  /goals/{goalId}/workroom:
+    get:
+      operationId: getWorkroom
+      summary: Get the Workroom of a Goal
+      description: The Goal's Workroom layout and content, as last saved.
+      tags:
+        - Workroom
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Workroom"
+        "404":
+          $ref: "#/components/responses/E404"
+    put:
+      operationId: saveWorkroom
+      summary: Save the Workroom of a Goal
+      description: Replaces the Workroom after the owner applies a change.
+      tags:
+        - Workroom
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Workroom"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Workroom"
+        "422":
+          $ref: "#/components/responses/E422"
+  /goals/{goalId}/workroom/generate:
+    post:
+      operationId: generateWorkroom
+      summary: Write the Workroom for a Goal
+      description: >-
+        Writes every section of the Goal's Workroom from the Goal, its opportunity and the setup answers, using the block kit. Saves nothing; the caller saves.
+      tags:
+        - Workroom
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkroomRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Workroom"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          description: Too many requests
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /goals/{goalId}/workroom/ask:
+    post:
+      operationId: askWorkroom
+      summary: Talk to the Workroom's main agent
+      description: >-
+        Answers a message about the Workroom and may propose changes to its sections. Changes apply only when the owner taps Apply. Saves nothing.
+      tags:
+        - Workroom
+      parameters:
+        - name: goalId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkroomAsk"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkroomReply"
+        "400":
+          $ref: "#/components/responses/E400"
+        "404":
+          $ref: "#/components/responses/E404"
+        "429":
+          description: Too many requests
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
 webhooks:
   approval.requested:
     post:
@@ -6859,6 +9011,955 @@ components:
           schema:
             $ref: "#/components/schemas/Problem"
   schemas:
+    FitRole:
+      type: string
+      description: What the person is, for eligibility checks.
+      enum:
+        - student
+        - working
+        - business_owner
+        - other
+    FitFacts:
+      type: object
+      description: Facts about the person used to check eligibility. All optional.
+      properties:
+        name:
+          type: string
+          maxLength: 80
+          description: What to call them on their profile.
+        role:
+          $ref: "#/components/schemas/FitRole"
+        age:
+          type: integer
+          minimum: 13
+          maximum: 120
+        city:
+          type: string
+          maxLength: 120
+        country:
+          type: string
+          maxLength: 120
+        teamSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+          description: 1 means solo.
+        hasCompany:
+          type: boolean
+    SetupRequest:
+      type: object
+      required:
+        - opportunityIds
+      properties:
+        fast:
+          type: boolean
+          description: Return the offline draft at once, without the model.
+        opportunityIds:
+          type: array
+          minItems: 1
+          maxItems: 5
+          items:
+            type: string
+        facts:
+          $ref: "#/components/schemas/FitFacts"
+        rules:
+          type: array
+          maxItems: 50
+          items:
+            $ref: "#/components/schemas/FitRule"
+    SetupPhase:
+      type: string
+      description: fit - check it fits you; limits - your time, spend and trust; team - tools and start.
+      enum:
+        - fit
+        - limits
+        - team
+    SetupOption:
+      type: object
+      required:
+        - id
+        - label
+      properties:
+        id:
+          type: string
+          maxLength: 40
+        label:
+          type: string
+          maxLength: 80
+        hint:
+          type: string
+          maxLength: 120
+        recommended:
+          type: boolean
+        fromChat:
+          type: boolean
+          description: Added from an Ask Scout suggestion.
+    SetupFact:
+      type: object
+      required:
+        - key
+        - label
+        - value
+      properties:
+        key:
+          type: string
+          maxLength: 40
+        label:
+          type: string
+          maxLength: 40
+        value:
+          type: string
+          maxLength: 120
+    SetupInputKind:
+      type: string
+      description: >-
+        single - pick one of 2 to 6 options; multi - pick several (up to
+        maxPicks); number - a quantity with min, max, step and unit; text - a
+        short answer in their words; date - a calendar date; facts - confirm
+        facts from Your fit; connect - tools to link now or later.
+      enum:
+        - single
+        - multi
+        - number
+        - text
+        - date
+        - facts
+        - connect
+    SetupQuestion:
+      type: object
+      required:
+        - id
+        - phase
+        - kind
+        - title
+        - options
+      properties:
+        id:
+          type: string
+          maxLength: 40
+        phase:
+          $ref: "#/components/schemas/SetupPhase"
+        kind:
+          $ref: "#/components/schemas/SetupInputKind"
+        title:
+          type: string
+          maxLength: 90
+        help:
+          type: string
+          maxLength: 200
+        options:
+          type: array
+          maxItems: 6
+          items:
+            $ref: "#/components/schemas/SetupOption"
+        facts:
+          type: array
+          maxItems: 8
+          items:
+            $ref: "#/components/schemas/SetupFact"
+        maxPicks:
+          type: integer
+          minimum: 2
+          maximum: 6
+          description: multi only - most options that can be picked.
+        min:
+          type: number
+          description: number only.
+        max:
+          type: number
+          description: number only.
+        step:
+          type: number
+          description: number only.
+        unit:
+          type: string
+          maxLength: 20
+          description: number only, shown after the box (hours a week, GBP).
+        placeholder:
+          type: string
+          maxLength: 80
+          description: text and number only.
+        suggested:
+          type: string
+          maxLength: 120
+          description: number, text and date only - the recommended value.
+        maps:
+          type: string
+          description: Which Goal input the answer fills, if any.
+          enum:
+            - hours_per_week
+            - budget
+            - team_size
+            - none
+    SetupQualify:
+      type: object
+      required:
+        - status
+        - note
+      properties:
+        status:
+          type: string
+          enum:
+            - qualify
+            - unknown
+            - almost
+            - rules
+            - blocked
+        note:
+          type: string
+          maxLength: 200
+    CommitSetup:
+      type: object
+      required:
+        - goalTitle
+        - minutes
+        - questions
+        - qualify
+        - by
+      properties:
+        goalTitle:
+          type: string
+          maxLength: 120
+        minutes:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Rough minutes the setup takes.
+        questions:
+          type: array
+          minItems: 1
+          maxItems: 9
+          items:
+            $ref: "#/components/schemas/SetupQuestion"
+        qualify:
+          $ref: "#/components/schemas/SetupQualify"
+        by:
+          type: string
+          description: Model id, or the offline builder.
+    SetupAnswer:
+      type: object
+      required:
+        - questionId
+      properties:
+        questionId:
+          type: string
+        optionIds:
+          type: array
+          maxItems: 6
+          items:
+            type: string
+          description: single and multi.
+        value:
+          type: string
+          maxLength: 200
+          description: number, text and date.
+    SetupMessage:
+      type: object
+      required:
+        - role
+        - text
+      properties:
+        role:
+          type: string
+          enum:
+            - you
+            - scout
+        text:
+          type: string
+          maxLength: 1500
+    SetupAsk:
+      type: object
+      required:
+        - opportunityIds
+        - questions
+        - answers
+        - message
+      properties:
+        opportunityIds:
+          type: array
+          minItems: 1
+          maxItems: 5
+          items:
+            type: string
+        questions:
+          type: array
+          maxItems: 9
+          items:
+            $ref: "#/components/schemas/SetupQuestion"
+        answers:
+          type: array
+          maxItems: 9
+          items:
+            $ref: "#/components/schemas/SetupAnswer"
+        facts:
+          $ref: "#/components/schemas/FitFacts"
+        history:
+          type: array
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/SetupMessage"
+        message:
+          type: string
+          minLength: 1
+          maxLength: 1000
+    SetupSuggestion:
+      type: object
+      required:
+        - questionId
+        - label
+      properties:
+        questionId:
+          type: string
+        optionId:
+          type: string
+          description: An existing option to pick.
+        newOption:
+          $ref: "#/components/schemas/SetupOption"
+        value:
+          type: string
+          maxLength: 200
+          description: A new value for a number, text or date question.
+        label:
+          type: string
+          maxLength: 140
+          description: What applying changes, in plain words.
+    SetupReply:
+      type: object
+      required:
+        - text
+        - by
+      properties:
+        text:
+          type: string
+          maxLength: 1200
+        basis:
+          type: string
+          description: Where the answer comes from.
+          enum:
+            - rules
+            - reported
+            - modelled
+        suggestion:
+          $ref: "#/components/schemas/SetupSuggestion"
+        by:
+          type: string
+    WorkroomBlockKind:
+      type: string
+      description: >-
+        decisions - up to 3 ranked things that need the owner; progress -
+        milestones or gates toward the Goal; agents - the agent team with
+        status; playbooks - ranked ways to win; tasks - the work in order;
+        rules - Do and Don't rules; ideas - ideas to react to; money - every
+        pound with state and date; knowledge - facts with their source;
+        notes - free text.
+      enum:
+        - decisions
+        - progress
+        - agents
+        - playbooks
+        - tasks
+        - rules
+        - ideas
+        - money
+        - knowledge
+        - notes
+    WorkroomItem:
+      type: object
+      required:
+        - id
+        - title
+      properties:
+        id:
+          type: string
+          maxLength: 40
+        title:
+          type: string
+          maxLength: 140
+        detail:
+          type: string
+          maxLength: 300
+        because:
+          type: string
+          maxLength: 120
+        status:
+          type: string
+          description: done, working, waiting (needs the owner), stuck, todo; or a money state.
+          enum:
+            - done
+            - working
+            - waiting
+            - stuck
+            - todo
+            - spent
+            - planned
+            - needs_yes
+        owner:
+          type: string
+          maxLength: 60
+        value:
+          type: string
+          maxLength: 60
+          description: A count, amount or date shown with the item.
+        action:
+          type: string
+          maxLength: 40
+          description: decisions only - the button label.
+        next:
+          type: string
+          maxLength: 120
+          description: agents only - what it does next, with a time.
+        source:
+          type: string
+          maxLength: 120
+        label:
+          type: string
+          description: knowledge and money - how sure it is.
+          enum:
+            - reported
+            - modelled
+            - placeholder
+    WorkroomSection:
+      type: object
+      required:
+        - id
+        - kind
+        - title
+        - items
+      properties:
+        id:
+          type: string
+          maxLength: 40
+        kind:
+          $ref: "#/components/schemas/WorkroomBlockKind"
+        title:
+          type: string
+          maxLength: 60
+        note:
+          type: string
+          maxLength: 200
+        items:
+          type: array
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/WorkroomItem"
+    Workroom:
+      type: object
+      required:
+        - goalId
+        - title
+        - sections
+      properties:
+        goalId:
+          type: string
+        title:
+          type: string
+          maxLength: 120
+        summary:
+          type: string
+          maxLength: 200
+        sections:
+          type: array
+          minItems: 1
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/WorkroomSection"
+        agentSettings:
+          type: array
+          maxItems: 12
+          description: How each agent on this Goal works; edited by the owner without code
+          items:
+            $ref: "#/components/schemas/WorkroomAgent"
+        by:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+    WorkroomAgent:
+      type: object
+      required:
+        - key
+        - name
+      properties:
+        key:
+          type: string
+          maxLength: 60
+          description: Lower-case agent name; matches agentName(agentId) of its runs
+        name:
+          type: string
+          maxLength: 60
+        instructions:
+          type: string
+          maxLength: 2000
+        speed:
+          type: string
+          enum:
+            - fast
+            - thorough
+        model:
+          type: string
+          maxLength: 120
+          pattern: "^accounts/fireworks/models/[a-z0-9.-]+$"
+          description: Fireworks model this agent runs on (one of the Openapp agent catalog); unset means the speed default
+        autonomy:
+          type: string
+          enum:
+            - ask_first
+            - run_free_tasks
+          description: Never above the Space agent mode; run_free_tasks unlocks after 3 approvals
+        schedules:
+          type: array
+          maxItems: 5
+          items:
+            type: object
+            required:
+              - id
+              - every
+              - at
+              - task
+            properties:
+              id:
+                type: string
+              every:
+                type: string
+                enum:
+                  - day
+                  - weekday
+                  - week
+              at:
+                type: string
+                pattern: "^[0-2][0-9]:[0-5][0-9]$"
+              task:
+                type: string
+                maxLength: 200
+              paused:
+                type: boolean
+                description: Paused schedules keep their settings but start no runs
+              until:
+                type: string
+                format: date
+        skills:
+          type: array
+          maxItems: 12
+          items:
+            type: string
+            maxLength: 80
+        tools:
+          type: array
+          maxItems: 12
+          items:
+            type: object
+            required:
+              - id
+              - label
+              - on
+            properties:
+              id:
+                type: string
+              label:
+                type: string
+                maxLength: 80
+              needsYes:
+                type: boolean
+                description: Sends, spends, posts or submits; always asks first
+              on:
+                type: boolean
+        connections:
+          type: array
+          maxItems: 12
+          items:
+            type: object
+            required:
+              - id
+              - label
+              - actsAs
+            properties:
+              id:
+                type: string
+              label:
+                type: string
+                maxLength: 60
+              actsAs:
+                type: string
+                enum:
+                  - you
+                  - agent
+        channels:
+          type: array
+          items:
+            type: string
+            enum:
+              - workroom
+              - whatsapp
+              - email
+              - slack
+        subagents:
+          type: array
+          maxItems: 6
+          items:
+            type: object
+            required:
+              - id
+              - name
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+                maxLength: 60
+              brief:
+                type: string
+                maxLength: 200
+        escalateTo:
+          type: string
+          enum:
+            - you
+            - main_agent
+        memory:
+          type: array
+          maxItems: 30
+          items:
+            type: object
+            required:
+              - id
+              - text
+              - source
+            properties:
+              id:
+                type: string
+              text:
+                type: string
+                maxLength: 200
+              source:
+                type: string
+                maxLength: 80
+              at:
+                type: string
+                format: date-time
+              category:
+                type: string
+                enum:
+                  - preference
+                  - work
+                  - goal
+              paused:
+                type: boolean
+                description: Kept but not used until turned back on
+        useMemory:
+          type: boolean
+          description: False stops the agent reading its memory; nothing is deleted
+    WorkroomRequest:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          maxLength: 120
+        opportunityId:
+          type: string
+        dueOn:
+          type: string
+          format: date
+        inputs:
+          $ref: "#/components/schemas/GoalInputs"
+        facts:
+          $ref: "#/components/schemas/FitFacts"
+    WorkroomChange:
+      type: object
+      required:
+        - op
+        - label
+      properties:
+        op:
+          type: string
+          enum:
+            - add_section
+            - update_section
+            - remove_section
+            - add_item
+            - update_item
+            - remove_item
+        sectionId:
+          type: string
+        itemId:
+          type: string
+        section:
+          $ref: "#/components/schemas/WorkroomSection"
+        item:
+          $ref: "#/components/schemas/WorkroomItem"
+        label:
+          type: string
+          maxLength: 140
+          description: What applying changes, in plain words.
+    WorkroomAsk:
+      type: object
+      required:
+        - workroom
+        - message
+      properties:
+        workroom:
+          $ref: "#/components/schemas/Workroom"
+        history:
+          type: array
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/SetupMessage"
+        message:
+          type: string
+          minLength: 1
+          maxLength: 1000
+    WorkroomReply:
+      type: object
+      required:
+        - text
+        - by
+      properties:
+        text:
+          type: string
+          maxLength: 1200
+        changes:
+          type: array
+          maxItems: 5
+          items:
+            $ref: "#/components/schemas/WorkroomChange"
+        by:
+          type: string
+    FitRuleKind:
+      type: string
+      description: >-
+        online_only - remote work only; near_me - in-person only near city;
+        min_prize - value at least amount (major units); max_cost - cost to
+        start at most amount; skip_topic - avoid items mentioning text;
+        max_difficulty - no harder than value; free_text - checked by the AI.
+      enum:
+        - online_only
+        - near_me
+        - min_prize
+        - max_cost
+        - skip_topic
+        - max_difficulty
+        - free_text
+    FitRule:
+      type: object
+      required:
+        - id
+        - kind
+        - strength
+        - source
+        - status
+        - createdAt
+      properties:
+        id:
+          type: string
+        kind:
+          $ref: "#/components/schemas/FitRuleKind"
+        text:
+          type: string
+          maxLength: 200
+          description: Value for skip_topic, near_me (city) and free_text.
+        amount:
+          $ref: "#/components/schemas/Money"
+        difficulty:
+          $ref: "#/components/schemas/DifficultyLevel"
+        strength:
+          type: string
+          description: must - outside it is flagged; prefer - only changes the order.
+          enum:
+            - must
+            - prefer
+        category:
+          type: string
+          description: Applies only in this category; empty means everywhere.
+        source:
+          type: string
+          enum:
+            - you
+            - learned
+        status:
+          type: string
+          enum:
+            - "on"
+            - paused
+        createdAt:
+          type: string
+          format: date-time
+    FitRuleDraft:
+      type: object
+      description: A rule read from text, before it gets an id.
+      required:
+        - kind
+        - strength
+      properties:
+        kind:
+          $ref: "#/components/schemas/FitRuleKind"
+        text:
+          type: string
+          maxLength: 200
+        amount:
+          $ref: "#/components/schemas/Money"
+        difficulty:
+          $ref: "#/components/schemas/DifficultyLevel"
+        strength:
+          type: string
+          enum:
+            - must
+            - prefer
+    FitRead:
+      type: object
+      required:
+        - facts
+        - rules
+        - by
+      properties:
+        facts:
+          $ref: "#/components/schemas/FitFacts"
+        rules:
+          type: array
+          maxItems: 20
+          items:
+            $ref: "#/components/schemas/FitRuleDraft"
+        by:
+          type: string
+          description: Model id that read it, or "simple-reader" when no model ran.
+    AssistantAsk:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 9000
+        page:
+          type: string
+          maxLength: 300
+          description: The path the owner is on, for context
+        spaceId:
+          type: string
+        fitProfile:
+          $ref: "#/components/schemas/FitProfile"
+        history:
+          type: array
+          maxItems: 12
+          items:
+            type: object
+            required:
+              - role
+              - text
+            properties:
+              role:
+                type: string
+                enum:
+                  - you
+                  - agent
+              text:
+                type: string
+                maxLength: 1500
+    AssistantEventRow:
+      type: object
+      required:
+        - id
+        - title
+        - href
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        host:
+          type: string
+        value:
+          $ref: "#/components/schemas/Money"
+        deadline:
+          type: string
+          format: date-time
+        fit:
+          type: string
+          enum:
+            - qualify
+            - unknown
+            - almost
+            - rules
+            - blocked
+        sourceUrl:
+          type: string
+        href:
+          type: string
+    AssistantAction:
+      type: object
+      required:
+        - kind
+        - label
+      properties:
+        kind:
+          type: string
+          enum:
+            - open_page
+            - update_fit
+            - start_goal
+            - run_task
+            - connect
+        label:
+          type: string
+          maxLength: 80
+        detail:
+          type: string
+          maxLength: 200
+        href:
+          type: string
+          description: Internal path for open_page and start_goal
+        fitText:
+          type: string
+          maxLength: 500
+          description: Words to read into the fit profile, for update_fit
+        taskId:
+          type: string
+        service:
+          type: string
+    AssistantAnswer:
+      type: object
+      required:
+        - reply
+        - rows
+        - actions
+        - model
+      properties:
+        reply:
+          type: string
+        rows:
+          type: array
+          maxItems: 10
+          items:
+            $ref: "#/components/schemas/AssistantEventRow"
+        actions:
+          type: array
+          maxItems: 4
+          items:
+            $ref: "#/components/schemas/AssistantAction"
+        model:
+          type: string
+    FitProfile:
+      type: object
+      required:
+        - facts
+        - rules
+      properties:
+        spaceId:
+          type: string
+        about:
+          type: string
+          maxLength: 1000
+          description: Their own words about themselves, shown as the profile bio.
+        facts:
+          $ref: "#/components/schemas/FitFacts"
+        rules:
+          type: array
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/FitRule"
+        updatedAt:
+          type: string
+          format: date-time
     Actor:
       type: object
       required:
@@ -7095,6 +10196,19 @@ components:
           type: integer
           format: int32
           minimum: 0
+        trigger:
+          type: string
+          enum:
+            - chat
+            - check_in
+            - schedule
+            - approval
+            - setup
+            - owner
+          description: What started the run, for runs-over-time grouping
+        usage:
+          $ref: "#/components/schemas/TokenUsage"
+          description: Summed across steps
         outputIds:
           type: array
           items:
@@ -7675,6 +10789,115 @@ components:
         factoryRunId:
           type: string
           readOnly: true
+    Criterion:
+      type: object
+      description: One thing winning a Goal takes. Plan Tasks link to it; the Checker marks it met with evidence.
+      required:
+        - id
+        - spaceId
+        - goalId
+        - text
+        - source
+        - status
+        - position
+        - createdAt
+        - updatedAt
+        - etag
+      properties:
+        id:
+          type: string
+          example: crt_7Qm2
+        spaceId:
+          type: string
+        goalId:
+          type: string
+        text:
+          type: string
+          maxLength: 200
+          example: Submit before 5 Jan 2027, 23:59 PT
+        source:
+          type: string
+          enum:
+            - owner
+            - agent
+          description: agent = drafted by the Scout; becomes owner once the owner edits it
+        evidence:
+          type: string
+          maxLength: 500
+          description: Where it comes from, e.g. a quote from the rules page
+        sourceUrl:
+          type: string
+          format: uri
+        status:
+          type: string
+          enum:
+            - open
+            - checking
+            - met
+          readOnly: true
+        metBy:
+          type: string
+          enum:
+            - checker
+            - owner
+          readOnly: true
+        metNote:
+          type: string
+          maxLength: 500
+          readOnly: true
+          description: What the Checker saw, or what is still missing
+        metOutputId:
+          type: string
+          readOnly: true
+          description: The Output that proves it, when the Checker found one
+        position:
+          type: integer
+          format: int32
+          minimum: 0
+        confirmedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        etag:
+          type: string
+          readOnly: true
+    CriterionCreate:
+      type: object
+      required:
+        - text
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 200
+        evidence:
+          type: string
+          maxLength: 500
+    CriterionPatch:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 200
+        position:
+          type: integer
+          format: int32
+          minimum: 0
+        status:
+          type: string
+          enum:
+            - open
+            - met
+          description: Owner override; met by the owner is shown as marked by you
     Goal:
       type: object
       required:
@@ -7709,6 +10932,11 @@ components:
           $ref: "#/components/schemas/Measure"
           readOnly: true
           description: Sum of Results in the period
+        opportunityId:
+          type: string
+          description: The Opportunity this Goal goes after; required once Commit creates a Goal (S3)
+        inputs:
+          $ref: "#/components/schemas/GoalInputs"
         dueOn:
           type: string
           format: date
@@ -8319,6 +11547,11 @@ components:
           minimum: 1
         costEstimate:
           $ref: "#/components/schemas/Money"
+        researchSources:
+          type: array
+          description: Sources the research agent used to build this Playbook
+          items:
+            $ref: "#/components/schemas/Citation"
         status:
           type: string
           enum:
@@ -8587,6 +11820,22 @@ components:
         isDemo:
           type: boolean
           description: Clearly marked demo creator for the showcase
+        type:
+          type: string
+          enum:
+            - creator
+            - freelancer
+            - local_business
+          description: Provider type shown as a chip where the list mixes types
+        profileScore:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
+          description: Provider profile score (Provider Playbooks)
+        topRated:
+          type: boolean
+          description: Top Rated status (Provider Playbooks)
         status:
           type: string
           enum:
@@ -9025,6 +12274,9 @@ components:
           type: array
           items:
             type: string
+        winPostId:
+          type: string
+          description: Win post the owner shared for this Result; feeds Trends
         createdAt:
           type: string
           format: date-time
@@ -9046,6 +12298,22 @@ components:
           const: result
         id:
           type: string
+    TokenUsage:
+      type: object
+      description: Model tokens; absent fields were not reported by the model
+      properties:
+        input:
+          type: integer
+          format: int32
+          minimum: 0
+        cached:
+          type: integer
+          format: int32
+          minimum: 0
+        output:
+          type: integer
+          format: int32
+          minimum: 0
     RunStep:
       type: object
       required:
@@ -9063,6 +12331,25 @@ components:
           example: Outdoor seating changes which photo leads
         tool:
           type: string
+        kind:
+          type: string
+          enum:
+            - model
+            - tool
+            - handoff
+            - wait
+            - other
+          description: What the step spent its time on; drives the run trace split
+        model:
+          type: string
+          description: Model ID, for model steps
+        durationMs:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Wall time of the step; absent when it wasn't measured
+        tokens:
+          $ref: "#/components/schemas/TokenUsage"
         receipt:
           oneOf:
             - $ref: "#/components/schemas/ApprovalRef"
@@ -9588,6 +12875,9 @@ components:
           type: string
         playbookId:
           type: string
+        criterionId:
+          type: string
+          description: The criterion this Task works toward; cleared when that criterion is deleted
         title:
           type: string
           maxLength: 120
@@ -9911,3 +13201,1365 @@ components:
           const: workflow
         workflowId:
           type: string
+
+    Audit:
+      type: object
+      required:
+        - id
+        - url
+        - growthScore
+        - peerAverage
+        - sources
+        - runAt
+        - createdAt
+      properties:
+        id:
+          type: string
+          example: aud_4Tz2
+        spaceId:
+          type: string
+          description: Absent when the audit ran on a draft Space before sign-up
+        url:
+          type: string
+          format: uri
+          example: https://brewandbloom.example
+        growthScore:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
+          example: 62
+        peerAverage:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
+          example: 54
+        sources:
+          type: array
+          items:
+            type: string
+          example:
+            - website
+            - google
+        runAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+    AuditCreate:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          format: uri
+        spaceId:
+          type: string
+    Connection:
+      type: object
+      required:
+        - id
+        - spaceId
+        - kind
+        - service
+        - accountName
+        - canSee
+        - canDo
+        - status
+        - createdAt
+        - updatedAt
+        - etag
+      properties:
+        id:
+          type: string
+          example: con_7Hq1
+        spaceId:
+          type: string
+        kind:
+          type: string
+          enum:
+            - ai_account
+            - posting
+            - data
+          description: ai_account runs agents (Claude, ChatGPT, Gemini); posting covers many networks (Buffer)
+        service:
+          type: string
+          enum:
+            - claude
+            - chatgpt
+            - gemini
+            - buffer
+            - google
+            - instagram
+            - till
+        accountName:
+          type: string
+          example: dinesh@example.com
+        canSee:
+          type: array
+          items:
+            type: string
+        canDo:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum:
+            - not_connected
+            - connected
+            - needs_attention
+        lastUsedAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        etag:
+          type: string
+          readOnly: true
+    ConnectionCreate:
+      type: object
+      required:
+        - spaceId
+        - kind
+        - service
+      properties:
+        spaceId:
+          type: string
+        kind:
+          type: string
+          enum:
+            - ai_account
+            - posting
+            - data
+        service:
+          type: string
+          enum:
+            - claude
+            - chatgpt
+            - gemini
+            - buffer
+            - google
+            - instagram
+            - till
+        accountName:
+          type: string
+    Finding:
+      type: object
+      required:
+        - id
+        - auditId
+        - what
+        - evidence
+        - valueForGoal
+        - source
+        - status
+        - recommendedTemplateIds
+        - createdAt
+        - updatedAt
+        - etag
+      properties:
+        id:
+          type: string
+          example: fnd_2Yp8
+        auditId:
+          type: string
+        what:
+          type: string
+          maxLength: 200
+          example: No opening hours on the Google profile
+        evidence:
+          type: string
+          maxLength: 500
+        valueForGoal:
+          type: string
+          maxLength: 200
+        source:
+          type: string
+          example: google
+        status:
+          type: string
+          enum:
+            - new
+            - used
+            - dismissed
+        recommendedTemplateIds:
+          type: array
+          items:
+            type: string
+        opportunityId:
+          type: string
+          description: Set once the Finding is turned into an Opportunity of kind recommendation
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        etag:
+          type: string
+          readOnly: true
+    GoalInputs:
+      type: object
+      properties:
+        skills:
+          type: array
+          items:
+            type: string
+        hoursPerWeek:
+          type: integer
+          format: int32
+          minimum: 1
+        budget:
+          $ref: "#/components/schemas/Money"
+        setup:
+          type: array
+          maxItems: 9
+          description: Answers from the commit setup, as shown to the person.
+          items:
+            type: object
+            required:
+              - question
+              - answer
+            properties:
+              question:
+                type: string
+                maxLength: 90
+              answer:
+                type: string
+                maxLength: 80
+    Job:
+      type: object
+      required:
+        - id
+        - title
+        - brief
+        - price
+        - fee
+        - status
+        - createdAt
+        - updatedAt
+        - etag
+      properties:
+        id:
+          type: string
+          example: job_5Nw3
+        spaceId:
+          type: string
+          description: Absent on a public Get hired listing
+        taskId:
+          type: string
+        providerId:
+          type: string
+        title:
+          type: string
+          maxLength: 120
+        brief:
+          type: string
+          maxLength: 2000
+        timeSlotAt:
+          type: string
+          format: date-time
+        price:
+          $ref: "#/components/schemas/Money"
+        fee:
+          $ref: "#/components/schemas/Money"
+        business:
+          type: object
+          description: Who posted it, as shown on a public listing
+          required:
+            - name
+          properties:
+            name:
+              type: string
+              maxLength: 80
+            location:
+              type: string
+              maxLength: 80
+            about:
+              type: string
+              maxLength: 300
+        category:
+          type: string
+          maxLength: 60
+        skills:
+          type: array
+          maxItems: 10
+          items:
+            type: string
+            maxLength: 40
+        format:
+          $ref: "#/components/schemas/WorkFormat"
+        applicationNote:
+          type: string
+          maxLength: 1000
+        sample:
+          type: boolean
+          description: Sample data shown before real listings arrive
+        mine:
+          type: boolean
+          description: You posted this job
+        applicants:
+          type: integer
+          minimum: 0
+        status:
+          type: string
+          enum:
+            - open
+            - applied
+            - accepted
+            - submitted
+            - approved
+            - paid
+            - declined
+            - released
+            - cancelled
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        etag:
+          type: string
+          readOnly: true
+    Opportunity:
+      type: object
+      required:
+        - id
+        - kind
+        - title
+        - host
+        - outcomeFamily
+        - timing
+        - eligibility
+        - fitPercent
+        - sourceUrl
+        - createdAt
+        - updatedAt
+        - etag
+      properties:
+        id:
+          type: string
+          example: opp_8Rk4
+        kind:
+          type: string
+          enum:
+            - listing
+            - comparison
+            - self_start
+            - recommendation
+          description: Picks the Pick screen view (list, comparison, set-up form, recommendation card)
+        trendId:
+          type: string
+        findingId:
+          type: string
+        title:
+          type: string
+          maxLength: 160
+        host:
+          type: string
+          example: Devpost
+        outcomeFamily:
+          type: string
+          enum:
+            - money
+            - savings
+            - customers
+            - credibility
+            - press
+            - career
+            - skills
+            - impact
+        summary:
+          type: string
+          maxLength: 500
+        value:
+          $ref: "#/components/schemas/Money"
+        deadline:
+          type: string
+          format: date
+        timing:
+          type: string
+          enum:
+            - recurring
+            - seasonal
+            - one_off
+            - always_open
+        eligibility:
+          type: array
+          items:
+            type: string
+        fitPercent:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
+        sourceUrl:
+          type: string
+          format: uri
+        proofStrength:
+          type: string
+          enum:
+            - screenshot
+            - official_list
+            - public_dashboard
+            - press_article
+            - self_claim
+        category:
+          type: string
+          maxLength: 60
+          description: Category inside the outcome family, sentence case (e.g. Hackathons and competitions)
+        subcategory:
+          type: string
+          maxLength: 60
+          description: Subcategory inside the category (e.g. AI hackathons)
+        tags:
+          type: array
+          items:
+            type: string
+            maxLength: 40
+        effort:
+          $ref: "#/components/schemas/EffortLevel"
+        difficulty:
+          $ref: "#/components/schemas/DifficultyLevel"
+        format:
+          $ref: "#/components/schemas/WorkFormat"
+        location:
+          type: string
+          maxLength: 80
+        stream:
+          $ref: "#/components/schemas/EarningStream"
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        etag:
+          type: string
+          readOnly: true
+    EarningStream:
+      type: object
+      description: Set only on always-open earning streams (people paid each month for results). Every rule and number is read from the official page.
+      required:
+        - platform
+        - streamKind
+        - payoutModel
+        - requirements
+        - automation
+        - checkedOn
+      properties:
+        platform:
+          type: string
+          maxLength: 60
+          example: X
+        streamKind:
+          type: string
+          enum:
+            - creator_payout
+            - newsletter
+            - bounty
+            - gig
+            - affiliate
+            - other
+        payoutModel:
+          type: string
+          enum:
+            - per_impression
+            - per_view
+            - cpm
+            - cpc
+            - per_bounty
+            - per_order
+            - commission
+            - per_subscriber
+            - revenue_share
+        payoutRule:
+          type: string
+          maxLength: 240
+          description: How the money is worked out, in plain words
+        requirements:
+          type: array
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/StreamRequirement"
+        startCost:
+          $ref: "#/components/schemas/Money"
+        startCostNote:
+          type: string
+          maxLength: 120
+        payoutCadence:
+          type: string
+          maxLength: 60
+          example: every 2 weeks
+        minPayout:
+          $ref: "#/components/schemas/Money"
+        regions:
+          type: string
+          maxLength: 160
+        automation:
+          $ref: "#/components/schemas/StreamAutomation"
+        typicalEarnings:
+          $ref: "#/components/schemas/StreamEarnings"
+        youDo:
+          type: array
+          maxItems: 6
+          items:
+            type: string
+            maxLength: 120
+        agentsDo:
+          type: array
+          maxItems: 6
+          items:
+            type: string
+            maxLength: 120
+        checkedOn:
+          type: string
+          format: date
+    StreamRequirement:
+      type: object
+      required:
+        - id
+        - label
+      properties:
+        id:
+          type: string
+          maxLength: 40
+          example: verified_followers
+        label:
+          type: string
+          maxLength: 120
+          example: 500 verified followers
+        metric:
+          type: string
+          enum:
+            - followers
+            - verified_followers
+            - impressions
+            - verified_impressions
+            - views
+            - subscribers
+            - age
+            - subscription
+            - account
+            - country
+            - other
+        threshold:
+          type: number
+        window:
+          type: string
+          maxLength: 40
+          example: last 90 days
+        sourceQuote:
+          type: string
+          maxLength: 200
+        sourceUrl:
+          type: string
+          format: uri
+    StreamAutomation:
+      type: object
+      required:
+        - mode
+        - rule
+      properties:
+        mode:
+          type: string
+          enum:
+            - allowed
+            - prepare_only
+            - not_allowed
+          description: prepare_only - agents draft, the person publishes
+        rule:
+          type: string
+          maxLength: 240
+        sourceUrl:
+          type: string
+          format: uri
+    StreamEarnings:
+      type: object
+      required:
+        - perMonthMedian
+        - proofStrength
+        - sampleSize
+      properties:
+        perMonthMedian:
+          $ref: "#/components/schemas/Money"
+        perMonthLow:
+          $ref: "#/components/schemas/Money"
+        perMonthHigh:
+          $ref: "#/components/schemas/Money"
+        proofStrength:
+          type: string
+          enum:
+            - screenshot
+            - official_list
+            - public_dashboard
+            - press_article
+            - self_claim
+        sampleSize:
+          type: integer
+          minimum: 1
+        proofUrls:
+          type: array
+          maxItems: 10
+          items:
+            type: string
+            format: uri
+    Talent:
+      type: object
+      required:
+        - id
+        - name
+        - headline
+        - skills
+        - available
+      properties:
+        id:
+          type: string
+          example: tal_3kq
+        name:
+          type: string
+          maxLength: 80
+        headline:
+          type: string
+          maxLength: 120
+        location:
+          type: string
+          maxLength: 80
+        bio:
+          type: string
+          maxLength: 1000
+        skills:
+          type: array
+          maxItems: 12
+          items:
+            type: string
+            maxLength: 40
+        rate:
+          $ref: "#/components/schemas/Money"
+        rateUnit:
+          type: string
+          enum:
+            - hour
+            - day
+            - project
+        rating:
+          type: number
+          minimum: 0
+          maximum: 5
+        reviews:
+          type: integer
+          minimum: 0
+        jobsDone:
+          type: integer
+          minimum: 0
+        responseTime:
+          type: string
+          maxLength: 40
+        available:
+          type: boolean
+        format:
+          $ref: "#/components/schemas/WorkFormat"
+        portfolio:
+          type: array
+          maxItems: 6
+          items:
+            type: object
+            required:
+              - title
+            properties:
+              title:
+                type: string
+                maxLength: 80
+              summary:
+                type: string
+                maxLength: 200
+        reviewQuotes:
+          type: array
+          maxItems: 5
+          items:
+            type: object
+            required:
+              - by
+              - text
+            properties:
+              by:
+                type: string
+                maxLength: 80
+              text:
+                type: string
+                maxLength: 300
+        sample:
+          type: boolean
+    Conversation:
+      type: object
+      required:
+        - id
+        - withName
+        - updatedAt
+        - unread
+      properties:
+        id:
+          type: string
+          example: cnv_9ab
+        talentId:
+          type: string
+        jobId:
+          type: string
+        withName:
+          type: string
+          maxLength: 80
+        withHeadline:
+          type: string
+          maxLength: 120
+        lastMessage:
+          type: string
+          maxLength: 200
+        unread:
+          type: integer
+          minimum: 0
+        updatedAt:
+          type: string
+          format: date-time
+        sample:
+          type: boolean
+    ConversationThread:
+      allOf:
+        - $ref: "#/components/schemas/Conversation"
+        - type: object
+          required:
+            - messages
+          properties:
+            messages:
+              type: array
+              items:
+                $ref: "#/components/schemas/ChatMessage"
+            offers:
+              type: array
+              items:
+                $ref: "#/components/schemas/HireOffer"
+    ConversationStart:
+      type: object
+      properties:
+        talentId:
+          type: string
+        jobId:
+          type: string
+        text:
+          type: string
+          minLength: 1
+          maxLength: 2000
+    ChatMessage:
+      type: object
+      required:
+        - id
+        - conversationId
+        - from
+        - text
+        - createdAt
+      properties:
+        id:
+          type: string
+        conversationId:
+          type: string
+        from:
+          type: string
+          enum:
+            - you
+            - them
+            - system
+        text:
+          type: string
+          maxLength: 2000
+        offerId:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    ChatMessageInput:
+      type: object
+      required:
+        - text
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 2000
+    HireOffer:
+      type: object
+      required:
+        - id
+        - direction
+        - title
+        - price
+        - status
+        - createdAt
+      properties:
+        id:
+          type: string
+          example: hof_2mx
+        direction:
+          type: string
+          enum:
+            - sent
+            - received
+        talentId:
+          type: string
+        conversationId:
+          type: string
+        counterpartName:
+          type: string
+          maxLength: 80
+        title:
+          type: string
+          maxLength: 120
+        brief:
+          type: string
+          maxLength: 2000
+        price:
+          $ref: "#/components/schemas/Money"
+        dueOn:
+          type: string
+          format: date
+        status:
+          type: string
+          enum:
+            - sent
+            - accepted
+            - declined
+            - withdrawn
+        createdAt:
+          type: string
+          format: date-time
+    HireOfferInput:
+      type: object
+      required:
+        - talentId
+        - title
+        - price
+      properties:
+        talentId:
+          type: string
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        brief:
+          type: string
+          maxLength: 2000
+        price:
+          $ref: "#/components/schemas/Money"
+        dueOn:
+          type: string
+          format: date
+    HireOfferResponse:
+      type: object
+      required:
+        - decision
+      properties:
+        decision:
+          type: string
+          enum:
+            - accept
+            - decline
+    TalentInput:
+      type: object
+      required:
+        - name
+        - headline
+        - skills
+        - available
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        headline:
+          type: string
+          minLength: 1
+          maxLength: 120
+        location:
+          type: string
+          maxLength: 80
+        bio:
+          type: string
+          maxLength: 1000
+        skills:
+          type: array
+          maxItems: 12
+          items:
+            type: string
+            maxLength: 40
+        rate:
+          $ref: "#/components/schemas/Money"
+        rateUnit:
+          type: string
+          enum:
+            - hour
+            - day
+            - project
+        available:
+          type: boolean
+        format:
+          $ref: "#/components/schemas/WorkFormat"
+    JobPostInput:
+      type: object
+      required:
+        - title
+        - brief
+        - price
+        - businessName
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        brief:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        businessName:
+          type: string
+          minLength: 1
+          maxLength: 80
+        location:
+          type: string
+          maxLength: 80
+        category:
+          type: string
+          maxLength: 60
+        skills:
+          type: array
+          maxItems: 10
+          items:
+            type: string
+            maxLength: 40
+        price:
+          $ref: "#/components/schemas/Money"
+        format:
+          $ref: "#/components/schemas/WorkFormat"
+        dueAt:
+          type: string
+          format: date-time
+    JobApplication:
+      type: object
+      required:
+        - id
+        - jobId
+        - applicantName
+        - status
+        - createdAt
+      properties:
+        id:
+          type: string
+        jobId:
+          type: string
+        applicantName:
+          type: string
+          maxLength: 80
+        applicantHeadline:
+          type: string
+          maxLength: 120
+        talentId:
+          type: string
+        note:
+          type: string
+          maxLength: 1000
+        conversationId:
+          type: string
+        status:
+          type: string
+          enum:
+            - applied
+            - accepted
+            - declined
+        createdAt:
+          type: string
+          format: date-time
+    ApiKey:
+      type: object
+      required:
+        - id
+        - name
+        - prefix
+        - createdAt
+      properties:
+        id:
+          type: string
+          example: key_8sd2
+        name:
+          type: string
+          maxLength: 60
+        prefix:
+          type: string
+          description: First characters of the key, to tell keys apart
+        spaceId:
+          type: string
+        spaceName:
+          type: string
+        lastUsedAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+    ApiKeyInput:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 60
+          example: Claude Code on my laptop
+    ApiKeyCreated:
+      allOf:
+        - $ref: "#/components/schemas/ApiKey"
+        - type: object
+          required:
+            - key
+          properties:
+            key:
+              type: string
+              description: The full key. Shown once; only a hash is stored.
+    Payout:
+      type: object
+      required:
+        - id
+        - providerId
+        - amount
+        - status
+        - createdAt
+      properties:
+        id:
+          type: string
+          example: pyo_8Kd1
+        providerId:
+          type: string
+        jobId:
+          type: string
+        amount:
+          $ref: "#/components/schemas/Money"
+        status:
+          type: string
+          enum:
+            - pending
+            - sent
+            - failed
+        sentAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+    Payment:
+      type: object
+      required:
+        - id
+        - spaceId
+        - kind
+        - amount
+        - status
+        - createdAt
+        - updatedAt
+        - etag
+      properties:
+        id:
+          type: string
+          example: pay_3Vb7
+        spaceId:
+          type: string
+        kind:
+          type: string
+          enum:
+            - job
+            - top_up
+            - plan
+            - late_cancel
+            - task_fee
+          description: task_fee is charged after an Approval for an agent task
+        amount:
+          $ref: "#/components/schemas/Money"
+        vat:
+          $ref: "#/components/schemas/Money"
+        status:
+          type: string
+          enum:
+            - pending
+            - charged
+            - refunded
+            - declined
+        method:
+          type: string
+          example: Visa 4242
+        jobId:
+          type: string
+        taskId:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        etag:
+          type: string
+          readOnly: true
+    EffortLevel:
+      type: string
+      description: How much work it takes; low = an evening or less, medium = a few days, high = weeks
+      enum:
+        - low
+        - medium
+        - high
+    DifficultyLevel:
+      type: string
+      description: Skill it takes; beginner needs no special skills
+      enum:
+        - beginner
+        - intermediate
+        - advanced
+    WorkFormat:
+      type: string
+      enum:
+        - online
+        - in_person
+        - hybrid
+    Trend:
+      type: object
+      required:
+        - id
+        - title
+        - outcomeFamily
+        - winCount
+        - typicalResult
+        - growthPercent
+        - patterns
+        - suggestedTemplateIds
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+          example: trd_6Mm2
+        title:
+          type: string
+          maxLength: 120
+          example: AI hackathon prizes
+        outcomeFamily:
+          type: string
+          enum:
+            - money
+            - savings
+            - customers
+            - credibility
+            - press
+            - career
+            - skills
+            - impact
+        winCount:
+          type: integer
+          format: int32
+          minimum: 0
+        typicalResult:
+          $ref: "#/components/schemas/TrendResult"
+        growthPercent:
+          type: number
+          format: decimal
+        patterns:
+          type: array
+          items:
+            type: string
+        patternEvidence:
+          type: array
+          description: The win posts behind each pattern (3 or more each)
+          items:
+            type: object
+            required:
+              - pattern
+              - postIds
+            properties:
+              pattern:
+                type: string
+              postIds:
+                type: array
+                items:
+                  type: string
+        suggestedTemplateIds:
+          type: array
+          items:
+            type: string
+        category:
+          type: string
+          maxLength: 60
+          description: Category inside the outcome family, sentence case (e.g. Hackathons and competitions)
+        subcategory:
+          type: string
+          maxLength: 60
+          description: Subcategory inside the category (e.g. AI hackathons)
+        tags:
+          type: array
+          items:
+            type: string
+            maxLength: 40
+        effort:
+          $ref: "#/components/schemas/EffortLevel"
+        difficulty:
+          $ref: "#/components/schemas/DifficultyLevel"
+        typicalDays:
+          type: integer
+          format: int32
+          minimum: 0
+          description: Median days from starting to the result, computed from the win posts
+        typicalCost:
+          $ref: "#/components/schemas/Money"
+        audiences:
+          type: array
+          description: Who won this way, sentence case (e.g. Students, Solo founders)
+          items:
+            type: string
+        formats:
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkFormat"
+        regions:
+          type: array
+          items:
+            type: string
+        verifiedPercent:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 100
+          description: Share of win posts confirmed by an official list, dashboard or press
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+    TrendResult:
+      type: object
+      required:
+        - value
+        - label
+      properties:
+        value:
+          $ref: "#/components/schemas/Measure"
+        label:
+          type: string
+          example: typical prize
+    WinPost:
+      type: object
+      required:
+        - id
+        - trendId
+        - platform
+        - url
+        - authorHandle
+        - summary
+        - claimedResult
+        - claimSource
+        - postedAt
+        - createdAt
+      properties:
+        id:
+          type: string
+          example: wnp_9Cc5
+        trendId:
+          type: string
+        platform:
+          type: string
+          example: reddit
+        url:
+          type: string
+          format: uri
+        authorHandle:
+          type: string
+          example: u/maker_jo
+        summary:
+          type: string
+          maxLength: 280
+          description: Short summary and link, never a copy of the post
+        claimedResult:
+          type: string
+          maxLength: 120
+        claimSource:
+          type: string
+          enum:
+            - screenshot
+            - official_list
+            - public_dashboard
+            - press_article
+            - self_claim
+        postedAt:
+          type: string
+          format: date-time
+        resultValue:
+          $ref: "#/components/schemas/Money"
+          description: What was won, as money, when the post states an amount
+        evidence:
+          type: object
+          description: Proof the agent fetched the page itself
+          required:
+            - fetchedAt
+            - httpStatus
+            - quote
+          properties:
+            fetchedAt:
+              type: string
+              format: date-time
+            httpStatus:
+              type: integer
+              format: int32
+            quote:
+              type: string
+              maxLength: 160
+              description: Short verbatim quote (15 words max) that proves the claim
+        attributes:
+          type: object
+          description: Facts the post itself states; empty when it does not say
+          properties:
+            teamSize:
+              type: integer
+              format: int32
+            hoursSpent:
+              type: number
+            daysToResult:
+              type: integer
+              format: int32
+            cost:
+              $ref: "#/components/schemas/Money"
+            audience:
+              type: string
+            format:
+              $ref: "#/components/schemas/WorkFormat"
+            region:
+              type: string
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true

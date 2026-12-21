@@ -1,42 +1,672 @@
-# openapp-nexus
+<div align="center">
 
-Openapp: brands fund campaigns, verified people post them, agents do the busywork.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/openapp-logo-dark-crisp.svg">
+  <img src="public/brand/openapp-logo-crisp.svg" alt="Openapp" width="340">
+</picture>
 
-## Setup
+### Find what you can win. A team of AI agents does the work. You only say yes.
 
-```sh
-pnpm install
-cp .env.example .env   # fill FIREWORKS_API_KEY
-pnpm db:up             # local Postgres 17 + pgvector in Docker
-pnpm db:migrate
-pnpm db:seed           # demo London café Space
-pnpm dev
+Openapp finds the competitions, grants, startup credits, gigs and earning streams that fit you. It checks you against the real rules, plans the work, and runs a team of AI agents on **Fireworks Nexus** to do it. Nothing is sent, spent, posted or submitted until you approve it.
+
+[![Fireworks Ultra-fast Buildathon](https://img.shields.io/badge/Fireworks%20Ultra--fast%20Buildathon-Startup%20track-6720FF)](https://ultra-fast-buildathon.fireworks.ai)
+[![Built on Fireworks Nexus](https://img.shields.io/badge/Built%20on-Fireworks%20Nexus%20Auto-6720FF)](https://fireworks.ai)
+[![14 live models](https://img.shields.io/badge/Agent%20models-14%20live%20on%20Fireworks-0066FF)](src/lib/ai/catalog.ts)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?logo=nextdotjs)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
+[![Postgres](https://img.shields.io/badge/Neon-Postgres%2017%20%2B%20pgvector-00E599?logo=postgresql&logoColor=white)](src/db/schema)
+[![MCP](https://img.shields.io/badge/MCP-14%20tools%20at%20%2Fapi%2Fmcp-111111)](src/features/mcp/server/tools.ts)
+[![Tests](https://img.shields.io/badge/tests-167%20passing-2EA44F)](#-testing-and-evaluation)
+[![Data](https://img.shields.io/badge/real%20data-1%2C878%20opportunities-E0117F)](data/explore)
+
+[**Judge quick path**](#-judge-quick-path) ·
+[**Demo**](#-demo) ·
+[**How it works**](#-how-it-works) ·
+[**Fireworks Nexus**](#-how-fireworks-nexus-is-used) ·
+[**Run it**](#-run-it-locally) ·
+[**Evidence**](#-testing-and-evaluation) ·
+[**Rubric map**](#-rubric-map-startup-track)
+
+</div>
+
+<p align="center"><img src="docs/screenshots/01-home.jpg" alt="Openapp home page: find what you can win, powered by Fireworks Nexus" width="900"></p>
+
+> [!IMPORTANT]
+> **Built for the Fireworks Ultra-fast Buildathon, Startup track (19-21 Dec 2026).** Solo build by Dinesh Potluru with Claude Code on **Fireworks Nexus Auto**. Every model call in the app runs on Fireworks. Nexus Account ID: `dineshiitb-ae-105oit`.
+
+---
+
+## 📑 Contents
+
+<details open>
+<summary>Show all sections</summary>
+
+1. [Judge quick path](#-judge-quick-path)
+2. [The problem](#-the-problem)
+3. [Who it is for](#-who-it-is-for)
+4. [The solution](#-the-solution)
+5. [Why adopt it: the numbers](#-why-adopt-it-the-numbers)
+6. [Demo](#-demo)
+7. [How it works](#-how-it-works)
+8. [The agent team](#-the-agent-team)
+9. [How Fireworks Nexus is used](#-how-fireworks-nexus-is-used)
+10. [Models and configuration](#-models-and-configuration)
+11. [Features](#-features)
+12. [Safety: agents prepare, you publish](#-safety-agents-prepare-you-publish)
+13. [Failure cases we handle](#-failure-cases-we-handle)
+14. [Architecture](#-architecture)
+15. [Data model](#-data-model)
+16. [Use Openapp from any AI tool (MCP)](#-use-openapp-from-any-ai-tool-mcp)
+17. [Run it locally](#-run-it-locally)
+18. [Testing and evaluation](#-testing-and-evaluation)
+19. [Market readiness and business model](#-market-readiness-and-business-model)
+20. [Rubric map (Startup track)](#-rubric-map-startup-track)
+21. [Project structure](#-project-structure)
+22. [Honest limits](#-honest-limits)
+23. [Roadmap](#-roadmap)
+24. [FAQ](#-faq)
+25. [Credits and built-on](#-credits-and-built-on)
+
+</details>
+
+---
+
+## ⚡ Judge quick path
+
+| You want to check                        | Look here                                                                                    | Time   |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------- | ------ |
+| What it is and why it matters            | [The problem](#-the-problem) and [Why adopt it](#-why-adopt-it-the-numbers)                  | 2 min  |
+| That it works end to end                 | [Demo](#-demo) and the screenshots                                                           | 3 min  |
+| How Fireworks Nexus is used              | [How Fireworks Nexus is used](#-how-fireworks-nexus-is-used) and [`src/lib/ai/`](src/lib/ai) | 2 min  |
+| Engineering quality and failure handling | [Failure cases](#-failure-cases-we-handle), [Architecture](#-architecture)                   | 3 min  |
+| Reproduce it                             | [Run it locally](#-run-it-locally), then `pnpm test` and `node scripts/explore/validate.ts`  | 10 min |
+| Score against the rubric                 | [Rubric map](#-rubric-map-startup-track)                                                     | 1 min  |
+
+---
+
+## 🎯 The problem
+
+Thousands of prizes, grants, startup credits, bounties and paid gigs open every month. Solo builders and early founders miss most of them, and lose the ones they try, for three reasons:
+
+1. **Finding them is scattered.** They sit across Devpost, Luma, accelerator sites, cloud credit pages, creator programs and job boards.
+2. **Qualifying is slow.** Each one has its own rules, eligibility, deadlines and judging criteria. Reading them properly takes most of an hour.
+3. **Doing the work is the real cost.** A good entry needs research, a plan, a build, a write-up, a demo and a submission, usually on top of a day job.
+
+So people enter fewer things than they could win, enter late, or submit work that misses what the judges asked for.
+
+## 👤 Who it is for
+
+| User                                | Their job to be done                                     | What changes with Openapp                                                            |
+| ----------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **Solo builders and indie hackers** | Win hackathons, bounties and prizes                      | Agents read the rules, plan to the rubric and draft the work                         |
+| **Early-stage founders**            | Get grants, cloud credits and accelerator places         | One fit check across 1,878 real opportunities, then a ready-to-review application    |
+| **Freelancers and job seekers**     | Find paid work that fits them                            | _Get hired_: matched jobs, a profile from their own links, messages drafted for them |
+| **Creators**                        | Start earning streams (creator programs, revenue shares) | 30 checked earning streams with the steps to qualify                                 |
+
+## 💡 The solution
+
+Openapp turns "I'd like to win something" into a finished, approved submission:
+
+1. **Explore** real opportunities, earning streams and trends, each with its source link and fit check.
+2. **Start a Goal** (for example "Win the Fireworks Ultra-fast Buildathon"). Openapp writes the **success criteria** from the real rules.
+3. **A plan of Tasks** is made against those criteria and given to a **team of agents** (Planner, Scout, Ideator, Checker, Creator, plus a Main agent in chat).
+4. **Agents do the work** on Fireworks models you choose per agent, and check it against the criteria and your **Rules**.
+5. **You approve**. Anything that sends, spends, posts or submits waits for your yes.
+
+---
+
+## 📈 Why adopt it: the numbers
+
+> [!NOTE]
+> These are **estimates with their assumptions stated**, not measured user results. Openapp is pre-launch.
+
+**Time saved per month for one active builder**
+
+| Step                                   | By hand (assumption) | With Openapp                                              | Saved             |
+| -------------------------------------- | -------------------- | --------------------------------------------------------- | ----------------- |
+| Find and shortlist 20 opportunities    | 20 × 15 min = 5 h    | Explore with fit checks: about 20 min                     | ~4.7 h            |
+| Read rules and check eligibility for 8 | 8 × 45 min = 6 h     | Success criteria drafted from the rules: about 5 min each | ~5.3 h            |
+| Plan and draft 2 entries               | 2 × 8 h = 16 h       | Agents plan and draft, you review: about 3 h each         | ~10 h             |
+| **Total**                              | **~27 h**            | **~7 h**                                                  | **~20 h a month** |
+
+$$\text{value} \approx 20\ \text{h} \times \pounds 30/\text{h} = \pounds 600\ \text{a month, against a £29 Grow plan}$$
+
+**Cost of the AI that does it.** Building this app on Fireworks Nexus over 19-21 Dec used about **647M tokens for $7**, against an estimated **$233** for the same work on Claude Opus 5.5, with a **96% cache hit rate**. That is why agents doing real work for £29 a month is viable.
+
+```mermaid
+xychart-beta
+    title "Same build, same tokens: cost in USD (Nexus Savings page, 19-21 Dec)"
+    x-axis ["Fireworks Nexus Auto", "Estimated on Claude Opus 5.5"]
+    y-axis "USD" 0 --> 250
+    bar [7, 233]
 ```
 
-In production `DATABASE_URL` points at hosted Neon Postgres 17 (London); migrations use `DATABASE_URL_UNPOOLED` (direct).
+**Adoption barriers and how we lower them**
 
-## Scripts
+| Barrier                             | What Openapp does                                                                                              |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| "I don't trust an AI to act for me" | Agents only prepare. Send, spend, post and submit need your yes, and that rule can't be removed                |
+| "AI makes things up"                | Every opportunity keeps its source link; agents cite sources; the Checker tests work against the real criteria |
+| "Another tool to learn"             | Plain-language Goals, and an MCP server so you can use Openapp from Claude Code, Cursor or any MCP client      |
+| "It will cost too much"             | Free plan with 50 credits a month (1,000 welcome credits); Fireworks keeps the per-task cost low               |
 
-| Task                              | Command                                                                |
-| --------------------------------- | ---------------------------------------------------------------------- |
-| Dev server                        | `pnpm dev`                                                             |
-| Build                             | `pnpm build`                                                           |
-| Lint / format                     | `pnpm lint` · `pnpm format`                                            |
-| Type-check                        | `pnpm typecheck`                                                       |
-| Test                              | `pnpm test`                                                            |
-| Everything                        | `pnpm check` (lint → typecheck → test → design:tokens)                 |
-| Contract types                    | `pnpm api:generate`                                                    |
-| DB up / generate / migrate / seed | `pnpm db:up` · `pnpm db:generate` · `pnpm db:migrate` · `pnpm db:seed` |
+---
 
-## Dependencies
+## 🎬 Demo
 
-- `next`, `react`, `react-dom`: single-app Next.js 16 App Router.
-- `drizzle-orm`, `drizzle-kit`, `postgres`: typed schema, migrations, postgres.js pooled client.
-- `deepagents`, `langchain`, `@langchain/core`, `@langchain/langgraph`, `@langchain/openai`: four deep agents over the goal-loop interfaces, `ChatOpenAI` pointed at Fireworks.
-- `zod`: tool and structured-response schemas.
-- `tailwindcss`, `@tailwindcss/postcss`: styling; shadcn/ui init deps (`cn`, `class-variance-authority`, `lucide-react`, `tw-animate-css`, `@base-ui/react`, `shadcn`).
-- `typescript`, `@types/*`, `@biomejs/biome`, `openapi-typescript`: types, lint/format, contract type generation.
+> [!TIP]
+> The demo video (recorded by me, in my own voice) is attached to the Buildathon submission. It shows a live run: Explore → start a Goal → criteria → agents run Tasks → a failed check is caught → I approve.
 
-## Coding agent & model
+|                                                                                                                                                                 |                                                                                                                                                     |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/screenshots/02-explore.jpg" alt="Explore: real opportunities with fit checks" width="440"><br>**Explore** real opportunities, streams and trends |           <img src="docs/screenshots/03-studio.jpg" alt="Studio: ask in plain words" width="440"><br>**Studio**: say what you want to win           |
+|    <img src="docs/screenshots/04-goal-overview.jpg" alt="Goal overview with success criteria" width="440"><br>**Goal**: success criteria from the real rules    | <img src="docs/screenshots/05-goal-tasks.jpg" alt="Plan of tasks given to agents" width="440"><br>**Plan**: Tasks tied to criteria, given to agents |
+|                    <img src="docs/screenshots/06-agents.jpg" alt="Agent team map" width="440"><br>**Agents**: who is working, who needs you                     | <img src="docs/screenshots/07-model-menu.jpg" alt="Per-agent Fireworks model menu" width="440"><br>**Model menu**: pick a Fireworks model per agent |
+|           <img src="docs/screenshots/08-activity.jpg" alt="Activity feed with undo" width="440"><br>**Activity**: every agent run and edit, with Undo           |        <img src="docs/screenshots/09-rules.jpg" alt="Rules for agents" width="440"><br>**Rules**: what agents must never do without your yes        |
+|                          <img src="docs/screenshots/10-get-hired.jpg" alt="Get hired" width="440"><br>**Get hired**: matched paid work                          |            <img src="docs/screenshots/11-pricing.jpg" alt="Pricing and credits" width="440"><br>**Pricing**: credits and Stripe checkout            |
 
-Built with Claude Code in a Nexus session. Model setting: Fireworks Nexus Auto; per-step Fireworks model ids live in `src/lib/ai/models.ts`.
+---
+
+## 🧭 How it works
+
+```mermaid
+flowchart LR
+    A([You: 'I want to win X']) --> B[Explore<br/>1,878 real opportunities<br/>30 earning streams]
+    B -->|fit check| C[Goal]
+    C --> D[Success criteria<br/>from the real rules]
+    D --> E[Plan: Tasks<br/>each tied to a criterion]
+    E --> F{{Agent team on<br/>Fireworks Nexus}}
+    F --> G[Outputs: research,<br/>build notes, drafts]
+    G --> H[Checker: test against<br/>criteria and your Rules]
+    H -->|fails| F
+    H -->|passes| I{Your yes?}
+    I -->|approve| J([Submit / send / post])
+    I -->|change| F
+```
+
+### One Task, end to end
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as You
+    participant W as Goal workroom
+    participant P as Planner agent
+    participant A as Task agent (your chosen model)
+    participant FW as Fireworks
+    participant C as Checker agent
+    U->>W: Start Goal "Win the buildathon"
+    W->>FW: Draft success criteria from the rules (GLM 5.3 Flash)
+    W->>P: Plan Tasks against the criteria
+    P->>FW: DeepSeek V4.1 Flash
+    P-->>W: Tasks, owners, due dates
+    U->>W: Run "Write the README"
+    W->>A: Task brief + agent instructions + model
+    A->>FW: Chat completion (model picked in the menu)
+    A-->>W: Output + steps + cost
+    W->>C: Check output against the criterion
+    C->>FW: DeepSeek V4.1 Flash
+    C-->>W: Pass, or what is missing
+    W-->>U: "Needs you": review and approve
+```
+
+### Goal states
+
+```mermaid
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Planned: criteria + plan ready
+    Planned --> Running: agents start Tasks
+    Running --> NeedsYou: output ready or approval needed
+    NeedsYou --> Running: you ask for changes
+    NeedsYou --> Done: you approve and submit
+    Running --> Stopped: you stop it
+    Stopped --> Running: resume from last checkpoint
+    Done --> [*]
+```
+
+---
+
+## 🤖 The agent team
+
+Each Goal gets its own team. You can rename agents, change their instructions, speed (fast or thorough) and **Fireworks model**, and add your own.
+
+| Agent          | Job                                                                                         | Default model       |
+| -------------- | ------------------------------------------------------------------------------------------- | ------------------- |
+| **Main agent** | Answers you in chat beside every page and proposes changes; nothing changes without your OK | GLM 5.3 Flash       |
+| **Planner**    | Turns what winning takes into a to-do list tied to the criteria                             | DeepSeek V4.1 Flash |
+| **Scout**      | Researches the rules, format, judges and past winners, with sources                         | GLM 5.3 Flash       |
+| **Ideator**    | Proposes the approach and the angle                                                         | GLM 5.3 Flash       |
+| **Creator**    | Builds the deliverable: write-ups, plans, drafts                                            | GLM 5.3 Flash       |
+| **Checker**    | Tests each output against its criterion and your Rules before it reaches you                | DeepSeek V4.1 Flash |
+
+Agents are built on **LangChain Deep Agents (JS)** and **LangGraph**, using `ChatOpenAI` pointed at the Fireworks OpenAI-compatible endpoint.
+
+---
+
+## 🔥 How Fireworks Nexus is used
+
+Fireworks is used in two ways: **to build Openapp** and **inside Openapp**.
+
+### 1. Building Openapp on Nexus
+
+I ran a `nexus claude` session (Claude Code on **Nexus Auto**) on my Mac as the hands-on builder next to my main chat. It:
+
+- **Built the Explore data set from official pages:** it read hackathon, grant, credit and creator-program pages, checked each one, and kept the source link and a short quote as evidence: **1,878 opportunities, 30 earning streams, 19 trends from 65 real win posts** ([`data/explore/`](data/explore)). Nothing made up.
+- **Ran builds, tests and Neon migrations**, always after a Neon backup branch.
+- **Live-tested every Fireworks model** before it went into the agent model menu: 14 passed, one returned 404 and was left out.
+
+| Nexus metric (19-21 Dec 2026)     | Value                                                   |
+| --------------------------------- | ------------------------------------------------------- |
+| Tokens                            | **646.98M**                                             |
+| Cache hit rate                    | **96%**                                                 |
+| Spend                             | **$7**                                                  |
+| Estimated cost on Claude Opus 5.5 | **$233** ($226 saved)                                   |
+| Models Nexus routed to            | mostly DeepSeek V4.1 Flash, plus GLM 5.3 Flash and Kimi |
+
+> [!NOTE]
+> Screenshots of Nexus **Analytics → Usage** and **Savings** with the Account ID visible are attached to the submission.
+
+### 2. Inside Openapp: every model call runs on Fireworks
+
+| Step                         | What it does                                       | Model (default)                                  |
+| ---------------------------- | -------------------------------------------------- | ------------------------------------------------ |
+| `profile`, `resolve`, `idea` | Reads your links into a Fit profile, routes Spaces | `glm-5p3-flash` (fallback router `kimi-k3-fast`) |
+| `plan`                       | Writes the plan of Tasks                           | `deepseek-v4p1-flash`                            |
+| `task`                       | An agent doing one Task                            | your pick per agent, default `glm-5p3-flash`     |
+| `assistant`                  | The Main agent in chat, with read tools            | `glm-5p3-flash`                                  |
+| `check`, `match`             | Checks outputs, matches people to work             | `deepseek-v4p1-flash`                            |
+| `embed`                      | Search over opportunities and knowledge (768-dim)  | `qwen3-embedding-8b`                             |
+| `rerank`                     | Reranks search results                             | `qwen3-reranker-8b`                              |
+
+---
+
+## ⚙️ Models and configuration
+
+<details>
+<summary><b>The 14 agent models in the model menu (all live-tested on 21 Dec 2026)</b></summary>
+
+| Tier         | Models                                                                                                                            |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Fast**     | GLM 5.3 Flash, DeepSeek V4.1 Flash, DeepSeek V4.1 Flash 1214, MiniMax M3.1 Flash, Hunyuan 4 Flash, Nemotron Lightning 3.5 30B A3B |
+| **Balanced** | MiniMax M3, Nemotron 3 Ultra (NVFP4), MiniMax M4, GLM 5.3                                                                         |
+| **Capable**  | Qwen 4 Max, Qwen 3.8 Max, Kimi K3.1 Pro, Kimi K3                                                                                  |
+
+Source of truth: [`src/lib/ai/catalog.ts`](src/lib/ai/catalog.ts) (ids, maker, tier, cost level) and [`src/lib/ai/pricing.ts`](src/lib/ai/pricing.ts) (per-token prices from the Fireworks pricing page). `gpt-oss-120b` returned 404 in our test and is excluded.
+
+</details>
+
+- **One place for model ids:** [`src/lib/ai/models.ts`](src/lib/ai/models.ts). Override any step with an env var, for example `FIREWORKS_MODEL_PLAN=accounts/fireworks/models/kimi-k3`.
+- **Per-agent choice:** the model picked in an agent's menu is validated (`isAgentModel`) and sent with every Task run, so the run really uses it.
+- **Every run records** the serving model, steps, time and cost, shown in Activity and Runs.
+
+---
+
+## ✨ Features
+
+- [x] **Explore**: 1,878 opportunities, 30 earning streams, 19 trends, filters, fit checks, source links
+- [x] **Studio**: say what you want in plain words; voice input
+- [x] **Goals** with success criteria drafted from the real rules, and duplicate-Goal protection
+- [x] **Plan of Tasks** tied to criteria, in list, board, lanes, criteria and timeline views
+- [x] **Agent team** per Goal: instructions, speed and a **Fireworks model menu** per agent
+- [x] **Agent runs** with steps, cost, retry, stop and full trace
+- [x] **Checker** tests outputs against criteria and your Rules
+- [x] **Activity** feed of agent runs and your edits, with **Undo**
+- [x] **Memory**: what agents learned about you and this Goal; edit, pause or forget it
+- [x] **Rules**: Do and Don't rules for agents; the safety rule is locked
+- [x] **Get hired**: profile from your links, matched jobs and people, messages
+- [x] **Credits and pricing**: Free, Grow and Pro plans, top-ups, **Stripe** checkout and portal
+- [x] **Email-code sign-in** (Better Auth + Resend)
+- [x] **MCP server** with 14 tools and API keys
+- [x] **Light and dark** themes, keyboard-friendly, responsive
+
+---
+
+## 🛡️ Safety: agents prepare, you publish
+
+> [!CAUTION]
+> Agents never send, spend, post or submit on their own. This is enforced in code, not only in the prompt.
+
+- **Approvals:** actions that reach other people or money create an Approval you must accept.
+- **Locked rule:** "Don't send, spend, post or submit without my yes" is an Openapp safety rule; you can add rules but not remove this one.
+- **Sources:** opportunities keep their source URL and evidence quote; agents are told to cite.
+- **Link reading is guarded:** fetching your profile links blocks private and local network addresses (`ipaddr.js`) to prevent server-side request forgery.
+- **Secrets stay server-side:** API keys live in `.env.local`; the MCP server injects identity server-side and never passes secrets through the model.
+- **Security headers:** HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`; no `X-Powered-By`.
+
+## 🧯 Failure cases we handle
+
+| What can go wrong                             | What Openapp does                                                                                                                                              |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A Fireworks model is down or returns an error | The step falls back (profile uses a router fallback; ranking has an offline fallback recorded as `offline-ranking`) and the run shows the error with **Retry** |
+| A model id is retired                         | Models are validated against the live-tested catalog; unknown ids fall back to the step default                                                                |
+| An agent output misses the brief              | The **Checker** fails it and says what is missing, before it reaches you                                                                                       |
+| An agent runs too long or goes wrong          | **Stop** a run; resume from the last checkpoint; gated steps need a fresh Approval                                                                             |
+| A deadline is in the past or data is stale    | `scripts/explore/validate.ts` rejects past deadlines, duplicate URLs and missing evidence                                                                      |
+| Sign-in email fails to send                   | The error is shown instead of a false "code sent"                                                                                                              |
+| You create the same Goal twice                | Duplicate Goals are blocked                                                                                                                                    |
+| A page crashes                                | Per-area error screens with **Try again**, a global error screen and a branded 404                                                                             |
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart TB
+    subgraph Client["Browser - Next.js 16 App Router, React 19"]
+        UI[Explore · Studio · Goal workroom · Get hired · Pricing]
+        Chat[assistant-ui chat beside every page]
+    end
+    subgraph Server["Next.js server - Route Handlers (contract-first, OpenAPI 3.1)"]
+        API[147 API paths<br/>docs/api/openapi.yaml]
+        Agents[Deep Agents + LangGraph<br/>Planner · Scout · Ideator · Creator · Checker]
+        MCP[MCP server /api/mcp<br/>14 tools, API-key auth]
+        Auth[Better Auth<br/>email code]
+        Bill[Credits ledger + Stripe]
+    end
+    subgraph Fireworks["Fireworks AI"]
+        Chatm[Chat models<br/>GLM · DeepSeek · Kimi · Qwen · MiniMax · Nemotron · Hunyuan]
+        Emb[qwen3-embedding-8b]
+        Rr[qwen3-reranker-8b]
+    end
+    DB[(Neon Postgres 17<br/>+ pgvector, Drizzle)]
+    Resend[Resend email]
+    Stripe[Stripe]
+    UI --> API
+    Chat --> API
+    API --> Agents --> Chatm
+    API --> Emb
+    API --> Rr
+    API --> DB
+    MCP --> API
+    Auth --> Resend
+    Bill --> Stripe
+    Auth --> DB
+    Bill --> DB
+    Ext([Claude Code · Cursor · any MCP client]) --> MCP
+```
+
+| Layer    | Choice                                                                                                     | Why                                               |
+| -------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| App      | Next.js 16 (Turbopack), React 19, TypeScript strict                                                        | One app for UI and API; typed routes              |
+| Contract | OpenAPI 3.1 in [`docs/api/openapi.yaml`](docs/api/openapi.yaml), types generated with `openapi-typescript` | The API is designed before code                   |
+| Agents   | LangChain Deep Agents (JS), LangGraph                                                                      | Planning, sub-agents and tools out of the box     |
+| Models   | Fireworks (OpenAI-compatible API)                                                                          | Fast, cheap, many open models to choose per agent |
+| Data     | Neon Postgres 17 + pgvector, Drizzle ORM, 17 migrations                                                    | Typed schema, vector search, branchable backups   |
+| Auth     | Better Auth + Resend                                                                                       | Passwordless email code                           |
+| Payments | Stripe Checkout and Customer Portal, GBP                                                                   | Credits and plans                                 |
+| UI       | shadcn/ui on Base UI, Tailwind CSS 4, assistant-ui                                                         | Accessible components, chat UI                    |
+| Quality  | Biome, `node --test`, design-token lint                                                                    | Fast checks                                       |
+
+## 🗂️ Data model
+
+```mermaid
+erDiagram
+    SPACE ||--o{ GOAL : has
+    GOAL ||--o{ CRITERION : "success criteria"
+    GOAL ||--o{ TASK : plan
+    CRITERION ||--o{ TASK : "tested by"
+    TASK ||--o{ AGENT_RUN : runs
+    AGENT_RUN ||--o{ OUTPUT : produces
+    GOAL ||--o{ APPROVAL : "needs your yes"
+    USER ||--o{ SPACE : owns
+    USER ||--|| FIT_PROFILE : has
+    USER ||--o{ CREDIT_ENTRY : ledger
+    USER ||--o{ API_KEY : "for MCP"
+    OPPORTUNITY }o--o{ GOAL : "started from"
+```
+
+---
+
+## 🔌 Use Openapp from any AI tool (MCP)
+
+Openapp is an MCP server at **`/api/mcp`** (Streamable HTTP, API-key auth). Create a key in the app under _Use Openapp in AI tools_.
+
+```json
+{
+  "mcpServers": {
+    "openapp": {
+      "url": "http://localhost:3000/api/mcp",
+      "headers": { "Authorization": "Bearer <your Openapp API key>" }
+    }
+  }
+}
+```
+
+<details>
+<summary><b>The 14 tools</b></summary>
+
+| Tool                                                             | What it does                                    |
+| ---------------------------------------------------------------- | ----------------------------------------------- |
+| `openapp_whoami`                                                 | Who the key belongs to and credits left         |
+| `openapp_search_opportunities`                                   | Search Explore with filters                     |
+| `openapp_get_opportunity`                                        | One opportunity with rules and source           |
+| `openapp_get_profile` / `openapp_update_profile`                 | Read or update your Fit profile                 |
+| `openapp_start_goal` / `openapp_list_goals` / `openapp_get_goal` | Start and read Goals                            |
+| `openapp_plan_goal`                                              | Make the plan of Tasks                          |
+| `openapp_run_task`                                               | Run one Task with its agent                     |
+| `openapp_find_work` / `openapp_apply_job`                        | Find and apply to paid work                     |
+| `openapp_messages` / `openapp_send_message`                      | Read and send messages (sending needs your yes) |
+
+</details>
+
+---
+
+## 🚀 Run it locally
+
+**Prerequisites:** Node.js 22+, pnpm 10+, and either Docker (local Postgres) or a Neon Postgres 17 database. A Fireworks API key ([fireworks.ai](https://fireworks.ai)).
+
+```sh
+git clone https://github.com/Dinesh-Sunny/openapp-nexus.git
+cd openapp-nexus
+pnpm install
+cp .env.example .env.local     # then fill in the values below
+pnpm db:up                     # local Postgres 17 + pgvector in Docker (skip if using Neon)
+pnpm db:migrate
+pnpm db:seed                   # demo data
+pnpm dev                       # http://localhost:3000
+```
+
+<details>
+<summary><b>Environment variables</b></summary>
+
+| Variable                                     | Required           | What for                                                        |
+| -------------------------------------------- | ------------------ | --------------------------------------------------------------- |
+| `FIREWORKS_API_KEY`                          | ✅                 | Every model call                                                |
+| `DATABASE_URL`                               | ✅                 | Pooled Postgres connection                                      |
+| `DATABASE_URL_UNPOOLED`                      | ✅ for migrations  | Direct connection                                               |
+| `BETTER_AUTH_SECRET`                         | ✅                 | Session signing                                                 |
+| `RESEND_API_KEY`, `AUTH_EMAIL_FROM`          | for sign-in emails | Email codes (in dev the code is also printed to the server log) |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | for payments       | Credits checkout                                                |
+| `NEXT_PUBLIC_APP_URL`                        | in production      | Your real domain, for links, sitemaps and auth                  |
+| `FIREWORKS_PLATFORM_API_KEY`                 | optional           | Fireworks platform calls                                        |
+| `FIREWORKS_MODEL_<STEP>`                     | optional           | Override a step's model                                         |
+
+</details>
+
+| Task             | Command                                                                |
+| ---------------- | ---------------------------------------------------------------------- |
+| Dev server       | `pnpm dev`                                                             |
+| Production build | `pnpm build` (or `pnpm build:local` next to a running dev server)      |
+| Lint / format    | `pnpm lint` · `pnpm format`                                            |
+| Type-check       | `pnpm typecheck`                                                       |
+| Tests            | `pnpm test`                                                            |
+| Everything       | `pnpm check`                                                           |
+| Contract types   | `pnpm api:generate`                                                    |
+| Bundle report    | `pnpm analyze`                                                         |
+| Database         | `pnpm db:up` · `pnpm db:generate` · `pnpm db:migrate` · `pnpm db:seed` |
+
+---
+
+## 🧪 Testing and evaluation
+
+Reproduce the evidence with these commands:
+
+```sh
+pnpm test                               # 167 unit and integration tests
+node scripts/explore/validate.ts        # checks every Explore record: evidence, future deadlines, unique URLs, Trend maths
+node scripts/mcp-e2e.mjs                # real MCP SDK client calls every tool against a local server
+pnpm typecheck && pnpm lint             # strict TypeScript + Biome
+pnpm build                              # production build
+```
+
+| Check                             | Result on 21 Dec 2026                                                                  |
+| --------------------------------- | -------------------------------------------------------------------------------------- |
+| Unit and integration tests        | **167 tests, 0 failing**                                                               |
+| TypeScript (strict, typed routes) | **0 errors**                                                                           |
+| Production build                  | **passes, 55 static pages, no warnings**                                               |
+| Explore data                      | **1,878 opportunities · 30 streams · 19 trends · 65 win posts**, all with source links |
+| Fireworks models in the menu      | **14 of 15 live-tested OK**                                                            |
+| Dead-click scan of every route    | **no buttons without a handler**                                                       |
+
+---
+
+## 📦 Market readiness and business model
+
+> [!TIP]
+> Openapp already has what a paying customer needs on day one: real data, sign-in, payments and an API.
+
+- **Ready now:** email sign-in, credits ledger, Stripe checkout and portal, real data, an MCP server, security headers, SEO metadata, sitemap and robots, an install manifest.
+- **Deploy:** a standard Next.js app; set `NEXT_PUBLIC_APP_URL` to the real domain and deploy (for example on Vercel with Neon). Production config is in [`next.config.ts`](next.config.ts).
+- **Fits existing workflows:** use it in the browser, or from Claude Code, Cursor and other MCP tools.
+
+| Plan   | Price                     | Credits                            |
+| ------ | ------------------------- | ---------------------------------- |
+| Free   | £0                        | 50 a month + 1,000 welcome credits |
+| Grow   | £29 a month (£290 a year) | 600 a month                        |
+| Pro    | £79 a month (£790 a year) | 2,000 a month                      |
+| Top-up | £10                       | 250 credits, never expire          |
+
+Paid help from real people is priced at their price plus 10%.
+
+```mermaid
+pie showData
+    title What Explore covers today
+    "Opportunities" : 1878
+    "Win posts behind trends" : 65
+    "Earning streams" : 30
+    "Trends" : 19
+```
+
+---
+
+## ✅ Rubric map (Startup track)
+
+| Criterion                                                                                                                 | Weight   | Where it is answered                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Business value**: clear user, valuable problem, reason to adopt, quantified benefit with assumptions, adoption barriers | 30%      | [Problem](#-the-problem) · [Who it is for](#-who-it-is-for) · [Numbers](#-why-adopt-it-the-numbers) · [Adoption barriers](#-why-adopt-it-the-numbers)                                              |
+| **Market readiness**: fits startup workflows, how soon customers can use it, robustness                                   | 25%      | [Market readiness](#-market-readiness-and-business-model) · [MCP](#-use-openapp-from-any-ai-tool-mcp) · [Failure cases](#-failure-cases-we-handle) · [Safety](#-safety-agents-prepare-you-publish) |
+| **Technical execution**: works end to end, fits the task, failure cases and limits, complexity with purpose               | 20%      | [How it works](#-how-it-works) · [Architecture](#-architecture) · [Testing](#-testing-and-evaluation) · [Honest limits](#-honest-limits)                                                           |
+| **Presentation and demonstration**                                                                                        | 20%      | [Demo](#-demo) and the video on the submission                                                                                                                                                     |
+| **Documentation**: repo, setup, dependencies, model and config details, access, reported outputs                          | 5%       | [Run it](#-run-it-locally) · [Models](#-models-and-configuration) · [Testing](#-testing-and-evaluation) · [Credits](#-credits-and-built-on)                                                        |
+| **Proof of Nexus use**                                                                                                    | required | [How Fireworks Nexus is used](#-how-fireworks-nexus-is-used) and the screenshots on the submission                                                                                                 |
+
+---
+
+## 📁 Project structure
+
+<details>
+<summary>Show the tree</summary>
+
+```text
+openapp-nexus/
+├─ data/explore/            # real opportunities, streams, trends, win posts (with sources)
+├─ docs/
+│  ├─ api/openapi.yaml      # the contract (OpenAPI 3.1), source of truth for the API
+│  ├─ architecture/         # structure notes
+│  └─ screenshots/          # README images
+├─ scripts/
+│  ├─ explore/              # ingest + validate the Explore data
+│  └─ mcp-e2e.mjs           # end-to-end MCP test
+├─ src/
+│  ├─ app/                  # Next.js routes: (public) home, (app) product, api/
+│  ├─ components/           # shell, brand, shared UI
+│  ├─ db/schema/            # Drizzle schema (Postgres + pgvector)
+│  ├─ features/
+│  │  ├─ explore · trends · opportunities   # Explore
+│  │  ├─ goal-plan · workroom               # Goals, criteria, plan, agents, runs
+│  │  ├─ assistant                          # Main agent chat
+│  │  ├─ get-hired · hire · providers       # paid work and people
+│  │  ├─ billing                            # credits, plans, Stripe
+│  │  └─ mcp                                # MCP server and tools
+│  └─ lib/ai/               # models.ts, catalog.ts, pricing.ts, Fireworks client
+└─ next.config.ts           # production config and security headers
+```
+
+</details>
+
+---
+
+## 🧱 Honest limits
+
+> [!WARNING]
+> What is not done yet, so judges don't have to guess.
+
+- **Not deployed yet.** It runs locally against a real Neon database; set `NEXT_PUBLIC_APP_URL` and deploy to go live.
+- **Sign-in email domain:** sending from `openapp.ai` needs the domain verified in Resend; until then use the dev log code.
+- **The time-saved numbers are estimates** with stated assumptions, not measured from users.
+- **Agents draft and prepare; they do not submit to third-party sites.** Submitting stays with you, by design.
+- **React Compiler is off** until a few components that break the rules of hooks are fixed.
+- **Client JavaScript is heavy** on app pages (about 2.7 MB uncompressed, mostly the chat library); lazy-loading the chat is next.
+
+## 🗺️ Roadmap
+
+```mermaid
+gantt
+    title Next steps
+    dateFormat YYYY-MM-DD
+    section Launch
+    Deploy openapp.ai + verify email domain   :2026-12-22, 3d
+    Private beta with 20 builders             :2026-12-26, 14d
+    section Product
+    Lazy-load chat, turn on React Compiler    :2026-12-22, 5d
+    Auto-refresh Explore data daily           :2026-12-27, 7d
+    Hand-off submit helpers per platform      :2027-01-05, 14d
+    section Business
+    Measure real hours saved per Goal         :2026-12-26, 21d
+```
+
+## ❓ FAQ
+
+<details>
+<summary><b>Does Openapp submit things for me?</b></summary>
+
+No. Agents prepare everything up to the last step. Sending, spending, posting and submitting wait for your yes.
+</details>
+
+<details>
+<summary><b>Where does the opportunity data come from?</b></summary>
+
+From the organisers' official pages. Each record keeps its source URL and a short quote as evidence. `scripts/explore/validate.ts` checks them.
+</details>
+
+<details>
+<summary><b>Can I choose the model?</b></summary>
+
+Yes. Each agent has a model menu with 14 Fireworks models in three tiers, with a cost level for each. The run uses the model you picked.
+</details>
+
+<details>
+<summary><b>Can I use it from Claude Code or Cursor?</b></summary>
+
+Yes, through the MCP server at `/api/mcp` with an Openapp API key.
+</details>
+
+## 🙏 Credits and built-on
+
+- **Built this week (19-21 Dec 2026)** in this repo: all app code, including Explore, the Goal workroom, agents, approvals, credits, Get hired and the MCP server.
+- **From before the event** (see [`CREDITS.md`](CREDITS.md)): my Claude Code workflow kit in `.claude/`, the API contract, the domain model and a goal-loop spike.
+- **APIs and services:** Fireworks AI, Neon, Better Auth, Resend, Stripe.
+- **Libraries:** Next.js, React, LangChain Deep Agents, LangGraph, assistant-ui, shadcn/ui, Base UI, Tailwind CSS, Drizzle, Zod, Model Context Protocol SDK, Lobe Icons (MIT) for model logos. Some screens follow free AffectUI layouts, rebuilt as our own components.
+- **Coding:** Claude Code on Fireworks Nexus Auto.
+
+---
+
+<div align="center">
+
+**Built by [Dinesh Potluru](https://www.linkedin.com/in/dinesh-potluru-a967866a)** · [X @_dineshsunny](https://x.com/_dineshsunny) · Discord `dinesh.sunny18`
+
+<sub>Fireworks Ultra-fast Buildathon 2026 · Startup track · All rights reserved.</sub>
+
+</div>

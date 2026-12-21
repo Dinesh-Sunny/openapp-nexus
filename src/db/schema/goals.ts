@@ -1,5 +1,7 @@
 // Postgres schema mapped from docs/api/openapi.yaml (components.schemas).
 // Contract enums are stored as snake_case text; ids are the contract's prefixed text ids.
+
+import { sql } from "drizzle-orm";
 import {
   boolean,
   date,
@@ -9,6 +11,7 @@ import {
   pgTable,
   text,
   timestamp,
+  uniqueIndex,
   vector,
 } from "drizzle-orm/pg-core";
 import { EMBEDDING_DIMENSIONS } from "../../lib/ai/models.ts";
@@ -24,6 +27,8 @@ export const goals = pgTable(
       .notNull()
       .references(() => spaces.id),
     title: text("title").notNull(),
+    // The event this Goal goes after, so its page can show "Your Goal".
+    opportunityId: text("opportunity_id"),
     targetUnit: text("target_unit").notNull(),
     targetValue: measureValue("target_value").notNull(),
     baselineUnit: text("baseline_unit"),
@@ -48,7 +53,16 @@ export const goals = pgTable(
     updatedAt: updatedAt(),
     etag: etag(),
   },
-  (table) => [index("goals_space_id_idx").on(table.spaceId)],
+  (table) => [
+    index("goals_space_id_idx").on(table.spaceId),
+    index("goals_opportunity_id_idx").on(table.opportunityId),
+    // One live Goal per opportunity in a Space (no duplicates, even on double-clicks).
+    uniqueIndex("goals_one_live_per_opportunity")
+      .on(table.spaceId, table.opportunityId)
+      .where(
+        sql`${table.opportunityId} is not null and ${table.status} not in ('archived', 'done')`,
+      ),
+  ],
 );
 
 export const playbookTemplates = pgTable(
@@ -118,6 +132,40 @@ export const playbooks = pgTable(
   ],
 );
 
+/** What winning a Goal takes; Plan Tasks link to these (OOUX 20 Dec 2026). */
+export const criteria = pgTable(
+  "criteria",
+  {
+    id: text("id").primaryKey(),
+    spaceId: text("space_id")
+      .notNull()
+      .references(() => spaces.id),
+    goalId: text("goal_id")
+      .notNull()
+      .references(() => goals.id),
+    text: text("text").notNull(),
+    source: text("source").$type<Schema<"Criterion">["source"]>().notNull(),
+    evidence: text("evidence"),
+    sourceUrl: text("source_url"),
+    status: text("status")
+      .$type<Schema<"Criterion">["status"]>()
+      .notNull()
+      .default("open"),
+    metBy: text("met_by").$type<Schema<"Criterion">["metBy"]>(),
+    metNote: text("met_note"),
+    metOutputId: text("met_output_id"),
+    position: integer("position").notNull().default(0),
+    confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+    etag: etag(),
+  },
+  (table) => [
+    index("criteria_space_id_idx").on(table.spaceId),
+    index("criteria_goal_id_idx").on(table.goalId),
+  ],
+);
+
 export const tasks = pgTable(
   "tasks",
   {
@@ -128,6 +176,10 @@ export const tasks = pgTable(
     playbookId: text("playbook_id")
       .notNull()
       .references(() => playbooks.id),
+    // The criterion this Task works toward; cleared when it is deleted.
+    criterionId: text("criterion_id").references(() => criteria.id, {
+      onDelete: "set null",
+    }),
     title: text("title").notNull(),
     type: text("type").notNull(),
     brief: text("brief"),
@@ -152,6 +204,7 @@ export const tasks = pgTable(
   (table) => [
     index("tasks_space_id_idx").on(table.spaceId),
     index("tasks_playbook_id_idx").on(table.playbookId),
+    index("tasks_criterion_id_idx").on(table.criterionId),
   ],
 );
 

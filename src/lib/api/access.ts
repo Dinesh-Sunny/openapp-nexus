@@ -6,6 +6,9 @@
 const SESSION_COOKIE = "better-auth.session_token";
 
 export function hasSessionCookie(request: Request): boolean {
+  // An AI tool's API key; checked for real where the person is needed.
+  if (/^Bearer\s+oa_/i.test(request.headers.get("authorization") ?? ""))
+    return true;
   const header = request.headers.get("cookie") ?? "";
   for (const part of header.split(";")) {
     const eq = part.indexOf("=");

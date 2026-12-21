@@ -21,6 +21,8 @@ export const spaces = pgTable("spaces", {
   monthlyBudget: jsonb("monthly_budget").$type<Schema<"Money">>(),
   agentMode: text("agent_mode").$type<Schema<"Space">["agentMode"]>().notNull(),
   allowPromotion: boolean("allow_promotion").notNull().default(false),
+  // Who owns it once signed in; null for Spaces made before sign-in.
+  ownerId: text("owner_id"),
   status: text("status")
     .$type<Schema<"Space">["status"]>()
     .notNull()

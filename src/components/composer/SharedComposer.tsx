@@ -17,6 +17,8 @@ import {
 import {
   ArrowUpIcon,
   BookOpenIcon,
+  BotIcon,
+  FileTextIcon,
   FolderIcon,
   HelpCircleIcon,
   MicIcon,
@@ -44,7 +46,7 @@ const DRAFT_KEY = "openapp:studio-draft";
 export type ComposerMention = {
   id: string;
   label: string;
-  type: "space" | "playbook";
+  type: "space" | "playbook" | "goal" | "agent" | "page";
 };
 
 export type ComposerCapabilities = {
@@ -103,8 +105,22 @@ const MENTION_FORMATTER = {
 };
 
 const MENTION_ICON_MAP = {
+  Bot: BotIcon,
+  FileText: FileTextIcon,
   Folder: FolderIcon,
   BookOpen: BookOpenIcon,
+  Target: TargetIcon,
+};
+
+const MENTION_KIND: Record<
+  ComposerMention["type"],
+  { label: string; icon: keyof typeof MENTION_ICON_MAP }
+> = {
+  space: { label: "Space", icon: "Folder" },
+  goal: { label: "Goal", icon: "Target" },
+  playbook: { label: "Playbook", icon: "BookOpen" },
+  agent: { label: "Agent", icon: "Bot" },
+  page: { label: "Page", icon: "FileText" },
 };
 
 const SLASH_ICON_MAP = {
@@ -226,17 +242,31 @@ function ComposerSurface({
         execute: () => router.push("/goals/new"),
       },
       {
-        id: "playbook",
-        description: "Browse playbooks",
+        id: "explore",
+        description: "Open competitions you can enter",
         icon: "BookOpen",
-        execute: () => router.push("/playbooks"),
+        execute: () => router.push("/trends"),
+      },
+      {
+        id: "streams",
+        description: "Ways to earn every month",
+        icon: "BookOpen",
+        execute: () => router.push("/trends?shelf=streams"),
+      },
+      {
+        id: "profile",
+        description: "Your Profile and rules",
+        icon: "BookOpen",
+        execute: () => router.push("/fit"),
       },
       {
         id: "help",
         description: "Show available commands",
         icon: "HelpCircle",
         execute: () =>
-          setHint("Use /goal to plan a goal or /playbook to browse playbooks."),
+          setHint(
+            "Type a question for the main agent, @ to name a Goal, or /goal, /explore, /streams, /profile.",
+          ),
       },
     ],
     removeOnExecute: true,
@@ -248,8 +278,8 @@ function ComposerSurface({
       id: item.id,
       type: item.type,
       label: item.label,
-      description: item.type === "space" ? "Space" : "Playbook",
-      icon: item.type === "space" ? "Folder" : "BookOpen",
+      description: MENTION_KIND[item.type].label,
+      icon: MENTION_KIND[item.type].icon,
     })),
     includeModelContextTools: false,
     formatter: MENTION_FORMATTER,

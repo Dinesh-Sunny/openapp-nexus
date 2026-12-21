@@ -10,3 +10,6 @@ next-env.d.ts
 .vercel
 .env*
 .scratch/
+
+.next-build/
+_to_delete/
