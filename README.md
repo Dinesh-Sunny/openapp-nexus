@@ -5,9 +5,9 @@
   <img src="public/brand/openapp-logo-crisp.svg" alt="Openapp" width="340">
 </picture>
 
-### Find what you can win. A team of AI agents does the work. You only say yes.
+### From seeing an opportunity to doing something about it.
 
-Openapp finds the competitions, grants, startup credits, gigs and earning streams that fit you. It also runs a marketplace for paid work and 30 earning streams. It checks you against the real rules, plans the work, and runs a team of AI agents on **Fireworks Nexus** to do it. Nothing is sent, spent, posted or submitted until you approve it.
+Every day, we see people sharing what they built, won and earned with AI, and we think: could I do that too? Openapp is for that moment. It finds the competitions, grants, credits, paid work and ways to earn that fit you, then a team of AI agents on **Fireworks** helps you do the work. You stay in charge: nothing is sent, spent, posted or submitted until you say yes.
 
 [![Fireworks Ultra-fast Buildathon](https://img.shields.io/badge/Fireworks%20Ultra--fast%20Buildathon-Startup%20track-6720FF)](https://ultra-fast-buildathon.fireworks.ai)
 [![Built on Fireworks Nexus](https://img.shields.io/badge/Built%20on-Fireworks%20Nexus%20Auto-6720FF)](https://fireworks.ai)
@@ -91,13 +91,17 @@ Openapp finds the competitions, grants, startup credits, gigs and earning stream
 
 ## 🎯 The problem
 
-Thousands of prizes, grants, startup credits, bounties and paid gigs open every month. Solo builders and early founders miss most of them, and lose the ones they try, for three reasons:
+Every day, someone posts a hackathon win, a grant, a first creator payout. And somewhere in the back of your mind you think: **could I do that too?**
 
-1. **Finding them is scattered.** They sit across Devpost, Luma, accelerator sites, cloud credit pages, creator programs and job boards.
-2. **Qualifying is slow.** Each one has its own rules, eligibility, deadlines and judging criteria. Reading them properly takes most of an hour.
-3. **Doing the work is the real cost.** A good entry needs research, a plan, a build, a write-up, a demo and a submission, usually on top of a day job.
+You have the desire. Maybe even an idea. So you open Claude or ChatGPT and start asking. But the questions multiply. Where do I begin? Which of these is right for me? What actually works? How do I turn all these answers into something real?
 
-So people enter fewer things than they could win, enter late, or submit work that misses what the judges asked for.
+You jump between tools and tabs, and you still don't know the next step. And when you do find something, it's a lot:
+
+1. **It's scattered.** Prizes, grants, credits, bounties and paid work live on hundreds of different sites.
+2. **Each one has its own rules.** Eligibility, deadlines, judging criteria. Reading them properly takes most of an hour.
+3. **Then there's the actual work.** Research, a plan, a build, a write-up, a demo, often on top of a day job.
+
+**The problem isn't a lack of ambition. It's the gap between wanting to start and knowing how to take action.**
 
 ## 👤 Who it is for
 
@@ -110,13 +114,15 @@ So people enter fewer things than they could win, enter late, or submit work tha
 
 ## 💡 The solution
 
-Openapp turns "I'd like to win something" into a finished, approved submission:
+Openapp helps you move from inspiration to action. Opportunities, AI agents and real people, in one place.
 
-1. **Explore** real opportunities, earning streams and trends, each with its source link and fit check.
-2. **Start a Goal** (for example "Win the Fireworks Ultra-fast Buildathon"). Openapp writes the **success criteria** from the real rules.
-3. **A plan of Tasks** is made against those criteria and given to a **team of agents** (Planner, Scout, Ideator, Checker, Creator, plus a Main agent in chat).
-4. **Agents do the work** on Fireworks models you choose per agent, and check it against the criteria and your **Rules**.
-5. **You approve**. Anything that sends, spends, posts or submits waits for your yes.
+1. **Explore** what's out there: real opportunities, ways to earn and trends, each with its source, checked against you.
+2. **Pick one and make it a Goal**, say "Win the Fireworks Ultra-fast Buildathon". Openapp reads the rules and writes down what winning actually takes.
+3. **Get a plan.** Every task is tied to one of those criteria, with a date and an owner.
+4. **Let the agents work.** Each agent has a role, instructions, skills, tools and a Fireworks model you choose. A Checker makes sure the work matches the brief and your rules.
+5. **Stay in charge.** Anything that sends, spends, posts or submits waits for your yes. The goal isn't to hand over control. It's to give you more of it.
+
+And when AI isn't the answer, bring in a real person through the marketplace.
 
 ---
 
@@ -174,7 +180,7 @@ xychart-beta
 
 ## 💷 Ways to earn and the marketplace
 
-Openapp is not only a list of competitions. It covers **four ways to earn**, and agents do the busywork on each:
+Winning a hackathon is only one way in. Some people want a steady side income, some want paid work, some need to hire help. So Openapp covers **four ways to earn**, and agents do the busywork on each:
 
 | Way to earn                 | What it is                                                                                                                                                                                                                                                                | What the agents do                                                                                                                                                                      |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -284,11 +290,13 @@ Fireworks is used in two ways: **to build Openapp** and **inside Openapp**.
 
 ### 1. Building Openapp on Nexus
 
-I ran a `nexus claude` session (Claude Code on **Nexus Auto**) on my Mac as the hands-on builder next to my main chat. It:
+I connected Claude Code to **Nexus Auto** and kept a second session running on my Mac. It became the hands-on builder next to my main chat.
 
-- **Built the Explore data set from official pages:** it read hackathon, grant, credit and creator-program pages, checked each one, and kept the source link and a short quote as evidence: **1,871 opportunities, 30 earning streams, 19 trends from 65 real win posts** ([`data/explore/`](data/explore)). Nothing made up.
-- **Ran builds, tests and Neon migrations**, always after a Neon backup branch.
-- **Live-tested every Fireworks model** before it went into the agent model menu: 14 passed, one returned 404 and was left out.
+The task I'm proudest of is the data behind Explore. I didn't want sample data. So the Nexus session went through the official pages for hackathons, grants, cloud credits and creator programs, checked each one against its rules and deadline, and kept the source link and a short quote as proof. That's where the **1,871 live opportunities, 30 ways to earn and 19 trends from 65 real win posts** come from ([`data/explore/`](data/explore)). A small script ([`scripts/explore/validate.ts`](scripts/explore/validate.ts)) checks every record again, and on the last day it caught 7 events that had just closed.
+
+The same session ran the builds and tests, handled the Neon database migrations (always after a backup branch), and tried every Fireworks model before I let the agents use it. 14 worked. One returned 404, so it's not in the menu.
+
+From my Nexus dashboard (measured, not estimated, except where it says so):
 
 | Nexus metric (19-21 Dec 2026)     | Value                                                   |
 | --------------------------------- | ------------------------------------------------------- |
@@ -734,6 +742,8 @@ Yes, through the MCP server at `/api/mcp` with an Openapp API key.
 ---
 
 <div align="center">
+
+AI is changing work. That can feel exciting, and it can feel frightening. We can't promise every idea will work, but we believe more people deserve a clearer path from seeing an opportunity to doing something about it. That's what we're building with Openapp.
 
 **Built by [Dinesh Potluru](https://www.linkedin.com/in/dinesh-potluru-a967866a)** · [X @_dineshsunny](https://x.com/_dineshsunny) · Discord `dinesh.sunny18`
 
