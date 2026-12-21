@@ -166,7 +166,7 @@ export function ConnectionsPage() {
               <h2 id={`group-${group.kind}`} className="text-base font-medium">
                 {group.title}
               </h2>
-              <ul className="motion-stagger grid gap-2 @2xl:grid-cols-2">
+              <ul className="motion-stagger grid grid-cols-1 gap-2 @2xl:grid-cols-2">
                 {servicesOfKind(group.kind).map((service) => (
                   <ServiceRow
                     key={service}

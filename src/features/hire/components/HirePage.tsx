@@ -47,7 +47,7 @@ function Agents({ spaceId }: { spaceId: string | null }) {
   const items = agents.data.items ?? [];
   if (items.length === 0) return <GoalCrews spaceId={spaceId} />;
   return (
-    <ul className="motion-stagger grid gap-3 @2xl:grid-cols-3">
+    <ul className="motion-stagger grid grid-cols-1 gap-3 @2xl:grid-cols-3">
       {items.map((agent) => (
         <li
           key={agent.id}

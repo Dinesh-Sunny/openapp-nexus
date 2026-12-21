@@ -70,7 +70,7 @@ export function GoalsList({
         />
       ) : null}
       {items.length > 0 ? (
-        <div className="motion-stagger grid gap-3 @2xl:grid-cols-2">
+        <div className="motion-stagger grid grid-cols-1 gap-3 @2xl:grid-cols-2">
           {items.map((goal) => (
             <GoalCard key={goal.id} goal={goal} />
           ))}

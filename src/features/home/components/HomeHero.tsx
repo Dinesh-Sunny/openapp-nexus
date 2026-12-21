@@ -219,7 +219,7 @@ export function HomeHero({ art }: { art: HeroArt }) {
   return (
     <section
       aria-labelledby="home-title"
-      className="hero-scale brand-dark relative isolate grid h-svh min-h-120 overflow-x-clip bg-background text-foreground lg:grid-cols-2"
+      className="hero-scale brand-dark relative isolate grid grid-cols-1 h-svh min-h-120 overflow-x-clip bg-background text-foreground lg:grid-cols-2"
     >
       <SilkGradient className="hero-silk absolute inset-0 -z-10 size-full" />
       <div className="flex min-h-0 min-w-0 flex-col">

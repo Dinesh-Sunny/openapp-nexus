@@ -80,7 +80,7 @@ function LoadingCards() {
         <LoaderIcon className="size-4 animate-spin" aria-hidden />
         <span className="shimmer">Finding playbooks that fit…</span>
       </p>
-      <div className="mt-4 grid gap-4 @workspace:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 @workspace:grid-cols-3">
         {[0, 1, 2].map((key) => (
           <Skeleton key={key} className="h-64 rounded-xl" />
         ))}
@@ -250,7 +250,7 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
 
         {phase === "done" && items.length > 0 ? (
           <>
-            <ul className="motion-stagger grid gap-4 @workspace:grid-cols-3">
+            <ul className="motion-stagger grid grid-cols-1 gap-4 @workspace:grid-cols-3">
               {items.map((playbook, index) => (
                 <li key={playbook.id}>
                   <PlaybookCard

@@ -70,7 +70,7 @@ export const IdeaProfileCard: ToolCallMessagePartComponent<
                   return (
                     <div
                       key={field}
-                      className="grid gap-2 py-4 sm:grid-cols-3 sm:gap-6"
+                      className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3 sm:gap-6"
                     >
                       <dt className="label text-muted-foreground">
                         {FIELD_LABELS[field]}

@@ -75,7 +75,7 @@ export function GoalBoard({ goalId }: { goalId: string }) {
       >
         <Skeleton className="h-8 w-72" />
         <Skeleton className="mt-3 h-4 w-96" />
-        <div className="motion-stagger mt-6 grid gap-4 @workspace:grid-cols-3">
+        <div className="motion-stagger mt-6 grid grid-cols-1 gap-4 @workspace:grid-cols-3">
           <Skeleton className="h-24 rounded-xl" />
           <Skeleton className="h-24 rounded-xl" />
           <Skeleton className="h-24 rounded-xl" />
@@ -172,7 +172,7 @@ export function GoalBoard({ goalId }: { goalId: string }) {
 
       <section
         aria-label="Goal progress and budget"
-        className="motion-stagger mt-6 grid gap-4 @workspace:grid-cols-3"
+        className="motion-stagger mt-6 grid grid-cols-1 gap-4 @workspace:grid-cols-3"
       >
         <Card>
           <CardHeader>

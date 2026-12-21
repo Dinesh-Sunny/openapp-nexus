@@ -115,7 +115,7 @@ function Body({ audit }: { audit: Schema<"Audit"> }) {
         <ErrorState message={findings.message} onRetry={findings.retry} />
       ) : null}
       {findings.phase === "done" ? (
-        <div className="grid gap-6 @3xl:grid-cols-main-aside">
+        <div className="grid grid-cols-1 gap-6 @3xl:grid-cols-main-aside">
           <section
             aria-labelledby="what-we-found"
             className="flex flex-col gap-3"

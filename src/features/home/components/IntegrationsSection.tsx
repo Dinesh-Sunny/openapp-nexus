@@ -274,7 +274,7 @@ export function IntegrationsSection() {
     <section
       id="integrations"
       aria-labelledby="integrations-title"
-      className="brand grid bg-background text-foreground lg:grid-cols-2"
+      className="brand grid grid-cols-1 bg-background text-foreground lg:grid-cols-2"
     >
       <div className="flex flex-col items-start justify-center gap-6 px-6 py-16 sm:px-10 sm:py-20 lg:order-2 lg:px-16">
         <h2

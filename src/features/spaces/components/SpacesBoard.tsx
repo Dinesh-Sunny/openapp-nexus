@@ -163,7 +163,7 @@ export function SpacesBoard({
           </Link>
         </div>
       ) : (
-        <div className="motion-stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="motion-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {spaces.map((space) => (
             <SpaceCard
               key={space.id}

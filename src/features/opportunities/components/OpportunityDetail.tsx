@@ -380,7 +380,7 @@ function Body({ opportunity }: { opportunity: Opportunity }) {
         </div>
       )}
 
-      <div className="grid items-start gap-8 @3xl:grid-cols-3">
+      <div className="grid grid-cols-1 items-start gap-8 @3xl:grid-cols-3">
         <div className="flex min-w-0 flex-col gap-8 @3xl:col-span-2">
           {opportunity.summary ? (
             <Section title="About">

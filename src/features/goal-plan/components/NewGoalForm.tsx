@@ -192,7 +192,7 @@ export function NewGoalForm({
         <Badge variant="secondary">{spaceName}</Badge>
       </header>
 
-      <div className="mt-6 grid gap-4 @workspace:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 @workspace:grid-cols-3">
         <Card className="h-fit @workspace:col-span-2">
           <CardHeader>
             <CardTitle>What do you want more of?</CardTitle>
@@ -220,7 +220,7 @@ export function NewGoalForm({
                 />
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <label
                     htmlFor="goal-unit"
@@ -263,7 +263,7 @@ export function NewGoalForm({
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <label
                     htmlFor="goal-due"

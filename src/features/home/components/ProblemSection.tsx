@@ -85,7 +85,7 @@ export function ProblemSection() {
           </p>
         </div>
 
-        <ol className="grid gap-14 lg:grid-cols-3 lg:gap-10">
+        <ol className="grid grid-cols-1 gap-14 lg:grid-cols-3 lg:gap-10">
           <Beat
             n={1}
             title="You see it."

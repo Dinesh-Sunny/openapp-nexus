@@ -118,7 +118,7 @@ export function AddSpaceForm() {
       <form className="flex flex-col gap-6" onSubmit={submit}>
         <fieldset className="border-0 p-0" disabled={working}>
           <legend className="mb-2 text-base font-semibold">What is it?</legend>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {SPACE_TYPES.map((option) => (
               <label
                 key={option}

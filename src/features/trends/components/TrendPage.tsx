@@ -176,7 +176,7 @@ function Body({ data }: { data: TrendData }) {
 
         <TabsContent
           value="how"
-          className="motion-enter grid gap-8 @3xl:grid-cols-main-aside"
+          className="motion-enter grid grid-cols-1 gap-8 @3xl:grid-cols-main-aside"
         >
           <PatternSteps data={data} />
           <div className="flex flex-col gap-8">
