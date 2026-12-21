@@ -2,6 +2,7 @@
 // column names Better Auth's Drizzle adapter expects, plus the plan the
 // person is on. Sign-in is email one-time code only.
 import {
+  bigint,
   boolean,
   index,
   integer,
@@ -98,3 +99,11 @@ export const verification = pgTable(
   },
   (table) => [index("verification_identifier_idx").on(table.identifier)],
 );
+
+/** Sign-in rate limits shared by every server instance (Better Auth storage "database"). */
+export const rateLimit = pgTable("rate_limit", {
+  id: text("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  count: integer("count").notNull(),
+  lastRequest: bigint("last_request", { mode: "number" }).notNull(),
+});
