@@ -310,6 +310,24 @@ function Results({
       x.view.outcomeFamily,
       (familyCounts.get(x.view.outcomeFamily) ?? 0) + 1,
     );
+  // Every group is always listed: one with nothing in this tab shows how many
+  // are open overall, and picking it switches to All open.
+  const openFamilyCounts = new Map<OutcomeFamily, number>();
+  for (const x of views)
+    if (
+      inMode("all", x.o) &&
+      passFit(x.o) &&
+      matches(x.view, {
+        ...filters,
+        family: undefined,
+        category: undefined,
+        subcategory: undefined,
+      })
+    )
+      openFamilyCounts.set(
+        x.view.outcomeFamily,
+        (openFamilyCounts.get(x.view.outcomeFamily) ?? 0) + 1,
+      );
   const quickPicks = QUICK_PICKS.filter((pick) =>
     pool.some((x) => matches(x.view, { ...filters, [pick.key]: pick.value })),
   );
@@ -383,7 +401,7 @@ function Results({
         <div className="flex flex-wrap items-center gap-2">
           <nav
             aria-label="Groups"
-            className="no-scrollbar scroll-fade-x flex min-w-0 flex-1 gap-1 overflow-x-auto pr-6"
+            className="flex min-w-0 flex-1 flex-wrap gap-1"
           >
             <button
               type="button"
@@ -401,27 +419,37 @@ function Results({
                 {familyPool.length}
               </span>
             </button>
-            {OUTCOME_ORDER.filter((family) => familyCounts.get(family)).map(
+            {OUTCOME_ORDER.filter((family) => openFamilyCounts.get(family)).map(
               (family) => {
                 const Icon = OUTCOME_LOOKS[family].icon;
                 const on = filters.family === family;
+                const here = familyCounts.get(family) ?? 0;
                 return (
                   <button
                     key={family}
                     type="button"
                     aria-pressed={on}
-                    onClick={() => update({ family: on ? undefined : family })}
+                    title={
+                      here
+                        ? undefined
+                        : `${openFamilyCounts.get(family)} open - shows All open`
+                    }
+                    onClick={() => {
+                      if (!here && !on) setShow("all");
+                      update({ family: on ? undefined : family });
+                    }}
                     className={cn(
                       "motion-colors focus-ring inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm",
                       on
                         ? "bg-foreground text-background"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                      !here && !on && "opacity-60",
                     )}
                   >
                     <Icon className="size-3.5" aria-hidden />
                     {OUTCOME_LOOKS[family].label}
                     <span className="tabular-nums opacity-70">
-                      {familyCounts.get(family)}
+                      {here || openFamilyCounts.get(family)}
                     </span>
                   </button>
                 );

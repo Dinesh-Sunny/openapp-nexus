@@ -63,6 +63,17 @@ export function ErrorState({
   message: string;
   onRetry?: () => void;
 }) {
+  // Signed out is not an error: say what to do instead of "went wrong".
+  if (/^sign in/i.test(message))
+    return (
+      <Alert className="motion-fade">
+        <AlertTitle>Sign in to continue</AlertTitle>
+        <AlertDescription>
+          {message} Use Sign in at the bottom of the sidebar - no password, we
+          email you a code, and new accounts start with 1,000 free credits.
+        </AlertDescription>
+      </Alert>
+    );
   return (
     <Alert variant="destructive" className="motion-fade">
       <AlertTitle>Something went wrong</AlertTitle>
