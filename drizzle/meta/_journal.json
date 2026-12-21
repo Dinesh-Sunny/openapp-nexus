@@ -113,6 +113,13 @@
       "when": 1797813642239,
       "tag": "0015_goals_one_live",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797832161334,
+      "tag": "0016_guest_users",
+      "breakpoints": true
     }
   ]
 }

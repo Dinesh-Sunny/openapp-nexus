@@ -142,7 +142,7 @@ function ToolsMarquee() {
   return (
     <Link
       href="/connect"
-      className="focus-ring group flex flex-col gap-4"
+      className="focus-ring group flex min-w-0 flex-col gap-4"
       aria-label="Works inside Claude Code, Codex, Gemini CLI, Cursor and other AI tools - set it up"
     >
       <span className="text-sm text-muted-foreground motion-colors group-hover:text-foreground">
@@ -219,10 +219,10 @@ export function HomeHero({ art }: { art: HeroArt }) {
   return (
     <section
       aria-labelledby="home-title"
-      className="hero-scale brand-dark relative isolate grid h-svh min-h-120 bg-background text-foreground lg:grid-cols-2"
+      className="hero-scale brand-dark relative isolate grid h-svh min-h-120 overflow-x-clip bg-background text-foreground lg:grid-cols-2"
     >
       <SilkGradient className="hero-silk absolute inset-0 -z-10 size-full" />
-      <div className="flex min-h-0 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-col">
         <header className="flex h-24 shrink-0 items-center px-6 sm:px-10 lg:px-16">
           <Link
             href="/"
@@ -240,12 +240,12 @@ export function HomeHero({ art }: { art: HeroArt }) {
             <img
               src="/brand/openapp-wordmark-dark.svg"
               alt=""
-              className="hero-logo hero-logo-word"
+              className="hero-logo hero-logo-word max-sm:hidden"
             />
           </Link>
         </header>
         <div className="flex min-h-0 flex-1 items-center px-6 sm:px-10 lg:px-16">
-          <div className="flex flex-col gap-5">
+          <div className="flex min-w-0 flex-col gap-5">
             <a
               href="https://fireworks.ai/"
               target="_blank"

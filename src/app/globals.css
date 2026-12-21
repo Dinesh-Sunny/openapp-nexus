@@ -1296,3 +1296,13 @@ html:has(.brand) {
     transform: translate3d(8%, 2%, 0) scale(0.96);
   }
 }
+
+@layer components {
+  /* Touch screens: icon buttons get a 40px tap area (WCAG 2.5.8). */
+  @media (pointer: coarse) {
+    [data-slot="button"][data-size^="icon"] {
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+    }
+  }
+}

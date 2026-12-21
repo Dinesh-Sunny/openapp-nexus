@@ -48,7 +48,7 @@ export function SourceLink({
   // No label: just the link icon (cards and rows). The host shows on hover.
   if (!label) {
     const iconLook = cn(
-      "motion-colors inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-primary focus-ring",
+      "motion-colors inline-flex size-8 pointer-coarse:size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-primary focus-ring",
       className,
     );
     const icon = <ExternalLinkIcon className="size-4" aria-hidden />;

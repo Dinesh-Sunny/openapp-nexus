@@ -1,6 +1,8 @@
 // Current Space resolution: the httpOnly `openapp_space` cookie is validated
-// against the DB on every read; a missing or stale cookie falls back to the
-// most recent real Space (the seeded Demo Space is never preferred over one).
+// against the DB on every read, and only among the signed-in person's own
+// Spaces. A missing or stale cookie falls back to their most recent Space; a
+// new person gets a Space of their own the first time they need one.
+import { randomUUID } from "node:crypto";
 import { and, desc, eq, ne, sql } from "drizzle-orm";
 import { createDb, type Db } from "../../../db/index.ts";
 import { spaces } from "../../../db/schema/index.ts";
@@ -54,26 +56,66 @@ export function spaceCookieHeader(spaceId: string): string {
 export async function resolveCurrentSpace(
   db: Db,
   preferredSpaceId: string | null,
+  ownerId?: string | null,
 ): Promise<SpaceSummary | null> {
+  // null: nobody signed in, so no Space. undefined: unscoped (scripts, tests).
+  if (ownerId === null) return null;
   const columns = { id: spaces.id, name: spaces.name, type: spaces.type };
+  const mine = ownerId ? eq(spaces.ownerId, ownerId) : undefined;
   if (preferredSpaceId) {
     const [match] = await db
       .select(columns)
       .from(spaces)
-      .where(and(eq(spaces.id, preferredSpaceId), ne(spaces.status, "deleted")))
+      .where(
+        and(
+          eq(spaces.id, preferredSpaceId),
+          ne(spaces.status, "deleted"),
+          mine,
+        ),
+      )
       .limit(1);
     if (match) return match;
   }
   const [recent] = await db
     .select(columns)
     .from(spaces)
-    .where(ne(spaces.status, "deleted"))
+    .where(and(ne(spaces.status, "deleted"), mine))
     .orderBy(
       sql`case when ${spaces.id} = ${DEMO_SPACE_ID} then 1 else 0 end`,
       desc(spaces.createdAt),
     )
     .limit(1);
-  return recent ?? null;
+  if (recent) return recent;
+  if (!ownerId) return null;
+  // First time this person needs a Space: make one that only they can see.
+  const [created] = await db
+    .insert(spaces)
+    .values({
+      id: `spc_${randomUUID().replaceAll("-", "").slice(0, 12)}`,
+      name: "My space",
+      type: "other",
+      ownerId,
+      agentMode: "ask_first",
+      allowPromotion: false,
+      status: "active",
+    })
+    .returning(columns);
+  return created ?? null;
+}
+
+/** The signed-in person (or AI-tool API key owner) behind a request. */
+export async function requestOwner(request: Request): Promise<string | null> {
+  const { sessionFor } = await import("../../../lib/auth/server.ts");
+  const session = await sessionFor(request);
+  return session?.user.id ?? null;
+}
+
+/** The signed-in person for a Server Component (layout, pages). */
+export async function cookieOwner(): Promise<string | null> {
+  const { headers } = await import("next/headers");
+  return requestOwner(
+    new Request("https://openapp.local/", { headers: await headers() }),
+  );
 }
 
 /** Current Space for a route handler request. */
@@ -84,6 +126,7 @@ export async function getCurrentSpace(
   return resolveCurrentSpace(
     db,
     parseSpaceCookie(request.headers.get("cookie")),
+    await requestOwner(request),
   );
 }
 
@@ -94,7 +137,11 @@ export async function getCurrentSpaceFromCookies(
   // Dynamic import keeps this module loadable in node --test outside Next.
   const { cookies } = await import("next/headers");
   const store = await cookies();
-  return resolveCurrentSpace(db, store.get(SPACE_COOKIE)?.value ?? null);
+  return resolveCurrentSpace(
+    db,
+    store.get(SPACE_COOKIE)?.value ?? null,
+    await cookieOwner(),
+  );
 }
 
 export async function getCurrentSpaceName(

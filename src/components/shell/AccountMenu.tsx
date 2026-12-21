@@ -52,8 +52,14 @@ export function AccountMenu({ compact = false }: { compact?: boolean } = {}) {
     }
   }, [session, isPending]);
   const [open, setOpen] = useState(false);
-  const email = session?.user.email ?? "";
-  const label = session ? email : "Sign in";
+  // A guest (tried Openapp before signing in) sees the sign-in form; their
+  // work moves to the account when they sign in.
+  const guest = Boolean(
+    (session?.user as { isAnonymous?: boolean | null } | undefined)
+      ?.isAnonymous,
+  );
+  const email = session && !guest ? session.user.email : "";
+  const label = guest ? "Guest" : session ? email : "Sign in";
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
@@ -63,18 +69,18 @@ export function AccountMenu({ compact = false }: { compact?: boolean } = {}) {
             ? "focus-ring flex size-11 items-center justify-center rounded-xl motion-colors hover:bg-sidebar-accent"
             : "flex h-11 w-full items-center gap-2 rounded-2xl pr-2.5 pl-2 text-left motion-colors hover:bg-sidebar-accent"
         }
-        aria-label={session ? `Account: ${email}` : "Sign in or sign up"}
+        aria-label={session ? `Account: ${label}` : "Sign in or sign up"}
         title={
           compact
             ? session
-              ? email
+              ? label
               : "Sign in · 1,000 free credits"
             : undefined
         }
       >
         <Avatar className="size-6">
           <AvatarFallback className="text-xs">
-            {session ? email.slice(0, 1).toUpperCase() : "?"}
+            {session ? label.slice(0, 1).toUpperCase() : "?"}
           </AvatarFallback>
         </Avatar>
         <span className={compact ? "sr-only" : "min-w-0 flex-1"}>
@@ -104,7 +110,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean } = {}) {
           sideOffset={8}
         >
           <Popover.Popup className="w-80 origin-(--transform-origin) rounded-2xl bg-popover p-4 text-popover-foreground shadow-lg ring-1 ring-foreground/10 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95">
-            {session ? (
+            {session && !guest ? (
               <SignedIn
                 email={email}
                 credits={credits}

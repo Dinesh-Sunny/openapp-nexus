@@ -16,6 +16,7 @@ import {
   DEMO_SPACE_ID,
   getCurrentSpace,
   getSpace,
+  requestOwner,
 } from "../../spaces/index.ts";
 import {
   ResolverModelError,
@@ -59,11 +60,20 @@ function newRunId(): string {
 }
 
 /** Caller's real Spaces with a short profile summary from their knowledge. */
-export async function loadSpaceCandidates(db: Db): Promise<SpaceCandidate[]> {
+export async function loadSpaceCandidates(
+  db: Db,
+  ownerId?: string | null,
+): Promise<SpaceCandidate[]> {
+  if (ownerId === null) return [];
   const rows = await db
     .select()
     .from(spaces)
-    .where(ne(spaces.status, "deleted"))
+    .where(
+      and(
+        ne(spaces.status, "deleted"),
+        ownerId ? eq(spaces.ownerId, ownerId) : undefined,
+      ),
+    )
     .orderBy(desc(spaces.createdAt));
   // The seeded Demo Space is never matched as an existing Space.
   // TODO(S7): candidates are every non-deleted Space until Users and Members
@@ -201,7 +211,8 @@ export async function handleResolveSpace(
         },
       );
     }
-    const candidates = await loadSpaceCandidates(db);
+    const owner = await requestOwner(request);
+    const candidates = await loadSpaceCandidates(db, owner);
     const current = await getCurrentSpace(request, db);
     const result = await runResolver({
       message: parsed.data.message,
@@ -237,10 +248,11 @@ export async function handleResolveSpace(
     if (decision.decision === "create_new" && decision.proposedSpace) {
       const proposed = decision.proposedSpace;
       space = await db.transaction(async (tx) => {
-        const created = await createSpace(tx, {
-          name: proposed.name,
-          type: proposed.type,
-        });
+        const created = await createSpace(
+          tx,
+          { name: proposed.name, type: proposed.type },
+          owner,
+        );
         await tx.insert(agentRuns).values({
           ...runBase,
           spaceId: created.id,
@@ -249,7 +261,7 @@ export async function handleResolveSpace(
         return created;
       });
     } else if (decision.decision === "use_existing" && decision.spaceId) {
-      space = await getSpace(db, decision.spaceId);
+      space = await getSpace(db, decision.spaceId, owner);
       await db.insert(agentRuns).values({
         ...runBase,
         spaceId: decision.spaceId,

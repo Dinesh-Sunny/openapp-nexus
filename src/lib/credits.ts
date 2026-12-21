@@ -8,6 +8,8 @@ import { type CreditKind, creditEntries } from "../db/schema/billing.ts";
 
 /** Credits a new account starts with (decided 20 Dec 2026). */
 export const SIGNUP_CREDITS = 1000;
+/** Credits a guest (trying Openapp before signing in) starts with. */
+export const GUEST_CREDITS = 300;
 
 /** Monthly plan credits and prices (decided 18 Dec 2026). */
 export const PLANS = {

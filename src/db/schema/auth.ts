@@ -19,6 +19,8 @@ export const user = pgTable("user", {
   // free | grow | pro; set by Stripe webhooks, never by the browser.
   plan: text("plan").notNull().default("free"),
   stripeCustomerId: text("stripe_customer_id"),
+  /** A guest who tried Openapp before signing in (Better Auth anonymous). */
+  isAnonymous: boolean("is_anonymous").default(false),
   /** Most credits agents may use in a calendar month; null = no cap. */
   monthlyCap: integer("monthly_cap"),
   createdAt: timestamp("created_at", { withTimezone: true })

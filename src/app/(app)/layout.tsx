@@ -1,14 +1,18 @@
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shell/AppShell";
 import { createDb } from "@/db/index";
-import { getCurrentSpaceFromCookies, listSpaces } from "@/features/spaces";
+import {
+  cookieOwner,
+  getCurrentSpaceFromCookies,
+  listSpaces,
+} from "@/features/spaces";
 import { modelFor } from "@/lib/ai/models";
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const db = createDb();
   const [current, spaces] = await Promise.all([
     getCurrentSpaceFromCookies(db),
-    listSpaces(db),
+    cookieOwner().then((owner) => listSpaces(db, owner)),
   ]);
   const profileModel = modelFor("profile");
   return (

@@ -191,8 +191,8 @@ export function EventsTable({
                         onClick={() => setMark(o.id, "interested")}
                         className={
                           marks[o.id] === "interested"
-                            ? "motion-colors inline-flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary focus-ring"
-                            : "motion-colors inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-primary focus-ring"
+                            ? "motion-colors inline-flex size-8 pointer-coarse:size-10 items-center justify-center rounded-full bg-primary/10 text-primary focus-ring"
+                            : "motion-colors inline-flex size-8 pointer-coarse:size-10 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-primary focus-ring"
                         }
                       >
                         <ThumbsUpIcon className="size-4" aria-hidden />
@@ -213,8 +213,8 @@ export function EventsTable({
                         onClick={() => setMark(o.id, "hidden")}
                         className={
                           marks[o.id] === "hidden"
-                            ? "motion-colors inline-flex size-8 items-center justify-center rounded-full bg-muted text-foreground focus-ring"
-                            : "motion-colors inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-destructive focus-ring"
+                            ? "motion-colors inline-flex size-8 pointer-coarse:size-10 items-center justify-center rounded-full bg-muted text-foreground focus-ring"
+                            : "motion-colors inline-flex size-8 pointer-coarse:size-10 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-destructive focus-ring"
                         }
                       >
                         <EyeOffIcon className="size-4" aria-hidden />

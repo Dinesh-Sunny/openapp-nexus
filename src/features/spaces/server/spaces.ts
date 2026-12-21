@@ -9,7 +9,11 @@ import { hasSessionCookie, requiresSession } from "../../../lib/api/access.ts";
 import type { Schema } from "../../../lib/api/index.ts";
 import { problemResponse } from "../../../lib/api/problem.ts";
 import { isDemoSpace, SPACE_TYPES } from "../constants.ts";
-import { getCurrentSpace, spaceCookieHeader } from "./current-space.ts";
+import {
+  getCurrentSpace,
+  requestOwner,
+  spaceCookieHeader,
+} from "./current-space.ts";
 
 const SESSION_FLAG = "SPACES_REQUIRE_SESSION";
 const MAX_BODY_CHARS = 4_096;
@@ -47,11 +51,20 @@ function newSpaceId(): string {
 }
 
 /** Live Spaces, newest first; the seeded Demo Space is oldest so it lists last. */
-export async function listSpaces(db: Db): Promise<Schema<"Space">[]> {
+export async function listSpaces(
+  db: Db,
+  ownerId?: string | null,
+): Promise<Schema<"Space">[]> {
+  if (ownerId === null) return [];
   const rows = await db
     .select()
     .from(spaces)
-    .where(ne(spaces.status, "deleted"))
+    .where(
+      and(
+        ne(spaces.status, "deleted"),
+        ownerId ? eq(spaces.ownerId, ownerId) : undefined,
+      ),
+    )
     .orderBy(desc(spaces.createdAt));
   return rows.map(toSpace);
 }
@@ -59,11 +72,18 @@ export async function listSpaces(db: Db): Promise<Schema<"Space">[]> {
 export async function getSpace(
   db: Db,
   spaceId: string,
+  ownerId?: string | null,
 ): Promise<Schema<"Space"> | null> {
+  if (ownerId === null) return null;
   const [row] = await db
     .select()
     .from(spaces)
-    .where(eq(spaces.id, spaceId))
+    .where(
+      and(
+        eq(spaces.id, spaceId),
+        ownerId ? eq(spaces.ownerId, ownerId) : undefined,
+      ),
+    )
     .limit(1);
   return row ? toSpace(row) : null;
 }
@@ -71,6 +91,7 @@ export async function getSpace(
 export async function createSpace(
   db: DbLike,
   input: CreateSpaceInput,
+  ownerId?: string | null,
 ): Promise<Schema<"Space">> {
   const [row] = await db
     .insert(spaces)
@@ -78,6 +99,7 @@ export async function createSpace(
       id: newSpaceId(),
       name: input.name,
       type: input.type,
+      ownerId: ownerId ?? null,
       agentMode: "ask_first",
       allowPromotion: false,
       status: "active",
@@ -109,7 +131,7 @@ export async function handleListSpaces(request: Request): Promise<Response> {
   const denied = sessionGate(request, requestId);
   if (denied) return denied;
   try {
-    const items = await listSpaces(createDb());
+    const items = await listSpaces(createDb(), await requestOwner(request));
     return Response.json({ items }, { headers: { "Request-Id": requestId } });
   } catch (error) {
     console.error("[spaces] list failed:", error);
@@ -131,7 +153,11 @@ export async function handleGetSpace(
   const denied = sessionGate(request, requestId);
   if (denied) return denied;
   try {
-    const space = await getSpace(createDb(), spaceId);
+    const space = await getSpace(
+      createDb(),
+      spaceId,
+      await requestOwner(request),
+    );
     if (!space || space.status === "deleted") {
       return problemResponse(
         404,
@@ -230,8 +256,9 @@ export async function handleCreateSpace(request: Request): Promise<Response> {
         },
       });
     }
+    const owner = await requestOwner(request);
     const space = await db.transaction(async (tx) => {
-      const created = await createSpace(tx, parsed.data);
+      const created = await createSpace(tx, parsed.data, owner);
       await tx.insert(idempotencyKeys).values({
         key: idempotencyKey,
         scopeId: created.id,
@@ -267,7 +294,11 @@ export async function handleSelectSpace(
   const denied = sessionGate(request, requestId);
   if (denied) return denied;
   try {
-    const space = await getSpace(createDb(), spaceId);
+    const space = await getSpace(
+      createDb(),
+      spaceId,
+      await requestOwner(request),
+    );
     if (!space || space.status === "deleted") {
       return problemResponse(
         404,
@@ -459,7 +490,7 @@ export async function handleUpdateSpace(
         { requestId },
       );
     }
-    const current = await getSpace(db, spaceId);
+    const current = await getSpace(db, spaceId, await requestOwner(request));
     if (!current || current.status === "deleted") {
       return problemResponse(
         404,
@@ -525,7 +556,7 @@ export async function handleArchiveSpace(
         { requestId },
       );
     }
-    const current = await getSpace(db, spaceId);
+    const current = await getSpace(db, spaceId, await requestOwner(request));
     if (!current || current.status === "deleted") {
       return problemResponse(
         404,
