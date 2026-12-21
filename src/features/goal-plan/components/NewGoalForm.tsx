@@ -9,6 +9,7 @@ import {
   CheckIcon,
   LoaderIcon,
 } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -61,9 +62,9 @@ export function NewGoalForm({
 
   if (!template) {
     return (
-      <main className="mx-auto w-full max-w-5xl px-6 py-6">
+      <main className="mx-auto w-full max-w-5xl px-4 py-10 @3xl:px-8">
         <header className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight">New goal</h1>
+          <h1 className="text-2xl font-medium tracking-tight">New goal</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Pick a playbook first, then set the goal it should move.
           </p>
@@ -136,6 +137,12 @@ export function NewGoalForm({
         params: { header: { "Idempotency-Key": crypto.randomUUID() } },
         body,
       });
+      const existing = goalError as Problem | undefined;
+      if (existing?.code === "goal_exists" && existing.instance) {
+        // Never two of the same Goal: open the one that's already running.
+        router.push(existing.instance as Route);
+        return;
+      }
       if (goalError || !goal) {
         setError(
           (goalError as Problem | undefined)?.detail ??
@@ -173,10 +180,10 @@ export function NewGoalForm({
   };
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-6">
+    <main className="mx-auto w-full max-w-5xl px-4 py-10 @3xl:px-8">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight">New goal</h1>
+          <h1 className="text-2xl font-medium tracking-tight">New goal</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             One click turns the play into a campaign. Agents write every brief.
             Nothing spends a penny until you approve.

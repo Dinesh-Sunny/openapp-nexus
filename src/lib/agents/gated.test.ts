@@ -339,7 +339,9 @@ describe("Gated tool harness with GoalLoop", () => {
     const first = await loop.checkIn();
     assert.ok(first.kind === "ran" && first.run.status === "waiting");
     const firstApprovalId =
-      first.kind === "ran" ? (first.run.steps?.[0]?.receipt?.id ?? "") : "";
+      first.kind === "ran"
+        ? (first.run.steps?.find((step) => step.receipt)?.receipt?.id ?? "")
+        : "";
     assert.equal(performed.length, 0);
 
     approvals.decide(firstApprovalId, "approved", "usr_owner", now);
@@ -353,7 +355,9 @@ describe("Gated tool harness with GoalLoop", () => {
     const third = await loop.checkIn();
     assert.ok(third.kind === "ran" && third.run.status === "waiting");
     const thirdApprovalId =
-      third.kind === "ran" ? (third.run.steps?.[0]?.receipt?.id ?? "") : "";
+      third.kind === "ran"
+        ? (third.run.steps?.find((step) => step.receipt)?.receipt?.id ?? "")
+        : "";
     assert.notEqual(thirdApprovalId, firstApprovalId);
     assert.equal(performed.length, 1);
 

@@ -1,0 +1,900 @@
+[
+  {
+    "id": "trd_ai_hackathon_prizes",
+    "title": "AI hackathon prizes",
+    "outcomeFamily": "money",
+    "category": "Hackathons and competitions",
+    "subcategory": "AI hackathons",
+    "tags": ["hackathon", "ai", "prize", "students"],
+    "winCount": 10,
+    "typicalResult": {
+      "value": {
+        "value": 8000.0,
+        "unit": "USD"
+      },
+      "label": "typical prize"
+    },
+    "growthPercent": -25.0,
+    "patterns": [
+      "Small teams, often students, take the top prizes",
+      "Winning builds apply AI agents to practical, everyday problems",
+      "Cash prizes range from $2k to $100k, with $6k to $10k common at student events"
+    ],
+    "patternEvidence": [
+      {
+        "pattern": "Small teams, often students, take the top prizes",
+        "postIds": [
+          "wnp_aihack_02",
+          "wnp_aihack_04",
+          "wnp_aihack_05",
+          "wnp_aihack_07",
+          "wnp_aihack_08"
+        ]
+      },
+      {
+        "pattern": "Winning builds apply AI agents to practical, everyday problems",
+        "postIds": [
+          "wnp_aihack_02",
+          "wnp_aihack_03",
+          "wnp_aihack_04",
+          "wnp_aihack_05",
+          "wnp_aihack_09",
+          "wnp_aihack_10"
+        ]
+      },
+      {
+        "pattern": "Cash prizes range from $2k to $100k, with $6k to $10k common at student events",
+        "postIds": [
+          "wnp_aihack_02",
+          "wnp_aihack_03",
+          "wnp_aihack_04",
+          "wnp_aihack_08"
+        ]
+      }
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": ["Students"],
+    "formats": ["in_person"],
+    "regions": [],
+    "verifiedPercent": 90,
+    "createdAt": "2026-12-20T13:00:00Z",
+    "updatedAt": "2026-12-20T13:00:00Z"
+  },
+  {
+    "id": "trd_freelance_income_reports",
+    "title": "Freelance income reports",
+    "outcomeFamily": "money",
+    "category": "Freelancing and services",
+    "subcategory": "Freelance writing",
+    "tags": ["freelance", "writing", "income", "substack"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 10000.0,
+        "unit": "USD"
+      },
+      "label": "typical monthly revenue"
+    },
+    "growthPercent": 100.0,
+    "patterns": [
+      "Freelancers publish monthly income reports with project counts and revenue",
+      "Writers report record months after raising rates and adding international clients",
+      "A single client can open a new market or sector"
+    ],
+    "patternEvidence": [
+      {
+        "pattern": "Freelancers publish monthly income reports with project counts and revenue",
+        "postIds": ["wnp_freelance_01", "wnp_freelance_02", "wnp_freelance_03"]
+      },
+      {
+        "pattern": "Writers report record months after raising rates and adding international clients",
+        "postIds": ["wnp_freelance_02", "wnp_freelance_03", "wnp_freelance_01"]
+      },
+      {
+        "pattern": "A single client can open a new market or sector",
+        "postIds": ["wnp_freelance_03", "wnp_freelance_01", "wnp_freelance_02"]
+      }
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 0,
+    "createdAt": "2026-12-20T14:30:00Z",
+    "updatedAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "trd_tiktok_income_sales",
+    "title": "TikTok income and sales",
+    "outcomeFamily": "money",
+    "category": "Creator economy",
+    "subcategory": "Short-form video",
+    "tags": ["tiktok", "creator", "sales"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 47750.0,
+        "unit": "USD"
+      },
+      "label": "typical reported earnings"
+    },
+    "growthPercent": 100.0,
+    "patterns": [
+      "Creators monetise once they pass the follower threshold",
+      "Business owners reach new customers through TikTok clips",
+      "Short-form clips drive direct product sales"
+    ],
+    "patternEvidence": [
+      {
+        "pattern": "Creators monetise once they pass the follower threshold",
+        "postIds": ["wnp_tiktok_01", "wnp_tiktok_02", "wnp_tiktok_03"]
+      },
+      {
+        "pattern": "Business owners reach new customers through TikTok clips",
+        "postIds": ["wnp_tiktok_02", "wnp_tiktok_03", "wnp_tiktok_01"]
+      },
+      {
+        "pattern": "Short-form clips drive direct product sales",
+        "postIds": ["wnp_tiktok_03", "wnp_tiktok_02", "wnp_tiktok_01"]
+      }
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T14:30:00Z",
+    "updatedAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "trd_scholarships_student_awards",
+    "title": "Scholarships and student awards",
+    "outcomeFamily": "savings",
+    "category": "Education costs",
+    "subcategory": "Scholarships and contest awards",
+    "tags": ["scholarship", "students", "education"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 2500.0,
+        "unit": "USD"
+      },
+      "label": "typical award"
+    },
+    "growthPercent": 100.0,
+    "patterns": [
+      "Students win awards ranging from $1,000 to $20,000",
+      "Contest and scholarship winners are named publicly by organisers",
+      "Career-school students win trade and aviation scholarships"
+    ],
+    "patternEvidence": [
+      {
+        "pattern": "Students win awards ranging from $1,000 to $20,000",
+        "postIds": ["wnp_scholar_01", "wnp_scholar_02", "wnp_scholar_03"]
+      },
+      {
+        "pattern": "Contest and scholarship winners are named publicly by organisers",
+        "postIds": ["wnp_scholar_01", "wnp_scholar_02", "wnp_scholar_03"]
+      },
+      {
+        "pattern": "Career-school students win trade and aviation scholarships",
+        "postIds": ["wnp_scholar_02", "wnp_scholar_03", "wnp_scholar_01"]
+      }
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": ["Students"],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T14:30:00Z",
+    "updatedAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "trd_small_business_awards",
+    "title": "Small business awards",
+    "outcomeFamily": "credibility",
+    "category": "Awards",
+    "subcategory": "Small business awards",
+    "tags": ["awards", "local business", "chamber"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 0,
+        "unit": ""
+      },
+      "label": "no cash stated"
+    },
+    "growthPercent": 100.0,
+    "patterns": [
+      "Local chambers and cities name winners in annual business awards",
+      "Small independent shops and restaurants win community awards",
+      "Awards bring public recognition and local press"
+    ],
+    "patternEvidence": [
+      {
+        "pattern": "Local chambers and cities name winners in annual business awards",
+        "postIds": ["wnp_award_01", "wnp_award_02", "wnp_award_03"]
+      },
+      {
+        "pattern": "Small independent shops and restaurants win community awards",
+        "postIds": ["wnp_award_01", "wnp_award_02", "wnp_award_03"]
+      },
+      {
+        "pattern": "Awards bring public recognition and local press",
+        "postIds": ["wnp_award_01", "wnp_award_03", "wnp_award_02"]
+      }
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": ["Local businesses"],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T14:30:00Z",
+    "updatedAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "trd_nonprofit_grants",
+    "title": "Nonprofit grants awarded",
+    "outcomeFamily": "impact",
+    "category": "Grants and funding",
+    "subcategory": "Nonprofit grants",
+    "tags": ["nonprofit", "grants", "community"],
+    "winCount": 4,
+    "typicalResult": {
+      "value": {
+        "value": 1400000.0,
+        "unit": "USD"
+      },
+      "label": "typical announced grant round"
+    },
+    "growthPercent": 100.0,
+    "patterns": [
+      "Corporate foundations announce annual nonprofit grant recipients",
+      "Grants range from tens of thousands to millions of dollars",
+      "AI and community resilience projects attract new funding"
+    ],
+    "patternEvidence": [
+      {
+        "pattern": "Corporate foundations announce annual nonprofit grant recipients",
+        "postIds": [
+          "wnp_grant_01",
+          "wnp_grant_02",
+          "wnp_grant_03",
+          "wnp_grant_04"
+        ]
+      },
+      {
+        "pattern": "Grants range from tens of thousands to millions of dollars",
+        "postIds": [
+          "wnp_grant_01",
+          "wnp_grant_03",
+          "wnp_grant_04",
+          "wnp_grant_02"
+        ]
+      },
+      {
+        "pattern": "AI and community resilience projects attract new funding",
+        "postIds": [
+          "wnp_grant_02",
+          "wnp_grant_01",
+          "wnp_grant_03",
+          "wnp_grant_04"
+        ]
+      }
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T14:30:00Z",
+    "updatedAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "trd_startup_funding_rounds",
+    "title": "Startup funding rounds",
+    "outcomeFamily": "money",
+    "category": "Investment and exits",
+    "subcategory": "Startup funding rounds",
+    "tags": ["funding", "startup", "vc"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 35000000.0,
+        "unit": "USD"
+      },
+      "label": "typical round"
+    },
+    "growthPercent": 100.0,
+    "patterns": [
+      "Tech press covers seed and later rounds with named founders",
+      "AI startups raise from established venture firms",
+      "Founders announce rounds within days of each other"
+    ],
+    "patternEvidence": [
+      {
+        "pattern": "Tech press covers seed and later rounds with named founders",
+        "postIds": ["wnp_fund_01", "wnp_fund_02", "wnp_fund_03"]
+      },
+      {
+        "pattern": "AI startups raise from established venture firms",
+        "postIds": ["wnp_fund_01", "wnp_fund_03", "wnp_fund_02"]
+      },
+      {
+        "pattern": "Founders announce rounds within days of each other",
+        "postIds": ["wnp_fund_01", "wnp_fund_02", "wnp_fund_03"]
+      }
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T14:30:00Z",
+    "updatedAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "trd_research_education_grants",
+    "title": "Research and education grants awarded",
+    "outcomeFamily": "impact",
+    "category": "Grants and funding",
+    "subcategory": "Research and education grants",
+    "tags": ["research-grants", "universities", "education"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 2500000,
+        "unit": "USD"
+      },
+      "label": "typical result"
+    },
+    "growthPercent": 100,
+    "patterns": [
+      "Universities and research teams announce six- and seven-figure federal research grants",
+      "Agency grants fund multi-year labs, fellowships and curriculum work",
+      "Grant announcements name the lead researcher and project"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "Universities and research teams announce six- and seven-figure federal research grants",
+        "postIds": ["wnp_resgrant_01", "wnp_resgrant_02", "wnp_resgrant_03"]
+      },
+      {
+        "pattern": "Agency grants fund multi-year labs, fellowships and curriculum work",
+        "postIds": ["wnp_resgrant_01", "wnp_resgrant_02", "wnp_resgrant_03"]
+      },
+      {
+        "pattern": "Grant announcements name the lead researcher and project",
+        "postIds": ["wnp_resgrant_01", "wnp_resgrant_02", "wnp_resgrant_03"]
+      }
+    ]
+  },
+  {
+    "id": "trd_government_public_grants",
+    "title": "Government and public sector grants awarded",
+    "outcomeFamily": "impact",
+    "category": "Grants and funding",
+    "subcategory": "Government and public sector grants",
+    "tags": ["government-grants", "cities", "infrastructure"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 10000000,
+        "unit": "USD"
+      },
+      "label": "typical result"
+    },
+    "growthPercent": 100,
+    "patterns": [
+      "Cities and towns announce federal and state infrastructure grants",
+      "Grants fund water, streets and public facilities",
+      "Local councils approve and celebrate awards at public meetings"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "Cities and towns announce federal and state infrastructure grants",
+        "postIds": ["wnp_govgrant_01", "wnp_govgrant_02", "wnp_govgrant_03"]
+      },
+      {
+        "pattern": "Grants fund water, streets and public facilities",
+        "postIds": ["wnp_govgrant_01", "wnp_govgrant_02", "wnp_govgrant_03"]
+      },
+      {
+        "pattern": "Local councils approve and celebrate awards at public meetings",
+        "postIds": ["wnp_govgrant_01", "wnp_govgrant_02", "wnp_govgrant_03"]
+      }
+    ]
+  },
+  {
+    "id": "trd_climate_environment_grants",
+    "title": "Climate and environment grants awarded",
+    "outcomeFamily": "impact",
+    "category": "Grants and funding",
+    "subcategory": "Climate and environment grants",
+    "tags": ["climate-grants", "environment", "resilience"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 50700000,
+        "unit": "USD"
+      },
+      "label": "typical result"
+    },
+    "growthPercent": 100,
+    "patterns": [
+      "Foundations and agencies award multi-million climate resilience grants",
+      "Grants fund coastal, water and nature-based projects",
+      "Awards often pool public and philanthropic money"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "Foundations and agencies award multi-million climate resilience grants",
+        "postIds": [
+          "wnp_climategrant_01",
+          "wnp_climategrant_02",
+          "wnp_climategrant_03"
+        ]
+      },
+      {
+        "pattern": "Grants fund coastal, water and nature-based projects",
+        "postIds": [
+          "wnp_climategrant_01",
+          "wnp_climategrant_02",
+          "wnp_climategrant_03"
+        ]
+      },
+      {
+        "pattern": "Awards often pool public and philanthropic money",
+        "postIds": [
+          "wnp_climategrant_01",
+          "wnp_climategrant_02",
+          "wnp_climategrant_03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trd_government_contracts",
+    "title": "Government contracts awarded",
+    "outcomeFamily": "money",
+    "category": "Freelancing and services",
+    "subcategory": "Government contracts and tenders",
+    "tags": ["government-contracts", "tenders", "procurement"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 293500000,
+        "unit": "USD"
+      },
+      "label": "typical result"
+    },
+    "growthPercent": 100,
+    "patterns": [
+      "Defence and public bodies award large multi-year contracts",
+      "Contract awards are announced with ceiling values and durations",
+      "Companies and agencies publish award notices and news"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "Defence and public bodies award large multi-year contracts",
+        "postIds": [
+          "wnp_govcontract_01",
+          "wnp_govcontract_02",
+          "wnp_govcontract_03"
+        ]
+      },
+      {
+        "pattern": "Contract awards are announced with ceiling values and durations",
+        "postIds": [
+          "wnp_govcontract_01",
+          "wnp_govcontract_02",
+          "wnp_govcontract_03"
+        ]
+      },
+      {
+        "pattern": "Companies and agencies publish award notices and news",
+        "postIds": [
+          "wnp_govcontract_01",
+          "wnp_govcontract_02",
+          "wnp_govcontract_03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trd_community_grants",
+    "title": "Community grants awarded",
+    "outcomeFamily": "impact",
+    "category": "Grants and funding",
+    "subcategory": "Community programmes",
+    "tags": ["community-grants", "nonprofits", "local"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 1001199,
+        "unit": "USD"
+      },
+      "label": "typical result"
+    },
+    "growthPercent": 100,
+    "patterns": [
+      "Community foundations award grants to dozens of local nonprofits",
+      "Round totals are announced with recipient counts",
+      "Awards support health, education and family services"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "Community foundations award grants to dozens of local nonprofits",
+        "postIds": ["wnp_commgrant_01", "wnp_commgrant_02", "wnp_commgrant_03"]
+      },
+      {
+        "pattern": "Round totals are announced with recipient counts",
+        "postIds": ["wnp_commgrant_01", "wnp_commgrant_02", "wnp_commgrant_03"]
+      },
+      {
+        "pattern": "Awards support health, education and family services",
+        "postIds": ["wnp_commgrant_01", "wnp_commgrant_02", "wnp_commgrant_03"]
+      }
+    ]
+  },
+  {
+    "id": "trd_social_good_hackathons",
+    "title": "Social good hackathon winners",
+    "outcomeFamily": "money",
+    "category": "Hackathons and competitions",
+    "subcategory": "Social good hackathons",
+    "tags": ["hackathon", "social-good", "winners"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 3500,
+        "unit": "USD"
+      },
+      "label": "typical result"
+    },
+    "growthPercent": 100,
+    "patterns": [
+      "Teams win cash prizes for climate, health and community projects",
+      "Winners are announced in press coverage and organiser posts",
+      "Winning teams move to pilots or further funding"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "Teams win cash prizes for climate, health and community projects",
+        "postIds": ["wnp_sghack_01", "wnp_sghack_02", "wnp_sghack_03"]
+      },
+      {
+        "pattern": "Winners are announced in press coverage and organiser posts",
+        "postIds": ["wnp_sghack_01", "wnp_sghack_02", "wnp_sghack_03"]
+      },
+      {
+        "pattern": "Winning teams move to pilots or further funding",
+        "postIds": ["wnp_sghack_01", "wnp_sghack_02", "wnp_sghack_03"]
+      }
+    ]
+  },
+  {
+    "id": "trd_small_business_grants",
+    "title": "Small business grants awarded",
+    "outcomeFamily": "money",
+    "category": "Grants and funding",
+    "subcategory": "Small business grants",
+    "tags": ["small-business", "grants", "winners"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 65000,
+        "unit": "USD"
+      },
+      "label": "typical result"
+    },
+    "growthPercent": 100,
+    "patterns": [
+      "Agencies and local programmes award grants to small businesses",
+      "Awards range from $5,000 local grants to $20,000 national grants",
+      "Grant money goes to training, equipment and growth"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "Agencies and local programmes award grants to small businesses",
+        "postIds": ["wnp_sbizgrant_01", "wnp_sbizgrant_02", "wnp_sbizgrant_03"]
+      },
+      {
+        "pattern": "Awards range from $5,000 local grants to $20,000 national grants",
+        "postIds": ["wnp_sbizgrant_01", "wnp_sbizgrant_02", "wnp_sbizgrant_03"]
+      },
+      {
+        "pattern": "Grant money goes to training, equipment and growth",
+        "postIds": ["wnp_sbizgrant_01", "wnp_sbizgrant_02", "wnp_sbizgrant_03"]
+      }
+    ]
+  },
+  {
+    "id": "trd_company_hackathons",
+    "title": "Company hackathon winners",
+    "outcomeFamily": "money",
+    "category": "Hackathons and competitions",
+    "subcategory": "Company and in-house hackathons",
+    "tags": ["hackathon", "company", "winners"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 0,
+        "unit": ""
+      },
+      "label": "no cash stated"
+    },
+    "growthPercent": 100.0,
+    "patterns": [
+      "Companies run internal and partner hackathons and name winners",
+      "Winners are chosen across categories and regions",
+      "Winning teams build tools for customers or internal use"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "Companies run internal and partner hackathons and name winners",
+        "postIds": ["wnp_comphack_01", "wnp_comphack_02", "wnp_comphack_03"]
+      },
+      {
+        "pattern": "Winners are chosen across categories and regions",
+        "postIds": ["wnp_comphack_01", "wnp_comphack_02", "wnp_comphack_03"]
+      },
+      {
+        "pattern": "Winning teams build tools for customers or internal use",
+        "postIds": ["wnp_comphack_01", "wnp_comphack_02", "wnp_comphack_03"]
+      }
+    ]
+  },
+  {
+    "id": "trd_startup_grants_competitions",
+    "title": "Startup pitch competition winners",
+    "outcomeFamily": "money",
+    "category": "Grants and funding",
+    "subcategory": "Startup grants and competitions",
+    "tags": ["startup", "pitch", "competition"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 15250,
+        "unit": "USD"
+      },
+      "label": "typical result"
+    },
+    "growthPercent": 100,
+    "patterns": [
+      "Universities and accelerators award cash prizes at pitch contests",
+      "First prizes range from $5,000 to $10,000",
+      "Winners use prizes for commercial expansion"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "Universities and accelerators award cash prizes at pitch contests",
+        "postIds": [
+          "wnp_startgrant_01",
+          "wnp_startgrant_02",
+          "wnp_startgrant_03"
+        ]
+      },
+      {
+        "pattern": "First prizes range from $5,000 to $10,000",
+        "postIds": [
+          "wnp_startgrant_01",
+          "wnp_startgrant_02",
+          "wnp_startgrant_03"
+        ]
+      },
+      {
+        "pattern": "Winners use prizes for commercial expansion",
+        "postIds": [
+          "wnp_startgrant_01",
+          "wnp_startgrant_02",
+          "wnp_startgrant_03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trd_kaggle_competitions",
+    "title": "Kaggle competition winners",
+    "outcomeFamily": "money",
+    "category": "Hackathons and competitions",
+    "subcategory": "Kaggle competitions",
+    "tags": ["kaggle", "competition", "writeup"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 0,
+        "unit": ""
+      },
+      "label": "no cash stated"
+    },
+    "growthPercent": -50.0,
+    "patterns": [
+      "Winning teams publish detailed solution writeups on Kaggle",
+      "Writeups describe models, harnesses and validation strategy",
+      "Winners range from agentic coding to medical imaging"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "Winning teams publish detailed solution writeups on Kaggle",
+        "postIds": ["wnp_kaggle_01", "wnp_kaggle_02", "wnp_kaggle_03"]
+      },
+      {
+        "pattern": "Writeups describe models, harnesses and validation strategy",
+        "postIds": ["wnp_kaggle_01", "wnp_kaggle_02", "wnp_kaggle_03"]
+      },
+      {
+        "pattern": "Winners range from agentic coding to medical imaging",
+        "postIds": ["wnp_kaggle_01", "wnp_kaggle_02", "wnp_kaggle_03"]
+      }
+    ]
+  },
+  {
+    "id": "trd_arts_culture_grants",
+    "title": "Arts and culture grants awarded",
+    "outcomeFamily": "impact",
+    "category": "Grants and funding",
+    "subcategory": "Arts and culture grants",
+    "tags": ["arts-grants", "culture", "artists"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 240000,
+        "unit": "USD"
+      },
+      "label": "typical result"
+    },
+    "growthPercent": 100,
+    "patterns": [
+      "State and city arts councils award grants to artists and nonprofits",
+      "Awards fund programmes, apprenticeships and cultural events",
+      "Round totals and recipient counts are published"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "State and city arts councils award grants to artists and nonprofits",
+        "postIds": ["wnp_artsgrant_01", "wnp_artsgrant_02", "wnp_artsgrant_03"]
+      },
+      {
+        "pattern": "Awards fund programmes, apprenticeships and cultural events",
+        "postIds": ["wnp_artsgrant_01", "wnp_artsgrant_02", "wnp_artsgrant_03"]
+      },
+      {
+        "pattern": "Round totals and recipient counts are published",
+        "postIds": ["wnp_artsgrant_01", "wnp_artsgrant_02", "wnp_artsgrant_03"]
+      }
+    ]
+  },
+  {
+    "id": "trd_research_fellowships",
+    "title": "Research fellowship awards",
+    "outcomeFamily": "career",
+    "category": "Fellowships and residencies",
+    "subcategory": "Research fellowships and doctoral networks",
+    "tags": ["fellowship", "postdoc", "research"],
+    "winCount": 3,
+    "typicalResult": {
+      "value": {
+        "value": 0,
+        "unit": ""
+      },
+      "label": "no cash stated"
+    },
+    "growthPercent": 0.0,
+    "patterns": [
+      "Universities announce postdoctoral and research fellowships",
+      "Fellowships fund two- to three-year research projects",
+      "Awards are announced by institutions and funders"
+    ],
+    "suggestedTemplateIds": [],
+    "audiences": [],
+    "formats": [],
+    "regions": [],
+    "verifiedPercent": 100,
+    "createdAt": "2026-12-20T22:19:59Z",
+    "updatedAt": "2026-12-20T22:19:59Z",
+    "patternEvidence": [
+      {
+        "pattern": "Universities announce postdoctoral and research fellowships",
+        "postIds": [
+          "wnp_fellowship_01",
+          "wnp_fellowship_02",
+          "wnp_fellowship_03"
+        ]
+      },
+      {
+        "pattern": "Fellowships fund two- to three-year research projects",
+        "postIds": [
+          "wnp_fellowship_01",
+          "wnp_fellowship_02",
+          "wnp_fellowship_03"
+        ]
+      },
+      {
+        "pattern": "Awards are announced by institutions and funders",
+        "postIds": [
+          "wnp_fellowship_01",
+          "wnp_fellowship_02",
+          "wnp_fellowship_03"
+        ]
+      }
+    ]
+  }
+]

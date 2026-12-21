@@ -104,6 +104,9 @@ export async function getCurrentSpaceName(
     const space = await getCurrentSpaceFromCookies(db);
     return space?.name ?? "Your space";
   } catch (error) {
+    // Let Next's own signals (dynamic rendering, redirects) pass through.
+    const { unstable_rethrow } = await import("next/navigation");
+    unstable_rethrow(error);
     console.error("[spaces] could not load the current Space name:", error);
     return "Your space";
   }

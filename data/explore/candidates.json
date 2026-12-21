@@ -1,0 +1,196 @@
+[
+  {
+    "name": "Student hackathons",
+    "proposed": {
+      "group": "money",
+      "category": "Hackathons and competitions",
+      "subcategory": "Student hackathons"
+    },
+    "why": "University news pages report student teams winning cash prizes at campus AI hackathons almost every week, and the winners are named with prizes.",
+    "evidenceUrls": [
+      "https://news.northeastern.edu/2026/11/23/ai-scribe-for-ems-hackathon/",
+      "https://www.rit.edu/news/rit-students-win-microsoft-hackathon-ai-powered-shopping-solution",
+      "https://www.oshsu.kg/en/news/4691",
+      "https://www.mcgill.ca/bensadoun-school/featured-events/retail-gen-ai-hackathon/2026-winners"
+    ],
+    "estimatedVolume": "high"
+  },
+  {
+    "name": "High school hackathons",
+    "proposed": {
+      "group": "money",
+      "category": "Hackathons and competitions",
+      "subcategory": "High school hackathons"
+    },
+    "why": "Devpost runs several AI hackathons restricted to high school students with cash and credit prizes and hundreds of participants.",
+    "evidenceUrls": [
+      "https://hackout-branchout.devpost.com/",
+      "https://aiforhumanimpact.devpost.com/",
+      "https://teens-in-ai.devpost.com/"
+    ],
+    "estimatedVolume": "medium"
+  },
+  {
+    "name": "Kaggle agent competitions",
+    "proposed": {
+      "group": "money",
+      "category": "Hackathons and competitions",
+      "subcategory": "Kaggle agent competitions"
+    },
+    "why": "Kaggle hosts large agent and AI competitions with $50k to $400k prize pools and thousands of teams, each with an official timeline and prize page.",
+    "evidenceUrls": [
+      "https://www.kaggle.com/competitions/physical-engineerings-last-exam",
+      "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation",
+      "https://www.kaggle.com/competitions/generalist-gaming-agent"
+    ],
+    "estimatedVolume": "high"
+  },
+  {
+    "name": "Company and in-house hackathons",
+    "proposed": {
+      "group": "money",
+      "category": "Hackathons and competitions",
+      "subcategory": "Company and in-house hackathons"
+    },
+    "why": "Companies run internal AI hackathons and publish the winning teams, and big vendors run global builder contests with named winners.",
+    "evidenceUrls": [
+      "https://en.fnnews.com/news/202610071426329120",
+      "https://www.sas.com/en_in/news/press-releases/2026/december/2026-hackathon-champions.html",
+      "https://www.edtechinnovationhub.com/news/a-doctor-a-carpenter-and-a-teacher-win-anthropics-global-opus-47-hackathon"
+    ],
+    "estimatedVolume": "medium"
+  },
+  {
+    "name": "Web3 AI hackathons",
+    "proposed": {
+      "group": "money",
+      "category": "Hackathons and competitions",
+      "subcategory": "Web3 AI hackathons"
+    },
+    "why": "Crypto and decentralized AI projects run long hackathons paid in tokens, compute credits and USDT with public round winners.",
+    "evidenceUrls": [
+      "https://decentralizeai.tech/",
+      "https://hackernoon.com/compete-for-over-$51k-in-the-decentralize-ai-hackathon-by-hackernoon-nosana-arweave-and-mexc",
+      "https://arweavehub.com/weekly/decentralize-ai-hackathon"
+    ],
+    "estimatedVolume": "medium"
+  },
+  {
+    "name": "Social good hackathons",
+    "proposed": {
+      "group": "money",
+      "category": "Hackathons and competitions",
+      "subcategory": "Social good hackathons"
+    },
+    "why": "Faith, education and nonprofit hackathons award large cash prizes for AI tools aimed at social problems and publish full winner lists.",
+    "evidenceUrls": [
+      "https://bizwest.com/2026/10/18/gloo-awards-200000-in-ai-hackathon/",
+      "https://aiforhumanimpact.devpost.com/",
+      "https://hackout-branchout.devpost.com/"
+    ],
+    "estimatedVolume": "medium"
+  },
+  {
+    "name": "Municipal AI hackathons",
+    "proposed": {
+      "group": "impact",
+      "category": "Grants and funding",
+      "subcategory": "Community programmes"
+    },
+    "why": "City and national agencies run AI hackathons for public services and announce gold, silver and bronze winners.",
+    "evidenceUrls": [
+      "https://www.taipeitimes.com/News/taiwan/archives/2026/12/03/2003868818",
+      "https://greekcitytimes.com/2026/12/08/greek-turkish-hackathon-awards-e35000-to-three-ai-startups/",
+      "https://www.dubaichamberdigital.com/en/create-ai-agents"
+    ],
+    "estimatedVolume": "low"
+  },
+  {
+    "name": "AI startup grants",
+    "proposed": {
+      "group": "money",
+      "category": "Grants and funding",
+      "subcategory": "Startup grants and competitions"
+    },
+    "why": "Government-backed AI agent championships and startup programmes award grants of USD 150,000 per winner rather than hackathon prizes.",
+    "evidenceUrls": [
+      "https://www.dubaichamberdigital.com/en/create-ai-agents",
+      "https://mena.entrepreneur.com/business-news/sheikh-hamdan-launches-create-ai-agents-championship-with-aed2-5-million-plus-prize-pool"
+    ],
+    "estimatedVolume": "low"
+  },
+  {
+    "name": "AI startup credits",
+    "proposed": {
+      "group": "savings",
+      "category": "Business costs",
+      "subcategory": "Startup credits"
+    },
+    "why": "Hackathons and builder programmes bundle API, cloud and compute credits as part of their prizes and participant perks.",
+    "evidenceUrls": [
+      "https://www.media-outreach.com/news/singapore/2026/10/26/496792/coupang-and-openai-co-host-ai-grand-prix-singapore-2026-hackathon/",
+      "https://decentralizeai.tech/",
+      "https://nebiusaibuilderhackathon.devpost.com/"
+    ],
+    "estimatedVolume": "high"
+  },
+  {
+    "name": "AI builder credits",
+    "proposed": {
+      "group": "savings",
+      "category": "Business costs",
+      "subcategory": "Startup credits"
+    },
+    "why": "AI tool companies give participants free credits and discounted plans during hackathons, worth real money to solo builders.",
+    "evidenceUrls": [
+      "https://starfieldlabs.ai/ai-hackathons/ultimate-ai-game-hackathon",
+      "https://nebiusaibuilderhackathon.devpost.com/",
+      "https://twilio.devpost.com/"
+    ],
+    "estimatedVolume": "medium"
+  },
+  {
+    "name": "University innovation prizes",
+    "proposed": {
+      "group": "money",
+      "category": "Hackathons and competitions",
+      "subcategory": "Student hackathons"
+    },
+    "why": "University business schools and research centres run AI challenges with cash prizes, industry mentors and named finalist teams.",
+    "evidenceUrls": [
+      "https://www.mcgill.ca/bensadoun-school/featured-events/retail-gen-ai-hackathon/2026-winners",
+      "https://www.oshsu.kg/en/news/4691",
+      "https://www.victoriavr.com/news/ai-builder-hackathon-2026-meet-the-winners-building-the-future-of-ai-native-3d-8efc3eb7"
+    ],
+    "estimatedVolume": "medium"
+  },
+  {
+    "name": "AI evaluation courses",
+    "proposed": {
+      "group": "skills",
+      "category": "Learning outcomes",
+      "subcategory": "Certifications that lead to work"
+    },
+    "why": "Kaggle and Google run short intensive courses and hackathons where finishing earns kudos, medals and community recognition rather than cash.",
+    "evidenceUrls": [
+      "https://www.kaggle.com/competitions?listOption=active",
+      "https://www.kaggle.com/competitions/physical-engineerings-last-exam"
+    ],
+    "estimatedVolume": "low"
+  },
+  {
+    "name": "Waitlists and sold-out launches",
+    "proposed": {
+      "group": "customers",
+      "category": "Launches",
+      "subcategory": "Waitlists and pre-launch"
+    },
+    "why": "Below 3 in-window win posts after re-check: alittlewarmer's £5,000 opening happened March 2026 (post dated 21 Nov); Morgan Jungels (15 Dec) and Keep or Kill (18 Dec) remain in-window.",
+    "evidenceUrls": [
+      "https://morganjungels.substack.com/p/why-sold-out-is-the-most-underrated",
+      "https://keeporkill.substack.com/p/how-to-turn-your-website-traffic",
+      "https://www.springuplist.com/blog/best-retail-launch-waitlists"
+    ],
+    "estimatedVolume": "medium"
+  }
+]

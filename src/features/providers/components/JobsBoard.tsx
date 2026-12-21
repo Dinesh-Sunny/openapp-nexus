@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { PageHeader } from "@/components/page/PageHeader";
+import { StageBar } from "@/components/shell/StageBar";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -88,6 +90,7 @@ export function JobsBoard() {
           return;
         }
         setProviders(data.items);
+        if (data.items.length === 0) setPhase("done");
         const chosen =
           data.items.find((item) => item.id === requested) ??
           data.items[0] ??
@@ -259,7 +262,7 @@ export function JobsBoard() {
   if (phase === "loading" && providers.length === 0) {
     return (
       <main
-        className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6"
+        className="mx-auto w-full max-w-3xl px-4 py-12 @3xl:px-8"
         role="status"
         aria-live="polite"
       >
@@ -271,22 +274,23 @@ export function JobsBoard() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
-      <header>
-        <p className="label text-muted-foreground">Creator</p>
-        <div className="mt-1 flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight">Jobs</h1>
-          <Badge variant="outline">Demo</Badge>
-        </div>
-        <p className="mt-1 text-sm text-muted-foreground">
-          You keep 100% of your price. The café pays our fee. Every creator here
-          is a clearly labelled demo persona.
-        </p>
-      </header>
+    <main className="mx-auto w-full max-w-3xl px-4 py-12 @3xl:px-8">
+      <div className="mb-6">
+        <StageBar mode="get_hired" current={2} />
+      </div>
+      <PageHeader
+        title="My jobs"
+        badge={
+          providers.length > 0 ? (
+            <Badge variant="outline">Demo</Badge>
+          ) : undefined
+        }
+        description="Jobs offered to you, and the ones you have taken on. You keep your full price."
+      />
 
       {providers.length > 0 ? (
-        <section aria-label="Choose demo creator" className="mt-4">
-          <p className="label text-muted-foreground">Demo creator</p>
+        <section aria-label="Choose profile" className="mt-4">
+          <p className="label text-muted-foreground">Viewing as</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {providers.map((item) => {
               const active = item.id === providerId;

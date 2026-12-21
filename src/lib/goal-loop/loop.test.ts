@@ -199,7 +199,9 @@ describe("GoalLoop approvals", () => {
     assert.equal(executor.done.length, 0);
     assert.ok(first.kind === "ran" && first.run.status === "waiting");
     const ids = [first, second].map((r) =>
-      r.kind === "ran" ? r.run.steps?.[0]?.receipt?.id : undefined,
+      r.kind === "ran"
+        ? r.run.steps?.find((step) => step.receipt)?.receipt?.id
+        : undefined,
     );
     assert.equal(ids[0], ids[1]);
     assert.equal(approvals.get(ids[0] ?? "").status, "waiting_for_you");
@@ -213,7 +215,9 @@ describe("GoalLoop approvals", () => {
     );
     const first = await loop.checkIn();
     const approvalId =
-      first.kind === "ran" ? (first.run.steps?.[0]?.receipt?.id ?? "") : "";
+      first.kind === "ran"
+        ? (first.run.steps?.find((step) => step.receipt)?.receipt?.id ?? "")
+        : "";
     approvals.decide(approvalId, "approved", "usr_owner", START);
 
     await loop.checkIn();
@@ -365,7 +369,9 @@ describe("GoalLoop review fixes", () => {
     );
     const first = await loop.checkIn();
     const firstId =
-      first.kind === "ran" ? (first.run.steps?.[0]?.receipt?.id ?? "") : "";
+      first.kind === "ran"
+        ? (first.run.steps?.find((step) => step.receipt)?.receipt?.id ?? "")
+        : "";
     advanceDays(3);
     assert.throws(
       () =>
@@ -380,7 +386,9 @@ describe("GoalLoop review fixes", () => {
     );
     const second = await loop.checkIn();
     const secondId =
-      second.kind === "ran" ? second.run.steps?.[0]?.receipt?.id : undefined;
+      second.kind === "ran"
+        ? second.run.steps?.find((step) => step.receipt)?.receipt?.id
+        : undefined;
     assert.notEqual(secondId, firstId);
     assert.equal(executor.done.length, 0);
   });

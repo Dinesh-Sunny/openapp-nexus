@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { PageHeader } from "@/components/page/PageHeader";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -122,27 +123,21 @@ export function SpacesBoard({
   };
 
   return (
-    <div className="@container mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Spaces{" "}
-            <span className="align-super text-sm font-normal text-muted-foreground">
-              {spaces.length}
-            </span>
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Credits are shared across Spaces.
-          </p>
-        </div>
-        <Link
-          href="/spaces/new"
-          className={cn(buttonVariants({ size: "sm" }), "rounded-full")}
-        >
-          <PlusIcon aria-hidden />
-          New Space
-        </Link>
-      </div>
+    <div className="@container mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-10 @3xl:px-8">
+      <PageHeader
+        title="Spaces"
+        count={spaces.length}
+        description="Each Space keeps its own goals, connections and agents."
+        actions={
+          <Link
+            href="/spaces/new"
+            className={cn(buttonVariants({ size: "sm" }), "rounded-full")}
+          >
+            <PlusIcon aria-hidden />
+            New Space
+          </Link>
+        }
+      />
 
       {error ? (
         <Alert variant="destructive">

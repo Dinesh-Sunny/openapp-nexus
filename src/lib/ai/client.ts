@@ -1,5 +1,7 @@
+import type { LLMResult } from "@langchain/core/outputs";
 import { ChatOpenAI } from "@langchain/openai";
 import { localEmbed, localRerank } from "./fallback.ts";
+import { recordUsage } from "./meter.ts";
 import {
   type ChatStep,
   EMBEDDING_DIMENSIONS,
@@ -26,16 +28,63 @@ export function requireFireworksKey(apiKey = platformKey()): string {
   return apiKey;
 }
 
-/** Chat model pointed at Fireworks; model ids come only from models.ts. */
+type UsageMeta = {
+  input_tokens?: number;
+  output_tokens?: number;
+  input_token_details?: { cache_read?: number };
+};
+
+/** Token usage of one chat call, for the credit meter. */
+export function usageOf(output: LLMResult): {
+  inputTokens: number;
+  cachedInputTokens: number;
+  outputTokens: number;
+} | null {
+  const gen = output.generations?.[0]?.[0] as
+    | { message?: { usage_metadata?: UsageMeta } }
+    | undefined;
+  const meta = gen?.message?.usage_metadata;
+  if (meta && (meta.input_tokens || meta.output_tokens))
+    return {
+      inputTokens: meta.input_tokens ?? 0,
+      cachedInputTokens: meta.input_token_details?.cache_read ?? 0,
+      outputTokens: meta.output_tokens ?? 0,
+    };
+  const t = output.llmOutput?.tokenUsage as
+    | { promptTokens?: number; completionTokens?: number }
+    | undefined;
+  if (t && (t.promptTokens || t.completionTokens))
+    return {
+      inputTokens: t.promptTokens ?? 0,
+      cachedInputTokens: 0,
+      outputTokens: t.completionTokens ?? 0,
+    };
+  return null;
+}
+
+/** Chat model pointed at Fireworks; model ids come only from models.ts.
+ * Every call reports its tokens to the credit meter (see meter.ts). */
 export function chatModel(
   step: ChatStep,
   apiKey = process.env.FIREWORKS_API_KEY,
+  /** An agent's own model from the catalog; replaces the step default. */
+  override?: string,
 ): ChatOpenAI {
+  const model = override || modelFor(step);
   return new ChatOpenAI({
-    model: modelFor(step),
+    model,
     apiKey: requireFireworksKey(apiKey),
     configuration: { baseURL: FIREWORKS_BASE_URL },
     temperature: 0,
+    streamUsage: true,
+    callbacks: [
+      {
+        handleLLMEnd(output: LLMResult) {
+          const u = usageOf(output);
+          if (u) recordUsage({ model, ...u });
+        },
+      },
+    ],
   });
 }
 
@@ -88,7 +137,19 @@ async function postFireworks<T>(
   if (!response.ok) {
     throw new Error(`Fireworks ${path} failed with status ${response.status}`);
   }
-  return (await response.json()) as T;
+  const data = (await response.json()) as T & {
+    usage?: { prompt_tokens?: number; total_tokens?: number };
+  };
+  const model = (body as { model?: string }).model;
+  const tokens = data.usage?.prompt_tokens ?? data.usage?.total_tokens ?? 0;
+  if (model && tokens)
+    recordUsage({
+      model,
+      inputTokens: tokens,
+      cachedInputTokens: 0,
+      outputTokens: 0,
+    });
+  return data;
 }
 
 interface EmbeddingsResponse {

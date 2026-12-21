@@ -1,0 +1,1392 @@
+{
+  "money": {
+    "Hackathons and competitions": {
+      "AI hackathons": {
+        "description": "Competitions where people build with AI and win cash, credits or kits.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://finance.yahoo.com/small-business/articles/npg-brings-back-photo-scholarship-191800412.html",
+          "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/"
+        ]
+      },
+      "Student hackathons": {
+        "description": "University-hosted AI and tech hackathons with named student winners.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.thejcr.com/2026/12/17/2026-case-scholarship-winners-announced/",
+          "https://epicflightacademy.com/epic-buzz-vol-9-issue-12-december-2026/"
+        ]
+      },
+      "Kaggle agent competitions": {
+        "description": "Kaggle benchmark and agent competitions with large prize pools.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://aitrainergigs.com/blog/is-ai-training-worth-it",
+          "https://www.mrrstory.com/blog/how-to-reach-1000-mrr-the-2026-saas-playbook-for-solo-founders"
+        ]
+      },
+      "High school hackathons": {
+        "description": "Devpost-style hackathons limited to high school students.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://getlaunchlist.com/blog/first-100-waitlist-signups",
+          "https://seedscope.ai/blog/how-to-get-your-first-100-customers-in-2026-the-founder-s-playbook"
+        ]
+      },
+      "Web3 AI hackathons": {
+        "description": "Decentralized AI hackathons paying tokens and compute credits.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://dev.to/daimzia/from-zero-to-1k-mrr-a-practical-saas-playbook-for-solo-developers-44f3",
+          "https://www.mrrstory.com/blog/how-to-reach-1000-mrr-the-2026-saas-playbook-for-solo-founders"
+        ]
+      },
+      "Social good hackathons": {
+        "description": "Nonprofit, faith and education hackathons for social impact.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://newscenter.purina.com/2026-12-16-The-Purina-Foundation-Awards-More-Than-1-4-Million-in-Grants-to-Nonprofits",
+          "https://press.aboutamazon.com/aws/2026/12/amazon-announces-28-aws-nonprofit-imagine-grant-recipients-delivering-ai-solutions-in-health-climate-and-community-resilience"
+        ]
+      },
+      "Company and in-house hackathons": {
+        "description": "Internal company and vendor hackathons with public winners.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.mrrstory.com/blog/how-to-reach-1000-mrr-the-2026-saas-playbook-for-solo-founders",
+          "https://earlycustomers.com/resources/founder-playbook/"
+        ]
+      },
+      "Sports and data competitions": {
+        "description": "Sports analytics and data science competitions with cash prizes.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://aitrainergigs.com/blog/is-ai-training-worth-it",
+          "https://www.mrrstory.com/blog/how-to-reach-1000-mrr-the-2026-saas-playbook-for-solo-founders"
+        ]
+      },
+      "Startup pitch competitions": {
+        "description": "Pitch contests and demo days that award cash or investment.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://earlycustomers.com/resources/founder-playbook/",
+          "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/"
+        ]
+      },
+      "Government and civic challenges": {
+        "description": "City and national AI challenges with awards or grants.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://press.aboutamazon.com/aws/2026/12/amazon-announces-28-aws-nonprofit-imagine-grant-recipients-delivering-ai-solutions-in-health-climate-and-community-resilience",
+          "https://newscenter.purina.com/2026-12-16-The-Purina-Foundation-Awards-More-Than-1-4-Million-in-Grants-to-Nonprofits"
+        ]
+      },
+      "Kaggle competitions": {
+        "description": "Kaggle data and AI competitions with cash prize pools and fixed deadlines.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.kaggle.com/competitions/santa-2026",
+          "https://www.kaggle.com/competitions/name-that-llm",
+          "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027"
+        ]
+      }
+    },
+    "Photography and video": {
+      "Photography": {
+        "description": "Photographers paid for shoots, events and stock sales.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://finance.yahoo.com/small-business/articles/npg-brings-back-photo-scholarship-191800412.html",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      },
+      "Video production": {
+        "description": "Videographers and editors paid per project or day.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://influenceflow.io/resources/creator-earnings-breakdown-calculator-complete-2026-guide-to-multi-platform-income/",
+          "https://axis-intelligence.com/creator-economy-earnings-by-platform/"
+        ]
+      },
+      "Photo booths and events": {
+        "description": "Event photo and video services booked by the event.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://www.taskrabbit.com/",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      }
+    },
+    "Writing and publishing": {
+      "Self-published books": {
+        "description": "Authors earning royalties from self-published books.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.gumroad.com/",
+          "https://kupkaike.com/sell/gumroad"
+        ]
+      },
+      "Ghostwriting": {
+        "description": "Ghostwriters paid to write for founders and executives.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://elnacain.com/blog/writing-jobs-client-work/",
+          "https://lkmcreative.substack.com/p/what-i-earned-in-november-as-a-full"
+        ]
+      },
+      "Technical writing": {
+        "description": "Technical writers on contract for software teams.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://elnacain.com/blog/writing-jobs-client-work/",
+          "https://creditable.co/news/freelancing-on-fiverr-and-upwork-in-2026-what-gig-workers-are-really-earning"
+        ]
+      }
+    },
+    "Coaching and consulting": {
+      "Business coaching": {
+        "description": "Coaches helping owners grow small businesses.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://versedmoney.substack.com/p/freelance-reflections-on-finding",
+          "https://earlycustomers.com/resources/founder-playbook/"
+        ]
+      },
+      "Career coaching": {
+        "description": "Coaches and resume writers paid by job seekers.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://novoresume.com/resources/resume-examples/career-change",
+          "https://resumetojobs.com/blog/career-change-guide-2026"
+        ]
+      },
+      "Life and wellness coaching": {
+        "description": "Coaches selling programmes and sessions online.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://www.selfemployed.com/college-students-guide-to-making-money/",
+          "https://www.patreon.com/"
+        ]
+      }
+    },
+    "Music and audio": {
+      "Music production": {
+        "description": "Producers selling beats, mixes and licensing.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": ["https://www.gumroad.com/", "https://www.patreon.com/"]
+      },
+      "Podcast editing": {
+        "description": "Editors and producers paid per episode or month.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://influenceflow.io/resources/creator-earnings-breakdown-calculator-complete-2026-guide-to-multi-platform-income/",
+          "https://www.patreon.com/"
+        ]
+      },
+      "Voiceover": {
+        "description": "Voiceover artists earning per recording and retainer.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.cnbc.com/make-it/2026/08/06/how-nasa-engineer-built-lucrative-voiceover-acting-side-hustle.html",
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/"
+        ]
+      }
+    },
+    "Pets and animals": {
+      "Pet sitting": {
+        "description": "Sitters and walkers booked through apps and locally.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.taskrabbit.com/",
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/"
+        ]
+      },
+      "Dog training": {
+        "description": "Trainers charging per session or programme.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://www.taskrabbit.com/",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      },
+      "Pet content and products": {
+        "description": "Creators and makers earning from pet audiences.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://www.tiktok.com/",
+          "https://community.etsy.com/forum/etsy-success-300/topic/celebrate-your-shop-milestones-august-2026-187634/"
+        ]
+      }
+    },
+    "Travel and tourism": {
+      "Tours and experiences": {
+        "description": "Local hosts selling tours and experiences.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.airbnb.com/",
+          "https://www.taskrabbit.com/"
+        ]
+      },
+      "Travel content": {
+        "description": "Creators earning from travel videos and brand deals.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": ["https://www.youtube.com/", "https://www.tiktok.com/"]
+      },
+      "Local guides": {
+        "description": "Freelance guides paid per group or day.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://www.airbnb.com/",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      }
+    },
+    "Freelancing and services": {
+      "Freelance writing": {
+        "description": "Writers paid per article, project or retainer on platforms and direct.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://elnacain.com/blog/writing-jobs-client-work/",
+          "https://lkmcreative.substack.com/p/what-i-earned-in-november-as-a-full",
+          "https://creditable.co/news/freelancing-on-fiverr-and-upwork-in-2026-what-gig-workers-are-really-earning"
+        ]
+      },
+      "Copywriting": {
+        "description": "Copywriters billing monthly retainers and per-project fees.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://lkmcreative.substack.com/p/what-i-earned-in-november-as-a-full",
+          "https://storieswithtanya.substack.com/p/what-you-need-to-know-about-building"
+        ]
+      },
+      "Web design": {
+        "description": "Designers building sites and landing pages for clients.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://adridanaila.substack.com/p/which-freelance-platforms-are-still",
+          "https://www.starterstory.com/ideas/upwork-freelancer/success-stories"
+        ]
+      },
+      "Software development": {
+        "description": "Developers taking contract builds, MVPs and maintenance work.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.starterstory.com/ideas/upwork-freelancer/success-stories",
+          "https://creditable.co/news/freelancing-on-fiverr-and-upwork-in-2026-what-gig-workers-are-really-earning"
+        ]
+      },
+      "Graphic design": {
+        "description": "Brand, logo and social design work sold as gigs or projects.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://adridanaila.substack.com/p/which-freelance-platforms-are-still",
+          "https://freelancemagic.substack.com/p/november-lookback-how-much-money"
+        ]
+      },
+      "Video editing": {
+        "description": "Editors paid per video or retainer for creators and brands.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://influenceflow.io/resources/creator-earnings-breakdown-calculator-complete-2026-guide-to-multi-platform-income/",
+          "https://axis-intelligence.com/creator-economy-earnings-by-platform/"
+        ]
+      },
+      "SEO and link building": {
+        "description": "SEO and link-building specialists charging per placement or month.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.starterstory.com/ideas/upwork-freelancer/success-stories",
+          "https://creditable.co/news/freelancing-on-fiverr-and-upwork-in-2026-what-gig-workers-are-really-earning"
+        ]
+      },
+      "Virtual assistance": {
+        "description": "Remote assistants paid hourly or monthly for admin and ops.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      },
+      "Consulting": {
+        "description": "Independent consultants selling expertise by day rate or project.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://versedmoney.substack.com/p/freelance-reflections-on-finding",
+          "https://storieswithtanya.substack.com/p/what-you-need-to-know-about-building"
+        ]
+      },
+      "Social media management": {
+        "description": "Managing social accounts for small businesses for a monthly fee.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://lkmcreative.substack.com/p/what-i-earned-in-november-as-a-full",
+          "https://storieswithtanya.substack.com/p/what-you-need-to-know-about-building"
+        ]
+      },
+      "Translation and localisation": {
+        "description": "Translators and localisers paid per word or project.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://adridanaila.substack.com/p/which-freelance-platforms-are-still",
+          "https://creditable.co/news/freelancing-on-fiverr-and-upwork-in-2026-what-gig-workers-are-really-earning"
+        ]
+      },
+      "Bookkeeping and admin": {
+        "description": "Bookkeepers and admin freelancers serving small businesses.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      },
+      "AI automation services": {
+        "description": "Agencies building AI workflows and agents for clients.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://coursiv.io/blog/how-to-start-an-ai-automation-agency",
+          "https://www.leadlock.ai/blog/how-to-start-an-ai-automation-agency-2026/",
+          "https://www.nodesure.com/ai-automation-agency-success-stories-5-real-client-results-in-2026/"
+        ]
+      },
+      "Government contracts and tenders": {
+        "description": "Public procurement tenders and framework contracts open to businesses and freelancers.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/tender-details/f34767af-9787-4707-b689-a676c221a837-CN",
+          "https://etendering.ted.europa.eu/cft/cft-display.html?cftId=14010"
+        ]
+      }
+    },
+    "Software and SaaS": {
+      "Micro-SaaS": {
+        "description": "Small subscription software products reaching first MRR milestones.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://dev.to/daimzia/from-zero-to-1k-mrr-a-practical-saas-playbook-for-solo-developers-44f3",
+          "https://www.mrrstory.com/blog/how-to-reach-1000-mrr-the-2026-saas-playbook-for-solo-founders",
+          "https://earlycustomers.com/resources/founder-playbook/"
+        ]
+      },
+      "AI apps and tools": {
+        "description": "Apps built on AI models, sold by subscription or credits.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.cnbc.com/make-it/2026/12/12/evan-coxon-ride-fx-ai-side-hustle.html",
+          "https://www.mrrstory.com/blog/how-to-reach-1000-mrr-the-2026-saas-playbook-for-solo-founders"
+        ]
+      },
+      "Mobile apps": {
+        "description": "iOS and Android apps earning from subscriptions, ads or purchases.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.cnbc.com/make-it/2026/12/12/evan-coxon-ride-fx-ai-side-hustle.html",
+          "https://earlycustomers.com/resources/founder-playbook/"
+        ]
+      },
+      "Browser extensions and plugins": {
+        "description": "Small browser and editor extensions with paid tiers.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://dev.to/daimzia/from-zero-to-1k-mrr-a-practical-saas-playbook-for-solo-developers-44f3",
+          "https://www.mrrstory.com/blog/how-to-reach-1000-mrr-the-2026-saas-playbook-for-solo-founders"
+        ]
+      },
+      "No-code and low-code products": {
+        "description": "Products assembled with no-code tools and sold as software.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://dev.to/daimzia/from-zero-to-1k-mrr-a-practical-saas-playbook-for-solo-developers-44f3",
+          "https://seedscope.ai/blog/how-to-get-your-first-100-customers-in-2026-the-founder-s-playbook"
+        ]
+      },
+      "API and developer products": {
+        "description": "APIs, SDKs and dev tools with usage-based pricing.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.mrrstory.com/blog/how-to-reach-1000-mrr-the-2026-saas-playbook-for-solo-founders",
+          "https://earlycustomers.com/resources/founder-playbook/"
+        ]
+      }
+    },
+    "Digital products": {
+      "Templates and presets": {
+        "description": "Notion, website, spreadsheet and design templates sold online.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://digitaldrops.fyi/digital-products-to-sell-reddit-guide/",
+          "https://obteno.com/blog/how-to-get-your-first-sale-selling-digital-products"
+        ]
+      },
+      "Printables": {
+        "description": "Downloadable printables sold on Etsy and Gumroad.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://thedigitalshopdigest.substack.com/p/how-i-got-my-first-100-sales-on-etsy",
+          "https://community.etsy.com/forum/etsy-success-300/topic/celebrate-your-shop-milestones-august-2026-187634/"
+        ]
+      },
+      "Ebooks and guides": {
+        "description": "Short guides and ebooks sold as standalone products.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://kupkaike.com/sell/gumroad",
+          "https://obteno.com/blog/how-to-get-your-first-sale-selling-digital-products"
+        ]
+      },
+      "Online courses": {
+        "description": "Recorded or cohort courses sold on course platforms.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.thinkific.com/blog/sell-online-courses/",
+          "https://www.coursera.org/articles/can-a-coursera-certificate-help-you-change-careers",
+          "https://edubracket.com/articles/career-change-courses-2026"
+        ]
+      },
+      "Stock media and assets": {
+        "description": "Photos, graphics, audio and fonts licensed for royalties.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.panstag.com/2026/05/how-to-sell-ai-generated-digital-products-etsy-gumroad.html",
+          "https://www.gumroad.com/"
+        ]
+      },
+      "AI-generated digital products": {
+        "description": "Digital products created with AI tools and sold in marketplaces.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.panstag.com/2026/05/how-to-sell-ai-generated-digital-products-etsy-gumroad.html",
+          "https://digitaldrops.fyi/digital-products-to-sell-reddit-guide/"
+        ]
+      }
+    },
+    "Ecommerce and marketplaces": {
+      "Etsy handmade": {
+        "description": "Handmade and craft sellers hitting sales milestones on Etsy.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://community.etsy.com/forum/etsy-success-300/topic/celebrate-your-shop-milestones-august-2026-187634/",
+          "https://thedigitalshopdigest.substack.com/p/how-i-got-my-first-100-sales-on-etsy"
+        ]
+      },
+      "Print on demand": {
+        "description": "Apparel and goods printed and shipped per order.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.shopify.com/",
+          "https://digitaldrops.fyi/digital-products-to-sell-reddit-guide/"
+        ]
+      },
+      "Dropshipping": {
+        "description": "Online stores shipping from third-party suppliers.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.shopify.com/",
+          "https://obteno.com/blog/how-to-get-your-first-sale-selling-digital-products"
+        ]
+      },
+      "Reselling and flipping": {
+        "description": "Buying and reselling items for profit on marketplaces.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.cnbc.com/make-it/2026/08/12/teens-side-hustle-flipping-storage-units-brings-in-135000-a-year.html",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      },
+      "Digital storefronts": {
+        "description": "Selling files directly through Gumroad, Shopify and similar.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.gumroad.com/",
+          "https://www.shopify.com/",
+          "https://kupkaike.com/sell/gumroad"
+        ]
+      },
+      "Small brand ecommerce": {
+        "description": "Owner-run product brands growing sales through social and launches.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.shopify.com/uk/blog/little-sleepies-waking-up-the-baby-apparel-industry",
+          "https://morganjungels.substack.com/p/why-sold-out-is-the-most-underrated",
+          "https://www.shopify.com/"
+        ]
+      }
+    },
+    "Creator economy": {
+      "Brand deals and UGC": {
+        "description": "Creators paid by brands for sponsored posts and UGC.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://ianyscreative.substack.com/p/my-first-paid-brand-deal-was-4000",
+          "https://earnly.ai/blog/how-much-do-brand-deals-pay",
+          "https://stan.store/blog/brand-deals/"
+        ]
+      },
+      "Ad revenue and creator funds": {
+        "description": "Platform ad share and creator reward programmes.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.cnbc.com/make-it/2026/12/19/the-mail-carrier-earning-44k-a-year-who-wants-to-be-a-tiktok-star.html",
+          "https://axis-intelligence.com/creator-economy-earnings-by-platform/",
+          "https://milx.app/en/cases/how-long-does-it-take-to-start-making-money-on-youtube"
+        ]
+      },
+      "Affiliate marketing": {
+        "description": "Commission income from recommending products and tools.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://influenceflow.io/resources/creator-earnings-breakdown-calculator-complete-2026-guide-to-multi-platform-income/",
+          "https://axis-intelligence.com/creator-economy-earnings-by-platform/"
+        ]
+      },
+      "Memberships and tips": {
+        "description": "Recurring memberships and tipping on creator platforms.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.patreon.com/",
+          "https://axis-intelligence.com/creator-economy-earnings-by-platform/"
+        ]
+      },
+      "Paid newsletters": {
+        "description": "Newsletter writers charging for subscriptions.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.beehiiv.com/blog/the-state-of-paid-newsletters-2026",
+          "https://thecreatoreconomy.com/post/paid-newsletter-revenue-tripled-state-of-paid-2026",
+          "https://newsletter-choice.com/paid-newsletter-subscription/"
+        ]
+      },
+      "Short-form video": {
+        "description": "TikTok, Reels and Shorts creators earning from views and brand deals.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.cnbc.com/make-it/2026/12/19/the-mail-carrier-earning-44k-a-year-who-wants-to-be-a-tiktok-star.html",
+          "https://www.tiktok.com/",
+          "https://axis-intelligence.com/creator-economy-earnings-by-platform/"
+        ]
+      },
+      "YouTube channels": {
+        "description": "Long-form YouTube channels monetised through ads and sponsors.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://kuaklabs.com/en/when-does-adsense-first-pay-youtube/",
+          "https://milx.app/en/cases/how-long-does-it-take-to-start-making-money-on-youtube",
+          "https://postplanify.com/blog/when-does-youtube-start-paying-you",
+          "https://retiredhotgirl.substack.com/p/monetized-how-much-youtube-paid-me"
+        ]
+      },
+      "Podcasts": {
+        "description": "Podcasters earning through sponsorships and memberships.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.patreon.com/",
+          "https://influenceflow.io/resources/creator-earnings-breakdown-calculator-complete-2026-guide-to-multi-platform-income/"
+        ]
+      },
+      "Streaming": {
+        "description": "Live streamers earning through subs, donations and sponsors.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.twitch.tv/",
+          "https://axis-intelligence.com/creator-economy-earnings-by-platform/"
+        ]
+      }
+    },
+    "Side hustles and gig work": {
+      "Paid research studies": {
+        "description": "User research and product testing studies paid per session.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://aitrainergigs.com/blog/ai-training-jobs-reddit",
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/"
+        ]
+      },
+      "AI training data work": {
+        "description": "Annotating, evaluating and writing data for AI labs.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://aitrainergigs.com/blog/ai-training-jobs-reddit",
+          "https://aitrainergigs.com/blog/is-ai-training-worth-it"
+        ]
+      },
+      "Rideshare and delivery": {
+        "description": "Driving and delivery gigs on apps like Uber and DoorDash.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      },
+      "Rentals and sharing economy": {
+        "description": "Renting out cars, rooms or equipment through apps.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.airbnb.com/",
+          "https://www.cnbc.com/make-it/2026/08/12/teens-side-hustle-flipping-storage-units-brings-in-135000-a-year.html"
+        ]
+      },
+      "Local services": {
+        "description": "Task-based local work booked through marketplaces.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.taskrabbit.com/",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      },
+      "Pet sitting and dog walking": {
+        "description": "Pet care gigs booked through apps and local clients.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.taskrabbit.com/",
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/"
+        ]
+      },
+      "Tutoring": {
+        "description": "Tutoring students online or in person per hour.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.wyzant.com/",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      },
+      "Voiceover and audio": {
+        "description": "Voiceover artists and audio freelancers earning per job.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.cnbc.com/make-it/2026/08/06/how-nasa-engineer-built-lucrative-voiceover-acting-side-hustle.html",
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/"
+        ]
+      },
+      "Student side hustles": {
+        "description": "Part-time earning methods popular with students.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://sidehustleschool.com/guides/side-hustles-for-college-students/",
+          "https://www.hustle4students.com/2026/02/i-tried-5-side-hustles-as-student-only.html",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      }
+    },
+    "Education and tutoring": {
+      "Online tutoring": {
+        "description": "Tutors teaching one-to-one over video calls.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.wyzant.com/",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      },
+      "Test preparation": {
+        "description": "Coaches preparing students for exams and admissions.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.wyzant.com/",
+          "https://sidehustleschool.com/guides/side-hustles-for-college-students/"
+        ]
+      },
+      "Music and arts lessons": {
+        "description": "Private music, art and language lessons paid hourly.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.selfemployed.com/college-students-guide-to-making-money/",
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/"
+        ]
+      },
+      "Career coaching and resume help": {
+        "description": "Coaches and resume writers paid by job seekers.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://novoresume.com/resources/resume-examples/career-change",
+          "https://resumetojobs.com/blog/career-change-guide-2026"
+        ]
+      }
+    },
+    "Local business and trades": {
+      "Food and beverage": {
+        "description": "Cafes, restaurants, bakeries and food trucks growing sales.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://sanangelolive.com/news/san-angelo/2026-12-15/markets-along-concho-announces-2026-small-business-awards",
+          "https://www.stpaul.gov/news/2026-business-awards-winners-and-runners"
+        ]
+      },
+      "Home services": {
+        "description": "Cleaning, repair, landscaping and trades businesses.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.taskrabbit.com/",
+          "https://www.stpaul.gov/news/2026-business-awards-winners-and-runners"
+        ]
+      },
+      "Beauty and salons": {
+        "description": "Salons, barbers and beauty businesses with local clients.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://sanangelolive.com/news/san-angelo/2026-12-15/markets-along-concho-announces-2026-small-business-awards",
+          "https://www.stpaul.gov/news/2026-business-awards-winners-and-runners"
+        ]
+      },
+      "Fitness and coaching": {
+        "description": "Gyms, trainers and fitness coaches earning from clients.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.selfemployed.com/college-students-guide-to-making-money/",
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/"
+        ]
+      },
+      "Retail shops": {
+        "description": "Independent retail stores and markets growing customers.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.stpaul.gov/news/2026-business-awards-winners-and-runners",
+          "https://leedsareachamber.com/chamber-celebrates-2026-award-recipients"
+        ]
+      },
+      "Photography": {
+        "description": "Photographers paid for shoots, events and stock.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://finance.yahoo.com/small-business/articles/npg-brings-back-photo-scholarship-191800412.html",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      }
+    },
+    "Grants and funding": {
+      "Small business grants": {
+        "description": "Grants and cash awards for small businesses and founders.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.nerdwallet.com/business/loans/learn/small-business-grants",
+          "https://grantcompass.co/small-business-grant-deadlines",
+          "https://www.entreprenista.com/articles/small-business-grants-for-women-december-2026",
+          "https://www.startupeditor.com/grants-for-starting-a-small-business/"
+        ]
+      },
+      "Women and minority business grants": {
+        "description": "Grants targeted at women, Black and underrepresented founders.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.entreprenista.com/articles/small-business-grants-for-women-december-2026",
+          "https://melaninandink.com/grants-for-black-entrepreneurs-deadlines-2026/"
+        ]
+      },
+      "Startup grants and competitions": {
+        "description": "Equity-free startup grants and competitions.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.startupeditor.com/grants-for-starting-a-small-business/",
+          "https://grantcompass.co/small-business-grant-deadlines"
+        ]
+      },
+      "Scholarships": {
+        "description": "Student scholarships and contest awards that cut education costs.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://finance.yahoo.com/small-business/articles/npg-brings-back-photo-scholarship-191800412.html",
+          "https://www.thejcr.com/2026/12/17/2026-case-scholarship-winners-announced/",
+          "https://epicflightacademy.com/epic-buzz-vol-9-issue-12-december-2026/"
+        ]
+      },
+      "Nonprofit grants": {
+        "description": "Grants awarded to nonprofits and community organisations.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://newscenter.purina.com/2026-12-16-The-Purina-Foundation-Awards-More-Than-1-4-Million-in-Grants-to-Nonprofits",
+          "https://press.aboutamazon.com/aws/2026/12/amazon-announces-28-aws-nonprofit-imagine-grant-recipients-delivering-ai-solutions-in-health-climate-and-community-resilience",
+          "https://www.ironmountainsolutions.com/epf-winter-2026/",
+          "https://www.insidephilanthropy.com/home/the-philanthropy-wire-december-18-2026"
+        ]
+      },
+      "Individual grants and fellowships": {
+        "description": "Grants and fellowships open to individual applicants.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.grants.gov/search-results-detail/352845",
+          "https://www.grants.gov/search-results-detail/362034"
+        ]
+      },
+      "Accelerators and incubators": {
+        "description": "Accelerator and incubator programmes with open applications and cohort deadlines.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.ycombinator.com/apply",
+          "https://www.startx.com/apply"
+        ]
+      }
+    },
+    "Investment and exits": {
+      "Startup funding rounds": {
+        "description": "Founders raising seed and later rounds from investors.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+          "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/",
+          "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/"
+        ]
+      },
+      "Crowdfunding": {
+        "description": "Campaigns raising money from backers on crowdfunding platforms.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.shopify.com/",
+          "https://www.springuplist.com/blog/best-retail-launch-waitlists"
+        ]
+      },
+      "Selling a side project": {
+        "description": "Founders selling small products or audiences.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://earlycustomers.com/resources/founder-playbook/",
+          "https://www.mrrstory.com/blog/how-to-reach-1000-mrr-the-2026-saas-playbook-for-solo-founders"
+        ]
+      },
+      "Angel and VC investing": {
+        "description": "Individuals investing in startups and reporting returns.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+          "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/"
+        ]
+      }
+    },
+    "Real estate and property": {
+      "Short-term rentals": {
+        "description": "Hosting guests on Airbnb and similar platforms.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.airbnb.com/",
+          "https://www.selfemployed.com/college-students-guide-to-making-money/"
+        ]
+      },
+      "Room and space rentals": {
+        "description": "Renting rooms, parking or storage space for monthly income.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.airbnb.com/",
+          "https://www.cnbc.com/make-it/2026/08/12/teens-side-hustle-flipping-storage-units-brings-in-135000-a-year.html"
+        ]
+      },
+      "Property management": {
+        "description": "Managing rentals for owners for a fee.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://www.airbnb.com/",
+          "https://www.taskrabbit.com/"
+        ]
+      }
+    },
+    "Marketing and growth": {
+      "Email marketing": {
+        "description": "Email marketers and newsletter operators paid by clients.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.beehiiv.com/blog/the-state-of-paid-newsletters-2026",
+          "https://getlaunchlist.com/blog/first-100-waitlist-signups"
+        ]
+      },
+      "Ads management": {
+        "description": "Paid ads freelancers managing campaigns for businesses.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://storieswithtanya.substack.com/p/what-you-need-to-know-about-building",
+          "https://creditable.co/news/freelancing-on-fiverr-and-upwork-in-2026-what-gig-workers-are-really-earning"
+        ]
+      },
+      "SEO services": {
+        "description": "SEO specialists and agencies charging monthly retainers.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.starterstory.com/ideas/upwork-freelancer/success-stories",
+          "https://versedmoney.substack.com/p/freelance-reflections-on-finding"
+        ]
+      },
+      "Content marketing": {
+        "description": "Content strategists and writers on retainer.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://elnacain.com/blog/writing-jobs-client-work/",
+          "https://lkmcreative.substack.com/p/what-i-earned-in-november-as-a-full"
+        ]
+      }
+    },
+    "Gaming and streaming": {
+      "Game development": {
+        "description": "Indie game developers earning from releases and jams.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": ["https://www.twitch.tv/", "https://www.gumroad.com/"]
+      },
+      "Streaming and content": {
+        "description": "Gaming creators earning from streams and videos.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": ["https://www.twitch.tv/", "https://www.youtube.com/"]
+      },
+      "Esports and coaching": {
+        "description": "Coaches and players earning from teams and lessons.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://www.twitch.tv/",
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/"
+        ]
+      },
+      "In-game and virtual items": {
+        "description": "Selling virtual items, accounts and services.",
+        "estimatedVolume": "low",
+        "evidenceUrls": ["https://www.gumroad.com/", "https://www.shopify.com/"]
+      }
+    },
+    "Crafts and handmade": {
+      "Handmade crafts": {
+        "description": "Makers selling handmade goods online and at markets.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://community.etsy.com/forum/etsy-success-300/topic/celebrate-your-shop-milestones-august-2026-187634/",
+          "https://thedigitalshopdigest.substack.com/p/how-i-got-my-first-100-sales-on-etsy"
+        ]
+      },
+      "Candles and home goods": {
+        "description": "Candle, decor and homeware makers growing orders.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://community.etsy.com/forum/etsy-success-300/topic/celebrate-your-shop-milestones-august-2026-187634/",
+          "https://morganjungels.substack.com/p/why-sold-out-is-the-most-underrated"
+        ]
+      },
+      "Art and illustration commissions": {
+        "description": "Artists paid for commissions and original work.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://community.etsy.com/forum/etsy-success-300/topic/celebrate-your-shop-milestones-august-2026-187634/",
+          "https://www.gumroad.com/"
+        ]
+      },
+      "Upcycling and vintage": {
+        "description": "Reselling vintage and upcycled items.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.cnbc.com/make-it/2026/08/12/teens-side-hustle-flipping-storage-units-brings-in-135000-a-year.html",
+          "https://community.etsy.com/forum/etsy-success-300/topic/celebrate-your-shop-milestones-august-2026-187634/"
+        ]
+      }
+    },
+    "Health and wellness": {
+      "Personal training": {
+        "description": "Trainers earning from in-person and online clients.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.selfemployed.com/college-students-guide-to-making-money/",
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/"
+        ]
+      },
+      "Nutrition and coaching": {
+        "description": "Nutritionists and wellness coaches paid by clients.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.selfemployed.com/college-students-guide-to-making-money/",
+          "https://www.whatjobs.com/career-advice/7-profitable-side-hustles-for-students-that-can-transform-your-financial-future/"
+        ]
+      },
+      "Yoga and mindfulness": {
+        "description": "Yoga teachers and mindfulness coaches earning per class.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://www.selfemployed.com/college-students-guide-to-making-money/",
+          "https://www.taskrabbit.com/"
+        ]
+      }
+    },
+    "Events and hospitality": {
+      "Pop-ups and markets": {
+        "description": "Sellers earning at pop-ups, markets and fairs.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://community.etsy.com/forum/etsy-success-300/topic/celebrate-your-shop-milestones-august-2026-187634/",
+          "https://sanangelolive.com/news/san-angelo/2026-12-15/markets-along-concho-announces-2026-small-business-awards"
+        ]
+      },
+      "Workshops and classes": {
+        "description": "Experts charging for in-person or online workshops.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.thinkific.com/blog/sell-online-courses/",
+          "https://www.patreon.com/"
+        ]
+      },
+      "Catering and private events": {
+        "description": "Caterers and hosts paid for private events.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://sanangelolive.com/news/san-angelo/2026-12-15/markets-along-concho-announces-2026-small-business-awards",
+          "https://www.taskrabbit.com/"
+        ]
+      }
+    },
+    "Finance and professional services": {
+      "Tax and accounting": {
+        "description": "Accountants and tax preparers serving small businesses.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.selfemployed.com/college-students-guide-to-making-money/",
+          "https://creditable.co/news/freelancing-on-fiverr-and-upwork-in-2026-what-gig-workers-are-really-earning"
+        ]
+      },
+      "Financial coaching": {
+        "description": "Coaches helping people budget and invest.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://www.selfemployed.com/college-students-guide-to-making-money/",
+          "https://influenceflow.io/resources/creator-earnings-breakdown-calculator-complete-2026-guide-to-multi-platform-income/"
+        ]
+      },
+      "Legal and compliance": {
+        "description": "Freelance paralegals and compliance consultants.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://creditable.co/news/freelancing-on-fiverr-and-upwork-in-2026-what-gig-workers-are-really-earning",
+          "https://www.starterstory.com/ideas/upwork-freelancer/success-stories"
+        ]
+      }
+    },
+    "Rentals and assets": {
+      "Car rental": {
+        "description": "Renting cars on Turo and similar marketplaces.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.airbnb.com/",
+          "https://www.cnbc.com/make-it/2026/08/12/teens-side-hustle-flipping-storage-units-brings-in-135000-a-year.html"
+        ]
+      },
+      "Equipment rental": {
+        "description": "Renting cameras, tools and gear by the day.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://www.taskrabbit.com/",
+          "https://www.airbnb.com/"
+        ]
+      },
+      "Storage and space": {
+        "description": "Renting storage space and garages.",
+        "estimatedVolume": "low",
+        "evidenceUrls": [
+          "https://www.cnbc.com/make-it/2026/08/12/teens-side-hustle-flipping-storage-units-brings-in-135000-a-year.html",
+          "https://www.airbnb.com/"
+        ]
+      }
+    }
+  },
+  "savings": {
+    "Education costs": {
+      "Scholarships and contest awards": {
+        "description": "Awards and scholarships that cut tuition and training costs.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://finance.yahoo.com/small-business/articles/npg-brings-back-photo-scholarship-191800412.html",
+          "https://www.thejcr.com/2026/12/17/2026-case-scholarship-winners-announced/",
+          "https://epicflightacademy.com/epic-buzz-vol-9-issue-12-december-2026/"
+        ]
+      },
+      "Course fee waivers and credits": {
+        "description": "Free credits and discounts for courses and tools.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.coursera.org/articles/can-a-coursera-certificate-help-you-change-careers",
+          "https://www.thinkific.com/blog/sell-online-courses/"
+        ]
+      }
+    },
+    "Business costs": {
+      "Small business grants": {
+        "description": "Cash grants that cover business costs.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.nerdwallet.com/business/loans/learn/small-business-grants",
+          "https://www.entreprenista.com/articles/small-business-grants-for-women-december-2026"
+        ]
+      },
+      "Startup credits": {
+        "description": "Cloud, API and tool credits for builders.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+          "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/"
+        ]
+      }
+    },
+    "Home and living costs": {
+      "Energy and home grants": {
+        "description": "Grants that cut energy, heating, charging or retrofit costs for homes and landlords.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://find-government-grants.service.gov.uk/grants/electric-vehicle-chargepoint-grant-for-renters-and-flat-owners-1",
+          "https://find-government-grants.service.gov.uk/grants/electric-vehicle-chargepoint-and-infrastructure-grants-for-landlords-1"
+        ]
+      }
+    }
+  },
+  "customers": {
+    "First customers": {
+      "First paying customers": {
+        "description": "Founders landing their first paying customers.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.pmf.show/blog/first-paying-customer-startup",
+          "https://earlycustomers.com/resources/first-customer-playbook/",
+          "https://lead-scorer.com/blog/how-founders-get-first-customers-2026"
+        ]
+      },
+      "First 100 customers": {
+        "description": "Products reaching their first 100 users or customers.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://100first.cc/first-100-users-statistics",
+          "https://seedscope.ai/blog/how-to-get-your-first-100-customers-in-2026-the-founder-s-playbook"
+        ]
+      }
+    },
+    "Launches": {
+      "Waitlists and pre-launch": {
+        "description": "Waitlists built before opening and converted at launch.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://alittlewarmer.substack.com/p/how-i-built-a-2000-person-waitlist",
+          "https://getlaunchlist.com/blog/first-100-waitlist-signups",
+          "https://keeporkill.substack.com/p/how-to-turn-your-website-traffic"
+        ]
+      },
+      "Sold-out launches": {
+        "description": "Limited drops that sell out and boost sales.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://morganjungels.substack.com/p/why-sold-out-is-the-most-underrated",
+          "https://www.springuplist.com/blog/best-retail-launch-waitlists",
+          "https://www.shopify.com/uk/blog/little-sleepies-waking-up-the-baby-apparel-industry"
+        ]
+      }
+    },
+    "Social commerce": {
+      "Viral social posts": {
+        "description": "Small businesses getting orders and foot traffic from viral posts.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://dailydot.com/tiktok-small-business-success-stories",
+          "https://newsroom.tiktok.com/built-on-tiktok-celebrating-the-thriving-small-business-community",
+          "https://www.military.com/veteran-business-owners-turn-to-tiktok-for-growth-does-more-than-any-ad-could",
+          "https://www.cnbc.com/make-it/2026/12/19/the-mail-carrier-earning-44k-a-year-who-wants-to-be-a-tiktok-star.html"
+        ]
+      }
+    }
+  },
+  "career": {
+    "Job search": {
+      "Job offers after long searches": {
+        "description": "Candidates landing offers after months and hundreds of applications.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://novoresume.com/resources/resume-examples/career-change",
+          "https://resumetojobs.com/blog/career-change-guide-2026",
+          "https://edubracket.com/articles/career-change-courses-2026"
+        ]
+      },
+      "Career changes": {
+        "description": "People switching fields after courses and projects.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.coursera.org/articles/can-a-coursera-certificate-help-you-change-careers",
+          "https://www.truescho.com/en/blog/best-coursera-career-resume-courses-2026",
+          "https://edubracket.com/articles/career-change-courses-2026"
+        ]
+      }
+    },
+    "Freelance and independent work": {
+      "Going full-time freelance": {
+        "description": "Freelancers building full-time independent income.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://versedmoney.substack.com/p/freelance-reflections-on-finding",
+          "https://storieswithtanya.substack.com/p/what-you-need-to-know-about-building",
+          "https://creditable.co/news/freelancing-on-fiverr-and-upwork-in-2026-what-gig-workers-are-really-earning"
+        ]
+      },
+      "Landing first clients": {
+        "description": "New freelancers signing their first clients.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://adridanaila.substack.com/p/which-freelance-platforms-are-still",
+          "https://elnacain.com/blog/writing-jobs-client-work/",
+          "https://www.starterstory.com/ideas/upwork-freelancer/success-stories"
+        ]
+      }
+    },
+    "Fellowships and residencies": {
+      "Paid fellowships": {
+        "description": "Paid fellowships and programmes with an application deadline.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.runningstart.org/fellowship",
+          "https://stemfellowships.org/applicants/",
+          "https://fellowship.nblk.org/",
+          "https://nias.knaw.nl/fellowships/instituut-gak-fellowship/"
+        ]
+      },
+      "Paid competitions and bounties": {
+        "description": "Paid competitions, bounties and challenges with a deadline.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.kaggle.com/competitions/santa-2026",
+          "https://www.kaggle.com/competitions/name-that-llm",
+          "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027"
+        ]
+      },
+      "Research fellowships and doctoral networks": {
+        "description": "Paid research fellowships, doctoral networks and postdoctoral programmes.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MSCA-2027-COFUND-01-01",
+          "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-MSCA-2027-DN-01-01"
+        ]
+      }
+    }
+  },
+  "press": {
+    "Media coverage": {
+      "Funding coverage": {
+        "description": "Startups covered in tech press for raises and launches.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+          "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/",
+          "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/"
+        ]
+      },
+      "Local and national news features": {
+        "description": "Owners and creators featured in news stories.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.cnbc.com/make-it/2026/12/19/the-mail-carrier-earning-44k-a-year-who-wants-to-be-a-tiktok-star.html",
+          "https://www.cnbc.com/make-it/2026/12/12/evan-coxon-ride-fx-ai-side-hustle.html",
+          "https://www.military.com/veteran-business-owners-turn-to-tiktok-for-growth-does-more-than-any-ad-could"
+        ]
+      },
+      "Media and industry awards": {
+        "description": "Awards for media, video, social and creative work that bring press and industry recognition.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://shortyawards.com/",
+          "https://www.tellyawards.com/"
+        ]
+      }
+    }
+  },
+  "credibility": {
+    "Awards": {
+      "Small business awards": {
+        "description": "Local chambers and cities honouring small businesses.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://sanangelolive.com/news/san-angelo/2026-12-15/markets-along-concho-announces-2026-small-business-awards",
+          "https://www.stpaul.gov/news/2026-business-awards-winners-and-runners",
+          "https://leedsareachamber.com/chamber-celebrates-2026-award-recipients"
+        ]
+      },
+      "Industry and chamber awards": {
+        "description": "Chambers of commerce and industry awards for owners.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.stpaul.gov/news/2026-business-awards-winners-and-runners",
+          "https://leedsareachamber.com/chamber-celebrates-2026-award-recipients"
+        ]
+      },
+      "Design awards": {
+        "description": "International design awards and competitions open for entries.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.nyxdesignawards.com/",
+          "https://www.appliedartsmag.com/design_awards/"
+        ]
+      }
+    },
+    "Recognition": {
+      "Public milestones and badges": {
+        "description": "Public milestones like follower counts and best-seller badges.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://community.etsy.com/forum/etsy-success-300/topic/celebrate-your-shop-milestones-august-2026-187634/",
+          "https://www.military.com/veteran-business-owners-turn-to-tiktok-for-growth-does-more-than-any-ad-could"
+        ]
+      }
+    }
+  },
+  "skills": {
+    "Learning outcomes": {
+      "Certifications that lead to work": {
+        "description": "Certificates and courses that lead to jobs or promotions.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.coursera.org/articles/can-a-coursera-certificate-help-you-change-careers",
+          "https://www.truescho.com/en/blog/best-coursera-career-resume-courses-2026",
+          "https://edubracket.com/articles/career-change-courses-2026"
+        ]
+      },
+      "Career change programmes": {
+        "description": "Structured programmes that help people change careers.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://novoresume.com/resources/resume-examples/career-change",
+          "https://resumetojobs.com/blog/career-change-guide-2026"
+        ]
+      }
+    }
+  },
+  "impact": {
+    "Grants and funding": {
+      "Nonprofit grants": {
+        "description": "Grants awarded to nonprofits and community groups.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://newscenter.purina.com/2026-12-16-The-Purina-Foundation-Awards-More-Than-1-4-Million-in-Grants-to-Nonprofits",
+          "https://press.aboutamazon.com/aws/2026/12/amazon-announces-28-aws-nonprofit-imagine-grant-recipients-delivering-ai-solutions-in-health-climate-and-community-resilience",
+          "https://www.ironmountainsolutions.com/epf-winter-2026/",
+          "https://www.insidephilanthropy.com/home/the-philanthropy-wire-december-18-2026"
+        ]
+      },
+      "Community programmes": {
+        "description": "Funded programmes for community resilience and education.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://press.aboutamazon.com/aws/2026/12/amazon-announces-28-aws-nonprofit-imagine-grant-recipients-delivering-ai-solutions-in-health-climate-and-community-resilience",
+          "https://www.insidephilanthropy.com/home/the-philanthropy-wire-december-18-2026"
+        ]
+      },
+      "Research and education grants": {
+        "description": "Grants for research, universities, colleges and education programmes.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://www.grants.gov/search-results-detail/356893",
+          "https://find-government-grants.service.gov.uk/grants/ukri-research-on-research-security-hub-grant-1"
+        ]
+      },
+      "Climate and environment grants": {
+        "description": "Grants for climate, energy, environment, water and conservation projects.",
+        "estimatedVolume": "high",
+        "evidenceUrls": [
+          "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL5-2027-05-D4-09",
+          "https://www.grants.gov/search-results-detail/356893"
+        ]
+      },
+      "Government and public sector grants": {
+        "description": "Grants open to state, local, tribal and public sector bodies.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://www.grants.gov/search-results-detail/356893",
+          "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-62"
+        ]
+      },
+      "Arts and culture grants": {
+        "description": "Grants for arts, heritage, museums, libraries and culture.",
+        "estimatedVolume": "medium",
+        "evidenceUrls": [
+          "https://find-government-grants.service.gov.uk/grants/heritage-at-risk-capital-fund-1",
+          "https://find-government-grants.service.gov.uk/grants/heritage-at-risk-capital-fund-1"
+        ]
+      }
+    }
+  }
+}

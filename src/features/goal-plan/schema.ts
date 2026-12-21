@@ -2,7 +2,7 @@
 import { z } from "zod";
 
 export const PLANNER_AGENT_ID = "planner";
-export const PLANNER_PROMPT_VERSION = "planner-v1";
+export const PLANNER_PROMPT_VERSION = "planner-v2";
 
 export const MIN_TASKS = 3;
 export const MAX_TASKS = 6;
@@ -26,6 +26,15 @@ export const measureSchema = z.object({
   unit: z.string().trim().min(1).max(60),
   value: z.number().positive().max(1_000_000),
 });
+
+/** Who a planned Task goes to; "owner" means it needs the owner. */
+export const TASK_AGENTS = [
+  "scout",
+  "ideator",
+  "creator",
+  "checker",
+  "owner",
+] as const;
 
 export const taskDraftSchema = z.object({
   title: z
@@ -63,6 +72,26 @@ export const taskDraftSchema = z.object({
     .max(5)
     .optional()
     .describe("Zero-based indexes of earlier tasks this one waits for"),
+  criterion: z
+    .number()
+    .int()
+    .nonnegative()
+    .optional()
+    .describe(
+      "Zero-based index of the success criterion this task works toward",
+    ),
+  agent: z
+    .enum(TASK_AGENTS)
+    .optional()
+    .describe(
+      "Who does it: scout researches, ideator drafts ideas and copy, creator makes the deliverable, checker reviews, owner is a step only the owner can do",
+    ),
+  doneWhen: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .describe("One line: how anyone can tell this task is done"),
 });
 
 export const planSchema = z
@@ -120,12 +149,78 @@ export const createGoalInputSchema = z.object({
   maxCreditsPerCheckIn: z.number().int().nonnegative().max(100_000).default(60),
   checkInEvery: z.enum(["daily", "twice_weekly", "weekly"]).default("weekly"),
   isInFocus: z.boolean().default(true),
+  opportunityId: z.string().trim().min(1).max(64).optional(),
 });
 export type CreateGoalInput = z.infer<typeof createGoalInputSchema>;
 
 export const planRequestSchema = z.object({
-  templateId: z.string().trim().min(1).max(64),
+  templateId: z.string().trim().min(1).max(64).optional(),
 });
+
+// ---------- criteria (what winning a Goal takes) ----------
+
+export const MAX_CRITERIA = 8;
+
+export const createCriterionSchema = z.object({
+  text: z.string().trim().min(1).max(200),
+  evidence: z.string().trim().max(500).optional(),
+});
+
+export const patchCriterionSchema = z
+  .object({
+    text: z.string().trim().min(1).max(200).optional(),
+    position: z.number().int().min(0).max(50).optional(),
+    status: z.enum(["open", "met"]).optional(),
+  })
+  .refine((v) => Object.keys(v).length > 0, "Send at least one field.");
+
+export const draftCriteriaRequestSchema = z.object({
+  facts: z.array(z.string().trim().max(500)).max(20).optional(),
+});
+
+/** What the Scout returns when it drafts criteria. */
+export const criteriaDraftSchema = z
+  .object({
+    criteria: z
+      .array(
+        z.object({
+          text: z
+            .string()
+            .trim()
+            .min(1)
+            .max(200)
+            .describe(
+              "One thing winning takes, checkable, e.g. Submit before 5 Jan 2027",
+            ),
+          evidence: z
+            .string()
+            .trim()
+            .max(300)
+            .optional()
+            .describe("Short quote or fact it comes from; leave out if none"),
+        }),
+      )
+      .min(3)
+      .max(6),
+  })
+  .meta({ title: "submit_criteria" });
+
+/** What the Checker returns when it checks one criterion. */
+export const criterionCheckSchema = z
+  .object({
+    met: z.boolean().describe("True only if the work shown proves it"),
+    note: z
+      .string()
+      .trim()
+      .min(1)
+      .max(400)
+      .describe("What you saw, or exactly what is still missing"),
+    outputId: z
+      .string()
+      .optional()
+      .describe("Id of the output that proves it, if one does"),
+  })
+  .meta({ title: "submit_check" });
 
 export const steerInputSchema = z
   .object({
@@ -185,6 +280,32 @@ export const listTasksQuerySchema = z.object({
   status: z.enum(TASK_STATUSES).optional(),
 });
 
+export const GOAL_STATUSES = [
+  "idea",
+  "planned",
+  "running",
+  "paused",
+  "done",
+  "archived",
+] as const;
+
+/** listGoals query: `status` takes one status or a comma-separated list. */
+export const listGoalsQuerySchema = z.object({
+  spaceId: z.string().trim().min(1),
+  status: z
+    .string()
+    .trim()
+    .optional()
+    .transform((value) =>
+      value ? value.split(",").map((part) => part.trim()) : undefined,
+    )
+    .pipe(z.array(z.enum(GOAL_STATUSES)).optional()),
+  isInFocus: z
+    .enum(["true", "false"])
+    .optional()
+    .transform((value) => (value === undefined ? undefined : value === "true")),
+});
+
 export const listApprovalsQuerySchema = z.object({
   spaceId: z.string().trim().optional(),
   status: z.enum(APPROVAL_STATUSES).optional(),
@@ -195,6 +316,7 @@ export const listAgentRunsQuerySchema = z.object({
   goalId: z.string().trim().min(1).optional(),
   kind: z.enum(AGENT_RUN_KINDS).optional(),
   status: z.enum(AGENT_RUN_STATUSES).optional(),
+  parentRunId: z.string().trim().min(1).optional(),
 });
 
 export const NOTHING_SPENDS_IF_DECLINED =

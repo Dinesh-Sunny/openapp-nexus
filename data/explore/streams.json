@@ -1,0 +1,2041 @@
+[
+  {
+    "id": "opp_stream_x_ocr",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "X Original Content Rewards",
+    "host": "X",
+    "summary": "X pays Premium creators for original posts based on unique Home Timeline views from Premium users. Replaced Creator Revenue Sharing on 8 Sep 2026.",
+    "eligibility": [
+      "18 or older",
+      "Active X Premium subscription",
+      "500 verified followers",
+      "500,000 verified-user impressions in 90 days"
+    ],
+    "sourceUrl": "https://help.x.com/en/using-x/original-content-rewards",
+    "category": "Creator payouts",
+    "subcategory": "Posting on X",
+    "tags": ["x", "twitter", "creator", "posting", "premium"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "X",
+      "streamKind": "creator_payout",
+      "payoutModel": "per_impression",
+      "payoutRule": "Paid on qualified impressions: unique views from Premium users on the Home Timeline with at least half the post visible. X publishes no rate.",
+      "requirements": [
+        {
+          "id": "age",
+          "label": "18 or older",
+          "sourceUrl": "https://help.x.com/en/using-x/original-content-rewards",
+          "sourceQuote": "Be 18+ years of age.",
+          "metric": "age",
+          "threshold": 18
+        },
+        {
+          "id": "premium",
+          "label": "Active X Premium, Premium+ or Premium Business subscription",
+          "sourceUrl": "https://help.x.com/en/using-x/original-content-rewards",
+          "sourceQuote": "Premium, Premium+, or Premium Business subscription",
+          "metric": "subscription"
+        },
+        {
+          "id": "verified_followers",
+          "label": "500 verified followers",
+          "sourceUrl": "https://help.x.com/en/using-x/original-content-rewards",
+          "sourceQuote": "Have at least 500 verified followers.",
+          "metric": "verified_followers",
+          "threshold": 500
+        },
+        {
+          "id": "verified_impressions",
+          "label": "500,000 verified-user impressions (replies excluded)",
+          "sourceUrl": "https://help.x.com/en/using-x/original-content-rewards",
+          "sourceQuote": "at least 500,000 Home Timeline impressions from verified users in the last 90 days",
+          "metric": "verified_impressions",
+          "threshold": 500000,
+          "window": "last 90 days"
+        },
+        {
+          "id": "original",
+          "label": "Actively posting original content",
+          "sourceUrl": "https://help.x.com/en/using-x/original-content-rewards",
+          "sourceQuote": "Actively post original content as defined in this policy.",
+          "metric": "other"
+        },
+        {
+          "id": "location",
+          "label": "Based in a country where the program is available",
+          "sourceUrl": "https://help.x.com/en/using-x/original-content-rewards",
+          "sourceQuote": "Be based in a country where the Original Content Rewards Program is available.",
+          "metric": "country"
+        }
+      ],
+      "startCostNote": "Needs an X Premium subscription (price set by X)",
+      "payoutCadence": "every two weeks",
+      "minPayout": {
+        "amount": 3000,
+        "currency": "USD"
+      },
+      "regions": "Countries listed on the page, including UK, US, Canada, Australia and India",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "X excludes content created or posted by automated means and bans automated tools or bots for likes, follows, views, comments or shares. Your agents draft; you post.",
+        "sourceUrl": "https://help.x.com/en/using-x/original-content-rewards"
+      },
+      "youDo": [
+        "Publish original posts yourself",
+        "Keep Premium active and follow the rules"
+      ],
+      "agentsDo": [
+        "Research what earns qualified impressions in your niche",
+        "Draft posts and threads for you to edit",
+        "Check originality and timing before you post"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_beehiiv_ads",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "beehiiv Ad Network",
+    "host": "beehiiv",
+    "summary": "beehiiv places ads in newsletters on paid plans, paid by CPM or CPC. Payouts are processed on the 20th for the previous month.",
+    "eligibility": ["Paid beehiiv plan", "Actively sending on beehiiv"],
+    "sourceUrl": "https://www.beehiiv.com/support/article/17507491038231-Ad-Network-FAQ",
+    "category": "Newsletters",
+    "subcategory": "Newsletter ads",
+    "tags": ["beehiiv", "newsletter", "ads", "cpm"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "beehiiv",
+      "streamKind": "newsletter",
+      "payoutModel": "cpm",
+      "payoutRule": "CPM pays per 1,000 unique opens of a send; some campaigns pay per click. Estimates are not guaranteed.",
+      "requirements": [
+        {
+          "id": "paid_plan",
+          "label": "On a paid beehiiv plan",
+          "sourceUrl": "https://www.beehiiv.com/support/article/17507491038231-Ad-Network-FAQ",
+          "sourceQuote": "available to anyone on a paid plan, who is actively sending on beehiiv",
+          "metric": "subscription"
+        },
+        {
+          "id": "sending",
+          "label": "Actively sending on beehiiv",
+          "sourceUrl": "https://www.beehiiv.com/support/article/17507491038231-Ad-Network-FAQ",
+          "sourceQuote": "actively sending on beehiiv",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "Needs a paid beehiiv plan (price set by beehiiv)",
+      "payoutCadence": "monthly, on the 20th for the month before",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "beehiiv filters automated traffic out of payable clicks; ads are accepted and issues sent from your beehiiv account. Your agents draft; you send.",
+        "sourceUrl": "https://www.beehiiv.com/support/article/17507491038231-Ad-Network-FAQ"
+      },
+      "youDo": ["Choose which ad offers to run", "Approve and send each issue"],
+      "agentsDo": [
+        "Plan and draft each issue",
+        "Pick ad offers that fit your readers",
+        "Check ad labels and links before you send"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_algora_bounties",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Algora open-source bounties",
+    "host": "Algora",
+    "summary": "Algora attaches bounties and payments to GitHub issues; developers are paid when a pull request is merged. The homepage now leads with engineering recruiting and still lists bounties built into GitHub.",
+    "eligibility": ["GitHub account", "Your country supported for payouts"],
+    "sourceUrl": "https://algora.io/",
+    "category": "Code bounties",
+    "subcategory": "Open-source bounties",
+    "tags": ["algora", "bounty", "github", "open-source"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Algora",
+      "streamKind": "bounty",
+      "payoutModel": "per_bounty",
+      "payoutRule": "A fixed amount is attached to each GitHub issue and paid when the pull request is merged. The official pricing page now returns 404; payout terms were not re-verified there.",
+      "requirements": [
+        {
+          "id": "github",
+          "label": "GitHub account",
+          "sourceUrl": "https://algora.io/",
+          "sourceQuote": "Bounties and payments built into GitHub.",
+          "metric": "account"
+        },
+        {
+          "id": "merge",
+          "label": "Pull request merged by the maintainer",
+          "sourceUrl": "https://algora.io/",
+          "sourceQuote": "A pull request merged into a project your team depends on",
+          "metric": "other"
+        },
+        {
+          "id": "country",
+          "label": "Country supported for payouts",
+          "sourceUrl": "https://algora.io/",
+          "sourceQuote": "500+ engineers contracted, 73 countries, 4,000+ paid contributions.",
+          "metric": "country"
+        }
+      ],
+      "regions": "73 countries (homepage claim); country support list not available on the checked page",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "The maintainer judges the pull request. Your agents write the fix on a branch and test it; you open the PR and claim.",
+        "sourceUrl": "https://algora.io/"
+      },
+      "youDo": [
+        "Pick the bounty",
+        "Review the fix, open the pull request and claim"
+      ],
+      "agentsDo": [
+        "Find fresh bounties in your stack with few competitors",
+        "Read the issue and the repo",
+        "Write and test the fix on a branch"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_youtube_ytp",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "YouTube Partner Program",
+    "host": "YouTube",
+    "summary": "YouTube pays creators a share of ads, memberships and Supers once the channel meets the Partner Program thresholds. Two routes: long-form watch hours or Shorts views.",
+    "eligibility": [
+      "1,000 subscribers and 4,000 qualified watch hours, or 1,000 subscribers and 10 million qualified Shorts views",
+      "AdSense for YouTube account",
+      "Original, authentic content"
+    ],
+    "sourceUrl": "https://support.google.com/youtube/answer/72851?hl=en",
+    "category": "Creator payouts",
+    "subcategory": "YouTube ad and subscription share",
+    "tags": ["youtube", "adsense", "creator", "video"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "YouTube",
+      "streamKind": "creator_payout",
+      "payoutModel": "revenue_share",
+      "payoutRule": "Share of ad, membership and Supers revenue through AdSense for YouTube, once the channel meets the YPP thresholds and policies.",
+      "requirements": [
+        {
+          "id": "subscribers",
+          "label": "1,000 subscribers",
+          "sourceUrl": "https://support.google.com/youtube/answer/72851?hl=en",
+          "sourceQuote": "Get 1,000 subscribers with 4,000 qualified watch hours",
+          "metric": "subscribers",
+          "threshold": 1000
+        },
+        {
+          "id": "watch_hours",
+          "label": "4,000 qualified watch hours (long-form)",
+          "sourceUrl": "https://support.google.com/youtube/answer/72851?hl=en",
+          "sourceQuote": "Get 1,000 subscribers with 4,000 qualified watch hours",
+          "metric": "views",
+          "threshold": 4000
+        },
+        {
+          "id": "shorts_views",
+          "label": "10 million qualified Shorts views (alternative route)",
+          "sourceUrl": "https://support.google.com/youtube/answer/72851?hl=en",
+          "sourceQuote": "Get 1,000 subscribers with 10 million qualified Shorts views",
+          "metric": "views",
+          "threshold": 10000000
+        },
+        {
+          "id": "adsense",
+          "label": "AdSense for YouTube account",
+          "sourceUrl": "https://support.google.com/youtube/answer/72851?hl=en",
+          "sourceQuote": "AdSense for YouTube account linked to your channel",
+          "metric": "account"
+        },
+        {
+          "id": "original",
+          "label": "Original, authentic content",
+          "sourceUrl": "https://support.google.com/youtube/answer/1311392?hl=en",
+          "sourceQuote": "Not be mass-produced, generic, repetitive, or manipulative.",
+          "metric": "other"
+        }
+      ],
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "YouTube requires original, authentic content and excludes mass-produced or repetitive videos. Your agents research, script and plan; you film and publish.",
+        "sourceUrl": "https://support.google.com/youtube/answer/1311392?hl=en"
+      },
+      "youDo": [
+        "Film and publish original videos",
+        "Connect AdSense and follow monetisation policies"
+      ],
+      "agentsDo": [
+        "Research topics and draft scripts",
+        "Plan titles, thumbnails and publishing cadence",
+        "Check videos against monetisation policies"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_tiktok_creator_rewards",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "TikTok Creator Rewards Programme",
+    "host": "TikTok",
+    "summary": "TikTok pays creators per 1,000 qualified For You feed views on original videos at least one minute long. Requires 10,000 followers and 100,000 views in the last 30 days.",
+    "eligibility": [
+      "At least 18",
+      "At least 10,000 followers",
+      "At least 100,000 video views in the last 30 days",
+      "Personal account in an eligible country",
+      "Videos at least one minute long"
+    ],
+    "sourceUrl": "https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program",
+    "category": "Creator payouts",
+    "subcategory": "TikTok Creator Rewards (UK included)",
+    "tags": ["tiktok", "creator", "rewards", "uk"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "TikTok",
+      "streamKind": "creator_payout",
+      "payoutModel": "per_view",
+      "payoutRule": "Rewards are calculated on qualified For You feed views and rewards per 1,000 qualified views (RPM); videos start earning at 1,000 qualified views.",
+      "requirements": [
+        {
+          "id": "age",
+          "label": "At least 18 (19 in South Korea)",
+          "sourceUrl": "https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program",
+          "sourceQuote": "Be at least 18 years old (or 19 in South Korea).",
+          "metric": "age",
+          "threshold": 18
+        },
+        {
+          "id": "followers",
+          "label": "10,000 followers",
+          "sourceUrl": "https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program",
+          "sourceQuote": "Have at least 10,000 followers.",
+          "metric": "followers",
+          "threshold": 10000
+        },
+        {
+          "id": "views",
+          "label": "100,000 video views in the last 30 days",
+          "sourceUrl": "https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program",
+          "sourceQuote": "Have at least 100,000 video views in the last 30 days.",
+          "metric": "views",
+          "threshold": 100000,
+          "window": "last 30 days"
+        },
+        {
+          "id": "personal",
+          "label": "Personal account in an eligible country",
+          "sourceUrl": "https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program",
+          "sourceQuote": "Have a Personal Account. Business Accounts and accounts belonging to political or government organisations aren't eligible.",
+          "metric": "account"
+        },
+        {
+          "id": "length",
+          "label": "Videos at least one minute long",
+          "sourceUrl": "https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program",
+          "sourceQuote": "Post videos that are at least one minute long.",
+          "metric": "other"
+        }
+      ],
+      "regions": "Countries where the Creator Rewards Programme is available (UK included)",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "TikTok bans code or software that artificially registers, posts or increases likes, follows, views, comments or shares. Your agents script and plan; you film and post.",
+        "sourceUrl": "https://support.tiktok.com/en/business-and-creator/creator-rewards-program/creator-rewards-program"
+      },
+      "youDo": [
+        "Film and post original videos yourself",
+        "Keep the account in good standing"
+      ],
+      "agentsDo": [
+        "Research trends and draft scripts",
+        "Plan posting cadence and hooks",
+        "Check videos against originality rules"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_instagram_subscriptions",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Instagram Subscriptions",
+    "host": "Instagram",
+    "summary": "Instagram lets creators charge followers a monthly fee for exclusive content, with a purple ring and subscriber badge. Available to creators with 10K followers in eligible countries.",
+    "eligibility": [
+      "Aged 18 and over",
+      "Reside in an eligible country",
+      "10K followers",
+      "Meet Partner Monetisation Policies and Content Monetisation Policies"
+    ],
+    "sourceUrl": "https://creators.instagram.com/earn-money/subscriptions",
+    "category": "Creator payouts",
+    "subcategory": "Paid Instagram subscriptions",
+    "tags": ["instagram", "subscriptions", "creator", "monthly"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Instagram",
+      "streamKind": "creator_payout",
+      "payoutModel": "revenue_share",
+      "payoutRule": "Subscribers pay a monthly fee for exclusive content; creators see earnings in the professional dashboard. Fees and payout timing were not stated on the checked page.",
+      "requirements": [
+        {
+          "id": "age",
+          "label": "Aged 18 and over",
+          "sourceUrl": "https://creators.instagram.com/earn-money/subscriptions",
+          "sourceQuote": "Are aged 18 and over",
+          "metric": "age",
+          "threshold": 18
+        },
+        {
+          "id": "country",
+          "label": "Reside in an eligible country",
+          "sourceUrl": "https://creators.instagram.com/earn-money/subscriptions",
+          "sourceQuote": "Reside in an eligible country (details below)",
+          "metric": "country"
+        },
+        {
+          "id": "followers",
+          "label": "10K followers",
+          "sourceUrl": "https://creators.instagram.com/earn-money/subscriptions",
+          "sourceQuote": "Have 10K followers",
+          "metric": "followers",
+          "threshold": 10000
+        },
+        {
+          "id": "policies",
+          "label": "Meet Partner Monetisation Policies and Content Monetisation Policies",
+          "sourceUrl": "https://creators.instagram.com/earn-money/subscriptions",
+          "sourceQuote": "Meet our Partner Monetisation Policies and Content Monetisation Policies",
+          "metric": "other"
+        }
+      ],
+      "regions": "US, Australia, Brazil, Canada, France, Germany, UK, Italy, Japan, Mexico, Spain and more countries listed on the page",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "Instagram requires original content; your agents draft subscriber-only posts and previews, you publish them.",
+        "sourceUrl": "https://creators.instagram.com/original-content-guidelines"
+      },
+      "youDo": [
+        "Publish subscriber-only content",
+        "Set up subscriptions from the professional dashboard"
+      ],
+      "agentsDo": [
+        "Plan exclusive posts and previews",
+        "Draft captions and content ideas",
+        "Check posts against original content guidelines"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_substack_paid",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Substack paid subscriptions",
+    "host": "Substack",
+    "summary": "Substack lets writers charge readers a monthly or annual fee for paid posts. Writers keep 90% of revenue minus credit card fees.",
+    "eligibility": ["Substack publication", "Stripe account for payouts"],
+    "sourceUrl": "https://substack.com/going-paid",
+    "category": "Newsletters",
+    "subcategory": "Paid newsletter subscriptions",
+    "tags": ["substack", "newsletter", "subscriptions", "writing"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Substack",
+      "streamKind": "newsletter",
+      "payoutModel": "per_subscriber",
+      "payoutRule": "Subscribers pay monthly or annual fees; writers keep 90% of revenue minus credit card fees.",
+      "requirements": [
+        {
+          "id": "publication",
+          "label": "A Substack publication",
+          "sourceUrl": "https://substack.com/going-paid",
+          "sourceQuote": "Get paid directly by your subscribers.",
+          "metric": "account"
+        },
+        {
+          "id": "payout",
+          "label": "Stripe account for payouts",
+          "sourceUrl": "https://substack.com/going-paid",
+          "sourceQuote": "Writers keep 90% of their revenue minus credit card fees.",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "Free to start; Substack keeps 10% of paid revenue plus payment fees",
+      "regions": "Worldwide where Stripe payouts are supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft issues and you publish and send from Substack.",
+        "sourceUrl": "https://substack.com/going-paid"
+      },
+      "youDo": [
+        "Choose free and paid posts",
+        "Publish and promote your newsletter"
+      ],
+      "agentsDo": [
+        "Plan issues and draft paid posts",
+        "Suggest pricing and subscriber offers",
+        "Check links and claims before you send"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_ghost_memberships",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Ghost paid memberships",
+    "host": "Ghost",
+    "summary": "Ghost is a publishing platform for paid newsletters and memberships. Pricing lists no payment fees; creators keep subscription revenue minus payment processor fees.",
+    "eligibility": [
+      "Ghost site (hosted or self-hosted)",
+      "Stripe account for payments"
+    ],
+    "sourceUrl": "https://ghost.org/pricing/",
+    "category": "Newsletters",
+    "subcategory": "Self-hosted or hosted paid memberships",
+    "tags": ["ghost", "newsletter", "memberships", "publishing"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Ghost",
+      "streamKind": "newsletter",
+      "payoutModel": "per_subscriber",
+      "payoutRule": "Paid subscriptions through your Ghost site; Ghost pricing lists no payment fees, so you keep subscription revenue minus processor fees.",
+      "requirements": [
+        {
+          "id": "site",
+          "label": "A Ghost site",
+          "sourceUrl": "https://ghost.org/pricing/",
+          "sourceQuote": "Paid subscriptions",
+          "metric": "account"
+        },
+        {
+          "id": "stripe",
+          "label": "Stripe account for payments",
+          "sourceUrl": "https://ghost.org/pricing/",
+          "sourceQuote": "No payment fees",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "Ghost plans are paid; pricing lists no payment fees",
+      "regions": "Worldwide where Stripe is supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft posts and you publish them.",
+        "sourceUrl": "https://ghost.org/pricing/"
+      },
+      "youDo": [
+        "Publish posts and manage members",
+        "Connect Stripe and set tiers"
+      ],
+      "agentsDo": [
+        "Plan issues and draft posts",
+        "Suggest membership tiers and offers",
+        "Check links and formatting before publishing"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_patreon",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Patreon memberships",
+    "host": "Patreon",
+    "summary": "Patreon lets fans pay monthly or annual subscriptions for exclusive work. Platform fee is 10% plus payment processing, currency conversion, payout fees and taxes.",
+    "eligibility": [
+      "Patreon creator account",
+      "Payout account and tax details"
+    ],
+    "sourceUrl": "https://www.patreon.com/pricing",
+    "category": "Creator payouts",
+    "subcategory": "Monthly memberships",
+    "tags": ["patreon", "memberships", "creator", "subscriptions"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Patreon",
+      "streamKind": "creator_payout",
+      "payoutModel": "per_subscriber",
+      "payoutRule": "Monthly or annual memberships; Patreon charges 10% plus payment processing, currency conversion and payout fees, and taxes.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "Patreon creator account",
+          "sourceUrl": "https://www.patreon.com/pricing",
+          "sourceQuote": "Monthly and annual subscriptions",
+          "metric": "account"
+        },
+        {
+          "id": "payout",
+          "label": "Payout account and tax details",
+          "sourceUrl": "https://www.patreon.com/pricing",
+          "sourceQuote": "We handle chargebacks, disputes, and fraud so your payouts stay stable",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "10% platform fee plus payment processing and payout fees",
+      "payoutCadence": "monthly payouts",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft member posts and you publish.",
+        "sourceUrl": "https://www.patreon.com/pricing"
+      },
+      "youDo": [
+        "Publish member-only posts",
+        "Set tiers and respond to members"
+      ],
+      "agentsDo": [
+        "Plan member posts and tier perks",
+        "Draft posts and previews",
+        "Check links and claims before publishing"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_gumroad",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Gumroad digital products",
+    "host": "Gumroad",
+    "summary": "Gumroad sells digital products with no monthly fee: 10% + 50 cents per direct sale, or 30% via Discover. Gumroad handles sales tax and VAT.",
+    "eligibility": ["Gumroad creator account", "Payout details"],
+    "sourceUrl": "https://gumroad.com/pricing",
+    "category": "Digital products",
+    "subcategory": "Selling digital products",
+    "tags": ["gumroad", "digital-products", "creator", "sales"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Gumroad",
+      "streamKind": "other",
+      "payoutModel": "per_order",
+      "payoutRule": "10% + 50 cents per direct sale, or 30% via Discover; no monthly fee. Gumroad handles tax obligations for global sales.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "Gumroad creator account",
+          "sourceUrl": "https://gumroad.com/pricing",
+          "sourceQuote": "Gumroad doesn't charge you a monthly fee.",
+          "metric": "account"
+        },
+        {
+          "id": "payout",
+          "label": "Payout details",
+          "sourceUrl": "https://gumroad.com/pricing",
+          "sourceQuote": "fees are deducted as a small percentage of every sale",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "No monthly fee; 10% + $0.50 per direct sale (30% via Discover)",
+      "regions": "Worldwide where Gumroad payouts are supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft product copy and you publish and fulfil.",
+        "sourceUrl": "https://gumroad.com/pricing"
+      },
+      "youDo": [
+        "Create and publish the product",
+        "Answer buyers and handle refunds"
+      ],
+      "agentsDo": [
+        "Draft product pages and copy",
+        "Suggest pricing and bundles",
+        "Check files and delivery before publishing"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_lemonsqueezy",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Lemon Squeezy digital products",
+    "host": "Lemon Squeezy",
+    "summary": "Lemon Squeezy sells digital products and subscriptions as merchant of record with a 5% + 50 cent transaction fee. Pricing also notes card fees of 2.9% to 12% + 50 cents.",
+    "eligibility": ["Lemon Squeezy account", "Payout details and tax info"],
+    "sourceUrl": "https://www.lemonsqueezy.com/pricing",
+    "category": "Digital products",
+    "subcategory": "Merchant of record sales",
+    "tags": ["lemon-squeezy", "digital-products", "merchant-of-record"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Lemon Squeezy",
+      "streamKind": "other",
+      "payoutModel": "per_order",
+      "payoutRule": "5% + 50 cents transaction fee on sales; pricing shows card processing of 2.9% to 12% + 50 cents.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "Lemon Squeezy account",
+          "sourceUrl": "https://www.lemonsqueezy.com/pricing",
+          "sourceQuote": "Sign up for Lemon Squeezy and take it for a test drive for free",
+          "metric": "account"
+        },
+        {
+          "id": "payout",
+          "label": "Payout details and tax info",
+          "sourceUrl": "https://www.lemonsqueezy.com/pricing",
+          "sourceQuote": "Transaction fees",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "5% + $0.50 per transaction plus card fees",
+      "regions": "Worldwide where Lemon Squeezy payouts are supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft product copy and you publish.",
+        "sourceUrl": "https://www.lemonsqueezy.com/pricing"
+      },
+      "youDo": ["Create and publish products", "Handle customer support"],
+      "agentsDo": [
+        "Draft product pages and copy",
+        "Suggest pricing and upsells",
+        "Check files and links before publishing"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_kit_paid_newsletter",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Kit paid newsletters",
+    "host": "Kit (ConvertKit)",
+    "summary": "Kit lets creators run paid newsletters and digital products. Free plan up to 10,000 subscribers; Kit takes 0.6% of the total fees on paid products and subscriptions.",
+    "eligibility": [
+      "Kit account on a paid plan for paid newsletters",
+      "Stripe account for payouts"
+    ],
+    "sourceUrl": "https://kit.com/pricing",
+    "category": "Newsletters",
+    "subcategory": "Paid newsletter subscriptions",
+    "tags": ["kit", "convertkit", "newsletter", "paid"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Kit (ConvertKit)",
+      "streamKind": "newsletter",
+      "payoutModel": "per_subscriber",
+      "payoutRule": "Charge subscribers monthly, quarterly or annually for a paid newsletter; Kit takes 0.6% of total fees including card processing.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "Kit account on a paid plan for paid newsletters",
+          "sourceUrl": "https://kit.com/pricing",
+          "sourceQuote": "Run a paid newsletter",
+          "metric": "subscription"
+        },
+        {
+          "id": "stripe",
+          "label": "Stripe account for payouts",
+          "sourceUrl": "https://kit.com/pricing",
+          "sourceQuote": "Kit only takes 0.6% of the total fees.",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "Free plan up to 10,000 subscribers; paid plans for paid newsletters; 0.6% of total fees",
+      "regions": "Worldwide where Stripe is supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft issues and you send them from Kit.",
+        "sourceUrl": "https://kit.com/pricing"
+      },
+      "youDo": [
+        "Approve and send each issue",
+        "Manage subscribers and pricing"
+      ],
+      "agentsDo": [
+        "Plan issues and draft content",
+        "Suggest offers and welcome sequences",
+        "Check links and deliverability before sending"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_awin",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Awin affiliate publisher",
+    "host": "Awin",
+    "summary": "Awin is an affiliate network with 30,000+ brands. Free to join, no minimum follower count; earn commission on every sale you drive.",
+    "eligibility": [
+      "Content and an audience",
+      "No minimum follower amount",
+      "Instagram sign-ups need a Business or Creator account linked to a Facebook Page"
+    ],
+    "sourceUrl": "https://www.awin.com/gb/publishers",
+    "category": "Affiliate",
+    "subcategory": "Affiliate commissions",
+    "tags": ["awin", "affiliate", "commission", "uk"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Awin",
+      "streamKind": "affiliate",
+      "payoutModel": "commission",
+      "payoutRule": "Earn affiliate commission on every sale you drive; Awin pays on a schedule set by the network.",
+      "requirements": [
+        {
+          "id": "audience",
+          "label": "Content and an audience",
+          "sourceUrl": "https://www.awin.com/gb/publishers",
+          "sourceQuote": "What matters is having content and an audience",
+          "metric": "other"
+        },
+        {
+          "id": "followers",
+          "label": "No minimum follower amount",
+          "sourceUrl": "https://www.awin.com/gb/publishers",
+          "sourceQuote": "there is no minimum follower amount you that need to reach",
+          "metric": "followers",
+          "threshold": 0
+        },
+        {
+          "id": "account",
+          "label": "Business or Creator account for Instagram sign-ups",
+          "sourceUrl": "https://www.awin.com/gb/publishers",
+          "sourceQuote": "you need a Business or Creator account linked to a Facebook Page",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "Free to join",
+      "regions": "UK and international",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft content and you publish and add links.",
+        "sourceUrl": "https://www.awin.com/gb/publishers"
+      },
+      "youDo": [
+        "Apply to brands and get approved",
+        "Publish content with affiliate links"
+      ],
+      "agentsDo": [
+        "Find brands that fit your audience",
+        "Draft content angles",
+        "Check disclosures and links before publishing"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_amazon_associates_uk",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Amazon Associates UK",
+    "host": "Amazon",
+    "summary": "Amazon Associates UK pays up to 12% commission on qualifying purchases. Open to bloggers, publishers and content creators with a qualifying website or mobile app.",
+    "eligibility": [
+      "Bloggers, publishers and content creators with a qualifying website or mobile app"
+    ],
+    "sourceUrl": "https://affiliate-program.amazon.co.uk/",
+    "category": "Affiliate",
+    "subcategory": "Amazon UK affiliate commissions",
+    "tags": ["amazon", "associates", "affiliate", "uk", "commission"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Amazon Associates UK",
+      "streamKind": "affiliate",
+      "payoutModel": "commission",
+      "payoutRule": "Earn up to 12% in commission income from qualifying purchases and programmes.",
+      "requirements": [
+        {
+          "id": "qualifying",
+          "label": "Bloggers, publishers and content creators with a qualifying website or mobile app",
+          "sourceUrl": "https://affiliate-program.amazon.co.uk/",
+          "sourceQuote": "Bloggers, publishers and content creators with a qualifying website or mobile app can participate",
+          "metric": "other"
+        },
+        {
+          "id": "account",
+          "label": "Amazon Associates account",
+          "sourceUrl": "https://affiliate-program.amazon.co.uk/",
+          "sourceQuote": "Join tens of thousands of creators, publishers and bloggers",
+          "metric": "account"
+        }
+      ],
+      "regions": "United Kingdom programme; worldwide audience linking allowed",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft content and you publish with tracked links.",
+        "sourceUrl": "https://affiliate-program.amazon.co.uk/"
+      },
+      "youDo": [
+        "Get approved for the programme",
+        "Publish content with tracked links"
+      ],
+      "agentsDo": [
+        "Find products that fit your content",
+        "Draft reviews and roundups",
+        "Check prices and disclosures before publishing"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_impact",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Impact.com affiliate and creator partnerships",
+    "host": "impact.com",
+    "summary": "impact.com runs affiliate, creator, referral and retail media partnerships and automates payouts in 70+ currencies. Publishers sign up for the platform and apply to brands.",
+    "eligibility": [
+      "Publisher account on impact.com",
+      "Brand approval for each programme"
+    ],
+    "sourceUrl": "https://impact.com/creator/",
+    "category": "Affiliate",
+    "subcategory": "Affiliate and creator partnerships",
+    "tags": ["impact", "affiliate", "creator", "partnerships"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "impact.com",
+      "streamKind": "affiliate",
+      "payoutModel": "commission",
+      "payoutRule": "Partners earn from affiliate and creator programmes set by brands; impact.com automates contracts and payouts in 70+ currencies.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "Publisher account on impact.com",
+          "sourceUrl": "https://impact.com/creator/",
+          "sourceQuote": "Affiliate publisher sign up",
+          "metric": "account"
+        },
+        {
+          "id": "approval",
+          "label": "Brand approval for each programme",
+          "sourceUrl": "https://impact.com/creator/",
+          "sourceQuote": "Full visibility into partner performance, fraud, and revenue attribution",
+          "metric": "other"
+        }
+      ],
+      "regions": "Payouts in 70+ currencies",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft content and you publish with tracked links.",
+        "sourceUrl": "https://impact.com/creator/"
+      },
+      "youDo": [
+        "Apply to brands and get approved",
+        "Publish content with tracked links"
+      ],
+      "agentsDo": [
+        "Find programmes that fit your audience",
+        "Draft content angles",
+        "Check disclosures and links before publishing"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_github_sponsors",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "GitHub Sponsors",
+    "host": "GitHub",
+    "summary": "GitHub Sponsors lets people sponsor developers and organisations. GitHub charges no fees on sponsorships from personal accounts, so 100% goes to the developer.",
+    "eligibility": [
+      "GitHub account with a sponsored developer profile",
+      "Stripe account for payouts"
+    ],
+    "sourceUrl": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors",
+    "category": "Code bounties",
+    "subcategory": "Open-source sponsorship",
+    "tags": ["github", "sponsors", "open-source", "funding"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "GitHub",
+      "streamKind": "other",
+      "payoutModel": "revenue_share",
+      "payoutRule": "Sponsorships from personal accounts go 100% to the developer; GitHub charges a fee on organisation sponsorships and lists 3% card processing plus 3% service processing.",
+      "requirements": [
+        {
+          "id": "profile",
+          "label": "GitHub account with a sponsored developer profile",
+          "sourceUrl": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors",
+          "sourceQuote": "You can sponsor anyone with a sponsored developer profile",
+          "metric": "account"
+        },
+        {
+          "id": "stripe",
+          "label": "Stripe account for payouts",
+          "sourceUrl": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors",
+          "sourceQuote": "Manage payouts",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "No fee on sponsorships from personal accounts",
+      "regions": "Worldwide where GitHub Sponsors and Stripe payouts are supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft updates and sponsor asks, you publish them.",
+        "sourceUrl": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors"
+      },
+      "youDo": [
+        "Publish your sponsored profile",
+        "Share updates and thank sponsors"
+      ],
+      "agentsDo": [
+        "Draft project updates and sponsor tiers",
+        "Suggest sponsor targets",
+        "Check links and claims before posting"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_opire",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Opire code bounties",
+    "host": "Opire",
+    "summary": "Opire lets anyone put a bounty on a public GitHub issue; developers submit a pull request and claim the bounty when it meets the issue requirements.",
+    "eligibility": [
+      "GitHub account",
+      "Pull request that meets the issue requirements"
+    ],
+    "sourceUrl": "https://opire.dev/",
+    "category": "Code bounties",
+    "subcategory": "GitHub issue bounties",
+    "tags": ["opire", "bounty", "github", "open-source"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Opire",
+      "streamKind": "bounty",
+      "payoutModel": "per_bounty",
+      "payoutRule": "A bounty is funded on a public GitHub issue; developers submit a pull request and claim it when the work meets the requirements.",
+      "requirements": [
+        {
+          "id": "github",
+          "label": "GitHub account",
+          "sourceUrl": "https://opire.dev/",
+          "sourceQuote": "Fund a public GitHub issue that matters to you",
+          "metric": "account"
+        },
+        {
+          "id": "pr",
+          "label": "Pull request that meets the issue requirements",
+          "sourceUrl": "https://opire.dev/",
+          "sourceQuote": "Developers can submit a pull request and claim the bounty.",
+          "metric": "other"
+        }
+      ],
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "The bounty creator reviews the pull request. Your agents write the fix on a branch and test it; you open the PR and claim.",
+        "sourceUrl": "https://opire.dev/"
+      },
+      "youDo": ["Pick the bounty", "Open the pull request and claim"],
+      "agentsDo": [
+        "Find rewarded issues in your stack",
+        "Read the issue and repo",
+        "Write and test the fix on a branch"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_contra",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Contra freelance work",
+    "host": "Contra",
+    "summary": "Contra is a freelance platform that is commission-free for creatives. Client payment fees depend on plan; digital product fees are capped at 5%.",
+    "eligibility": ["Contra profile", "Client work or digital products"],
+    "sourceUrl": "https://contra.com/pricing",
+    "category": "Freelance gigs",
+    "subcategory": "Commission-free freelancing",
+    "tags": ["contra", "freelance", "gigs", "design"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Contra",
+      "streamKind": "gig",
+      "payoutModel": "per_order",
+      "payoutRule": "Contra is commission-free for creatives; client payment fees apply on the free plan and digital product fees are capped at 5%.",
+      "requirements": [
+        {
+          "id": "profile",
+          "label": "Contra profile",
+          "sourceUrl": "https://contra.com/pricing",
+          "sourceQuote": "Get paid commission-free",
+          "metric": "account"
+        },
+        {
+          "id": "work",
+          "label": "Client work or digital products",
+          "sourceUrl": "https://contra.com/pricing",
+          "sourceQuote": "Contra is always commission-free for all creatives.",
+          "metric": "other"
+        }
+      ],
+      "startCostNote": "Free plan; client payment fees on some payments; digital product fees capped 5%",
+      "regions": "Worldwide",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft proposals and you submit.",
+        "sourceUrl": "https://contra.com/pricing"
+      },
+      "youDo": ["Win clients and agree scope", "Deliver the work"],
+      "agentsDo": [
+        "Find projects that fit your skills",
+        "Draft proposals and scopes",
+        "Check deliverables before sending"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_upwork",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Upwork freelance contracts",
+    "host": "Upwork",
+    "summary": "Upwork connects freelancers with clients. Freelancers use Connects to submit proposals; some new freelancers must buy Connects or join Freelancer Plus first.",
+    "eligibility": ["Upwork freelancer account", "Connects for proposals"],
+    "sourceUrl": "https://support.upwork.com/hc/en-us/articles/211062898-Upwork-Service-Fees",
+    "category": "Freelance gigs",
+    "subcategory": "Freelance contracts",
+    "tags": ["upwork", "freelance", "gigs", "contracts"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Upwork",
+      "streamKind": "gig",
+      "payoutModel": "per_order",
+      "payoutRule": "Paid per contract or milestone; Upwork service fees are separate from Connects and were not stated on the checked help page.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "Upwork freelancer account",
+          "sourceUrl": "https://support.upwork.com/hc/en-us/articles/211062898-Upwork-Service-Fees",
+          "sourceQuote": "Freelancer proposals and promotions use the freelancer balance.",
+          "metric": "account"
+        },
+        {
+          "id": "connects",
+          "label": "Connects for proposals",
+          "sourceUrl": "https://support.upwork.com/hc/en-us/articles/211062898-Upwork-Service-Fees",
+          "sourceQuote": "some new freelancers must first make a qualifying Connects purchase or join Freelancer Plus",
+          "metric": "other"
+        }
+      ],
+      "startCostNote": "Connects are paid tokens; Freelancer Plus is an optional paid plan",
+      "regions": "Worldwide with country payout rules",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft proposals and you submit.",
+        "sourceUrl": "https://support.upwork.com/hc/en-us/articles/211062898-Upwork-Service-Fees"
+      },
+      "youDo": ["Submit proposals and win contracts", "Deliver the work"],
+      "agentsDo": [
+        "Find jobs that fit your skills",
+        "Draft proposals and answers",
+        "Check deliverables before sending"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_apple_app_store",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Apple App Store developer payouts",
+    "host": "Apple",
+    "summary": "Apple pays developers through the App Store. The Small Business Program gives a 15% commission to developers who made up to $1 million in proceeds in the prior calendar year.",
+    "eligibility": [
+      "Apple Developer Program membership",
+      "Up to 1 million USD in proceeds in the prior calendar year for 15% commission"
+    ],
+    "sourceUrl": "https://developer.apple.com/app-store/small-business-program/",
+    "category": "App stores",
+    "subcategory": "App Store sales",
+    "tags": ["apple", "app-store", "developer", "payouts"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Apple App Store",
+      "streamKind": "other",
+      "payoutModel": "revenue_share",
+      "payoutRule": "15% commission under the App Store Small Business Program for developers up to 1 million USD in prior-year proceeds; standard commission applies above the threshold.",
+      "requirements": [
+        {
+          "id": "developer",
+          "label": "Apple Developer Program membership",
+          "sourceUrl": "https://developer.apple.com/app-store/small-business-program/",
+          "sourceQuote": "developers new to the App Store, can qualify for the program",
+          "metric": "account"
+        },
+        {
+          "id": "proceeds",
+          "label": "Up to 1 million USD in proceeds in the prior calendar year",
+          "sourceUrl": "https://developer.apple.com/app-store/small-business-program/",
+          "sourceQuote": "up to 1 million USD in proceeds in the prior calendar year",
+          "metric": "other",
+          "threshold": 1000000
+        }
+      ],
+      "startCostNote": "Apple Developer Program membership is paid",
+      "payoutCadence": "monthly (Apple payout schedule)",
+      "regions": "Worldwide where App Store payouts are supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft app copy and assets, you submit the app.",
+        "sourceUrl": "https://developer.apple.com/app-store/small-business-program/"
+      },
+      "youDo": [
+        "Build and submit the app",
+        "Handle App Store review and updates"
+      ],
+      "agentsDo": [
+        "Draft app descriptions and screenshots copy",
+        "Plan release notes",
+        "Check assets before submission"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_google_play",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Google Play developer payouts",
+    "host": "Google",
+    "summary": "Google Play pays developers after service fees: 15% on the first $1 million of annual earnings and 15% for subscriptions, with different rates for other transactions.",
+    "eligibility": ["Google Play developer account", "Payments profile"],
+    "sourceUrl": "https://support.google.com/googleplay/android-developer/answer/112622?hl=en",
+    "category": "App stores",
+    "subcategory": "Google Play sales",
+    "tags": ["google-play", "android", "developer", "payouts"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Google Play",
+      "streamKind": "other",
+      "payoutModel": "revenue_share",
+      "payoutRule": "Service fees apply to transactions: 15% on the first $1M of annual earnings and 15% for auto-renewing subscriptions; other rates depend on transaction type.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "Google Play developer account",
+          "sourceUrl": "https://support.google.com/googleplay/android-developer/answer/112622?hl=en",
+          "sourceQuote": "are subject to a service fee",
+          "metric": "account"
+        },
+        {
+          "id": "payments",
+          "label": "Payments profile",
+          "sourceUrl": "https://support.google.com/googleplay/android-developer/answer/112622?hl=en",
+          "sourceQuote": "The following provides an overview of Google Play's service fees",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "Google Play developer registration fee applies",
+      "payoutCadence": "monthly (Google Play payout schedule)",
+      "regions": "Worldwide where Google Play payouts are supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft store copy and assets, you submit the app.",
+        "sourceUrl": "https://support.google.com/googleplay/android-developer/answer/112622?hl=en"
+      },
+      "youDo": ["Build and submit the app", "Handle Play review and updates"],
+      "agentsDo": [
+        "Draft store listing copy",
+        "Plan release notes",
+        "Check assets before submission"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_etsy_digital",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Etsy digital downloads",
+    "host": "Etsy",
+    "summary": "Etsy sellers can sell digital downloads. Payment processing fees are charged per transaction on top of a 6.5% transaction fee on the order cost.",
+    "eligibility": ["Etsy seller account", "Etsy Payments"],
+    "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015628847",
+    "category": "Digital products",
+    "subcategory": "Selling digital downloads",
+    "tags": ["etsy", "digital-downloads", "seller", "marketplace"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Etsy",
+      "streamKind": "other",
+      "payoutModel": "per_order",
+      "payoutRule": "Each sale pays a 6.5% transaction fee plus payment processing fees that vary by country; digital downloads are delivered instantly after payment.",
+      "requirements": [
+        {
+          "id": "seller",
+          "label": "Etsy seller account",
+          "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015628847",
+          "sourceQuote": "sellers on each transaction that uses Etsy Payments",
+          "metric": "account"
+        },
+        {
+          "id": "payments",
+          "label": "Etsy Payments",
+          "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015628847",
+          "sourceQuote": "Payment processing fees are charged to sellers on each transaction",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "Listing fees plus 6.5% transaction fee plus payment processing fees",
+      "regions": "Etsy markets worldwide; fees vary by bank location",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft listing copy and you publish.",
+        "sourceUrl": "https://help.etsy.com/hc/en-us/articles/115015628847"
+      },
+      "youDo": ["Create listings and upload files", "Answer buyers"],
+      "agentsDo": [
+        "Draft listing titles and descriptions",
+        "Suggest tags and pricing",
+        "Check files before publishing"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_adobe_stock",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Adobe Stock contributor royalties",
+    "host": "Adobe",
+    "summary": "Adobe Stock pays contributors royalties when their photos, illustrations, videos, vectors or Gen AI content sell. Contributors must be 18+ and sole owners of the content.",
+    "eligibility": [
+      "At least 18 years old",
+      "Sole owner of the content you submit",
+      "Adobe ID"
+    ],
+    "sourceUrl": "https://contributor.stock.adobe.com/",
+    "category": "Stock media",
+    "subcategory": "Stock photo and asset royalties",
+    "tags": ["adobe-stock", "stock", "royalties", "creative"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Adobe Stock",
+      "streamKind": "other",
+      "payoutModel": "commission",
+      "payoutRule": "Earn royalties when your content sells; the page says contributors earn one of the highest royalties in the market and does not list a rate.",
+      "requirements": [
+        {
+          "id": "age",
+          "label": "At least 18 years old",
+          "sourceUrl": "https://contributor.stock.adobe.com/",
+          "sourceQuote": "You must be at least 18 years or older",
+          "metric": "age",
+          "threshold": 18
+        },
+        {
+          "id": "owner",
+          "label": "Sole owner of the content you submit",
+          "sourceUrl": "https://contributor.stock.adobe.com/",
+          "sourceQuote": "sole owner of the content you submit for inclusion in our content collection",
+          "metric": "other"
+        },
+        {
+          "id": "adobe",
+          "label": "Adobe ID",
+          "sourceUrl": "https://contributor.stock.adobe.com/",
+          "sourceQuote": "Sign up to become an Adobe Contributor with your Adobe ID",
+          "metric": "account"
+        }
+      ],
+      "startCostNote": "Free to upload content",
+      "regions": "Worldwide where Adobe Stock payouts are supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft titles and keywords, you upload and submit.",
+        "sourceUrl": "https://contributor.stock.adobe.com/"
+      },
+      "youDo": [
+        "Upload content and submit for review",
+        "Manage your portfolio"
+      ],
+      "agentsDo": [
+        "Draft titles and keywords",
+        "Suggest high-demand topics",
+        "Check metadata before submitting"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_shutterstock",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Shutterstock contributor earnings",
+    "host": "Shutterstock",
+    "summary": "Shutterstock pays contributors who license content or take on tasks like annotation, curation, editing, review or AI training work. Over $1 billion paid to contributors since 2003.",
+    "eligibility": [
+      "Shutterstock contributor account",
+      "Content or tasks accepted by Shutterstock"
+    ],
+    "sourceUrl": "https://submit.shutterstock.com/",
+    "category": "Stock media",
+    "subcategory": "Stock content royalties and AI tasks",
+    "tags": ["shutterstock", "stock", "contributor", "royalties"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Shutterstock",
+      "streamKind": "other",
+      "payoutModel": "commission",
+      "payoutRule": "Earn from content licensing, data licensing and creative tasks; the page states over $1 billion paid to contributors since 2003.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "Shutterstock contributor account",
+          "sourceUrl": "https://submit.shutterstock.com/",
+          "sourceQuote": "Start earning",
+          "metric": "account"
+        },
+        {
+          "id": "content",
+          "label": "Content or tasks accepted by Shutterstock",
+          "sourceUrl": "https://submit.shutterstock.com/",
+          "sourceQuote": "Earn money on your content",
+          "metric": "other"
+        }
+      ],
+      "regions": "Worldwide where Shutterstock payouts are supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft titles and keywords, you submit.",
+        "sourceUrl": "https://submit.shutterstock.com/"
+      },
+      "youDo": ["Upload content or complete tasks", "Manage your portfolio"],
+      "agentsDo": [
+        "Draft titles and keywords",
+        "Suggest high-demand topics",
+        "Check metadata before submitting"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_hackerone",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "HackerOne bug bounties",
+    "host": "HackerOne",
+    "summary": "HackerOne pays security researchers cash bounties for vulnerabilities found in authorised bug bounty programs. Only test programs that invite and authorise you.",
+    "eligibility": [
+      "HackerOne researcher account",
+      "Only test programmes that authorise you"
+    ],
+    "sourceUrl": "https://www.hackerone.com/hackers",
+    "category": "Code bounties",
+    "subcategory": "Authorised bug bounty programs",
+    "tags": ["hackerone", "bug-bounty", "security", "researchers"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "HackerOne",
+      "streamKind": "bounty",
+      "payoutModel": "per_bounty",
+      "payoutRule": "Earn cash bounties for valid vulnerabilities reported in authorised bug bounty programmes.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "HackerOne researcher account",
+          "sourceUrl": "https://www.hackerone.com/hackers",
+          "sourceQuote": "Where security researchers learn and earn",
+          "metric": "account"
+        },
+        {
+          "id": "authorised",
+          "label": "Only test programmes that authorise you",
+          "sourceUrl": "https://www.hackerone.com/hackers",
+          "sourceQuote": "Earn cash hacking on bug bounty programs",
+          "metric": "other"
+        }
+      ],
+      "regions": "Worldwide where HackerOne payouts are supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "Only test authorised programmes and follow their scope. Your agents prepare notes and draft reports; you test, submit and validate.",
+        "sourceUrl": "https://www.hackerone.com/hackers"
+      },
+      "youDo": [
+        "Test only in-scope, authorised programmes",
+        "Submit and validate reports"
+      ],
+      "agentsDo": [
+        "Summarise programme scope and rules",
+        "Draft report templates",
+        "Check evidence before you submit"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_twitch_affiliate",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Twitch Affiliate Program",
+    "host": "Twitch",
+    "summary": "Twitch Affiliate unlocks monetisation tools for streamers who reach 25 followers, 4 hours, 4 different days and 3 average viewers in 30 days.",
+    "eligibility": [
+      "Reach 25 followers",
+      "Stream for 4 hours",
+      "Stream on 4 different days",
+      "Average 3 viewers on 4 different days",
+      "Two-factor authentication enabled"
+    ],
+    "sourceUrl": "https://help.twitch.tv/s/article/joining-the-affiliate-program?language=en_US",
+    "category": "Creator payouts",
+    "subcategory": "Live streaming monetisation",
+    "tags": ["twitch", "streaming", "affiliate", "creator"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Twitch",
+      "streamKind": "creator_payout",
+      "payoutModel": "revenue_share",
+      "payoutRule": "Affiliates earn from channel monetisation (subscriptions, Bits and ads); payout threshold is $50 for most users.",
+      "requirements": [
+        {
+          "id": "followers",
+          "label": "Reach 25 followers",
+          "sourceUrl": "https://help.twitch.tv/s/article/joining-the-affiliate-program?language=en_US",
+          "sourceQuote": "Reach 25 Followers",
+          "metric": "followers",
+          "threshold": 25
+        },
+        {
+          "id": "hours",
+          "label": "Stream for 4 hours",
+          "sourceUrl": "https://help.twitch.tv/s/article/joining-the-affiliate-program?language=en_US",
+          "sourceQuote": "Stream for 4 Hours",
+          "metric": "other",
+          "threshold": 4
+        },
+        {
+          "id": "days",
+          "label": "Stream on 4 different days",
+          "sourceUrl": "https://help.twitch.tv/s/article/joining-the-affiliate-program?language=en_US",
+          "sourceQuote": "Stream on 4 Different Days",
+          "metric": "other",
+          "threshold": 4
+        },
+        {
+          "id": "viewers",
+          "label": "Average of 3 viewers on 4 different days",
+          "sourceUrl": "https://help.twitch.tv/s/article/joining-the-affiliate-program?language=en_US",
+          "sourceQuote": "Reach an Average of 3 Viewers (on 4 different days)",
+          "metric": "views",
+          "threshold": 3,
+          "window": "last 30 days"
+        },
+        {
+          "id": "2fa",
+          "label": "Two-factor authentication enabled",
+          "sourceUrl": "https://help.twitch.tv/s/article/joining-the-affiliate-program?language=en_US",
+          "sourceQuote": "you need to turn on Two-Factor Authentication (2FA) on your account",
+          "metric": "other"
+        }
+      ],
+      "minPayout": {
+        "amount": 5000,
+        "currency": "USD"
+      },
+      "payoutCadence": "payout cycle when threshold reached",
+      "regions": "Worldwide where Twitch payouts are supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents plan streams and draft overlays, you go live.",
+        "sourceUrl": "https://help.twitch.tv/s/article/joining-the-affiliate-program?language=en_US"
+      },
+      "youDo": [
+        "Stream live and build your community",
+        "Complete onboarding and tax forms"
+      ],
+      "agentsDo": [
+        "Plan stream schedule and topics",
+        "Draft titles, tags and overlays copy",
+        "Review VODs and chat highlights"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_kick_partner",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Kick Partner Program",
+    "host": "Kick",
+    "summary": "Kick Partner Program pays streamers per stream plus 95% of subscription revenue. Requires a verified channel, 30 hours and 250 unique chatters in 30 days, 25 active subscribers, 250 followers and 75 average concurrent viewers.",
+    "eligibility": [
+      "Verified Kick channel",
+      "Stream at least 30 hours in the last 30 days",
+      "At least 250 unique chatters in the last 30 days",
+      "At least 25 active subscribers and 250 followers",
+      "Average of 75 concurrent viewers"
+    ],
+    "sourceUrl": "https://streamer.kick.com/partner",
+    "category": "Creator payouts",
+    "subcategory": "Live streaming partner revenue",
+    "tags": ["kick", "streaming", "partner", "creator"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Kick",
+      "streamKind": "creator_payout",
+      "payoutModel": "revenue_share",
+      "payoutRule": "Keep 95% of every subscription plus per-stream partner income based on viewers; multistreaming pays 50% of usual partner income.",
+      "requirements": [
+        {
+          "id": "verified",
+          "label": "Verified Kick channel",
+          "sourceUrl": "https://streamer.kick.com/partner",
+          "sourceQuote": "Have a verified KICK channel before applying",
+          "metric": "account"
+        },
+        {
+          "id": "hours",
+          "label": "Stream at least 30 hours in the last 30 days",
+          "sourceUrl": "https://streamer.kick.com/partner",
+          "sourceQuote": "Stream for at least 30 hours and have at least 250 unique chatters in the last 30 days",
+          "metric": "other",
+          "threshold": 30,
+          "window": "last 30 days"
+        },
+        {
+          "id": "chatters",
+          "label": "At least 250 unique chatters in the last 30 days",
+          "sourceUrl": "https://streamer.kick.com/partner",
+          "sourceQuote": "at least 250 unique chatters in the last 30 days",
+          "metric": "other",
+          "threshold": 250,
+          "window": "last 30 days"
+        },
+        {
+          "id": "subs",
+          "label": "At least 25 active subscribers and 250 followers",
+          "sourceUrl": "https://streamer.kick.com/partner",
+          "sourceQuote": "Have at least 25 active subscribers & at least 250 followers",
+          "metric": "subscribers",
+          "threshold": 25
+        },
+        {
+          "id": "viewers",
+          "label": "Average of 75 concurrent viewers",
+          "sourceUrl": "https://streamer.kick.com/partner",
+          "sourceQuote": "Maintain an average of 75 concurrent viewers",
+          "metric": "views",
+          "threshold": 75
+        }
+      ],
+      "regions": "Worldwide where Kick partner payouts are supported",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "Kick requires authentic streaming and fair practices; your agents plan streams and draft copy, you go live.",
+        "sourceUrl": "https://streamer.kick.com/partner"
+      },
+      "youDo": ["Stream live and meet the thresholds", "Follow partner terms"],
+      "agentsDo": [
+        "Plan stream schedule and topics",
+        "Draft titles and overlay copy",
+        "Review VODs and highlights"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_billo",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Billo UGC video orders",
+    "host": "Billo",
+    "summary": "Billo connects brands with UGC creators who record short video ads. Creators sign up free; brands submit briefs and pick creators from those who apply.",
+    "eligibility": [
+      "Creator account on Billo",
+      "Video brief accepted by a brand"
+    ],
+    "sourceUrl": "https://billo.app/creators/",
+    "category": "UGC",
+    "subcategory": "Paid UGC video ads",
+    "tags": ["billo", "ugc", "video", "creator"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Billo",
+      "streamKind": "gig",
+      "payoutModel": "per_order",
+      "payoutRule": "Paid per video order agreed with the brand; the checked page does not list rates or payout timing.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "Creator account on Billo",
+          "sourceUrl": "https://billo.app/creators/",
+          "sourceQuote": "Sign up for free",
+          "metric": "account"
+        },
+        {
+          "id": "brief",
+          "label": "Video brief accepted by a brand",
+          "sourceUrl": "https://billo.app/creators/",
+          "sourceQuote": "Once you submit your video brief, you’ll be able to hand-pick the creators",
+          "metric": "other"
+        }
+      ],
+      "regions": "Creator network based in the United States, Canada and the United Kingdom",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft scripts and shot lists, you record and submit.",
+        "sourceUrl": "https://billo.app/creators/"
+      },
+      "youDo": ["Record the video to brief", "Submit the final video"],
+      "agentsDo": [
+        "Draft hooks and scripts",
+        "Suggest shot lists",
+        "Check the brief before you record"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_insense",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Insense creator marketplace",
+    "host": "Insense",
+    "summary": "Insense is a creator marketplace where brands brief creators for UGC content and organic posting. Creators deliver assets and get paid through the platform.",
+    "eligibility": ["Creator account on Insense", "Accepted brand campaign"],
+    "sourceUrl": "https://insense.pro/creators",
+    "category": "UGC",
+    "subcategory": "Paid creator ads and UGC",
+    "tags": ["insense", "ugc", "creator", "ads"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Insense",
+      "streamKind": "gig",
+      "payoutModel": "per_order",
+      "payoutRule": "Paid per accepted campaign; the checked page does not list rates or payout timing.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "Creator account on Insense",
+          "sourceUrl": "https://insense.pro/creators",
+          "sourceQuote": "Creators in our marketplace can deliver a diverse range of assets",
+          "metric": "account"
+        },
+        {
+          "id": "campaign",
+          "label": "Accepted brand campaign",
+          "sourceUrl": "https://insense.pro/creators",
+          "sourceQuote": "from just UGC content and organic posting",
+          "metric": "other"
+        }
+      ],
+      "regions": "Worldwide where Insense creators are accepted",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automated-posting rule found on the checked page; your agents draft concepts and scripts, you record and submit.",
+        "sourceUrl": "https://insense.pro/creators"
+      },
+      "youDo": ["Record content to brief", "Submit final assets"],
+      "agentsDo": [
+        "Draft concepts and scripts",
+        "Suggest shot lists",
+        "Check the brief before you record"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  },
+  {
+    "id": "opp_stream_toptal",
+    "kind": "self_start",
+    "outcomeFamily": "money",
+    "timing": "always_open",
+    "fitPercent": 0,
+    "proofStrength": "official_list",
+    "format": "online",
+    "createdAt": "2026-12-20T23:45:00.000Z",
+    "updatedAt": "2026-12-20T23:45:00.000Z",
+    "title": "Toptal freelance network",
+    "host": "Toptal",
+    "summary": "Toptal is a vetted freelance network. Applicants create an account, choose a category such as Developer or Designer, and agree to the terms before screening.",
+    "eligibility": [
+      "Toptal applicant account",
+      "Choose a category such as Developer or Designer"
+    ],
+    "sourceUrl": "https://www.toptal.com/talent",
+    "category": "Freelance gigs",
+    "subcategory": "Vetted freelance projects",
+    "tags": ["toptal", "freelance", "gigs", "vetted"],
+    "effort": "medium",
+    "difficulty": "intermediate",
+    "stream": {
+      "platform": "Toptal",
+      "streamKind": "gig",
+      "payoutModel": "per_order",
+      "payoutRule": "Paid per client project; the checked page does not state rates, fees or payout timing.",
+      "requirements": [
+        {
+          "id": "account",
+          "label": "Toptal applicant account",
+          "sourceUrl": "https://www.toptal.com/talent",
+          "sourceQuote": "Full name",
+          "metric": "account"
+        },
+        {
+          "id": "category",
+          "label": "Choose a category such as Developer or Designer",
+          "sourceUrl": "https://www.toptal.com/talent",
+          "sourceQuote": "Applicants also choose a category such as Developer or Designer",
+          "metric": "other"
+        }
+      ],
+      "regions": "Worldwide where Toptal operates",
+      "automation": {
+        "mode": "prepare_only",
+        "rule": "No automation rule found on the checked page; your agents prepare your profile and proposals, you apply and deliver.",
+        "sourceUrl": "https://www.toptal.com/talent"
+      },
+      "youDo": ["Pass screening and accept projects", "Deliver client work"],
+      "agentsDo": [
+        "Draft profile and portfolio copy",
+        "Prepare project proposals",
+        "Check deliverables before sending"
+      ],
+      "checkedOn": "2026-12-20"
+    },
+    "etag": "1"
+  }
+]

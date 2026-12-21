@@ -3,20 +3,18 @@
 import {
   AlertCircleIcon,
   BookOpenIcon,
-  CheckIcon,
   LoaderIcon,
   RotateCcwIcon,
   SearchIcon,
 } from "lucide-react";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Source } from "@/components/assistant-ui/elements/sources.aui";
-import { hostOf, safeHref } from "@/components/assistant-ui/utils/href";
+import { safeHref } from "@/components/assistant-ui/utils/href";
+import { PageHeader } from "@/components/page/PageHeader";
+import { SourceLink } from "@/components/page/SourceLink";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { client } from "@/lib/api/client";
@@ -30,107 +28,48 @@ import {
 type Phase = "loading" | "done" | "error";
 type SearchStep = Schema<"PlaybookSearchStep">;
 
-function playbookHref(pathname: string, playbookId: string | null): string {
-  if (!playbookId) return pathname;
-  return `${pathname}?playbook=${encodeURIComponent(playbookId)}`;
-}
-
 function PlaybookCard({
   playbook,
-  selected,
   offline,
   startHere,
-  onSelect,
 }: {
   playbook: PlaybookTemplate;
-  selected: boolean;
   offline: boolean;
   startHere: boolean;
-  onSelect: () => void;
 }) {
   const href = safeHref(playbook.sourceUrl);
   return (
-    <Card
-      className={
-        selected
-          ? "h-full ring-2 ring-primary"
-          : "h-full motion-colors hover:ring-foreground/25"
-      }
-      data-selected={selected ? "true" : undefined}
-    >
-      <CardHeader>
-        <div className="flex flex-wrap items-center gap-2">
-          {playbook.industry ? (
-            <Badge variant="secondary">{playbook.industry}</Badge>
-          ) : null}
-          {startHere ? <Badge variant="outline">Start here</Badge> : null}
-          {offline ? <Badge variant="outline">Offline ranking</Badge> : null}
-          {selected ? (
-            <Badge>
-              <CheckIcon aria-hidden />
-              Selected
-            </Badge>
-          ) : null}
-        </div>
-        <CardTitle>
-          <h2>{playbook.title}</h2>
-        </CardTitle>
-        <p className="text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">
-            {playbook.businessName ?? "Independent business"}
-          </span>
-          {playbook.owner ? ` · ${playbook.owner}` : null}
-        </p>
-      </CardHeader>
-      <CardContent className="flex flex-1 flex-col gap-4">
-        <div>
-          <p className="label text-muted-foreground">What they did</p>
-          <p className="mt-1">{playbook.method}</p>
-        </div>
-        {playbook.result ? (
-          <div>
-            <p className="label text-muted-foreground">Result</p>
-            <p className="mt-1">{playbook.result}</p>
-          </div>
-        ) : null}
-        {playbook.sourceQuote ? (
-          <div className="border-l border-border pl-3">
-            <p className="label text-muted-foreground">Receipt</p>
-            <blockquote className="mt-1 text-sm text-muted-foreground">
-              “{playbook.sourceQuote}”
-            </blockquote>
-            {href ? (
-              <Source
-                href={href}
-                variant="ghost"
-                size="sm"
-                className="mt-1 h-auto px-0"
-              >
-                {hostOf(href) ?? href}
-              </Source>
+    <article className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-5">
+      <div className="flex items-start gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+            {playbook.industry ? (
+              <span className="font-medium text-foreground">
+                {playbook.industry}
+              </span>
             ) : null}
+            {startHere ? <span>· Best match</span> : null}
+            {offline ? <span>· Offline ranking</span> : null}
           </div>
-        ) : null}
-        <div className="mt-auto pt-2">
-          <Button
-            type="button"
-            variant={selected ? "default" : "outline"}
-            aria-pressed={selected}
-            className="w-full rounded-full"
-            onClick={onSelect}
-          >
-            {selected ? (
-              <>
-                <CheckIcon aria-hidden />
-                Selected
-              </>
-            ) : (
-              "Choose this playbook"
-            )}
-          </Button>
+          <h2 className="text-base leading-snug font-medium">
+            {playbook.title}
+          </h2>
+          <p className="truncate text-xs text-muted-foreground">
+            {playbook.businessName ?? "Independent business"}
+            {playbook.owner ? ` · ${playbook.owner}` : null}
+          </p>
         </div>
-      </CardContent>
-    </Card>
+        {href ? <SourceLink url={href} className="-mt-1 -mr-1" /> : null}
+      </div>
+      <p className="line-clamp-4 text-sm text-muted-foreground">
+        {playbook.method}
+      </p>
+      {playbook.result ? (
+        <p className="mt-auto border-t border-border pt-3 text-sm font-medium">
+          {playbook.result}
+        </p>
+      ) : null}
+    </article>
   );
 }
 
@@ -151,13 +90,11 @@ function LoadingCards() {
 }
 
 export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
-  const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
-  const selectedId = searchParams.get("playbook");
 
-  const [input, setInput] = useState(DEFAULT_QUERY);
-  const [activeQuery, setActiveQuery] = useState(DEFAULT_QUERY);
+  const initialQuery = searchParams.get("q")?.trim() || DEFAULT_QUERY;
+  const [input, setInput] = useState(initialQuery);
+  const [activeQuery, setActiveQuery] = useState(initialQuery);
   const [attempt, setAttempt] = useState(0);
   const [phase, setPhase] = useState<Phase>("loading");
   const [items, setItems] = useState<PlaybookTemplate[]>([]);
@@ -214,65 +151,50 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
   }, [activeQuery, attempt]);
 
   const offline = steps.some((step) => step.offline === true);
-  const selected = items.find((item) => item.id === selectedId) ?? null;
-
-  const choose = (playbookId: string) => {
-    const next = selectedId === playbookId ? null : playbookId;
-    router.replace(playbookHref(pathname, next), { scroll: false });
-  };
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-6">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="flex items-baseline gap-2 text-2xl font-semibold tracking-tight">
-            Playbooks
-            {phase === "done" ? (
-              <span className="text-lg font-normal text-muted-foreground">
-                {items.length}
-              </span>
-            ) : null}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            What worked for businesses like {spaceName}. Pick one to carry into
-            your goal.
-          </p>
-        </div>
-        <form
-          className="flex flex-wrap items-center gap-2"
-          onSubmit={(event) => {
-            event.preventDefault();
-            setActiveQuery(input.trim() || DEFAULT_QUERY);
-            setAttempt((count) => count + 1);
-          }}
-        >
-          <div className="relative">
-            <SearchIcon
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden
-            />
-            <Input
-              id="playbook-search"
-              name="q"
-              type="search"
-              placeholder="Search playbooks"
-              aria-label="Search playbooks"
-              value={input}
-              maxLength={200}
-              onChange={(event) => setInput(event.target.value)}
-              disabled={phase === "loading"}
-              className="h-9 w-56 rounded-full bg-muted/40 pl-9 text-sm"
-            />
-          </div>
-          <Button
-            type="submit"
-            disabled={phase === "loading"}
-            className="h-9 rounded-full px-4"
+    <main className="mx-auto w-full max-w-5xl px-4 py-10 @3xl:px-8">
+      <PageHeader
+        title="Playbooks"
+        count={phase === "done" ? items.length : undefined}
+        description={`What worked for businesses like ${spaceName === "Your space" ? "yours" : spaceName}. Your agents use these as know-how when they plan.`}
+        actions={
+          <form
+            className="flex flex-wrap items-center gap-2"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setActiveQuery(input.trim() || DEFAULT_QUERY);
+              setAttempt((count) => count + 1);
+            }}
           >
-            {phase === "loading" ? "Searching…" : "Find playbooks"}
-          </Button>
-        </form>
-      </header>
+            <div className="relative">
+              <SearchIcon
+                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden
+              />
+              <Input
+                id="playbook-search"
+                name="q"
+                type="search"
+                placeholder="Search playbooks"
+                aria-label="Search playbooks"
+                value={input}
+                maxLength={200}
+                onChange={(event) => setInput(event.target.value)}
+                disabled={phase === "loading"}
+                className="h-9 w-56 rounded-full bg-muted/40 pl-9 text-sm"
+              />
+            </div>
+            <Button
+              type="submit"
+              disabled={phase === "loading"}
+              className="h-9 rounded-full px-4"
+            >
+              {phase === "loading" ? "Searching…" : "Find playbooks"}
+            </Button>
+          </form>
+        }
+      />
 
       <div aria-live="polite" className="mt-6">
         {phase === "loading" ? <LoadingCards /> : null}
@@ -333,10 +255,8 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
                 <li key={playbook.id}>
                   <PlaybookCard
                     playbook={playbook}
-                    selected={selectedId === playbook.id}
                     offline={offline}
                     startHere={index === 0}
-                    onSelect={() => choose(playbook.id)}
                   />
                 </li>
               ))}
@@ -368,20 +288,6 @@ export function PlaybooksExplorer({ spaceName }: { spaceName: string }) {
               </section>
             ) : null}
           </>
-        ) : null}
-
-        {selected ? (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/40 px-4 py-3">
-            <p className="text-sm">
-              <span className="font-medium">Selected:</span> {selected.title}
-            </p>
-            <Link
-              href={`/goals/new?playbook=${encodeURIComponent(selected.id)}`}
-              className={buttonVariants({ className: "rounded-full px-4" })}
-            >
-              Set the goal
-            </Link>
-          </div>
         ) : null}
       </div>
     </main>
