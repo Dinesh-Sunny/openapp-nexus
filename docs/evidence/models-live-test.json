@@ -1,0 +1,110 @@
+{
+  "checkedAt": "2026-12-21T05:01:55.011Z",
+  "results": [
+    {
+      "model": "accounts/fireworks/models/glm-5p3-flash",
+      "status": 200,
+      "served": "glm-5p3-flash",
+      "ms": 957,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "status": 200,
+      "served": "deepseek-v4p1-flash",
+      "ms": 990,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash-1214",
+      "status": 200,
+      "served": "deepseek-v4p1-flash-1214",
+      "ms": 666,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/minimax-m3p1-flash",
+      "status": 200,
+      "served": "accounts/fireworks/models/minimax-m3p1-flash",
+      "ms": 655,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/hy4-flash",
+      "status": 200,
+      "served": "accounts/fireworks/models/hy4-flash",
+      "ms": 818,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+      "status": 200,
+      "served": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+      "ms": 1025,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/minimax-m3",
+      "status": 200,
+      "served": "accounts/fireworks/models/minimax-m3",
+      "ms": 1197,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/nemotron-3-ultra-nvfp4",
+      "status": 200,
+      "served": "nemotron-3-ultra-nvfp4",
+      "ms": 1282,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/minimax-m4",
+      "status": 200,
+      "served": "accounts/fireworks/models/minimax-m4",
+      "ms": 821,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/glm-5p3",
+      "status": 200,
+      "served": "glm-5p3",
+      "ms": 720,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/qwen4-max",
+      "status": 200,
+      "served": "accounts/fireworks/models/qwen4-max",
+      "ms": 755,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/qwen3p8-max",
+      "status": 200,
+      "served": "qwen3p8-max",
+      "ms": 1100,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/kimi-k3p1-pro",
+      "status": 200,
+      "served": "kimi-k3p1-pro",
+      "ms": 1438,
+      "error": null
+    },
+    {
+      "model": "accounts/fireworks/models/kimi-k3",
+      "status": 200,
+      "served": "kimi-k3",
+      "ms": 2730,
+      "error": null
+    },
+    {
+      "model": "auto",
+      "status": 200,
+      "served": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 807,
+      "error": null
+    }
+  ]
+}
