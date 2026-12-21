@@ -7,7 +7,7 @@ import { ArrowRightIcon } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/page/PageHeader";
-import { ListSkeleton } from "@/components/states";
+import { TableSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { client } from "@/lib/api/client";
 import { formatPay, total } from "../lib/money.ts";
@@ -197,7 +197,13 @@ export function GetHiredHome() {
           more="All jobs"
         />
         {jobs.phase === "loading" ? (
-          <ListSkeleton label="Loading jobs" />
+          <TableSkeleton
+            header={false}
+            rows={4}
+            rowClassName="h-20"
+            className="rounded-2xl"
+            label="Loading jobs"
+          />
         ) : null}
         {open.length ? <JobList jobs={open.slice(0, 4)} /> : null}
       </section>

@@ -1125,6 +1125,10 @@ export function TodoList({
             <p role="alert" className="w-full text-sm text-destructive">
               {actions.error}
             </p>
+          ) : actions.note && !actions.progress ? (
+            <p className="w-full text-sm text-muted-foreground">
+              {actions.note} Press Start the agents again once it is done.
+            </p>
           ) : null}
         </section>
       ) : null}

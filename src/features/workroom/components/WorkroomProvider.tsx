@@ -13,6 +13,18 @@ import {
 
 const StoreContext = createContext<WorkroomStore | null>(null);
 
+// One store per Goal for the whole visit, so going back to a Goal shows its
+// Workroom at once instead of loading it (and its skeleton) again.
+const stores = new Map<string, WorkroomStore>();
+function storeFor(goalId: string): WorkroomStore {
+  let store = stores.get(goalId);
+  if (!store) {
+    store = createWorkroomStore(goalId);
+    stores.set(goalId, store);
+  }
+  return store;
+}
+
 export function WorkroomProvider({
   goalId,
   children,
@@ -20,7 +32,7 @@ export function WorkroomProvider({
   goalId: string;
   children: React.ReactNode;
 }) {
-  const [store] = useState(() => createWorkroomStore(goalId));
+  const [store] = useState(() => storeFor(goalId));
   const { phase, profile } = useFitProfile();
   useEffect(() => {
     void store.persist.rehydrate();

@@ -18,11 +18,10 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ModelBadge } from "@/components/ModelBadge";
-import { EmptyState, ErrorState } from "@/components/states";
+import { EmptyState, ErrorState, TableSkeleton } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { client } from "@/lib/api/client";
 import {
@@ -239,12 +238,7 @@ export function runTitle(run: Run) {
 }
 
 function Loading() {
-  return (
-    <div className="flex flex-col gap-3">
-      <Skeleton className="h-20 w-full" />
-      <Skeleton className="h-40 w-full" />
-    </div>
-  );
+  return <TableSkeleton rows={6} label="Loading runs" rowClassName="h-16" />;
 }
 
 // ---------- run list ----------

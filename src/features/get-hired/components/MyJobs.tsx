@@ -5,7 +5,7 @@ import { BriefcaseIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { PageHeader } from "@/components/page/PageHeader";
-import { EmptyState, ErrorState, ListSkeleton } from "@/components/states";
+import { EmptyState, ErrorState, TableSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { client } from "@/lib/api/client";
@@ -73,7 +73,15 @@ export function MyJobs() {
           { value: "posted", label: "Posted by you", count: count("posted") },
         ]}
       />
-      {jobs.phase === "loading" ? <ListSkeleton label="Loading jobs" /> : null}
+      {jobs.phase === "loading" ? (
+        <TableSkeleton
+          header={false}
+          rows={4}
+          rowClassName="h-20"
+          className="rounded-2xl"
+          label="Loading jobs"
+        />
+      ) : null}
       {jobs.phase === "error" ? (
         <ErrorState message={jobs.message} onRetry={jobs.reload} />
       ) : null}

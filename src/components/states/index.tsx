@@ -9,10 +9,13 @@ import { cn } from "@/lib/utils";
 export function ListSkeleton({
   rows = 3,
   className,
+  rowClassName = "h-24 rounded-2xl",
   label = "Loading",
 }: {
   rows?: number;
   className?: string;
+  /** Size and shape of one placeholder: match the real card or row. */
+  rowClassName?: string;
   label?: string;
 }) {
   return (
@@ -23,8 +26,80 @@ export function ListSkeleton({
     >
       {Array.from({ length: rows }, (_, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: static placeholders.
-        <Skeleton key={index} className="h-24 rounded-2xl" />
+        <Skeleton key={index} className={rowClassName} />
       ))}
+    </div>
+  );
+}
+
+/** Rows inside one bordered card: the shape of every table and list page. */
+export function TableSkeleton({
+  rows = 6,
+  label = "Loading",
+  rowClassName = "h-14",
+  header = true,
+  className,
+}: {
+  rows?: number;
+  label?: string;
+  rowClassName?: string;
+  header?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      role="status"
+      aria-label={label}
+      className={cn(
+        "overflow-hidden rounded-xl border border-border bg-card",
+        className,
+      )}
+    >
+      {header ? (
+        <div className="border-b border-border px-4 py-3">
+          <Skeleton className="h-3 w-1/3" />
+        </div>
+      ) : null}
+      {Array.from({ length: rows }, (_, index) => (
+        <div
+          // biome-ignore lint/suspicious/noArrayIndexKey: static placeholders.
+          key={index}
+          className={cn(
+            "flex items-center gap-3 border-b border-border px-4 last:border-b-0",
+            rowClassName,
+          )}
+        >
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <Skeleton className="h-3.5 w-2/3" />
+            <Skeleton className="h-3 w-1/3" />
+          </div>
+          <Skeleton className="h-3.5 w-16" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** A detail page: title, meta line, then the main card and the next one. */
+export function DetailSkeleton({
+  label = "Loading",
+  className,
+}: {
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <div
+      role="status"
+      aria-label={label}
+      className={cn("flex flex-col gap-4", className)}
+    >
+      <div className="flex flex-col gap-2">
+        <Skeleton className="h-8 w-2/3" />
+        <Skeleton className="h-4 w-1/3" />
+      </div>
+      <Skeleton className="h-36 w-full rounded-2xl" />
+      <Skeleton className="h-56 w-full rounded-2xl" />
     </div>
   );
 }

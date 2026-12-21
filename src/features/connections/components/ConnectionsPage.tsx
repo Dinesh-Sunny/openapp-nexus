@@ -146,7 +146,12 @@ export function ConnectionsPage() {
         </Alert>
       ) : null}
       {spaceId && connections.phase === "loading" ? (
-        <ListSkeleton rows={3} label="Loading connections" />
+        <ListSkeleton
+          rows={4}
+          label="Loading connections"
+          className="@2xl:grid-cols-2"
+          rowClassName="h-20 rounded-2xl"
+        />
       ) : null}
       {spaceId && connections.phase === "error" ? (
         <ErrorState message={connections.message} onRetry={connections.retry} />

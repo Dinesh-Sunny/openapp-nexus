@@ -47,6 +47,7 @@ export function GoalsList({
           rows={2}
           label="Loading goals"
           className="@2xl:grid-cols-2"
+          rowClassName="h-44 rounded-2xl"
         />
       ) : null}
       {goals.phase === "error" ? (

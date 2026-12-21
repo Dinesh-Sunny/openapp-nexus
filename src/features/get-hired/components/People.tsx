@@ -15,7 +15,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { PageHeader } from "@/components/page/PageHeader";
-import { EmptyState, ErrorState, ListSkeleton } from "@/components/states";
+import {
+  DetailSkeleton,
+  EmptyState,
+  ErrorState,
+  TableSkeleton,
+} from "@/components/states";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -149,7 +154,13 @@ export function PeoplePage() {
         />
       </label>
       {people.phase === "loading" ? (
-        <ListSkeleton label="Loading people" />
+        <TableSkeleton
+          header={false}
+          rows={4}
+          rowClassName="h-20"
+          className="rounded-2xl"
+          label="Loading people"
+        />
       ) : null}
       {people.phase === "error" ? (
         <ErrorState message={people.message} onRetry={people.reload} />
@@ -339,7 +350,7 @@ export function TalentProfile({ talentId }: { talentId: string }) {
         </Link>
       </nav>
       {person.phase === "loading" ? (
-        <ListSkeleton rows={3} label="Loading profile" />
+        <DetailSkeleton label="Loading profile" />
       ) : null}
       {person.phase === "error" ? (
         <ErrorState message={person.message} onRetry={person.reload} />

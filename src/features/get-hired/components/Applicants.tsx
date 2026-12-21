@@ -5,7 +5,7 @@
 import { CheckIcon, MessageCircleIcon, UsersIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { EmptyState, ErrorState, ListSkeleton } from "@/components/states";
+import { EmptyState, ErrorState, TableSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { client } from "@/lib/api/client";
 import { marketChanged, useMarket } from "../lib/use-market.ts";
@@ -39,7 +39,15 @@ export function Applicants({ jobId }: { jobId: string }) {
     marketChanged();
   };
   if (apps.phase === "loading")
-    return <ListSkeleton label="Loading applicants" />;
+    return (
+      <TableSkeleton
+        header={false}
+        rows={4}
+        rowClassName="h-20"
+        className="rounded-2xl"
+        label="Loading applicants"
+      />
+    );
   if (apps.phase === "error")
     return <ErrorState message={apps.message} onRetry={apps.reload} />;
   const items = apps.data.items ?? [];

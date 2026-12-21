@@ -4,7 +4,7 @@
 import { WalletIcon } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/page/PageHeader";
-import { EmptyState, ErrorState, ListSkeleton } from "@/components/states";
+import { EmptyState, ErrorState, TableSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { client } from "@/lib/api/client";
 import type { Schema } from "@/lib/api/index.ts";
@@ -55,7 +55,13 @@ export function Earnings() {
         </div>
       </dl>
       {pays.phase === "loading" ? (
-        <ListSkeleton rows={3} label="Loading earnings" />
+        <TableSkeleton
+          header={false}
+          rows={4}
+          rowClassName="h-20"
+          className="rounded-2xl"
+          label="Loading earnings"
+        />
       ) : null}
       {pays.phase === "error" ? (
         <ErrorState message={pays.message} onRetry={pays.reload} />
