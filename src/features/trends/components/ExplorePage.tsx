@@ -402,7 +402,7 @@ function Results({
         <div className="flex flex-wrap items-center gap-2">
           <nav
             aria-label="Groups"
-            className="flex min-w-0 flex-1 flex-wrap gap-1"
+            className="flex min-w-0 grow basis-full flex-wrap gap-1 @3xl:basis-0"
           >
             <button
               type="button"

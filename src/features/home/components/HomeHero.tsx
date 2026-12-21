@@ -240,7 +240,7 @@ export function HomeHero({ art }: { art: HeroArt }) {
             <img
               src="/brand/openapp-wordmark-dark.svg"
               alt=""
-              className="hero-logo hero-logo-word max-sm:hidden"
+              className="hero-logo hero-logo-word"
             />
           </Link>
         </header>
@@ -272,7 +272,7 @@ export function HomeHero({ art }: { art: HeroArt }) {
       </div>
       <div className="absolute top-6 right-6 z-10 flex items-center gap-2 sm:right-10">
         <Button
-          className="h-11 rounded-full bg-background px-5 font-semibold text-foreground hover:bg-card"
+          className="h-11 rounded-full bg-background px-4 font-semibold sm:px-5 text-foreground hover:bg-card"
           nativeButton={false}
           render={<Link href="/studio" />}
         >
