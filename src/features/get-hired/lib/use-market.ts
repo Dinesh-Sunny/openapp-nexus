@@ -18,13 +18,22 @@ export type MarketState<T> =
   | { phase: "done"; data: T }
   | { phase: "error"; message: string; status?: number };
 
+// Last data per screen, so coming back shows it at once and refreshes quietly.
+const seen = new Map<string, unknown>();
+
 export function useMarket<T>(
   load: () => Promise<Result<T>>,
   deps: DependencyList,
   fallback: string,
   pollMs?: number,
 ): MarketState<T> & { reload: () => void } {
-  const [state, setState] = useState<MarketState<T>>({ phase: "loading" });
+  const subject = JSON.stringify(deps);
+  const key = `${String(load).length}:${String(load).slice(0, 200)}|${fallback}|${subject}`;
+  const [state, setState] = useState<MarketState<T>>(() =>
+    seen.has(key)
+      ? { phase: "done", data: seen.get(key) as T }
+      : { phase: "loading" },
+  );
   const [tick, setTick] = useState(0);
   const loadRef = useRef(load);
   loadRef.current = load;
@@ -42,7 +51,6 @@ export function useMarket<T>(
   }, [pollMs]);
 
   // A new subject (deps) shows loading; a refresh keeps what is on screen.
-  const subject = JSON.stringify(deps);
   const shown = useRef(subject);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: subject and tick re-run the load
@@ -50,22 +58,33 @@ export function useMarket<T>(
     let live = true;
     if (shown.current !== subject) {
       shown.current = subject;
-      setState({ phase: "loading" });
+      setState(
+        seen.has(key)
+          ? { phase: "done", data: seen.get(key) as T }
+          : { phase: "loading" },
+      );
     }
+    const known = seen.has(key);
     loadRef
       .current()
       .then(({ data, error }) => {
         if (!live) return;
         if (error || data === undefined) {
+          if (known) return; // keep what is shown; the next refresh retries
           const p = error as Problem | undefined;
           setState({
             phase: "error",
             message: p?.detail ?? fallback,
             status: p?.status,
           });
-        } else setState({ phase: "done", data });
+        } else {
+          seen.set(key, data);
+          setState({ phase: "done", data });
+        }
       })
-      .catch(() => live && setState({ phase: "error", message: fallback }));
+      .catch(() => {
+        if (live && !known) setState({ phase: "error", message: fallback });
+      });
     return () => {
       live = false;
     };

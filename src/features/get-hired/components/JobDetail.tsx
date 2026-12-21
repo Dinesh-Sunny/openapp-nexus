@@ -6,7 +6,7 @@ import { CheckIcon, MapPinIcon, MessageCircleIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { EmptyState, ErrorState, ListSkeleton } from "@/components/states";
+import { DetailSkeleton, EmptyState, ErrorState } from "@/components/states";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -237,9 +237,7 @@ export function JobDetail({ jobId }: { jobId: string }) {
         </Link>
       </nav>
       {job.phase === "done" && job.data.sample ? <SampleNote /> : null}
-      {job.phase === "loading" ? (
-        <ListSkeleton rows={2} label="Loading job" />
-      ) : null}
+      {job.phase === "loading" ? <DetailSkeleton label="Loading job" /> : null}
       {job.phase === "error" && job.status === 404 ? (
         <EmptyState
           title="This job is not open"

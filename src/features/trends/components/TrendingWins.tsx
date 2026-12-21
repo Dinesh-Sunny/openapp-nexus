@@ -31,7 +31,7 @@ const HOME_LIMIT = 6;
 
 export function TrendingWins() {
   const [family, setFamily] = useState<OutcomeFamily | null>(null);
-  const trends = useApi(loadUniverse, [], "We could not load trending wins.");
+  const trends = useApi(loadUniverse, [], "We could not load trends.");
   const all = trends.phase === "done" ? trends.data.trends : [];
   const opportunities =
     trends.phase === "done" ? trends.data.opportunities : [];
@@ -131,6 +131,7 @@ export function TrendingWins() {
           rows={3}
           label="Loading trending wins"
           className="@2xl:grid-cols-3"
+          rowClassName="h-48 rounded-2xl"
         />
       ) : null}
       {trends.phase === "error" ? (

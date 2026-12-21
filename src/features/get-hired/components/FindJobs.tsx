@@ -5,7 +5,7 @@ import { BriefcaseIcon, SearchIcon } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { PageHeader } from "@/components/page/PageHeader";
-import { EmptyState, ErrorState, ListSkeleton } from "@/components/states";
+import { EmptyState, ErrorState, TableSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { client } from "@/lib/api/client";
@@ -20,7 +20,16 @@ export function JobsList({ limit }: { limit?: number }) {
     [],
     "We could not load jobs.",
   );
-  if (jobs.phase === "loading") return <ListSkeleton label="Loading jobs" />;
+  if (jobs.phase === "loading")
+    return (
+      <TableSkeleton
+        header={false}
+        rows={4}
+        rowClassName="h-20"
+        className="rounded-2xl"
+        label="Loading jobs"
+      />
+    );
   if (jobs.phase === "error")
     return <ErrorState message={jobs.message} onRetry={jobs.reload} />;
   const items = (jobs.data.items ?? []).slice(0, limit);
@@ -122,7 +131,15 @@ export function FindJobs() {
           )}
         </div>
       </div>
-      {jobs.phase === "loading" ? <ListSkeleton label="Loading jobs" /> : null}
+      {jobs.phase === "loading" ? (
+        <TableSkeleton
+          header={false}
+          rows={4}
+          rowClassName="h-20"
+          className="rounded-2xl"
+          label="Loading jobs"
+        />
+      ) : null}
       {jobs.phase === "error" ? (
         <ErrorState message={jobs.message} onRetry={jobs.reload} />
       ) : null}

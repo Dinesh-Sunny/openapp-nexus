@@ -171,9 +171,9 @@ function nowLine(m: Member): string {
 
 function Loading() {
   return (
-    <div className="flex flex-col gap-3">
-      <Skeleton className="h-36 w-full" />
-      <Skeleton className="h-64 w-full" />
+    <div role="status" aria-label="Loading" className="flex flex-col gap-3">
+      {/* the team map card with its agent rows */}
+      <Skeleton className="h-96 w-full rounded-2xl" />
     </div>
   );
 }

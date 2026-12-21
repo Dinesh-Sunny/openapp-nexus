@@ -187,7 +187,11 @@ export function OpportunitiesPick() {
         </div>
       ) : null}
       {opportunities.phase === "loading" ? (
-        <ListSkeleton rows={4} label="Loading opportunities" />
+        <ListSkeleton
+          rows={4}
+          label="Loading opportunities"
+          rowClassName="h-28 rounded-2xl"
+        />
       ) : null}
       {opportunities.phase === "error" ? (
         <ErrorState

@@ -7,7 +7,7 @@ import { ChevronRightIcon, CompassIcon, TrophyIcon } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { EmptyState, ErrorState, ListSkeleton } from "@/components/states";
+import { DetailSkeleton, EmptyState, ErrorState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -231,7 +231,7 @@ export function TrendPage({ trendId }: { trendId: string }) {
         ) : null}
       </nav>
       {result.phase === "loading" ? (
-        <ListSkeleton rows={3} label="Loading trend" />
+        <DetailSkeleton label="Loading trend" />
       ) : null}
       {result.phase === "error" && result.status === 404 ? (
         <EmptyState

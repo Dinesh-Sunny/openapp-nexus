@@ -14,7 +14,12 @@ import type { Route } from "next";
 import Link from "next/link";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { PageHeader } from "@/components/page/PageHeader";
-import { EmptyState, ErrorState, ListSkeleton } from "@/components/states";
+import {
+  EmptyState,
+  ErrorState,
+  ListSkeleton,
+  TableSkeleton,
+} from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { client } from "@/lib/api/client";
@@ -48,7 +53,13 @@ export function MessagesPage() {
       />
       <SampleNote />
       {list.phase === "loading" ? (
-        <ListSkeleton label="Loading messages" />
+        <TableSkeleton
+          header={false}
+          rows={4}
+          rowClassName="h-20"
+          className="rounded-2xl"
+          label="Loading messages"
+        />
       ) : null}
       {list.phase === "error" ? (
         <ErrorState message={list.message} onRetry={list.reload} />
@@ -221,7 +232,11 @@ export function ThreadPage({ conversationId }: { conversationId: string }) {
   if (thread.phase === "loading")
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-8">
-        <ListSkeleton rows={4} label="Loading conversation" />
+        <ListSkeleton
+          rows={5}
+          label="Loading conversation"
+          rowClassName="h-14 w-3/4 rounded-2xl odd:justify-self-end"
+        />
       </div>
     );
   if (thread.phase === "error")

@@ -20,6 +20,8 @@ const changed = () => window.dispatchEvent(new Event(GOAL_PLAN_EVENT));
 export function useTaskActions() {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Not an error: a Task waiting for an earlier one, said calmly.
+  const [note, setNote] = useState<string | null>(null);
   const [progress, setProgress] = useState<{
     done: number;
     total: number;
@@ -33,6 +35,7 @@ export function useTaskActions() {
     ) => {
       setBusy(t.id);
       setError(null);
+      setNote(null);
       // The server marks the Task running at once: show it while the agent works.
       const early = window.setTimeout(changed, 1500);
       try {
@@ -58,7 +61,11 @@ export function useTaskActions() {
         }
         if (problem) {
           const p = problem as Problem | undefined;
-          setError(p?.detail ?? "The agent could not start.");
+          if (p?.code === "waits_for_task")
+            setNote(
+              `${t.title} waits: ${p.detail ?? "an earlier Task comes first."}`,
+            );
+          else setError(p?.detail ?? "The agent could not start.");
           return p?.code ?? "error";
         }
         return "ok";
@@ -146,5 +153,5 @@ export function useTaskActions() {
     [],
   );
 
-  return { run, runAll, complete, outputs, busy, error, progress };
+  return { run, runAll, complete, outputs, busy, error, note, progress };
 }

@@ -21,7 +21,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { SourceLink, sourceHost } from "@/components/page/SourceLink";
 import { setPanel } from "@/components/shell/panel-state";
-import { EmptyState, ErrorState, ListSkeleton } from "@/components/states";
+import { DetailSkeleton, EmptyState, ErrorState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import {
   evaluate,
@@ -499,7 +499,7 @@ export function OpportunityDetail({
   return (
     <div className="motion-stagger mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 @3xl:px-8">
       {opportunity.phase === "loading" ? (
-        <ListSkeleton rows={2} label="Loading event" />
+        <DetailSkeleton label="Loading event" />
       ) : null}
       {opportunity.phase === "error" && opportunity.status === 404 ? (
         <EmptyState

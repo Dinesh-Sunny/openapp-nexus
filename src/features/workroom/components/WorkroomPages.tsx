@@ -30,6 +30,22 @@ function Frame({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** An existing Workroom loading: page title, then its main cards. */
+function PageSkeleton() {
+  return (
+    <Frame>
+      <div role="status" aria-label="Loading" className="flex flex-col gap-6">
+        <Skeleton className="h-8 w-48" />
+        <div className="grid gap-4 @3xl:grid-cols-2">
+          <Skeleton className="h-56 rounded-2xl" />
+          <Skeleton className="h-20 rounded-2xl" />
+        </div>
+        <Skeleton className="h-40 rounded-2xl" />
+      </div>
+    </Frame>
+  );
+}
+
 /** Shown while the agent writes the Workroom (canvas V2Setup). */
 function SettingUp() {
   return (
@@ -77,6 +93,9 @@ function Gate({ children }: { children: React.ReactNode }) {
         />
       </Frame>
     );
+  // Only a Workroom being written gets the "setting up" story; loading an
+  // existing one shows the page's own shape so nothing jumps.
+  if (phase === "loading") return <PageSkeleton />;
   if (phase !== "ready") return <SettingUp />;
   return <>{children}</>;
 }

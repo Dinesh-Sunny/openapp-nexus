@@ -10,7 +10,7 @@ import {
 import Link from "next/link";
 import { type ReactNode, useMemo, useState } from "react";
 import { PageHeader } from "@/components/page/PageHeader";
-import { EmptyState, ErrorState, ListSkeleton } from "@/components/states";
+import { EmptyState, ErrorState, TableSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -25,6 +25,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
 // Explore (Win · Discover): every Trend with groups (outcome families),
 // categories and subcategories, quick picks (easy wins, fast results, free to
 // start, beginner friendly), facet filters and sorting. All options and
@@ -712,11 +713,12 @@ export function ExplorePage() {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-6 @3xl:px-8">
       {trends.phase !== "done" ? <ExploreHeader /> : null}
       {trends.phase === "loading" ? (
-        <ListSkeleton
-          rows={6}
-          label="Loading trends"
-          className="@2xl:grid-cols-3"
-        />
+        <div className="flex flex-col gap-4">
+          {/* the shelf tabs, filter bar and event table that load in */}
+          <Skeleton className="h-10 w-80 max-w-full rounded-full" />
+          <Skeleton className="h-11 w-full rounded-xl" />
+          <TableSkeleton rows={8} label="Loading trends" rowClassName="h-16" />
+        </div>
       ) : null}
       {trends.phase === "error" ? (
         <ErrorState message={trends.message} onRetry={trends.retry} />
