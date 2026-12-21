@@ -20,8 +20,10 @@ Every day, we see people sharing what they built, won and earned with AI, and we
 [![Tests](https://img.shields.io/badge/tests-162%20passing%2C%205%20skipped-2EA44F)](#-testing-and-evaluation)
 [![Data](https://img.shields.io/badge/real%20data-1%2C871%20opportunities-E0117F)](data/explore)
 [![Live](https://img.shields.io/badge/live-openapp.ai-2EA44F)](https://openapp.ai)
+[![Demo video](https://img.shields.io/badge/%E2%96%B6%20demo-video-E0117F)](https://ultra-fast-buildathon.fireworks.ai/api/project-demos/0acebd34-207e-4f7a-8e1e-41ff729300d0/horizontal)
 
 [**Live app: openapp.ai**](https://openapp.ai) ·
+[**▶ Demo video**](https://ultra-fast-buildathon.fireworks.ai/api/project-demos/0acebd34-207e-4f7a-8e1e-41ff729300d0/horizontal) ·
 [**Judge quick path**](#-judge-quick-path) ·
 [**Demo**](#-demo) ·
 [**How it works**](#-how-it-works) ·
@@ -166,7 +168,7 @@ xychart-beta
 ## 🎬 Demo
 
 > [!TIP]
-> The demo video (recorded by me, in my own voice) is attached to the Buildathon submission. It shows a live run: Explore → start a Goal → criteria → agents run Tasks → a failed check is caught → I approve.
+> **[▶ Watch the demo video](https://ultra-fast-buildathon.fireworks.ai/api/project-demos/0acebd34-207e-4f7a-8e1e-41ff729300d0/horizontal)** - recorded by me, in my own voice, for the Buildathon submission. It walks through the problem, a real input in Studio, a Goal with its criteria and plan, the agent team and the Fireworks model menu, real failed runs with retry, the locked "never without my yes" rule, the Get hired marketplace and my Nexus usage.
 
 |                                                                                                                                                                 |                                                                                                                                                     |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------: |
