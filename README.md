@@ -7,7 +7,7 @@
 
 ### Find what you can win. A team of AI agents does the work. You only say yes.
 
-Openapp finds the competitions, grants, startup credits, gigs and earning streams that fit you. It checks you against the real rules, plans the work, and runs a team of AI agents on **Fireworks Nexus** to do it. Nothing is sent, spent, posted or submitted until you approve it.
+Openapp finds the competitions, grants, startup credits, gigs and earning streams that fit you. It also runs a marketplace for paid work and 30 earning streams. It checks you against the real rules, plans the work, and runs a team of AI agents on **Fireworks Nexus** to do it. Nothing is sent, spent, posted or submitted until you approve it.
 
 [![Fireworks Ultra-fast Buildathon](https://img.shields.io/badge/Fireworks%20Ultra--fast%20Buildathon-Startup%20track-6720FF)](https://ultra-fast-buildathon.fireworks.ai)
 [![Built on Fireworks Nexus](https://img.shields.io/badge/Built%20on-Fireworks%20Nexus%20Auto-6720FF)](https://fireworks.ai)
@@ -19,7 +19,9 @@ Openapp finds the competitions, grants, startup credits, gigs and earning stream
 [![MCP](https://img.shields.io/badge/MCP-14%20tools%20at%20%2Fapi%2Fmcp-111111)](src/features/mcp/server/tools.ts)
 [![Tests](https://img.shields.io/badge/tests-162%20passing%2C%205%20skipped-2EA44F)](#-testing-and-evaluation)
 [![Data](https://img.shields.io/badge/real%20data-1%2C871%20opportunities-E0117F)](data/explore)
+[![Live](https://img.shields.io/badge/live-openapp.ai-2EA44F)](https://openapp.ai)
 
+[**Live app: openapp.ai**](https://openapp.ai) ·
 [**Judge quick path**](#-judge-quick-path) ·
 [**Demo**](#-demo) ·
 [**How it works**](#-how-it-works) ·
@@ -48,25 +50,26 @@ Openapp finds the competitions, grants, startup credits, gigs and earning stream
 4. [The solution](#-the-solution)
 5. [Why adopt it: the numbers](#-why-adopt-it-the-numbers)
 6. [Demo](#-demo)
-7. [How it works](#-how-it-works)
-8. [The agent team](#-the-agent-team)
-9. [How Fireworks Nexus is used](#-how-fireworks-nexus-is-used)
-10. [Models and configuration](#-models-and-configuration)
-11. [Features](#-features)
-12. [Safety: agents prepare, you publish](#-safety-agents-prepare-you-publish)
-13. [Failure cases we handle](#-failure-cases-we-handle)
-14. [Architecture](#-architecture)
-15. [Data model](#-data-model)
-16. [Use Openapp from any AI tool (MCP)](#-use-openapp-from-any-ai-tool-mcp)
-17. [Run it locally](#-run-it-locally)
-18. [Testing and evaluation](#-testing-and-evaluation)
-19. [Market readiness and business model](#-market-readiness-and-business-model)
-20. [Rubric map (Startup track)](#-rubric-map-startup-track)
-21. [Project structure](#-project-structure)
-22. [Honest limits](#-honest-limits)
-23. [Roadmap](#-roadmap)
-24. [FAQ](#-faq)
-25. [Credits and built-on](#-credits-and-built-on)
+7. [Ways to earn and the marketplace](#-ways-to-earn-and-the-marketplace)
+8. [How it works](#-how-it-works)
+9. [The agent team](#-the-agent-team)
+10. [How Fireworks Nexus is used](#-how-fireworks-nexus-is-used)
+11. [Models and configuration](#-models-and-configuration)
+12. [Features](#-features)
+13. [Safety: agents prepare, you publish](#-safety-agents-prepare-you-publish)
+14. [Failure cases we handle](#-failure-cases-we-handle)
+15. [Architecture](#-architecture)
+16. [Data model](#-data-model)
+17. [Use Openapp from any AI tool (MCP)](#-use-openapp-from-any-ai-tool-mcp)
+18. [Run it locally](#-run-it-locally)
+19. [Testing and evaluation](#-testing-and-evaluation)
+20. [Market readiness and business model](#-market-readiness-and-business-model)
+21. [Rubric map (Startup track)](#-rubric-map-startup-track)
+22. [Project structure](#-project-structure)
+23. [Honest limits](#-honest-limits)
+24. [Roadmap](#-roadmap)
+25. [FAQ](#-faq)
+26. [Credits and built-on](#-credits-and-built-on)
 
 </details>
 
@@ -77,6 +80,7 @@ Openapp finds the competitions, grants, startup credits, gigs and earning stream
 | You want to check                        | Look here                                                                                    | Time   |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------- | ------ |
 | What it is and why it matters            | [The problem](#-the-problem) and [Why adopt it](#-why-adopt-it-the-numbers)                  | 2 min  |
+| Try it yourself                          | [openapp.ai](https://openapp.ai) (live)                                                      | 2 min  |
 | That it works end to end                 | [Demo](#-demo) and the screenshots                                                           | 3 min  |
 | How Fireworks Nexus is used              | [How Fireworks Nexus is used](#-how-fireworks-nexus-is-used) and [`src/lib/ai/`](src/lib/ai) | 2 min  |
 | Engineering quality and failure handling | [Failure cases](#-failure-cases-we-handle), [Architecture](#-architecture)                   | 3 min  |
@@ -165,6 +169,35 @@ xychart-beta
 |                    <img src="docs/screenshots/06-agents.jpg" alt="Agent team map" width="440"><br>**Agents**: who is working, who needs you                     | <img src="docs/screenshots/07-model-menu.jpg" alt="Per-agent Fireworks model menu" width="440"><br>**Model menu**: pick a Fireworks model per agent |
 |           <img src="docs/screenshots/08-activity.jpg" alt="Activity feed with undo" width="440"><br>**Activity**: every agent run and edit, with Undo           |        <img src="docs/screenshots/09-rules.jpg" alt="Rules for agents" width="440"><br>**Rules**: what agents must never do without your yes        |
 |                          <img src="docs/screenshots/10-get-hired.jpg" alt="Get hired" width="440"><br>**Get hired**: matched paid work                          |            <img src="docs/screenshots/11-pricing.jpg" alt="Pricing and credits" width="440"><br>**Pricing**: credits and Stripe checkout            |
+
+---
+
+## 💷 Ways to earn and the marketplace
+
+Openapp is not only a list of competitions. It covers **four ways to earn**, and agents do the busywork on each:
+
+| Way to earn                 | What it is                                                                                                                                                                                                                                                                | What the agents do                                                                                                                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Win**                     | 1,871 live hackathons, competitions, grants, startup credits and prizes, each with its source                                                                                                                                                                             | Check fit, draft success criteria from the real rules, plan and build the entry                                                                                                         |
+| **Earning streams**         | 30 checked ongoing streams: X Original Content Rewards, YouTube Partner Program, TikTok Creator Rewards, Substack and Patreon memberships, GitHub Sponsors, Algora and HackerOne bounties, Amazon Associates, Gumroad, App Store payouts, Upwork, Contra, Toptal and more | A "qualify then earn" Goal: a pre-built agent team works towards the stream's entry bar, then drafts the recurring work (posts, newsletters, listings) into an inbox for you to publish |
+| **Get hired (marketplace)** | Paid work from real businesses and people you can hire, with jobs, offers, messages and earnings                                                                                                                                                                          | Read your links into a Fit profile, match you to jobs, draft applications and replies                                                                                                   |
+| **Hire**                    | Post a job, get matched with people, send an offer                                                                                                                                                                                                                        | Shortlist matches and draft the brief                                                                                                                                                   |
+
+**How the marketplace earns money, fairly:** the person doing the work keeps **100% of their price**; the business pays it **plus a 10% Openapp fee** (shown before they pay). On top of that, agent work is paid in **credits** (Free, Grow £29, Pro £79, top-ups). Agents never publish, apply, pay or post for you: every one of those steps waits for your yes.
+
+```mermaid
+flowchart LR
+    You([You]) --> W[Win<br/>1,871 opportunities]
+    You --> S[Earning streams<br/>30 programs]
+    You --> G[Get hired<br/>paid jobs]
+    Biz([Businesses]) --> H[Hire<br/>post a job]
+    H --> G
+    W & S & G --> A{{Agent team<br/>on Fireworks}}
+    A --> D[Drafts, entries,<br/>applications]
+    D --> Y{Your yes}
+    Y --> Out([Submitted, published,<br/>applied, paid])
+    G -. price + 10% fee .-> Biz
+```
 
 ---
 
@@ -282,6 +315,42 @@ I ran a `nexus claude` session (Claude Code on **Nexus Auto**) on my Mac as the 
 
 ---
 
+### 3. When people use Openapp
+
+Once Openapp is live, **every user's agents run on Fireworks**. When someone starts a Goal, the plan, each agent's Task run, the Checker, search and reranking all call Fireworks models through `https://api.fireworks.ai/inference/v1` with Openapp's key. Users never need their own AI key: each run's token use (including cached input tokens) is metered by `src/lib/ai/meter.ts` and charged in Openapp credits.
+
+**Nexus Auto for app traffic.** Nexus Auto is reachable from apps, not only coding agents: the same base URL with the model id `auto` routes each call to the cheapest model that can do the turn, and the response reports the model that actually served it. Openapp already lets you point any step at it with no code change, for example `FIREWORKS_MODEL_TASK=auto` (see [`src/lib/ai/models.ts`](src/lib/ai/models.ts)). Tested on 21 Dec 2026: a call with `model: "auto"` returned HTTP 200 and was served by `deepseek-v4p1-flash-1214-ultrafast` for about $0.00002. Adding "Auto (Nexus)" as the default choice in the agent model menu is the first item on the plan below.
+
+### 4. Fireworks features: what we use and what comes next
+
+| Fireworks feature                                                                  | Status in Openapp | Where / how                                                                                                                                                                          |
+| ---------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Nexus Auto** for building (Claude Code)                                          | ✅ Used           | The whole build: ~647M tokens, 96% cache hits, $7 vs ~$233 estimated on Claude Opus 5.5                                                                                              |
+| **Serverless chat models** (GLM, DeepSeek, Kimi, Qwen, MiniMax, Nemotron, Hunyuan) | ✅ Used           | 14 live-tested models in [`catalog.ts`](src/lib/ai/catalog.ts); a model menu per agent                                                                                               |
+| **OpenAI-compatible API**                                                          | ✅ Used           | `ChatOpenAI` (LangChain) pointed at Fireworks in [`client.ts`](src/lib/ai/client.ts)                                                                                                 |
+| **Tool / function calling**                                                        | ✅ Used           | Deep Agents call tools (search, read, write) through Fireworks models                                                                                                                |
+| **Structured output (JSON schema)**                                                | ✅ Used           | `withStructuredOutput` for Fit profiles and agent crews ([`fit/server/read.ts`](src/features/fit/server/read.ts), [`workroom/server/crew.ts`](src/features/workroom/server/crew.ts)) |
+| **Embeddings** (`qwen3-embedding-8b`, 768-dim)                                     | ✅ Used           | Vector search over opportunities and knowledge (pgvector)                                                                                                                            |
+| **Reranking** (`qwen3-reranker-8b`)                                                | ✅ Used           | Reranks search results ([`playbooks/server/rank.ts`](src/features/playbooks/server/rank.ts))                                                                                         |
+| **Routers** (`kimi-k3-fast`)                                                       | ✅ Used           | Fallback for the profile step                                                                                                                                                        |
+| **Prompt caching** (cached input tokens)                                           | ✅ Used           | Cached tokens are read from usage and metered separately                                                                                                                             |
+| **Streaming with usage**                                                           | ✅ Used           | `streamUsage` on chat calls so every run records its token cost                                                                                                                      |
+| **Nexus Auto (`auto`) for app traffic**                                            | 🟡 Config-ready   | Any step can use `FIREWORKS_MODEL_<STEP>=auto` today; next: make "Auto (Nexus)" the default in the model menu                                                                        |
+| **Usage-savings API** (`usageSavings:query`)                                       | 🔜 Planned        | Show each user what their agents cost on Fireworks vs a frontier model, per Goal                                                                                                     |
+| **Spend limits** (account, group, per-user caps)                                   | 🔜 Planned        | A hard cap behind Openapp credits so no user can overspend                                                                                                                           |
+| **Batch inference**                                                                | 🔜 Planned        | Nightly re-check of all 1,871 opportunities and deadlines at batch prices                                                                                                            |
+| **Fine-tuning (SFT / RFT)**                                                        | 🔜 Planned        | Train a small "Checker" model on approved vs rejected outputs to judge against rubrics                                                                                               |
+| **Vision models**                                                                  | 🔜 Planned        | Read event posters, rule PDFs and screenshots of past winners                                                                                                                        |
+| **Speech-to-text**                                                                 | 🔜 Planned        | Voice Goals in Studio on Fireworks instead of the browser's speech API                                                                                                               |
+| **Image generation (FLUX)**                                                        | 🔜 Planned        | Cover images and social posts for entries, still behind the owner's yes                                                                                                              |
+| **On-demand deployments**                                                          | 🔜 Planned        | Dedicated capacity for the busiest model once traffic is steady                                                                                                                      |
+| **US / regional endpoints**                                                        | 🔜 Planned        | `us.api.fireworks.ai` for customers who need US data residency                                                                                                                       |
+
+> [!NOTE]
+> ✅ = in the code today. 🟡 = works through configuration, not yet the default. 🔜 = planned, not built yet.
+
+---
+
 ## ⚙️ Models and configuration
 
 <details>
@@ -315,7 +384,8 @@ Source of truth: [`src/lib/ai/catalog.ts`](src/lib/ai/catalog.ts) (ids, maker, t
 - [x] **Activity** feed of agent runs and your edits, with **Undo**
 - [x] **Memory**: what agents learned about you and this Goal; edit, pause or forget it
 - [x] **Rules**: Do and Don't rules for agents; the safety rule is locked
-- [x] **Get hired**: profile from your links, matched jobs and people, messages
+- [x] **Get hired marketplace**: profile from your links, matched jobs and people, offers, messages and earnings; workers keep 100%, businesses pay a 10% fee
+- [x] **Earning streams**: 30 programs with qualify-then-earn agent teams and a drafts inbox
 - [x] **Credits and pricing**: Free, Grow and Pro plans, top-ups, **Stripe** checkout and portal
 - [x] **Email-code sign-in** (Better Auth + Resend)
 - [x] **MCP server** with 14 tools and API keys
@@ -427,7 +497,7 @@ Openapp is an MCP server at **`/api/mcp`** (Streamable HTTP, API-key auth). Crea
 {
   "mcpServers": {
     "openapp": {
-      "url": "http://localhost:3000/api/mcp",
+      "url": "https://openapp.ai/api/mcp",
       "headers": { "Authorization": "Bearer <your Openapp API key>" }
     }
   }
@@ -528,7 +598,7 @@ pnpm build                              # production build
 > Openapp already has what a paying customer needs on day one: real data, sign-in, payments and an API.
 
 - **Ready now:** email sign-in, credits ledger, Stripe checkout and portal, real data, an MCP server, security headers, SEO metadata, sitemap and robots, an install manifest.
-- **Deploy:** a standard Next.js app; set `NEXT_PUBLIC_APP_URL` to the real domain and deploy (for example on Vercel with Neon). Production config is in [`next.config.ts`](next.config.ts).
+- **Live:** [openapp.ai](https://openapp.ai), deployed on Vercel with Neon Postgres (London). Production config is in [`next.config.ts`](next.config.ts); `NEXT_PUBLIC_APP_URL` sets the real domain for links, sitemap and sign-in.
 - **Fits existing workflows:** use it in the browser, or from Claude Code, Cursor and other MCP tools.
 
 | Plan   | Price                     | Credits                            |
@@ -603,8 +673,8 @@ openapp-nexus/
 > [!WARNING]
 > What is not done yet, so judges don't have to guess.
 
-- **Not deployed yet.** It runs locally against a real Neon database; set `NEXT_PUBLIC_APP_URL` and deploy to go live.
-- **Sign-in email domain:** sending from `openapp.ai` needs the domain verified in Resend; until then use the dev log code.
+- **Just launched.** [openapp.ai](https://openapp.ai) went live on 21 Dec 2026; no real users yet, so there are no usage numbers.
+- **Sign-in email domain:** sign-in codes are sent with Resend; until `openapp.ai` is verified there, codes may not arrive and the app shows the error instead of a false "sent".
 - **The time-saved numbers are estimates** with stated assumptions, not measured from users.
 - **Agents draft and prepare; they do not submit to third-party sites.** Submitting stays with you, by design.
 - **React Compiler is off** until a few components that break the rules of hooks are fixed.
@@ -617,7 +687,7 @@ gantt
     title Next steps
     dateFormat YYYY-MM-DD
     section Launch
-    Deploy openapp.ai + verify email domain   :2026-12-22, 3d
+    Verify openapp.ai email domain in Resend  :2026-12-22, 3d
     Private beta with 20 builders             :2026-12-26, 14d
     section Product
     Lazy-load chat, turn on React Compiler    :2026-12-22, 5d
