@@ -1,0 +1,40 @@
+✔ small calls settle on the running total, never over-charging (0.165292ms)
+✔ meter counts calls made inside its work only (0.149375ms)
+✔ matches list and item paths by method (0.660584ms)
+✔ stub responses are marked and never invent records (20.037792ms)
+▶ GoalLoop stop rules
+  ✔ should stop with target_reached and mark the Goal done when progress meets the target (1.840375ms)
+  ✔ should stop with no_progress when Check-ins in a row bring no gain (0.207792ms)
+  ✔ should stop with max_check_ins when the Check-in limit is used up (0.145875ms)
+  ✔ should run nothing when a plan is over the credit cap (0.096542ms)
+  ✔ should stop with due_passed when the due date is past (0.075709ms)
+  ✔ should run nothing when the owner has paused the Goal (0.064833ms)
+✔ GoalLoop stop rules (3.583042ms)
+▶ GoalLoop approvals
+  ✔ should ask once and never pay when no Approval exists (0.545ms)
+  ✔ should pay once and need a new yes when the owner approved (0.480292ms)
+  ✔ should void the Approval when the action changes (0.216292ms)
+  ✔ should refuse the Approval when it has expired (0.107ms)
+✔ GoalLoop approvals (1.479667ms)
+▶ GoalLoop steering
+  ✔ should pass owner rules and the current gap when planning later Check-ins (0.159042ms)
+✔ GoalLoop steering (0.20475ms)
+▶ GoalLoop review fixes
+  ✔ should ask for an Approval when the action kind is activate (0.173458ms)
+  ✔ should stop the remaining actions when the owner pauses mid Check-in (0.118542ms)
+  ✔ should run nothing when a cost is not a whole non-negative number (0.110584ms)
+  ✔ should void the Approval when the cost or Space changes (0.087542ms)
+  ✔ should match the Approval when the amount keys come in another order (0.060917ms)
+  ✔ should leave a done Goal unchanged when it is checked in again (0.073667ms)
+  ✔ should refuse a late decision and ask again when the request has expired (0.133333ms)
+  ✔ should not count waiting on the owner as no progress (0.113625ms)
+✔ GoalLoop review fixes (0.986333ms)
+✔ money is stored in minor units (9.950958ms)
+ℹ tests 167
+ℹ suites 24
+ℹ pass 162
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+ℹ duration_ms 2720.292625

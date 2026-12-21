@@ -7,7 +7,7 @@
 
 ### From seeing an opportunity to doing something about it.
 
-Every day, we see people sharing what they built, won and earned with AI, and we think: could I do that too? Openapp is for that moment. It finds the competitions, grants, credits, paid work and ways to earn that fit you, then a team of AI agents on **Fireworks** helps you do the work. You stay in charge: nothing is sent, spent, posted or submitted until you say yes.
+Openapp finds the competitions, grants, credits, paid work and ways to earn that fit you, then a team of AI agents on **Fireworks** helps you do the work. You stay in charge: nothing is sent, spent, posted or submitted until you say yes.
 
 [![Fireworks Ultra-fast Buildathon](https://img.shields.io/badge/Fireworks%20Ultra--fast%20Buildathon-Startup%20track-6720FF)](https://ultra-fast-buildathon.fireworks.ai)
 [![Built on Fireworks Nexus](https://img.shields.io/badge/Built%20on-Fireworks%20Nexus%20Auto-6720FF)](https://fireworks.ai)
@@ -145,6 +145,20 @@ And when AI isn't the answer, bring in a real person through the marketplace.
 
 $$\text{value} \approx 20\ \text{h} \times \pounds 30/\text{h} = \pounds 600\ \text{a month, against a £29 Grow plan}$$
 
+- **£30/h is my assumption** for a solo developer's time. At half that (£15/h) it is still about £300 a month, ten times the Grow plan. If Openapp only saved the 5 hours of searching, it would still pay for itself.
+- **Who we start with:** solo builders who enter two or more hackathons or grant rounds a month. They feel the pain every week and are easy to reach in hackathon communities. Freelancers and creators come next, through the same agents.
+
+**Measured vs estimated, so nothing is mixed up**
+
+| Number                                                   | Measured or estimated | Where it comes from                                           |
+| -------------------------------------------------------- | --------------------- | ------------------------------------------------------------- |
+| 1,871 opportunities, 30 streams, 19 trends, 65 win posts | Measured              | Counted by `scripts/explore/validate.ts` from `data/explore/` |
+| 14 of 15 agent models answer                             | Measured              | Live call per model, `scripts/check-models.mjs`               |
+| 647M tokens, 96% cache hits, $7 spend                    | Measured              | My Nexus dashboard, 19-21 Dec                                 |
+| $233 on Claude Opus 5.5                                  | Estimated by Nexus    | Nexus Savings page                                            |
+| ~20 hours a month saved                                  | My estimate           | The table above, with its assumptions                         |
+| Customer numbers                                         | None yet              | Pre-launch                                                    |
+
 **Cost of the AI that does it.** Building this app on Fireworks Nexus over 19-21 Dec used about **647M tokens for $7**, against an estimated **$233** for the same work on Claude Opus 5.5, with a **96% cache hit rate**. That is why agents doing real work for £29 a month is viable.
 
 ```mermaid
@@ -163,6 +177,12 @@ xychart-beta
 | "AI makes things up"                | Every opportunity keeps its source link; agents cite sources; the Checker tests work against the real criteria |
 | "Another tool to learn"             | Plain-language Goals, and an MCP server so you can use Openapp from Claude Code, Cursor or any MCP client      |
 | "It will cost too much"             | Free plan with 50 credits a month (1,000 welcome credits); Fireworks keeps the per-task cost low               |
+
+**Unit economics (from the code: [`src/lib/ai/pricing.ts`](src/lib/ai/pricing.ts), [`src/lib/credits.ts`](src/lib/credits.ts))**
+
+- A credit sells for **£0.04** (250 for £10). Agent work is charged at **2x the Fireworks cost** of the tokens it used, metered per call, so AI usage carries a **50% gross margin** by design.
+- Marketplace jobs: the worker keeps **100%**, the business pays a **10% fee** on top.
+- Plans: Free (50 credits a month), Grow £29 (600), Pro £79 (2,000).
 
 ---
 
@@ -312,7 +332,7 @@ From my Nexus dashboard (measured, not estimated, except where it says so):
 | Models Nexus routed to            | mostly DeepSeek V4.1 Flash, plus GLM 5.3 Flash and Kimi |
 
 > [!NOTE]
-> Screenshots of Nexus **Analytics → Usage** and **Savings** with the Account ID visible are attached to the submission.
+> Screenshots of Nexus **Analytics → Usage** and **Savings** with the Account ID visible are in the private part of the submission, as the rules ask (they show account details, so they are not in this public repo). The token, cache and spend numbers above are copied from those screens; the $233 is Nexus's own estimate, not my calculation.
 
 ### 2. Inside Openapp: every model call runs on Fireworks
 
@@ -498,7 +518,16 @@ erDiagram
     USER ||--o{ CREDIT_ENTRY : ledger
     USER ||--o{ API_KEY : "for MCP"
     OPPORTUNITY }o--o{ GOAL : "started from"
+    GOAL ||--o{ KNOWLEDGE_ITEM : "memory and notes"
+    USER ||--o| TALENT_PROFILE : "get hired"
+    JOB_POST ||--o{ JOB_APPLICATION : receives
+    TALENT_PROFILE ||--o{ JOB_APPLICATION : sends
+    USER ||--o{ HIRE_OFFER : "hire people"
+    USER ||--o{ CONVERSATION : messages
+    CONVERSATION ||--o{ MESSAGE : has
 ```
+
+Rules, agent settings and the to-do views live in each Goal's Workroom. Explore data (opportunities, streams, trends) is versioned JSON in [`data/explore/`](data/explore). Full schema: [`src/db/schema/`](src/db/schema), with 17 migrations in [`drizzle/`](drizzle).
 
 ---
 
@@ -538,13 +567,13 @@ Openapp is an MCP server at **`/api/mcp`** (Streamable HTTP, API-key auth). Crea
 
 ## 🚀 Run it locally
 
-**Prerequisites:** Node.js 22+, pnpm 10+, and either Docker (local Postgres) or a Neon Postgres 17 database. A Fireworks API key ([fireworks.ai](https://fireworks.ai)).
+**Prerequisites:** Node.js 24+ (see `engines` in package.json), pnpm 10+, and either Docker (local Postgres) or a Neon Postgres 17 database. A Fireworks API key ([fireworks.ai](https://fireworks.ai)).
 
 ```sh
 git clone https://github.com/Dinesh-Sunny/openapp-nexus.git
 cd openapp-nexus
 pnpm install
-cp .env.example .env.local     # then fill in the values below
+cp .env.example .env           # fill in the values below (Next.js and the db scripts both read .env)
 pnpm db:up                     # local Postgres 17 + pgvector in Docker (skip if using Neon)
 pnpm db:migrate
 pnpm db:seed                   # demo data
@@ -588,8 +617,10 @@ Reproduce the evidence with these commands:
 
 ```sh
 pnpm test                               # 167 unit and integration tests (162 pass, 5 skipped need live services)
-node scripts/explore/validate.ts        # checks every Explore record: evidence, future deadlines, unique URLs, Trend maths
-node scripts/mcp-e2e.mjs                # real MCP SDK client calls every tool against a local server
+node scripts/explore/validate.ts        # prints: explore data ok: 19 trends, 65 win posts, 1871 opportunities, 13 candidates, 30 streams
+OPENAPP_TEST_LOGIN=1 pnpm dev &        # local only: enables the test sign-in the MCP check uses
+node scripts/mcp-e2e.mjs http://localhost:3000   # real MCP SDK client signs in, makes an API key, calls every tool
+node --env-file=.env scripts/check-models.mjs     # live-calls all 14 agent models + Nexus Auto, writes docs/evidence/models-live-test.json
 pnpm typecheck && pnpm lint             # strict TypeScript + Biome
 pnpm build                              # production build
 ```
@@ -611,7 +642,7 @@ pnpm build                              # production build
 > Openapp already has what a paying customer needs on day one: real data, sign-in, payments and an API.
 
 - **Ready now:** email sign-in, credits ledger, Stripe checkout and portal, real data, an MCP server, security headers, SEO metadata, sitemap and robots, an install manifest.
-- **Live:** [openapp.ai](https://openapp.ai), deployed on Vercel with Neon Postgres (London). Production config is in [`next.config.ts`](next.config.ts); `NEXT_PUBLIC_APP_URL` sets the real domain for links, sitemap and sign-in.
+- **Deployed:** on Vercel with Neon Postgres (London), at [openapp.ai](https://openapp.ai). On 21 Dec the domain was moved to the new app and is waiting for DNS verification; until that finishes, run it locally with the steps below. Production config is in [`next.config.ts`](next.config.ts); `NEXT_PUBLIC_APP_URL` sets the real domain for links, sitemap and sign-in.
 - **Fits existing workflows:** use it in the browser, or from Claude Code, Cursor and other MCP tools.
 
 | Plan   | Price                     | Credits                            |
@@ -686,7 +717,8 @@ openapp-nexus/
 > [!WARNING]
 > What is not done yet, so judges don't have to guess.
 
-- **Just launched.** [openapp.ai](https://openapp.ai) went live on 21 Dec 2026; no real users yet, so there are no usage numbers.
+- **Just launched, no users yet.** The app is deployed on Vercel; [openapp.ai](https://openapp.ai) points at it once DNS verification completes. There are no customer numbers yet.
+- **Payments run in Stripe test mode.** Checkout, top-ups and the customer portal work end to end with test cards; switching to live keys is a config change.
 - **Sign-in email domain:** sign-in codes are sent with Resend; until `openapp.ai` is verified there, codes may not arrive and the app shows the error instead of a false "sent".
 - **The time-saved numbers are estimates** with stated assumptions, not measured from users.
 - **Agents draft and prepare; they do not submit to third-party sites.** Submitting stays with you, by design.
@@ -744,6 +776,17 @@ Yes, through the MCP server at `/api/mcp` with an Openapp API key.
 - **Libraries:** Next.js, React, LangChain Deep Agents, LangGraph, assistant-ui, shadcn/ui, Base UI, Tailwind CSS, Drizzle, Zod, Model Context Protocol SDK, Lobe Icons (MIT) for model logos. Some screens follow free AffectUI layouts, rebuilt as our own components.
 - **Coding:** Claude Code on Fireworks Nexus Auto.
 
+### How AI was used to build this (disclosure)
+
+- **I decided and designed:** the product idea, the Goal → criteria → plan → agents → approval flow, the safety rule, the data rules for Explore (official source, short quote, future deadline), pricing and credits, and every screen.
+- **Claude Code wrote most of the code** from my specs, in small steps. I reviewed each change, ran it in the browser and asked for fixes.
+- **The Nexus session** gathered and checked the Explore data, ran builds, tests and migrations, and live-tested the models. Its data only goes in if `scripts/explore/validate.ts` passes.
+- **I can explain and change any part of it**, and the tests, type checks and lint run before every push.
+
+### Licence
+
+The code is public so judges and builders can read and run it. It is not open-sourced yet (no licence file), so please ask before reusing it.
+
 ---
 
 <div align="center">
@@ -752,6 +795,6 @@ AI is changing work. That can feel exciting, and it can feel frightening. We can
 
 **Built by [Dinesh Potluru](https://www.linkedin.com/in/dinesh-potluru-a967866a)** · [X @_dineshsunny](https://x.com/_dineshsunny) · Discord `dinesh.sunny18`
 
-<sub>Fireworks Ultra-fast Buildathon 2026 · Startup track · All rights reserved.</sub>
+<sub>Fireworks Ultra-fast Buildathon 2026 · Startup track · Source available, all rights reserved.</sub>
 
 </div>
