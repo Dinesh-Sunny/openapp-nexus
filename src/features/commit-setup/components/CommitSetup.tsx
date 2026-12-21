@@ -643,9 +643,11 @@ export function CommitSetup() {
 
   return (
     <div className="@container fixed inset-0 z-40 flex flex-col bg-background">
-      <header className="flex items-center gap-3 px-6 py-4">
+      <header className="flex items-center gap-3 px-4 py-3 @xl:px-6 @xl:py-4">
         <span className="font-semibold">Openapp</span>
-        <span className="text-sm text-muted-foreground">Set up your team</span>
+        <span className="hidden text-sm whitespace-nowrap text-muted-foreground @xl:inline">
+          Set up your team
+        </span>
         <div className="ml-auto flex gap-2">
           {setup ? (
             <>
@@ -675,7 +677,7 @@ export function CommitSetup() {
         </div>
       </header>
       <div className="flex min-h-0 flex-1">
-        <main className="flex min-h-0 flex-1 justify-center overflow-y-auto px-6 py-10">
+        <main className="flex min-h-0 flex-1 justify-center overflow-y-auto px-4 pt-6 pb-32 @xl:px-6 @xl:py-10 @xl:pb-32">
           <div className="flex w-full max-w-2xl flex-col gap-6">
             {body}
             {saveError ? (

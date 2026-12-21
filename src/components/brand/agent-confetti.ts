@@ -106,7 +106,7 @@ export function agentConfetti(el: Element, opts: Options = {}) {
   } = opts;
   const box = el.getBoundingClientRect();
   const root = getLayer();
-  const n = reduced ? Math.min(6, count) : count;
+  const n = reduced ? Math.min(18, count) : count;
 
   for (let i = 0; i < n; i++) {
     const size = rand(sz[0], sz[1]);
@@ -160,9 +160,14 @@ export function agentConfetti(el: Element, opts: Options = {}) {
 
     if (reduced) {
       piece
-        .animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], {
-          duration: 700,
-        })
+        .animate(
+          [
+            { opacity: 0, transform: "translateY(0)" },
+            { opacity: 1, transform: "translateY(-8px)" },
+            { opacity: 0, transform: "translateY(-16px)" },
+          ],
+          { duration: 1200 },
+        )
         .finished.then(
           () => piece.remove(),
           () => piece.remove(),
