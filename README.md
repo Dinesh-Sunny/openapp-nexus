@@ -17,8 +17,8 @@ Openapp finds the competitions, grants, startup credits, gigs and earning stream
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
 [![Postgres](https://img.shields.io/badge/Neon-Postgres%2017%20%2B%20pgvector-00E599?logo=postgresql&logoColor=white)](src/db/schema)
 [![MCP](https://img.shields.io/badge/MCP-14%20tools%20at%20%2Fapi%2Fmcp-111111)](src/features/mcp/server/tools.ts)
-[![Tests](https://img.shields.io/badge/tests-167%20passing-2EA44F)](#-testing-and-evaluation)
-[![Data](https://img.shields.io/badge/real%20data-1%2C878%20opportunities-E0117F)](data/explore)
+[![Tests](https://img.shields.io/badge/tests-162%20passing%2C%205%20skipped-2EA44F)](#-testing-and-evaluation)
+[![Data](https://img.shields.io/badge/real%20data-1%2C871%20opportunities-E0117F)](data/explore)
 
 [**Judge quick path**](#-judge-quick-path) ·
 [**Demo**](#-demo) ·
@@ -100,7 +100,7 @@ So people enter fewer things than they could win, enter late, or submit work tha
 | User                                | Their job to be done                                     | What changes with Openapp                                                            |
 | ----------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | **Solo builders and indie hackers** | Win hackathons, bounties and prizes                      | Agents read the rules, plan to the rubric and draft the work                         |
-| **Early-stage founders**            | Get grants, cloud credits and accelerator places         | One fit check across 1,878 real opportunities, then a ready-to-review application    |
+| **Early-stage founders**            | Get grants, cloud credits and accelerator places         | One fit check across 1,871 real opportunities, then a ready-to-review application    |
 | **Freelancers and job seekers**     | Find paid work that fits them                            | _Get hired_: matched jobs, a profile from their own links, messages drafted for them |
 | **Creators**                        | Start earning streams (creator programs, revenue shares) | 30 checked earning streams with the steps to qualify                                 |
 
@@ -172,7 +172,7 @@ xychart-beta
 
 ```mermaid
 flowchart LR
-    A([You: 'I want to win X']) --> B[Explore<br/>1,878 real opportunities<br/>30 earning streams]
+    A([You: 'I want to win X']) --> B[Explore<br/>1,871 real opportunities<br/>30 earning streams]
     B -->|fit check| C[Goal]
     C --> D[Success criteria<br/>from the real rules]
     D --> E[Plan: Tasks<br/>each tied to a criterion]
@@ -253,7 +253,7 @@ Fireworks is used in two ways: **to build Openapp** and **inside Openapp**.
 
 I ran a `nexus claude` session (Claude Code on **Nexus Auto**) on my Mac as the hands-on builder next to my main chat. It:
 
-- **Built the Explore data set from official pages:** it read hackathon, grant, credit and creator-program pages, checked each one, and kept the source link and a short quote as evidence: **1,878 opportunities, 30 earning streams, 19 trends from 65 real win posts** ([`data/explore/`](data/explore)). Nothing made up.
+- **Built the Explore data set from official pages:** it read hackathon, grant, credit and creator-program pages, checked each one, and kept the source link and a short quote as evidence: **1,871 opportunities, 30 earning streams, 19 trends from 65 real win posts** ([`data/explore/`](data/explore)). Nothing made up.
 - **Ran builds, tests and Neon migrations**, always after a Neon backup branch.
 - **Live-tested every Fireworks model** before it went into the agent model menu: 14 passed, one returned 404 and was left out.
 
@@ -305,7 +305,7 @@ Source of truth: [`src/lib/ai/catalog.ts`](src/lib/ai/catalog.ts) (ids, maker, t
 
 ## ✨ Features
 
-- [x] **Explore**: 1,878 opportunities, 30 earning streams, 19 trends, filters, fit checks, source links
+- [x] **Explore**: 1,871 opportunities, 30 earning streams, 19 trends, filters, fit checks, source links
 - [x] **Studio**: say what you want in plain words; voice input
 - [x] **Goals** with success criteria drafted from the real rules, and duplicate-Goal protection
 - [x] **Plan of Tasks** tied to criteria, in list, board, lanes, criteria and timeline views
@@ -504,7 +504,7 @@ pnpm dev                       # http://localhost:3000
 Reproduce the evidence with these commands:
 
 ```sh
-pnpm test                               # 167 unit and integration tests
+pnpm test                               # 167 unit and integration tests (162 pass, 5 skipped need live services)
 node scripts/explore/validate.ts        # checks every Explore record: evidence, future deadlines, unique URLs, Trend maths
 node scripts/mcp-e2e.mjs                # real MCP SDK client calls every tool against a local server
 pnpm typecheck && pnpm lint             # strict TypeScript + Biome
@@ -513,10 +513,10 @@ pnpm build                              # production build
 
 | Check                             | Result on 21 Dec 2026                                                                  |
 | --------------------------------- | -------------------------------------------------------------------------------------- |
-| Unit and integration tests        | **167 tests, 0 failing**                                                               |
+| Unit and integration tests        | **167 tests: 162 pass, 5 skipped, 0 failing**                                          |
 | TypeScript (strict, typed routes) | **0 errors**                                                                           |
 | Production build                  | **passes, 55 static pages, no warnings**                                               |
-| Explore data                      | **1,878 opportunities · 30 streams · 19 trends · 65 win posts**, all with source links |
+| Explore data                      | **1,871 opportunities · 30 streams · 19 trends · 65 win posts**, all with source links |
 | Fireworks models in the menu      | **14 of 15 live-tested OK**                                                            |
 | Dead-click scan of every route    | **no buttons without a handler**                                                       |
 
@@ -543,7 +543,7 @@ Paid help from real people is priced at their price plus 10%.
 ```mermaid
 pie showData
     title What Explore covers today
-    "Opportunities" : 1878
+    "Opportunities" : 1871
     "Win posts behind trends" : 65
     "Earning streams" : 30
     "Trends" : 19
