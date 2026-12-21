@@ -1,6 +1,10 @@
+"use client";
+
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+import { LoaderIcon } from "lucide-react";
+import { type MouseEvent, useCallback, useRef, useState } from "react";
 
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -43,15 +47,58 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  onClick,
+  children,
+  disabled,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+  // A click that returns a promise shows a spinner and blocks double clicks
+  // until it settles, so every async button answers at once.
+  const [pending, setPending] = useState(false);
+  const busy = useRef(false);
+  const handleClick = useCallback(
+    (event: MouseEvent<HTMLButtonElement>) => {
+      if (busy.current) {
+        event.preventDefault();
+        return;
+      }
+      const result = (onClick as ((e: typeof event) => unknown) | undefined)?.(
+        event,
+      );
+      if (result && typeof (result as Promise<unknown>).then === "function") {
+        busy.current = true;
+        setPending(true);
+        (result as Promise<unknown>).finally(() => {
+          busy.current = false;
+          setPending(false);
+        });
+      }
+    },
+    [onClick],
+  );
+  const showSpin = pending && !disabled;
   return (
     <ButtonPrimitive
       data-slot="button"
       data-size={size}
+      data-pending={showSpin || undefined}
+      aria-busy={showSpin || undefined}
+      disabled={disabled}
       className={cn(buttonVariants({ variant, size, className }))}
+      onClick={onClick ? handleClick : undefined}
       {...props}
-    />
+    >
+      {showSpin ? (
+        <LoaderIcon
+          className="animate-spin"
+          aria-hidden
+          data-icon="inline-start"
+        />
+      ) : null}
+      {showSpin && String(size).startsWith("icon")
+        ? null
+        : (children as React.ReactNode)}
+    </ButtonPrimitive>
   );
 }
 

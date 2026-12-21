@@ -537,7 +537,7 @@ export function AgentMonitor({
                 variant="outline"
                 size="sm"
                 className="min-h-11"
-                onClick={() => void stop()}
+                onClick={() => stop()}
               >
                 <SquareIcon aria-hidden />
                 Stop

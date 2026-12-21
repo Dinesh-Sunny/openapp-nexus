@@ -94,7 +94,7 @@ export const IdeaQuestionCard: ToolCallMessagePartComponent<
               variant={index === 0 ? "default" : "outline"}
               className="min-h-11 rounded-full"
               disabled={picked !== null || pending}
-              onClick={() => void choose(option)}
+              onClick={() => choose(option)}
             >
               {pending ? (
                 <LoaderIcon className="animate-spin" aria-hidden />

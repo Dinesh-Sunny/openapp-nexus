@@ -230,7 +230,7 @@ export function SignInForm({ onDone }: { onDone: () => void }) {
         <button
           type="button"
           disabled={resendIn > 0 || busy}
-          onClick={() => void send()}
+          onClick={() => send()}
           className="h-11 text-sm text-muted-foreground hover:text-foreground disabled:opacity-60"
         >
           {resendIn > 0 ? `Send a new code in ${resendIn}s` : "Send a new code"}
@@ -413,7 +413,7 @@ function CapRow({
         <button
           type="button"
           className="h-11 self-start text-sm text-muted-foreground underline"
-          onClick={() => void save(null)}
+          onClick={() => save(null)}
         >
           Remove cap
         </button>

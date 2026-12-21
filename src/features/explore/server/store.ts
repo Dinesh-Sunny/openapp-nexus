@@ -19,26 +19,54 @@ async function readJson(file: string, dataDir: string): Promise<unknown> {
   return JSON.parse(raw);
 }
 
-export async function loadTrends(
+// The data files ship with the deploy and never change while it runs, so each
+// file is read and checked once per server instance, not on every request.
+const memo = new Map<string, Promise<unknown>>();
+function once<T>(key: string, load: () => Promise<T>): Promise<T> {
+  if (process.env.NODE_ENV !== "production") return load();
+  let hit = memo.get(key) as Promise<T> | undefined;
+  if (!hit) {
+    hit = load();
+    memo.set(key, hit);
+    hit.catch(() => memo.delete(key));
+  }
+  return hit;
+}
+
+export function loadTrends(
   dataDir: string = EXPLORE_DATA_DIR,
 ): Promise<TrendRecord[]> {
+  return once(`trends:${dataDir}`, () => readTrends(dataDir));
+}
+
+async function readTrends(dataDir: string): Promise<TrendRecord[]> {
   const items = trendRecordSchema
     .array()
     .parse(await readJson("trends.json", dataDir));
   return items;
 }
 
-export async function loadWinPosts(
+export function loadWinPosts(
   dataDir: string = EXPLORE_DATA_DIR,
 ): Promise<WinPostRecord[]> {
+  return once(`wins:${dataDir}`, () => readWinPosts(dataDir));
+}
+
+async function readWinPosts(dataDir: string): Promise<WinPostRecord[]> {
   const items = winPostRecordSchema
     .array()
     .parse(await readJson("win-posts.json", dataDir));
   return items;
 }
 
-export async function loadOpportunities(
+export function loadOpportunities(
   dataDir: string = EXPLORE_DATA_DIR,
+): Promise<OpportunityRecord[]> {
+  return once(`opps:${dataDir}`, () => readOpportunities(dataDir));
+}
+
+async function readOpportunities(
+  dataDir: string,
 ): Promise<OpportunityRecord[]> {
   const items = opportunityRecordSchema
     .array()

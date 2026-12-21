@@ -161,6 +161,19 @@ export async function handleListOpportunities(
   items = [...items].sort((a, b) =>
     (a.deadline ?? "9999").localeCompare(b.deadline ?? "9999"),
   );
+  // Paging only when asked (pageSize), so callers that want everything keep it.
+  const size = Number(params.get("pageSize"));
+  if (Number.isInteger(size) && size > 0) {
+    const start = Math.max(0, Number(params.get("cursor")) || 0);
+    const end = start + Math.min(size, 200);
+    const page = items.slice(start, end);
+    return ok(
+      end < items.length
+        ? { items: page, nextCursor: String(end) }
+        : { items: page },
+      requestId,
+    );
+  }
   return ok({ items }, requestId);
 }
 

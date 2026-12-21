@@ -176,7 +176,7 @@ export function ApprovalSheet({
                 disabled={
                   busy !== null || latestApproval.status !== "waiting_for_you"
                 }
-                onClick={() => void decide(latestApproval, "decline")}
+                onClick={() => decide(latestApproval, "decline")}
               >
                 {busy === "decline" ? (
                   <LoaderIcon className="animate-spin" aria-hidden />
@@ -189,7 +189,7 @@ export function ApprovalSheet({
                 disabled={
                   busy !== null || latestApproval.status !== "waiting_for_you"
                 }
-                onClick={() => void decide(latestApproval, "approve")}
+                onClick={() => decide(latestApproval, "approve")}
               >
                 {busy === "approve" ? (
                   <LoaderIcon className="animate-spin" aria-hidden />

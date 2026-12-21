@@ -707,7 +707,7 @@ export function CommitSetup() {
           </span>
           <Button
             className="ml-auto h-12 px-6 text-base"
-            onClick={() => void start()}
+            onClick={() => start()}
             disabled={busy}
           >
             {busy ? "Creating your team…" : "Create my team"}

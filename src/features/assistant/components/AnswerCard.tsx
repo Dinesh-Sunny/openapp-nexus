@@ -101,7 +101,7 @@ function ActionButton({ action }: { action: Action }) {
         size="sm"
         className="h-9 justify-start rounded-full"
         disabled={state.kind === "busy" || state.kind === "done"}
-        onClick={() => void go()}
+        onClick={() => go()}
         title={action.detail}
       >
         <Icon aria-hidden />
