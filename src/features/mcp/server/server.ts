@@ -49,7 +49,9 @@ export async function handleMcp(request: Request): Promise<Response> {
   if (!identity) return unauthorized(origin);
   // A key made outside any Space acts in the default one.
   const spaceId =
-    identity.spaceId ?? (await resolveCurrentSpace(db, null))?.id ?? null;
+    identity.spaceId ??
+    (await resolveCurrentSpace(db, null, identity.userId))?.id ??
+    null;
   const ctx: McpContext = {
     authorization: request.headers.get("authorization") ?? "",
     userId: identity.userId,

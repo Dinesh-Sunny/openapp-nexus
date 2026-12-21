@@ -9,7 +9,13 @@ import { emailOTP } from "better-auth/plugins/email-otp";
 import { eq } from "drizzle-orm";
 import { Resend } from "resend";
 import { createDb } from "../../db/index.ts";
-import { account, session, user, verification } from "../../db/schema/auth.ts";
+import {
+  account,
+  rateLimit,
+  session,
+  user,
+  verification,
+} from "../../db/schema/auth.ts";
 import { apiKeys, fitProfiles, spaces } from "../../db/schema/index.ts";
 import { identityFromKey } from "../api-keys.ts";
 import { GUEST_CREDITS, grantCredits, SIGNUP_CREDITS } from "../credits.ts";
@@ -57,7 +63,7 @@ export const auth = betterAuth({
   // The pool connects lazily, so tests without a database can still import this.
   database: drizzleAdapter(createDb(process.env.DATABASE_URL ?? NO_DB), {
     provider: "pg",
-    schema: { user, session, account, verification },
+    schema: { user, session, account, verification, rateLimit },
   }),
   emailAndPassword: { enabled: false },
   user: {
@@ -73,6 +79,8 @@ export const auth = betterAuth({
   },
   rateLimit: {
     enabled: true,
+    // Shared across serverless instances, so limits hold on Vercel.
+    storage: "database",
     window: 60,
     max: 10,
     // Guests: a few per hour per address, so nobody farms free credits.
