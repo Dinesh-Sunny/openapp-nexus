@@ -413,7 +413,7 @@ export function JobsBoard() {
                 type="button"
                 className="rounded-full"
                 disabled={confirming}
-                onClick={() => void confirmAccept()}
+                onClick={() => confirmAccept()}
               >
                 <CheckIcon aria-hidden />
                 {confirming ? "Accepting..." : "Accept job"}
@@ -554,7 +554,7 @@ export function JobsBoard() {
                         type="button"
                         className="flex-1 rounded-full sm:flex-none"
                         disabled={busy === job.id}
-                        onClick={() => void accept(job)}
+                        onClick={() => accept(job)}
                       >
                         {busy === job.id
                           ? "Opening approval..."
@@ -567,7 +567,7 @@ export function JobsBoard() {
                         variant="outline"
                         className="flex-1 rounded-full sm:flex-none"
                         disabled={busy === job.id}
-                        onClick={() => void decline(job)}
+                        onClick={() => decline(job)}
                       >
                         Decline
                       </Button>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Geist_Mono, Inter } from "next/font/google";
 import type { ReactNode } from "react";
+import { NavProgress } from "@/components/shell/NavProgress";
 import { THEME_SCRIPT } from "@/components/shell/theme";
 import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -62,7 +63,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: fixed inline script, no user data */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <NavProgress />
+        {children}
+      </body>
     </html>
   );
 }

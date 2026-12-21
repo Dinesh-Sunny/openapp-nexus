@@ -133,7 +133,7 @@ export const NewSpaceCard: ToolCallMessagePartComponent<
                 size="sm"
                 className="rounded-full"
                 disabled={pending === "rename"}
-                onClick={() => void saveRename()}
+                onClick={() => saveRename()}
               >
                 {pending === "rename" ? (
                   <LoaderIcon className="animate-spin" aria-hidden />
@@ -192,7 +192,7 @@ export const NewSpaceCard: ToolCallMessagePartComponent<
                 variant="ghost"
                 className="rounded-full"
                 disabled={pending !== null}
-                onClick={() => void undo()}
+                onClick={() => undo()}
               >
                 {pending === "undo" ? (
                   <LoaderIcon className="animate-spin" aria-hidden />

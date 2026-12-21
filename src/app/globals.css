@@ -1315,3 +1315,29 @@ html:has(.brand) {
     }
   }
 }
+
+/* Page-load bar (NavProgress): creeps towards the end, then fills and fades. */
+.nav-progress {
+  width: 85%;
+  animation: nav-progress-creep 8s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+}
+.nav-progress-done {
+  width: 100%;
+  opacity: 0;
+  transition:
+    width 150ms ease-out,
+    opacity 250ms ease-out 100ms;
+}
+@keyframes nav-progress-creep {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 85%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress {
+    animation: none;
+  }
+}

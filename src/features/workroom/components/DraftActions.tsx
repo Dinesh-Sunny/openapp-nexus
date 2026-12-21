@@ -63,7 +63,7 @@ export function DraftActions({ text }: { text: string }) {
   };
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button variant="outline" className="h-11" onClick={() => void copy()}>
+      <Button variant="outline" className="h-11" onClick={() => copy()}>
         {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
         {copied ? "Copied" : "Copy"}
       </Button>

@@ -238,7 +238,7 @@ export function MatchedCreators({
                       size="sm"
                       className="rounded-full"
                       disabled={busy === task.id}
-                      onClick={() => void matchTask(task.id)}
+                      onClick={() => matchTask(task.id)}
                     >
                       <SparklesIcon aria-hidden />
                       {busy === task.id ? "Matching..." : "Match creators"}
@@ -363,7 +363,7 @@ export function MatchedCreators({
                               variant="secondary"
                               className="mt-3 w-full rounded-full"
                               disabled={busy === match.id}
-                              onClick={() => void offerMatch(match.id)}
+                              onClick={() => offerMatch(match.id)}
                             >
                               {busy === match.id
                                 ? "Re-offering..."

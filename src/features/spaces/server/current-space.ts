@@ -2,8 +2,10 @@
 // against the DB on every read, and only among the signed-in person's own
 // Spaces. A missing or stale cookie falls back to their most recent Space; a
 // new person gets a Space of their own the first time they need one.
+
 import { randomUUID } from "node:crypto";
 import { and, desc, eq, ne, sql } from "drizzle-orm";
+import { cache } from "react";
 import { createDb, type Db } from "../../../db/index.ts";
 import { spaces } from "../../../db/schema/index.ts";
 import type { Schema } from "../../../lib/api/index.ts";
@@ -104,19 +106,27 @@ export async function resolveCurrentSpace(
 }
 
 /** The signed-in person (or AI-tool API key owner) behind a request. */
-export async function requestOwner(request: Request): Promise<string | null> {
-  const { sessionFor } = await import("../../../lib/auth/server.ts");
-  const session = await sessionFor(request);
-  return session?.user.id ?? null;
+const owners = new WeakMap<Request, Promise<string | null>>();
+export function requestOwner(request: Request): Promise<string | null> {
+  // One session lookup per request, however many handlers ask.
+  let hit = owners.get(request);
+  if (!hit) {
+    hit = import("../../../lib/auth/server.ts")
+      .then(({ sessionFor }) => sessionFor(request))
+      .then((session) => session?.user.id ?? null);
+    owners.set(request, hit);
+  }
+  return hit;
 }
 
 /** The signed-in person for a Server Component (layout, pages). */
-export async function cookieOwner(): Promise<string | null> {
+export const cookieOwner = cache(async (): Promise<string | null> => {
+  // cache(): layout and page share one session lookup per render.
   const { headers } = await import("next/headers");
   return requestOwner(
     new Request("https://openapp.local/", { headers: await headers() }),
   );
-}
+});
 
 /** Current Space for a route handler request. */
 export async function getCurrentSpace(

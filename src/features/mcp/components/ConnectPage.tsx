@@ -406,7 +406,7 @@ export function ConnectPage() {
                 <Button
                   size="sm"
                   variant="ghost"
-                  onClick={() => void revoke(k.id)}
+                  onClick={() => revoke(k.id)}
                   aria-label={`Revoke ${k.name}`}
                   className="min-h-11"
                 >

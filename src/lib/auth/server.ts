@@ -76,6 +76,9 @@ export const auth = betterAuth({
   session: {
     expiresIn: 60 * 60 * 24 * 30,
     updateAge: 60 * 60 * 24,
+    // Signed session copy in a cookie for a minute: most requests skip the
+    // session table read.
+    cookieCache: { enabled: true, maxAge: 60 },
   },
   rateLimit: {
     enabled: true,

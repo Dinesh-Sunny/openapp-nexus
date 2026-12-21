@@ -690,7 +690,7 @@ export function TracePage({
           <Button
             variant="outline"
             className="min-h-11"
-            onClick={() => void act("stop")}
+            onClick={() => act("stop")}
           >
             Stop
           </Button>
@@ -698,7 +698,7 @@ export function TracePage({
           <Button
             variant="outline"
             className="min-h-11"
-            onClick={() => void act("retry")}
+            onClick={() => act("retry")}
           >
             Retry
           </Button>
